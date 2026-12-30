@@ -1,0 +1,412 @@
+[
+  {
+    "id": "1.1-q-01", "type": "mcq", "objective": "References and structure", "difficulty": 1,
+    "prompt": "You write `=B2*$G$1` in D2 and copy it down to D3. What does D3 contain?",
+    "options": [
+      { "id": "a", "text": "`=B3*$G$1`", "correct": true, "why": "Right. B2 is relative, so it moves down one row; $G$1 is absolute, so it stays fixed." },
+      { "id": "b", "text": "`=B2*$G$1`", "correct": false, "why": "B2 has no dollar signs, so it's relative and moves when copied." },
+      { "id": "c", "text": "`=B3*$G$2`", "correct": false, "why": "The dollar signs on $G$1 lock both column and row, so it can't become G2." },
+      { "id": "d", "text": "`=B3*G2`", "correct": false, "why": "Copying never removes dollar signs; the lock stays exactly as written." }
+    ],
+    "explanation": "Relative parts move with the copy; parts with $ stay put. That's how one formula can serve a whole column while pointing at one input."
+  },
+  {
+    "id": "1.1-q-02", "type": "mcq", "objective": "References and structure", "difficulty": 2,
+    "prompt": "In a price × quantity grid, prices run down column A (A2:A10) and quantities across row 1 (B1:K1). Which formula in B2 can be copied to the whole grid?",
+    "options": [
+      { "id": "a", "text": "`=$A2*B$1`", "correct": true, "why": "Correct. The column of A is locked (prices stay in A) and the row of 1 is locked (quantities stay in row 1)." },
+      { "id": "b", "text": "`=A2*B1`", "correct": false, "why": "Fully relative: copying right shifts A2 to B2, and copying down shifts B1 to B2. Both drift off the inputs." },
+      { "id": "c", "text": "`=$A$2*$B$1`", "correct": false, "why": "Fully absolute: every cell would show the same answer, A2 × B1." },
+      { "id": "d", "text": "`=A$2*$B1`", "correct": false, "why": "The locks are on the wrong parts: this fixes the price row and the quantity column, the opposite of what's needed." }
+    ],
+    "explanation": "Mixed references lock only what must stay fixed. Lock the column of the vertical input and the row of the horizontal input."
+  },
+  {
+    "id": "1.1-q-03", "type": "mcq", "objective": "References and structure", "difficulty": 1,
+    "prompt": "Which of these is the biggest risk in the formula `=B2*145`?",
+    "options": [
+      { "id": "a", "text": "The price is hard-coded, so it won't update when the price changes and nobody can see it.", "correct": true, "why": "Yes. Hard-codes hide assumptions and silently go out of date." },
+      { "id": "b", "text": "It calculates more slowly than a cell reference.", "correct": false, "why": "Speed isn't the issue; the problem is visibility and updating." },
+      { "id": "c", "text": "Excel can't multiply by a typed number.", "correct": false, "why": "Excel can. That's exactly why the mistake is so common." },
+      { "id": "d", "text": "It will show #VALUE! when copied.", "correct": false, "why": "It copies fine. It just carries the wrong price everywhere once the price changes." }
+    ],
+    "explanation": "Inputs belong in their own labelled cells. Formulas should refer to them."
+  },
+  {
+    "id": "1.1-q-04", "type": "numeric", "objective": "References and structure", "difficulty": 2,
+    "prompt": "A plate uses 75 g of rice at KES 145/kg, 40 g of beans at KES 160/kg and 8 ml of oil at KES 310/litre. What is the ingredient cost per meal in KES? (Give 3 decimal places.)",
+    "answer": { "value": 19.755, "tolerance": 0.005, "unit": "KES", "calc": "costPerMeal" },
+    "explanation": "0.075 × 145 = 10.875; 0.040 × 160 = 6.400; 0.008 × 310 = 2.480. Total 19.755."
+  },
+  {
+    "id": "1.1-q-05", "type": "numeric", "objective": "References and structure", "difficulty": 2,
+    "prompt": "Kayole serves 4,200 meals a day at an ingredient cost of KES 19.755 per meal. What is its daily ingredient cost in KES?",
+    "answer": { "value": 82971, "tolerance": 1, "unit": "KES", "calc": "kayoleDailyIngredients" },
+    "explanation": "4,200 × 19.755 = 82,971."
+  },
+  {
+    "id": "1.1-q-06", "type": "spot-error", "objective": "References and structure", "difficulty": 2,
+    "prompt": "A daily-cost column uses `=D5*G1` in E2, copied down to E5. E2 is right but E3:E5 show 0. What's wrong?",
+    "options": [
+      { "id": "a", "text": "G1 isn't locked, so the copies point at G2, G3 and G4, which are empty.", "correct": true, "why": "Exactly. It should be $G$1 (and D5 probably $D$5 or a per-row reference)." },
+      { "id": "b", "text": "The cells are formatted as text.", "correct": false, "why": "Text format shows the formula itself, not 0." },
+      { "id": "c", "text": "Calculation is set to manual.", "correct": false, "why": "Manual calculation would show stale values, not zeros only in copies." },
+      { "id": "d", "text": "SUM should be used instead of multiplication.", "correct": false, "why": "The arithmetic is fine; the reference is what drifts." }
+    ],
+    "explanation": "When the first cell is right and the copies are wrong, check the locks first."
+  },
+  {
+    "id": "1.1-q-07", "type": "mcq", "objective": "References and structure", "difficulty": 1,
+    "prompt": "Why should transaction data be converted to an Excel Table before writing formulas on it?",
+    "options": [
+      { "id": "a", "text": "Structured references like `Ledger[Amount]` grow automatically when rows are added.", "correct": true, "why": "Right. A fixed range like E2:E17 silently misses row 18." },
+      { "id": "b", "text": "Tables make the file smaller.", "correct": false, "why": "File size isn't the reason; reliability is." },
+      { "id": "c", "text": "Formulas don't work on normal ranges.", "correct": false, "why": "They do work; they just don't grow with the data." },
+      { "id": "d", "text": "Tables stop other people editing the data.", "correct": false, "why": "Tables don't protect data; that's sheet protection." }
+    ],
+    "explanation": "Tables remove a whole class of 'range stops short' errors."
+  },
+  {
+    "id": "1.1-q-08", "type": "mcq", "objective": "Lookups", "difficulty": 1,
+    "prompt": "Which formula returns the price of item `OIL` from the Prices table?",
+    "options": [
+      { "id": "a", "text": "`=XLOOKUP(\"OIL\", Prices[Code], Prices[Price])`", "correct": true, "why": "Lookup value, the column to search, then the column to return. Correct." },
+      { "id": "b", "text": "`=XLOOKUP(Prices[Code], \"OIL\", Prices[Price])`", "correct": false, "why": "The first two arguments are swapped: the value comes first, then the column to search." },
+      { "id": "c", "text": "`=XLOOKUP(\"OIL\", Prices[Price], Prices[Code])`", "correct": false, "why": "This searches the price column for 'OIL' and would return a code." },
+      { "id": "d", "text": "`=VLOOKUP(\"OIL\", Prices, 4)`", "correct": false, "why": "No exact-match argument: VLOOKUP defaults to approximate match and can return a wrong price." }
+    ],
+    "explanation": "XLOOKUP(what, where to look, what to bring back)."
+  },
+  {
+    "id": "1.1-q-09", "type": "numeric", "objective": "Lookups", "difficulty": 2,
+    "prompt": "Prices: rice KES 145/kg, beans KES 160/kg, oil KES 310/litre. The order is 250 kg rice, 120 kg beans and 40 litres of oil. What is the order total in KES?",
+    "answer": { "value": 67850, "tolerance": 0, "unit": "KES", "calc": "orderTotal" },
+    "explanation": "36,250 + 19,200 + 12,400 = 67,850."
+  },
+  {
+    "id": "1.1-q-10", "type": "mcq", "objective": "Lookups", "difficulty": 2,
+    "prompt": "A colleague inserts a new column inside a price table. Which lookup is most likely to start returning the wrong column silently?",
+    "options": [
+      { "id": "a", "text": "`VLOOKUP(code, A:E, 4, FALSE)`", "correct": true, "why": "The hard-coded 4 now points at a different column, with no error." },
+      { "id": "b", "text": "`XLOOKUP(code, A:A, D:D)`", "correct": false, "why": "Excel adjusts the D:D reference when a column is inserted, so it keeps pointing at prices." },
+      { "id": "c", "text": "`INDEX(D:D, MATCH(code, A:A, 0))`", "correct": false, "why": "INDEX/MATCH references the return column directly, so it adjusts too." },
+      { "id": "d", "text": "All of them equally.", "correct": false, "why": "Only the column-number approach breaks." }
+    ],
+    "explanation": "Point at the return column, not at a column number."
+  },
+  {
+    "id": "1.1-q-11", "type": "mcq", "objective": "Lookups", "difficulty": 2,
+    "prompt": "A price history lists every price change for each item, oldest first. Which XLOOKUP setting returns the most recent price for an item?",
+    "options": [
+      { "id": "a", "text": "search_mode = -1 (search last to first)", "correct": true, "why": "Searching from the bottom finds the last (latest) match first." },
+      { "id": "b", "text": "match_mode = -1 (exact or next smaller)", "correct": false, "why": "That changes what counts as a match, not which match is found first." },
+      { "id": "c", "text": "if_not_found = \"Latest\"", "correct": false, "why": "That only sets the message when nothing is found." },
+      { "id": "d", "text": "The default settings", "correct": false, "why": "The default searches top-down and returns the oldest price." }
+    ],
+    "explanation": "XLOOKUP returns the first match in the search direction; reverse the direction to get the last."
+  },
+  {
+    "id": "1.1-q-12", "type": "spot-error", "objective": "Lookups", "difficulty": 2,
+    "prompt": "`=IFERROR(XLOOKUP(A2, Prices[Code], Prices[Price]), 0)` returns 0 for code `0IL`. Why is this formula design risky?",
+    "options": [
+      { "id": "a", "text": "It turns a missing code (a typo) into a believable price of 0, so the error is hidden.", "correct": true, "why": "Yes. Use if_not_found with a clear message such as \"Code missing\" instead." },
+      { "id": "b", "text": "IFERROR doesn't work with XLOOKUP.", "correct": false, "why": "It works. That's the danger." },
+      { "id": "c", "text": "0IL should be in quotes.", "correct": false, "why": "It comes from cell A2, so no quotes are needed." },
+      { "id": "d", "text": "XLOOKUP can't find text codes.", "correct": false, "why": "It can; the code is just mistyped (zero instead of the letter O)." }
+    ],
+    "explanation": "Errors are information. Replace them with a visible message, not a fake number."
+  },
+  {
+    "id": "1.1-q-13", "type": "mcq", "objective": "Lookups", "difficulty": 3,
+    "prompt": "A commission table lists the lower bound of each sales band (0, 100,000, 250,000 …). Which match_mode finds the right band for sales of 180,000?",
+    "options": [
+      { "id": "a", "text": "-1: exact match or next smaller", "correct": true, "why": "180,000 isn't listed, so it falls back to the next smaller bound, 100,000. Correct band." },
+      { "id": "b", "text": "1: exact match or next larger", "correct": false, "why": "This would pick 250,000, the band above." },
+      { "id": "c", "text": "0: exact match", "correct": false, "why": "No exact match exists, so it returns not found." },
+      { "id": "d", "text": "2: wildcard", "correct": false, "why": "Wildcards are for text patterns, not numeric bands." }
+    ],
+    "explanation": "Bands, tiers, tax brackets and ageing buckets all use exact-or-next-smaller."
+  },
+  {
+    "id": "1.1-q-14", "type": "mcq", "objective": "Lookups", "difficulty": 2,
+    "prompt": "A lookup on a list of numeric IDs fails even though you can see the ID in the list. What's the most likely cause?",
+    "options": [
+      { "id": "a", "text": "One side stores the ID as text and the other as a number.", "correct": true, "why": "\"1001\" (text) and 1001 (number) look identical but don't match." },
+      { "id": "b", "text": "XLOOKUP can't find numbers.", "correct": false, "why": "It can, if the data types match." },
+      { "id": "c", "text": "The list is not sorted.", "correct": false, "why": "Exact match doesn't need sorted data." },
+      { "id": "d", "text": "The workbook needs saving.", "correct": false, "why": "Saving doesn't change data types." }
+    ],
+    "explanation": "Check data types (ISNUMBER / ISTEXT) when a lookup fails on data that looks right."
+  },
+  {
+    "id": "1.1-q-15", "type": "numeric", "objective": "Conditional totals", "difficulty": 1,
+    "prompt": "Using the January ledger, what is Kayole's Food spend in KES? (Kayole Food payments: 18,450 and 17,600.)",
+    "answer": { "value": 36050, "tolerance": 0, "unit": "KES", "calc": "kayoleFood" },
+    "explanation": "SUMIFS(Amount, Kitchen, \"Kayole\", Category, \"Food\") = 18,450 + 17,600 = 36,050."
+  },
+  {
+    "id": "1.1-q-16", "type": "mcq", "objective": "Conditional totals", "difficulty": 1,
+    "prompt": "Which formula adds Kayole's Food payments?",
+    "options": [
+      { "id": "a", "text": "`=SUMIFS(Ledger[Amount], Ledger[Kitchen], \"Kayole\", Ledger[Category], \"Food\")`", "correct": true, "why": "Sum range first, then pairs of range and condition." },
+      { "id": "b", "text": "`=SUMIFS(Ledger[Kitchen], \"Kayole\", Ledger[Category], \"Food\", Ledger[Amount])`", "correct": false, "why": "SUMIFS puts the sum range first, not last." },
+      { "id": "c", "text": "`=SUMIF(Ledger[Kitchen], \"Kayole\", Ledger[Amount])`", "correct": false, "why": "This ignores the Food condition and adds all Kayole spend." },
+      { "id": "d", "text": "`=COUNTIFS(Ledger[Kitchen], \"Kayole\", Ledger[Category], \"Food\")`", "correct": false, "why": "COUNTIFS counts rows (2); it doesn't add amounts." }
+    ],
+    "explanation": "SUMIFS(what to add, where to check, what to check for, …)."
+  },
+  {
+    "id": "1.1-q-17", "type": "numeric", "objective": "Conditional totals", "difficulty": 2,
+    "prompt": "How many January ledger payments are over KES 10,000?",
+    "answer": { "value": 8, "tolerance": 0, "calc": "over10k" },
+    "explanation": "COUNTIFS(Amount, \">10000\") = 8: every food payment, and nothing else."
+  },
+  {
+    "id": "1.1-q-18", "type": "numeric", "objective": "Conditional totals", "difficulty": 2,
+    "prompt": "Food spend is KES 151,850 out of a ledger total of KES 186,700. What percentage of January spend is food? (One decimal place.)",
+    "answer": { "value": 81.3, "tolerance": 0.1, "unit": "%", "calc": "foodSharePct" },
+    "explanation": "151,850 ÷ 186,700 = 81.3%."
+  },
+  {
+    "id": "1.1-q-19", "type": "mcq", "objective": "Conditional totals", "difficulty": 2,
+    "prompt": "You want payments on or before the date in H2. Which criterion is right?",
+    "options": [
+      { "id": "a", "text": "`\"<=\"&H2`", "correct": true, "why": "The operator is text, joined to the cell's value with &." },
+      { "id": "b", "text": "`\"<=H2\"`", "correct": false, "why": "This compares with the text \"H2\", not the date in H2." },
+      { "id": "c", "text": "`<=H2`", "correct": false, "why": "Operators must be inside quotes in SUMIFS criteria; this is a syntax error." },
+      { "id": "d", "text": "`H2`", "correct": false, "why": "This finds payments exactly on that date only." }
+    ],
+    "explanation": "Operator in quotes, then & and the cell."
+  },
+  {
+    "id": "1.1-q-20", "type": "spot-error", "objective": "Conditional totals", "difficulty": 2,
+    "prompt": "A kitchen × category report built with SUMIFS totals KES 180,650, but the ledger totals KES 186,700. What is the first thing to suspect?",
+    "options": [
+      { "id": "a", "text": "Some ledger rows have a kitchen or category label that isn't in the report grid (e.g. a typo or trailing space).", "correct": true, "why": "Rows that match no label fall out of every SUMIFS. Here, 6,050 is missing, which matches one payment." },
+      { "id": "b", "text": "SUMIFS has a rounding limit.", "correct": false, "why": "SUMIFS adds exactly; it doesn't round." },
+      { "id": "c", "text": "The ledger total is wrong.", "correct": false, "why": "Possible but unlikely; SUM over the whole column is the simpler formula." },
+      { "id": "d", "text": "The report needs refreshing like a pivot.", "correct": false, "why": "Formulas recalculate by themselves; only PivotTables need refreshing." }
+    ],
+    "explanation": "Always reconcile a report to its source. The size of the gap often points to the culprit."
+  },
+  {
+    "id": "1.1-q-21", "type": "mcq", "objective": "Conditional totals", "difficulty": 2,
+    "prompt": "When is a PivotTable a better choice than a SUMIFS report?",
+    "options": [
+      { "id": "a", "text": "Exploring data quickly to find patterns before you decide what to report.", "correct": true, "why": "Pivots are fast for exploration; formula reports are better for fixed monthly layouts." },
+      { "id": "b", "text": "A board report that must look identical every month.", "correct": false, "why": "Pivot layouts shift when the data changes; formula reports are stable." },
+      { "id": "c", "text": "When you need the report to update without refreshing.", "correct": false, "why": "Pivots need refreshing; formulas don't." },
+      { "id": "d", "text": "When the data source has new rows every day and isn't a Table.", "correct": false, "why": "A pivot on a fixed range misses new rows." }
+    ],
+    "explanation": "Pivot to explore, formulas to report."
+  },
+  {
+    "id": "1.1-q-22", "type": "mcq", "objective": "Dynamic arrays and LET", "difficulty": 1,
+    "prompt": "What does `=SORT(UNIQUE(Ledger[Kitchen]))` return for the January ledger?",
+    "options": [
+      { "id": "a", "text": "Kayole, Kibera, Mukuru, Ruiru, spilled into four cells", "correct": true, "why": "UNIQUE removes repeats; SORT orders them A–Z; the result spills." },
+      { "id": "b", "text": "4", "correct": false, "why": "That would be COUNTA(UNIQUE(...))." },
+      { "id": "c", "text": "All 16 kitchen entries in order", "correct": false, "why": "UNIQUE removes duplicates first." },
+      { "id": "d", "text": "#SPILL!", "correct": false, "why": "Only if cells below are blocked." }
+    ],
+    "explanation": "Dynamic arrays return lists that resize with the data."
+  },
+  {
+    "id": "1.1-q-23", "type": "numeric", "objective": "Dynamic arrays and LET", "difficulty": 1,
+    "prompt": "What does `=COUNTA(UNIQUE(Ledger[Kitchen]))` return for the January ledger?",
+    "answer": { "value": 4, "tolerance": 0, "calc": "uniqueKitchens" },
+    "explanation": "Four distinct kitchens: Kayole, Mukuru, Kibera, Ruiru."
+  },
+  {
+    "id": "1.1-q-24", "type": "mcq", "objective": "Dynamic arrays and LET", "difficulty": 2,
+    "prompt": "A spilled kitchen list starts in B9. Which reference always covers the whole list, even when it grows?",
+    "options": [
+      { "id": "a", "text": "`B9#`", "correct": true, "why": "The # spill reference means 'the entire spill range from B9'." },
+      { "id": "b", "text": "`B9:B12`", "correct": false, "why": "A fixed range doesn't grow when a fifth kitchen appears." },
+      { "id": "c", "text": "`$B$9`", "correct": false, "why": "That's one cell only." },
+      { "id": "d", "text": "`B:B`", "correct": false, "why": "The whole column includes headers and anything else in column B." }
+    ],
+    "explanation": "Use # to keep reports aligned with spilled lists."
+  },
+  {
+    "id": "1.1-q-25", "type": "spot-error", "objective": "Dynamic arrays and LET", "difficulty": 1,
+    "prompt": "A UNIQUE formula in B9 suddenly shows #SPILL!. What happened?",
+    "options": [
+      { "id": "a", "text": "Something was typed into a cell inside the range the list needs to spill into.", "correct": true, "why": "Clear the blocking cell and it spills again." },
+      { "id": "b", "text": "The ledger has duplicate kitchens.", "correct": false, "why": "Duplicates are what UNIQUE removes; they don't cause errors." },
+      { "id": "c", "text": "UNIQUE needs Ctrl+Shift+Enter.", "correct": false, "why": "That was the old array method; dynamic arrays don't need it." },
+      { "id": "d", "text": "The workbook is in manual calculation.", "correct": false, "why": "Manual calculation shows stale results, not #SPILL!." }
+    ],
+    "explanation": "Never put inputs below or beside a spill range."
+  },
+  {
+    "id": "1.1-q-26", "type": "mcq", "objective": "Dynamic arrays and LET", "difficulty": 2,
+    "prompt": "Which FILTER returns Kayole's Food rows?",
+    "options": [
+      { "id": "a", "text": "`=FILTER(Ledger, (Ledger[Kitchen]=\"Kayole\")*(Ledger[Category]=\"Food\"), \"None\")`", "correct": true, "why": "Multiplying two TRUE/FALSE arrays gives AND." },
+      { "id": "b", "text": "`=FILTER(Ledger, (Ledger[Kitchen]=\"Kayole\")+(Ledger[Category]=\"Food\"), \"None\")`", "correct": false, "why": "Adding gives OR: every Kayole row plus every Food row." },
+      { "id": "c", "text": "`=FILTER(Ledger, Ledger[Kitchen]=\"Kayole\", Ledger[Category]=\"Food\")`", "correct": false, "why": "The third argument is if_empty, not a second condition." },
+      { "id": "d", "text": "`=FILTER(Ledger, \"Kayole\", \"Food\")`", "correct": false, "why": "FILTER needs a TRUE/FALSE array, not text." }
+    ],
+    "explanation": "In array conditions, * means AND and + means OR."
+  },
+  {
+    "id": "1.1-q-27", "type": "numeric", "objective": "Dynamic arrays and LET", "difficulty": 2,
+    "prompt": "What does `=MAX(FILTER(Ledger[Amount], Ledger[Category]=\"Food\"))` return in KES?",
+    "answer": { "value": 22100, "tolerance": 0, "unit": "KES", "calc": "largestFood" },
+    "explanation": "The largest food payment is Kibera's 22,100 on 21 January."
+  },
+  {
+    "id": "1.1-q-28", "type": "mcq", "objective": "Dynamic arrays and LET", "difficulty": 2,
+    "prompt": "What is the main benefit of LET in a long formula?",
+    "options": [
+      { "id": "a", "text": "It names each step, so the formula is readable and each step is calculated once.", "correct": true, "why": "Readability and efficiency are LET's two benefits." },
+      { "id": "b", "text": "It makes the formula work in Excel 2010.", "correct": false, "why": "LET needs Microsoft 365 or Excel 2021 or later." },
+      { "id": "c", "text": "It creates names other formulas in the workbook can use.", "correct": false, "why": "LET names exist only inside that one formula; use defined names for workbook-wide names." },
+      { "id": "d", "text": "It locks references like $.", "correct": false, "why": "LET has nothing to do with references." }
+    ],
+    "explanation": "LET is a scratch pad inside a formula."
+  },
+  {
+    "id": "1.1-q-29", "type": "mcq", "objective": "Dates and clean data", "difficulty": 1,
+    "prompt": "What does `=EOMONTH(DATE(2027,1,17), 0)` return?",
+    "options": [
+      { "id": "a", "text": "31 January 2027", "correct": true, "why": "Offset 0 means the end of the same month." },
+      { "id": "b", "text": "28 February 2027", "correct": false, "why": "That would be offset 1." },
+      { "id": "c", "text": "31 December 2026", "correct": false, "why": "That would be offset -1." },
+      { "id": "d", "text": "16 February 2027", "correct": false, "why": "That's the invoice date + 30 days, not a month end." }
+    ],
+    "explanation": "EOMONTH(date, n) = last day of the month n months away."
+  },
+  {
+    "id": "1.1-q-30", "type": "numeric", "objective": "Dates and clean data", "difficulty": 2,
+    "prompt": "An invoice dated 17 Jan 2027 is on net 30 terms. On a report date of 28 Feb 2027, how many days overdue is it?",
+    "answer": { "value": 12, "tolerance": 0, "unit": "days", "calc": "daysOverdueAtReport" },
+    "explanation": "Due date = 17 Jan + 30 = 16 Feb. 28 Feb − 16 Feb = 12 days."
+  },
+  {
+    "id": "1.1-q-31", "type": "mcq", "objective": "Dates and clean data", "difficulty": 2,
+    "prompt": "Terms are '30 days end of month'. Which formula gives the due date for the invoice date in A2?",
+    "options": [
+      { "id": "a", "text": "`=EOMONTH(A2,0)+30`", "correct": true, "why": "30 days after the end of the invoice month." },
+      { "id": "b", "text": "`=A2+30`", "correct": false, "why": "That's net 30 from the invoice date, which is a different term." },
+      { "id": "c", "text": "`=EOMONTH(A2,1)`", "correct": false, "why": "That's the end of next month, which isn't always 30 days after this month's end." },
+      { "id": "d", "text": "`=EDATE(A2,1)`", "correct": false, "why": "That's the same day next month." }
+    ],
+    "explanation": "Read payment terms carefully; they change cash timing."
+  },
+  {
+    "id": "1.1-q-32", "type": "numeric", "objective": "Dates and clean data", "difficulty": 1,
+    "prompt": "How many days are in February 2027? (Use DAY(EOMONTH(...)).)",
+    "answer": { "value": 28, "tolerance": 0, "unit": "days", "calc": "daysInFeb2027" },
+    "explanation": "2027 isn't a leap year, so DAY(EOMONTH(DATE(2027,2,1),0)) = 28."
+  },
+  {
+    "id": "1.1-q-33", "type": "spot-error", "objective": "Dates and clean data", "difficulty": 2,
+    "prompt": "SUMIFS by kitchen returns 0 for Kayole, but you can see Kayole rows in the ledger. Which check finds the cause fastest?",
+    "options": [
+      { "id": "a", "text": "`=LEN(C2)` on a Kayole row: 7 instead of 6 means a trailing space", "correct": true, "why": "\"Kayole \" (with a space) doesn't match \"Kayole\". TRIM fixes it." },
+      { "id": "b", "text": "Change the font", "correct": false, "why": "Formatting doesn't affect matching." },
+      { "id": "c", "text": "Sort the ledger", "correct": false, "why": "SUMIFS doesn't need sorted data." },
+      { "id": "d", "text": "Turn on manual calculation", "correct": false, "why": "This would make things worse, not reveal the cause." }
+    ],
+    "explanation": "Invisible characters break matches. LEN and TRIM are your friends."
+  },
+  {
+    "id": "1.1-q-34", "type": "mcq", "objective": "Dates and clean data", "difficulty": 2,
+    "prompt": "Imported dates are left-aligned and won't sum. What's the most likely problem?",
+    "options": [
+      { "id": "a", "text": "They're stored as text, not date serial numbers.", "correct": true, "why": "Real dates are numbers and right-align by default. ISNUMBER confirms." },
+      { "id": "b", "text": "The column is too narrow.", "correct": false, "why": "A narrow column shows ####, not left alignment." },
+      { "id": "c", "text": "The dates are in the future.", "correct": false, "why": "Future dates are still numbers." },
+      { "id": "d", "text": "Excel can't sum dates.", "correct": false, "why": "It can, because dates are numbers." }
+    ],
+    "explanation": "Fix text-dates at the source (Power Query or DATEVALUE) before building on them."
+  },
+  {
+    "id": "1.1-q-35", "type": "mcq", "objective": "Dates and clean data", "difficulty": 3,
+    "prompt": "`=EDATE(DATE(2027,1,31), 1)` returns which date?",
+    "options": [
+      { "id": "a", "text": "28 February 2027", "correct": true, "why": "EDATE moves to the same day next month and caps at the month's last day." },
+      { "id": "b", "text": "3 March 2027", "correct": false, "why": "That's what adding 31 days does; EDATE doesn't overflow." },
+      { "id": "c", "text": "1 March 2027", "correct": false, "why": "EDATE caps at the month end rather than rolling over." },
+      { "id": "d", "text": "#NUM!", "correct": false, "why": "Short months are handled, not errors." }
+    ],
+    "explanation": "Use EDATE/EOMONTH for month arithmetic, not +30."
+  },
+  {
+    "id": "1.1-q-36", "type": "numeric", "objective": "Checks and auditing", "difficulty": 2,
+    "prompt": "A payment of 21,300 was typed as 23,100. By how much (positive number, KES) will a reconciliation be out?",
+    "answer": { "value": 1800, "tolerance": 0, "unit": "KES", "calc": "typoGap" },
+    "explanation": "23,100 − 21,300 = 1,800. It's divisible by 9, the signature of swapped digits."
+  },
+  {
+    "id": "1.1-q-37", "type": "mcq", "objective": "Checks and auditing", "difficulty": 2,
+    "prompt": "Why is a check written as `=ReportTotal - LedgerTotal` better than `=ReportTotal = LedgerTotal`?",
+    "options": [
+      { "id": "a", "text": "It shows the size of the difference, which often points to what's missing.", "correct": true, "why": "−6,050 tells you more than FALSE." },
+      { "id": "b", "text": "It calculates faster.", "correct": false, "why": "Speed is negligible either way." },
+      { "id": "c", "text": "TRUE/FALSE checks are not allowed in models.", "correct": false, "why": "They're allowed; they're just less informative." },
+      { "id": "d", "text": "It avoids rounding issues automatically.", "correct": false, "why": "You still need a tolerance like ABS(diff) < 0.01." }
+    ],
+    "explanation": "A difference is a clue; a FALSE is just an alarm."
+  },
+  {
+    "id": "1.1-q-38", "type": "mcq", "objective": "Checks and auditing", "difficulty": 1,
+    "prompt": "Which shortcut jumps to the cells a selected formula refers to?",
+    "options": [
+      { "id": "a", "text": "Ctrl + [", "correct": true, "why": "Ctrl + [ selects direct precedents." },
+      { "id": "b", "text": "Ctrl + ]", "correct": false, "why": "That jumps to dependents: cells that use this cell." },
+      { "id": "c", "text": "F4", "correct": false, "why": "F4 toggles $ locks (or repeats the last action)." },
+      { "id": "d", "text": "Ctrl + T", "correct": false, "why": "That creates a Table." }
+    ],
+    "explanation": "Precedents feed in, dependents use the result."
+  },
+  {
+    "id": "1.1-q-39", "type": "spot-error", "objective": "Checks and auditing", "difficulty": 3,
+    "prompt": "In a 12-month forecast row, months 1–6 use `=C5*(1+$B$2)` and months 7–12 use `=I5*1.05`. What's the problem?",
+    "options": [
+      { "id": "a", "text": "The formula changes partway along the row and hard-codes 5% growth, so changing B2 won't affect months 7–12.", "correct": true, "why": "Inconsistent row formulas and hard-codes are the top two model errors." },
+      { "id": "b", "text": "Nothing: both formulas grow the previous month.", "correct": false, "why": "They do today, but they won't when the input changes." },
+      { "id": "c", "text": "$B$2 should be relative.", "correct": false, "why": "The growth input should stay locked." },
+      { "id": "d", "text": "The row should use SUM instead.", "correct": false, "why": "Growth is multiplicative; SUM isn't the fix." }
+    ],
+    "explanation": "One formula per row, copied across; inputs referenced, never typed."
+  },
+  {
+    "id": "1.1-q-40", "type": "mcq", "objective": "Checks and auditing", "difficulty": 2,
+    "prompt": "You press F9 on part of a formula in the formula bar to see its value. What must you do next?",
+    "options": [
+      { "id": "a", "text": "Press Esc, so the evaluated number isn't saved into the formula.", "correct": true, "why": "Pressing Enter would replace that part with a hard-coded value." },
+      { "id": "b", "text": "Press Enter to keep the result.", "correct": false, "why": "That creates a hidden hard-code." },
+      { "id": "c", "text": "Press F4.", "correct": false, "why": "F4 toggles locks; it doesn't undo the evaluation." },
+      { "id": "d", "text": "Nothing; F9 is read-only.", "correct": false, "why": "F9 does change the formula text if you confirm it." }
+    ],
+    "explanation": "F9 then Esc: look, don't touch."
+  },
+  {
+    "id": "1.1-q-41", "type": "case", "objective": "Checks and auditing", "difficulty": 3,
+    "prompt": "Your Financial Controller asks for a kitchen × category spend summary for January by 3 pm, to go to the Country Director. In 4–6 sentences, describe how you'd build it and what you'd check before sending.",
+    "modelAnswer": "Convert the ledger to a Table, then build a kitchen × category grid with SORT(UNIQUE()) labels and one SUMIFS using mixed references copied across. Add row and column totals and a check that the grid total minus the ledger total is zero, with the master check shown at the top. Before sending, scan for blank or unusual labels (TRIM issues), compare each kitchen with last month to spot outliers, and look at the largest payments. Add a two-line commentary: the food share (about 81%) and anything unusual. Send it with the source and date noted.",
+    "rubric": [
+      "Uses a Table and one consistent SUMIFS (or a refreshed pivot) for the grid",
+      "Includes a reconciliation check to the ledger total",
+      "Mentions checking labels and data quality",
+      "Reviews outliers or compares with a prior period",
+      "Adds short commentary, not just numbers"
+    ],
+    "explanation": "Speed comes from structure; trust comes from checks; value comes from the commentary."
+  },
+  {
+    "id": "1.1-q-42", "type": "excel", "objective": "Conditional totals", "difficulty": 2,
+    "prompt": "In the starter workbook, build the kitchen × category grid on a new sheet using **one** SUMIFS formula copied across the whole grid, with row totals, column totals and a check cell against the ledger total.",
+    "modelAnswer": "With kitchens in A2:A5 and categories in B1:E1: `=SUMIFS(Ledger[Amount], Ledger[Kitchen], $A2, Ledger[Category], B$1)` copied to B2:E5. Totals with SUM. Check: `=SUM(B2:E5)-SUM(Ledger[Amount])` returns 0. Kayole Food shows 36,050; the grand total is 186,700.",
+    "rubric": [
+      "One formula, copied across the grid, with $A2 and B$1",
+      "Row and column totals present",
+      "Check cell returns 0",
+      "Kayole Food = 36,050 and grand total = 186,700"
+    ],
+    "explanation": "This is the exact skill behind every budget-vs-actual report."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "title": "Kitchen ledger: build the January spend summary",
+  "brief": "Download the starter workbook. It holds a January ledger of {{int:ledgerRows}} payments across four school kitchens (total {{kes:ledgerTotal}}) and a supplier price list.\n\nOn the **Your work** sheet, write a formula for each task in column B. The **Checks** block underneath turns TRUE as you get each one right, and **All checks** turns TRUE when everything balances.\n\nThen, on a new sheet, build the kitchen × category grid with **one** SUMIFS copied across, plus a check against the ledger total. Finally, time yourself rebuilding tasks 1–6 mouse-free and note the time in your journal.\n\n*Proof of mastery for this module (from your plan): rebuild a 1,000-row reconciliation from blank in 30 minutes, mouse-free. This exercise is the practice run.*",
+  "rubric": [
+    "Tasks 1–6 done with formulas, not typed numbers",
+    "Sorted kitchen list spilled in B9 with SORT(UNIQUE())",
+    "Food spend per kitchen spilled next to it using B9#",
+    "\"All checks\" shows TRUE",
+    "Kitchen × category grid built with one SUMIFS copied across, with a check cell equal to 0",
+    "Rebuilt tasks 1–6 mouse-free and logged the time"
+  ]
+}

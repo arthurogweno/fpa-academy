@@ -1,0 +1,23 @@
+{
+  "1": [
+    { "youtubeId": "yGPx94pSOP0", "title": "Office 2010 Class #25: Excel Cell References: Relative, Absolute, Mixed", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "Mike Girvin's classic explanation of relative, absolute and mixed references, including the F4 toggle. Older Excel on screen, but the concept hasn't changed.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "2": [
+    { "youtubeId": "0UtV_E-tAy4", "title": "XLOOKUP Function, FILTER Function, VLOOKUP function and LOOKUP Function: Amazing Tricks! EMT 1791", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "Shows lookup-first-item and lookup-last-item side by side: exactly the search_mode idea from this lesson.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "29_JrKK3hpk", "title": "Two Way Lookup with XLOOKUP & Summary Report with SUMIFS. Excel Magic Trick 1802", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "A two-way XLOOKUP feeding a SUMIFS summary report: lessons 2 and 3 working together.", "verifiedAt": "2026-12-30", "verifiedVia": "page-fetch" }
+  ],
+  "3": [
+    { "youtubeId": "6c9fIZys7ng", "title": "Learn how to use SUMIFS & COUNTIFS function. SUM or COUNT only certain items! EMT1708.", "channel": "ExcelIsFun", "start": 0, "end": 314, "why": "Five minutes, one and two conditions, and what a zero result means. Chapters: COUNTIFS 0:13, SUMIFS 1:08, two conditions 2:23.", "verifiedAt": "2026-12-30", "verifiedVia": "page-fetch" },
+    { "youtubeId": "Wh9wHVzMhCw", "title": "4 Types of Criteria for SUMIFS & COUNTIFS - Excel Magic Trick 1564", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "The four ways to write criteria: cell reference, hard-coded, operator joined with &, and arrays.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "youtubeId": "qeuZ4agT39Q", "title": "COUNTIFS & SUMIFS functions: When you CAN and CANNOT Spill Results. LAMBDA too. EMT 1777", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "When SUMIFS can spill one total per item in a spilled list, which is the B9# technique from this lesson.", "verifiedAt": "2026-12-30", "verifiedVia": "page-fetch" },
+    { "youtubeId": "iH3_kt3oKao", "title": "Excel Dynamic Arrays & Conditional Formatting for Spilled Arrays (Excel Magic Trick 1525)", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "How spilled ranges behave and how to format a list that grows and shrinks.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "5": [
+    { "youtubeId": "7vfA42C6ODA", "title": "Excel 365 Basics class, video 04 (dates: EDATE, EOMONTH, NETWORKDAYS)", "channel": "ExcelIsFun", "start": 38, "end": 1200, "why": "How date serial numbers work (0:38), days between dates (7:57), and EDATE and EOMONTH with invoice examples (18:09).", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "6": [
+    { "youtubeId": "4Df5eWBTvtM", "title": "Excel Magic Trick 705: Keyboard Shortcut for Finding Formula Dependents and Precedents", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "Ctrl + [ and Ctrl + ] for jumping to precedents and dependents: the fastest audit habit there is.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ]
+}

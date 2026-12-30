@@ -1,0 +1,36 @@
+{
+  "name": "fpa-academy",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Free, offline-first FP&A mastery app built from docs/fpa-plan.md",
+  "type": "module",
+  "scripts": {
+    "build:plan": "tsx scripts/build-content.ts --plan-only",
+    "build:content": "tsx scripts/build-content.ts",
+    "dev": "tsx scripts/build-content.ts && node scripts/dev.mjs",
+    "build": "tsx scripts/build-content.ts && node scripts/build.mjs",
+    "check:content": "tsx scripts/check-content.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx scripts/build-content.ts && tsx --test tests/*.test.ts",
+    "test:e2e": "npm run build && node --test e2e/*.test.mjs",
+    "test:all": "npm run check:content && npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "jszip": "3.10.1",
+    "katex": "0.16.47",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "0.28.2",
+    "gray-matter": "2.1.1",
+    "marked": "18.1.0",
+    "playwright": "1.63.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}

@@ -5,3 +5,8 @@ dist/
 *.log
 test-results/
 playwright-report/
+.dev/
+dist-single/
+src/generated/
+.preview-build/
+node_modules

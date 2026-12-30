@@ -1,0 +1,85 @@
+/**
+ * npm run check:content: fails (exit 1) on any content problem.
+ *  - every numeric answer equals its calc (within tolerance)
+ *  - ≥ 40 questions per ready module; every MCQ/spot-error option has a "why"; exactly one correct option
+ *  - every lesson has all layers, key terms and an illustration; every module has CPA links
+ *  - every video has an ID, a verification date and a "why"; no unresolved {{placeholders}}
+ *  - exam pool large enough for the exam size; every objective has auto-markable questions
+ */
+import { buildContent } from "./build-content.ts";
+import { autoMarkable } from "../src/lib/exam.ts";
+
+const { content, calcsByModule } = await buildContent();
+const errors: string[] = [];
+const warn: string[] = [];
+const err = (m: string) => errors.push(m);
+
+const ILLUSTRATIONS = new Set(["ref-lock", "lookup-flow", "sumifs-filter", "spill-range", "eomonth-calendar", "checks-panel"]);
+
+for (const mod of content.modules.filter((m) => m.status === "ready")) {
+  const calcs = calcsByModule[mod.id] ?? {};
+  const p = `Module ${mod.id}`;
+  if (!mod.cpaLink) err(`${p}: no CPA link`);
+  if (mod.questions.length < 40) err(`${p}: only ${mod.questions.length} questions (need 40)`);
+  const ids = new Set<string>();
+  for (const q of mod.questions) {
+    if (ids.has(q.id)) err(`${p}: duplicate question id ${q.id}`);
+    ids.add(q.id);
+    if (!q.explanation) err(`${q.id}: no explanation`);
+    if (q.type === "numeric") {
+      if (!q.answer) { err(`${q.id}: numeric with no answer`); continue; }
+      const f = calcs[q.answer.calc];
+      if (!f) { err(`${q.id}: unknown calc ${q.answer.calc}`); continue; }
+      const truth = f();
+      if (Math.abs(truth - q.answer.value) > q.answer.tolerance + 1e-9)
+        err(`${q.id}: stated answer ${q.answer.value} ≠ computed ${truth} (tolerance ${q.answer.tolerance})`);
+    }
+    if (q.type === "mcq" || q.type === "spot-error") {
+      if (!q.options || q.options.length < 3) err(`${q.id}: needs ≥ 3 options`);
+      if ((q.options ?? []).filter((o) => o.correct).length !== 1) err(`${q.id}: must have exactly one correct option`);
+      for (const o of q.options ?? []) if (!o.why || o.why.length < 10) err(`${q.id}/${o.id}: option has no real "why"`);
+    }
+    if ((q.type === "case" || q.type === "excel") && (!q.modelAnswer || !q.rubric?.length)) err(`${q.id}: needs a model answer and rubric`);
+    if (/\{\{/.test(JSON.stringify(q))) err(`${q.id}: unresolved placeholder`);
+  }
+  const pool = mod.questions.filter(autoMarkable);
+  if (pool.length < mod.examSize) err(`${p}: exam needs ${mod.examSize} auto-markable questions, has ${pool.length}`);
+  const objectives = new Set(mod.questions.map((q) => q.objective));
+  for (const o of objectives) if (!pool.some((q) => q.objective === o)) err(`${p}: objective "${o}" has no auto-markable questions`);
+  if (objectives.size < mod.lessons.length) warn.push(`${p}: ${objectives.size} objectives for ${mod.lessons.length} lessons`);
+
+  for (const l of mod.lessons) {
+    const lp = `${l.id} (${l.title})`;
+    for (const k of ["oneSentence", "simply", "deepDive", "worked", "mistakes", "interviews", "doIt"] as const)
+      if (!l[k] || l[k].length < 40) err(`${lp}: layer ${k} is empty or too short`);
+    if (!ILLUSTRATIONS.has(l.illustration.id)) err(`${lp}: unknown illustration "${l.illustration.id}"`);
+    if (!l.illustration.caption) err(`${lp}: illustration has no caption`);
+    if (l.keyTerms.length < 3) err(`${lp}: needs ≥ 3 key terms`);
+    if (l.videos.length < 1 || l.videos.length > 3) err(`${lp}: needs 1–3 videos (has ${l.videos.length})`);
+    for (const v of l.videos) {
+      if (!/^[\w-]{11}$/.test(v.youtubeId)) err(`${lp}: bad YouTube id ${v.youtubeId}`);
+      if (!v.verifiedAt || !v.why) err(`${lp}: video ${v.youtubeId} lacks verifiedAt or why`);
+      if (v.end && v.end <= v.start) err(`${lp}: video ${v.youtubeId} end ≤ start`);
+    }
+    if (/\{\{/.test(JSON.stringify(l))) err(`${lp}: unresolved placeholder`);
+  }
+  if (mod.flashcards.length < 15) err(`${p}: only ${mod.flashcards.length} flashcards`);
+  if (!mod.explainer || mod.explainer.steps.length < 5) err(`${p}: explainer missing or too short`);
+  else {
+    const d = mod.explainer.duration;
+    if (d < 60 || d > 120) err(`${p}: explainer is ${d}s (needs 60–120)`);
+    mod.explainer.steps.forEach((s, i, a) => { if (i && s.at <= a[i - 1].at) err(`${p}: explainer steps out of order at ${i}`); });
+  }
+  if (!mod.exercise?.rubric.length) err(`${p}: exercise has no rubric`);
+  console.log(`✓ ${p} ${mod.title}: ${mod.lessons.length} lessons, ${mod.questions.length} questions (${pool.length} auto-markable, ${objectives.size} objectives), ${mod.flashcards.length} flashcards, explainer ${mod.explainer?.duration}s, ${Object.keys(calcs).length} calcs`);
+}
+
+const outline = content.modules.filter((m) => m.status !== "ready").length;
+console.log(`  ${outline} modules are outline-only (written in Stage 3).`);
+for (const w of warn) console.log(`! ${w}`);
+if (errors.length) {
+  console.error(`\n✗ check:content failed with ${errors.length} problem(s):`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+console.log("\ncheck:content passed.");

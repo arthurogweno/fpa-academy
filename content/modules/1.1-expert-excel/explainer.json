@@ -1,0 +1,20 @@
+{
+  "id": "1.1-explainer",
+  "moduleId": "1.1",
+  "title": "How XLOOKUP finds the row",
+  "duration": 84,
+  "illustration": "lookup-flow",
+  "steps": [
+    { "at": 0, "caption": "A supplier price list: codes in the first column, prices in the last.", "narration": "Here's a supplier price list. Codes on the left, prices on the right.", "state": { "highlightCol": null, "scan": -1, "found": -1, "value": "OIL" } },
+    { "at": 9, "caption": "We want the price of cooking oil. Its code, OIL, is the lookup value.", "narration": "We want the price of cooking oil. Its code, O I L, is what we're looking for.", "state": { "highlightCol": null, "scan": -1, "found": -1, "value": "OIL", "showFormula": 1 } },
+    { "at": 18, "caption": "Argument 2, the lookup array: the column XLOOKUP searches.", "narration": "The second argument tells Excel which column to search. That's the code column.", "state": { "highlightCol": "code", "scan": -1, "found": -1, "value": "OIL", "showFormula": 2 } },
+    { "at": 27, "caption": "It checks each row from the top: RIC? No.", "narration": "Excel checks from the top. Rice? No.", "state": { "highlightCol": "code", "scan": 0, "found": -1, "value": "OIL", "showFormula": 2 } },
+    { "at": 33, "caption": "BNS? No.", "narration": "Beans? No.", "state": { "highlightCol": "code", "scan": 1, "found": -1, "value": "OIL", "showFormula": 2 } },
+    { "at": 38, "caption": "MAI? No.", "narration": "Maize? No.", "state": { "highlightCol": "code", "scan": 2, "found": -1, "value": "OIL", "showFormula": 2 } },
+    { "at": 43, "caption": "OIL: match on row 4. XLOOKUP stops at the first match.", "narration": "Oil. A match, on the fourth row. XLOOKUP stops at the first match it finds.", "state": { "highlightCol": "code", "scan": 3, "found": 3, "value": "OIL", "showFormula": 2 } },
+    { "at": 52, "caption": "Argument 3, the return array: the price column.", "narration": "The third argument is the column to bring back. The price column.", "state": { "highlightCol": "price", "scan": 3, "found": 3, "value": "OIL", "showFormula": 3 } },
+    { "at": 60, "caption": "Same row, return column: KES 310.", "narration": "Slide across the same row into the price column: three hundred and ten shillings.", "state": { "highlightCol": "price", "scan": 3, "found": 3, "value": "OIL", "showFormula": 3, "result": "KES 310" } },
+    { "at": 70, "caption": "A typo like 0IL finds nothing, so if_not_found shows \"Code missing\" instead of a fake zero.", "narration": "If someone types zero I L by mistake, nothing matches. The fourth argument shows Code missing, instead of hiding the error.", "state": { "highlightCol": "code", "scan": 4, "found": -1, "value": "0IL", "showFormula": 4, "result": "Code missing" } },
+    { "at": 80, "caption": "Inserting columns can't break it: XLOOKUP points at the price column itself, not at a column number.", "narration": "And because XLOOKUP points at the price column itself, inserting columns can't break it.", "state": { "highlightCol": "price", "scan": 3, "found": 3, "value": "OIL", "showFormula": 3, "result": "KES 310" } }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "Cell references and model structure",
+    "Lookups with XLOOKUP",
+    "Conditional totals with SUMIFS and PivotTables",
+    "Dynamic arrays and LET",
+    "Dates, text and clean data",
+    "Checks, auditing and speed"
+  ]
+}
