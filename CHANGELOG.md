@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.1 — 2026-12-31
+### Changed
+- Faster in use: after the first screen appears, the app quietly downloads every module's content in the background, starting with your next module, at low priority. Screens that were taking 0.35–2.4 s on a throttled mid-range phone now open in 30–100 ms.
+- `npm run speed` times common screens under phone throttling.
+
+### Fixed
+- A module could fail to load ("Couldn't load this module") when it was requested while a background download was running.
+
 ## Stage 4, v1.0.0 — 2026-12-30
 ### Added
 - **Interview bank:** 28 questions (the plan's 12 plus 16 more across technical, planning, analysis, valuation, tools, behavioural, sector and career). Every model answer takes under two minutes to say, and every number in it is computed from the module calcs. Each has a self-check rubric, a 2-minute timer, local recording in the installed app, and a best-time record. Filters by category.

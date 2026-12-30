@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { AppProvider, useApp, useModules, content } from "./state";
+import { AppProvider, useApp, useModules, content, prefetchModules } from "./state";
+import { nextModule } from "../lib/gating";
 import { Icon, useRoute, go, Toast } from "./ui";
 import { Today, Onboarding } from "./screens/today";
 import { Path, ModuleView, LessonView, ExplainerView, DoItView } from "./screens/learn";
@@ -60,8 +61,10 @@ function Route({ r }: { r: string[] }) {
 }
 
 function Shell() {
-  const { ready, data, toastMsg } = useApp();
+  const { ready, data, toastMsg, statuses } = useApp();
   const r = useRoute();
+  // After the first screen is up, fetch module content in the background, starting with the next module.
+  useEffect(() => { if (ready) prefetchModules(nextModule(content.modules, statuses)?.id); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   const inExam = (r[0] === "quiz" && r[1] === "exam") || r[0] === "phase";
   useEffect(() => { window.scrollTo(0, 0); }, [r.join("/")]);
   if (!ready) return <div className="screen" aria-busy="true" />;

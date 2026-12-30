@@ -18,16 +18,28 @@ export const content = contentJson as unknown as Content & { core?: boolean };
 const loadedMods = new Set<string>();
 const inflight = new Map<string, Promise<void>>();
 export const isModuleLoaded = (id: string) => !content.core || loadedMods.has(id);
-export function loadModule(id: string): Promise<void> {
+export function loadModule(id: string, priority: "high" | "low" = "high"): Promise<void> {
   if (isModuleLoaded(id)) return Promise.resolve();
   let p = inflight.get(id);
   if (!p) {
-    p = fetch(`content/${id}.json`).then((r) => { if (!r.ok) throw new Error(`content ${id}: ${r.status}`); return r.json(); })
+    p = fetch(`content/${id}.json`, { priority } as RequestInit).then((r) => { if (!r.ok) throw new Error(`content ${id}: ${r.status}`); return r.json(); })
       .then((heavy) => { Object.assign(content.modules.find((m) => m.id === id)!, heavy, { stub: false }); loadedMods.add(id); })
       .finally(() => inflight.delete(id));
     inflight.set(id, p);
   }
   return p;
+}
+/**
+ * Background prefetch: once the first screen is up, quietly fetch every module's content
+ * (the given one first), one at a time while the browser is idle, so later screens open instantly.
+ */
+export function prefetchModules(firstId?: string) {
+  if (!content.core) return;
+  const ids = content.modules.map((m) => m.id);
+  const order = firstId ? [firstId, ...ids.filter((i) => i !== firstId)] : ids;
+  const idle = (cb: () => void) => ("requestIdleCallback" in window ? (window as unknown as { requestIdleCallback: (f: () => void, o: { timeout: number }) => void }).requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 300));
+  const step = (i: number) => { if (i >= order.length) return; idle(() => { loadModule(order[i], "low").catch(() => undefined).finally(() => step(i + 1)); }); };
+  step(0);
 }
 export const loadAllModules = () => Promise.all(content.modules.map((m) => loadModule(m.id))).then(() => undefined);
 /** True once every listed module's full content is in memory; starts loading if not. */
@@ -40,7 +52,7 @@ export function useModules(ids: string[]): { ready: boolean; failed: boolean } {
     if (ready) return;
     let live = true;
     setFailed(false);
-    Promise.all(ids.map(loadModule)).then(() => live && bump((x) => x + 1)).catch(() => live && setFailed(true));
+    Promise.all(ids.map((i) => loadModule(i))).then(() => live && bump((x) => x + 1)).catch((e) => { console.error("module load failed", e); if (live) setFailed(true); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, ready]);
