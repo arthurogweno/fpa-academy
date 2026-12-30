@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useApp, content, moduleById, allQuestions } from "../state";
-import { Button, Toolbar, ListRow, Icon, go, AskClaude, Empty } from "../ui";
-import { buildExam, mark, weakSpots, breakdown, shuffle, mulberry32 } from "../../lib/exam";
+import { Button, Toolbar, ListRow, Icon, go, AskClaude, Empty, fmtTime } from "../ui";
+import { buildXlsx } from "../../lib/xlsx";
+import { buildExam, buildPhaseExam, mark, weakSpots, breakdown, shuffle, mulberry32 } from "../../lib/exam";
 import { newCard, review, isDue, intervalDays, type Grade, type CardState } from "../../lib/fsrs";
 import { coolOffRemaining, phaseExamAvailable } from "../../lib/gating";
 import { animateSpring, SPRING_MOMENTUM, SPRING_DEFAULT, project, velocityFromHistory, prefersReducedMotion, type SpringHandle } from "../../lib/spring";
 import type { Question, Attempt, Flashcard } from "../../lib/types";
 import type { Rec } from "../../lib/store";
-import { CAN_RECORD } from "../platform";
+import { CAN_RECORD, saveFile } from "../platform";
 
 export function PractiseHub() {
   const { data, now, statuses } = useApp();
@@ -21,8 +22,8 @@ export function PractiseHub() {
       <div className="list">
         <ListRow lead={<Icon.cards />} title="Flashcards" sub={due ? `${due} due now` : "Spaced repetition (FSRS). Nothing due."} onClick={() => go("cards")} />
         <ListRow lead={<Icon.flag />} title="Weak spots" sub={weak ? `${weak} questions you've missed` : "Questions you miss land here"} onClick={() => go("quiz/weak/all")} />
-        <ListRow lead={<Icon.mic />} title="Interview bank" sub={`${content.interview.length} questions with model answers`} onClick={() => go("interview")} />
-        <ListRow lead={<Icon.timer />} title="Case studies" sub={`${content.cases.length} timed 90-minute cases`} onClick={() => go("cases")} />
+        <ListRow lead={<Icon.mic />} title="Interview bank" sub={`${content.interviewBank.length} questions with model answers and rubrics`} onClick={() => go("interview")} />
+        <ListRow lead={<Icon.timer />} title="Case studies" sub={`${content.caseStudies.length} timed cases with workbooks and model answers`} onClick={() => go("cases")} />
       </div>
       <div className="list-section-header">By module</div>
       <div className="list">
@@ -48,8 +49,8 @@ export function Quiz({ mode, scope }: { mode: Mode; scope: string }) {
   const questions: Question[] = useMemo(() => {
     if (mode === "exam" && mod) return buildExam(mod.questions, mod.examSize, seed.current);
     if (mode === "phase") {
-      const bank = content.modules.filter((m) => m.phase === Number(scope)).flatMap((m) => m.questions);
-      return buildExam(bank, 40, seed.current);
+      const banks = content.modules.filter((m) => m.phase === Number(scope)).map((m) => m.questions);
+      return buildPhaseExam(banks, 40, seed.current);
     }
     if (mode === "weak") {
       const bank = scope === "all" ? allQuestions() : mod?.questions ?? [];
@@ -81,6 +82,8 @@ export function Quiz({ mode, scope }: { mode: Mode; scope: string }) {
   const backTo = mode === "phase" ? "path" : mod ? `module/${mod.id}` : "practise";
   if (mode === "phase" && !phaseExamAvailable(Number(scope), content.modules, statuses) && !data.phaseExams[`phase-${scope}`]?.manualUnlock)
     return <div className="screen"><Toolbar title={`Phase ${scope} exam`} back={{ label: "Path", to: "path" }} /><div style={{ marginTop: 16 }}><Empty title="Not open yet" body={`The Phase ${scope} exam opens when every module in the phase balances.`} action={<Button onClick={async () => { await put("phaseExams", { id: `phase-${scope}`, best: 0, manualUnlock: { at: Date.now(), reason: "Unlocked from exam screen" }, updatedAt: 0 } as Rec); await log("unlock-anyway", `Phase ${scope} exam`); }}>Unlock Anyway</Button>} /></div></div>;
+  if (mode === "phase" && coolOffRemaining(data.phaseExams[`phase-${scope}`]?.lastFailAt, now()) > 0 && !data.phaseExams[`phase-${scope}`]?.passedAt && !finished)
+    return <div className="screen"><Toolbar title={`Phase ${scope} exam`} back={{ label: "Path", to: "path" }} /><div style={{ marginTop: 16 }}><Empty title="Cool-off period" body={`You can retake the Phase ${scope} exam 24 hours after a failed attempt. Your weak spots are ready now.`} action={<Button kind="prominent" onClick={() => go("quiz/weak/all")}>Practise Weak Spots</Button>} /></div></div>;
   if (mode === "exam" && mod && coolOffRemaining(data.moduleProgress[mod.id]?.examLastFailAt, now()) > 0 && !finished)
     return <div className="screen"><Toolbar title="Exam" back={{ label: mod.id, to: backTo }} /><div style={{ marginTop: 16 }}><Empty title="Cool-off period" body="You can retake the exam 24 hours after a failed attempt. Use the time on your weak spots." action={<Button kind="prominent" onClick={() => go(`quiz/weak/${mod.id}`)}>Practise Weak Spots</Button>} /></div></div>;
   if (!questions.length) return <div className="screen"><Toolbar title="Practise" back={{ label: "Back", to: "practise" }} /><div style={{ marginTop: 16 }}><Empty title={mode === "weak" ? "No weak spots yet" : "No questions"} body={mode === "weak" ? "Questions you get wrong will appear here." : "This module's questions are written in Stage 3."} /></div></div>;
@@ -351,78 +354,170 @@ export function Flashcards({ scope }: { scope?: string }) {
   );
 }
 
-// ---------- Interview bank (local recording) ----------
-const MODEL_ANSWERS: Record<number, string> = {
-  0: "Start with the income statement: revenue less costs gives net income. Net income flows to retained earnings on the balance sheet and is the first line of the cash flow statement. The cash flow statement adjusts for non-cash items (depreciation) and working-capital changes, then adds investing and financing flows; the ending cash equals cash on the balance sheet. Assets = liabilities + equity in every period.",
-  1: "Income statement: depreciation up 10, so pre-tax income falls 10; at a 30% tax rate, net income falls 7. Cash flow: net income −7, add back depreciation +10, so cash rises 3 (lower tax paid). Balance sheet: PP&E −10, cash +3, so assets −7; retained earnings −7, so equity −7. It balances.",
-  2: "Break revenue into drivers: volume × price (or customers × ARPU, meals × price). Forecast each driver from history, management plans and market data, sense-check against capacity and the economy, and show a range (base/upside/downside). State the key assumptions clearly.",
-  3: "A budget is a fixed annual target used for accountability. A forecast is the latest view of the outcome. A rolling forecast always looks the same distance ahead (e.g. 12 months) and is updated monthly. Use budgets for targets and resource allocation, rolling forecasts for decisions in a changing environment.",
-  4: "Gross profit on budget while revenue is 5% under means costs of sales were also lower, so gross margin improved: a richer product mix, lower input prices, or volume shortfall in low-margin lines. Check mix and price/volume analysis before calling it good news.",
-  5: "Price variance = (actual price − budget price) × actual volume. Volume variance = (actual volume − budget volume) × budget price × budget mix. Mix variance captures the change in product mix at budget prices. Together they bridge budget revenue to actual.",
-  6: "Cost per meal (unit cost), meals served vs plan (volume/coverage), food cost as % of total cost (efficiency), kitchen utilisation, donor funding coverage in months (cash runway), and the % of meals delivered on time (quality). Each has an owner and a target.",
-  7: "Integrity checks (balance sheet balances, cash ties, sub-totals add up), consistent row formulas, no hard-codes, sense checks on growth and margins against history, a review of the biggest movements, and a second pair of eyes on the inputs.",
-  8: "Use STAR: Situation, Task, Action, Result. Pick a real example (e.g. a petty-cash reconciliation that revealed a coding error, or a cost-per-meal analysis that changed a purchasing decision) and quantify the result.",
-  9: "Forecast receipts by source and timing (donor tranches, customer terms), payments by type (payroll dates, supplier terms, rent, tax), and roll the opening balance forward week by week. Flag the lowest point and covenant/headroom, and update weekly against actuals.",
-  10: "WACC = weighted cost of equity and after-tax cost of debt. Kenya's WACC is higher because of higher risk-free rates (Treasury yields), a country risk premium, currency risk and higher borrowing costs.",
-  11: "I use AI to draft formulas, code and first-draft commentary, and to stress-test my logic. I check every output against source data, recalculate key numbers, never paste confidential data into public tools, and own the final answer.",
-};
+// ---------- Interview bank (2-minute answers, local recording, self-scoring) ----------
+const CATS: { value: string; label: string }[] = [
+  { value: "all", label: "All" }, { value: "plan", label: "Plan's 12" }, { value: "technical", label: "Technical" },
+  { value: "planning", label: "Planning" }, { value: "analysis", label: "Analysis" }, { value: "valuation", label: "Valuation" },
+  { value: "tools", label: "Tools" }, { value: "behavioural", label: "Behavioural" }, { value: "sector", label: "Sector" }, { value: "career", label: "Career" },
+];
+const LIMIT = 120;
+
+function RubricTicks({ id, rubric }: { id: string; rubric: string[] }) {
+  const { data, put } = useApp();
+  const cur = data.practiceScores[id];
+  const ticks = new Set(cur?.ticks ?? []);
+  return (
+    <div className="list" aria-label="Self-check">
+      {rubric.map((r, i) => (
+        <label key={i} className="list-row" style={{ cursor: "pointer" }}>
+          <input type="checkbox" checked={ticks.has(i)} style={{ width: 22, height: 22, accentColor: "var(--balanced)" }}
+            onChange={() => { const n = new Set(ticks); n.has(i) ? n.delete(i) : n.add(i); put("practiceScores", { ...(cur ?? { id, attempts: 0 }), id, ticks: [...n].sort(), lastAt: Date.now() } as unknown as Rec); }} />
+          <span className="grow">{r}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export function Interview() {
-  const { toast, adapter } = useApp();
-  const [open, setOpen] = useState<number | null>(null);
-  const [rec, setRec] = useState<MediaRecorder | null>(null);
-  const [urls, setUrls] = useState<Record<number, string>>({});
+  const { toast, adapter, data, put } = useApp();
+  const [cat, setCat] = useState("all");
+  const [open, setOpen] = useState<string | null>(null);
+  const [active, setActive] = useState<{ id: string; started: number; rec?: MediaRecorder } | null>(null);
+  const [tick, setTick] = useState(0);
+  const [urls, setUrls] = useState<Record<string, string>>({});
   useEffect(() => { (async () => {
     const all = await adapter.all("recordings");
-    const m: Record<number, string> = {};
-    for (const r of all) m[Number(r.id)] = URL.createObjectURL(r.blob as Blob);
+    const m: Record<string, string> = {};
+    for (const r of all) m[String(r.id)] = URL.createObjectURL(r.blob as Blob);
     setUrls(m);
   })(); }, [adapter]);
-  const start = async (k: number) => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mr = new MediaRecorder(stream); const chunks: Blob[] = [];
-      mr.ondataavailable = (e) => chunks.push(e.data);
-      mr.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunks, { type: mr.mimeType });
-        await adapter.put("recordings", { id: String(k), blob, updatedAt: Date.now() } as unknown as Rec);
-        setUrls((u) => ({ ...u, [k]: URL.createObjectURL(blob) })); setRec(null);
-        toast("Saved on this device only.");
-      };
-      mr.start(); setRec(mr);
-    } catch { toast("Microphone not available or not allowed."); }
+  useEffect(() => { if (!active) return; const t = setInterval(() => setTick((x) => x + 1), 250); return () => clearInterval(t); }, [active]);
+  const elapsed = active ? Math.floor((Date.now() - active.started) / 1000) : 0;
+  void tick;
+  const stop = async () => {
+    if (!active) return;
+    const secs = Math.max(1, Math.floor((Date.now() - active.started) / 1000));
+    active.rec?.stop();
+    const cur = data.practiceScores[active.id];
+    await put("practiceScores", { ...(cur ?? { id: active.id, ticks: [] }), id: active.id, attempts: (cur?.attempts ?? 0) + 1, lastSeconds: secs, bestSeconds: Math.min(cur?.bestSeconds ?? Infinity, secs), lastAt: Date.now() } as unknown as Rec);
+    toast(secs <= LIMIT ? `Answered in ${fmtTime(secs)}. Now check it against the model answer.` : `${fmtTime(secs)}: over two minutes. Tighten it and try again.`);
+    setOpen(active.id); setActive(null);
   };
+  useEffect(() => { if (active && elapsed >= LIMIT + 30) stop(); /* hard stop at 2:30 */ // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsed]);
+  const start = async (id: string) => {
+    let rec: MediaRecorder | undefined;
+    if (CAN_RECORD) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        rec = new MediaRecorder(stream); const chunks: Blob[] = [];
+        rec.ondataavailable = (e) => chunks.push(e.data);
+        rec.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(chunks, { type: rec!.mimeType });
+          await adapter.put("recordings", { id, blob, updatedAt: Date.now() } as unknown as Rec);
+          setUrls((u) => ({ ...u, [id]: URL.createObjectURL(blob) }));
+        };
+        rec.start();
+      } catch { toast("Microphone not available; timing your answer only."); }
+    }
+    setActive({ id, started: Date.now(), rec });
+  };
+  const bank = content.interviewBank.filter((q) => cat === "all" || (cat === "plan" ? q.fromPlan : q.category === cat));
+  const planDone = content.interviewBank.filter((q) => q.fromPlan && (data.practiceScores[q.id]?.bestSeconds ?? 999) <= LIMIT && (data.practiceScores[q.id]?.ticks.length ?? 0) === q.rubric.length).length;
   return (
     <div className="screen">
-      <Toolbar title="Interview Bank" back={{ label: "Practise", to: "practise" }} />
-      <p className="muted" style={{ margin: "16px 0" }}>Answer out loud in under 2 minutes, with numbers. {CAN_RECORD ? "Recordings stay on this device and are never synced." : "Recording works in the installed app; here, answer out loud and compare with the model answer."}</p>
+      <Toolbar title="Interview Bank" back={{ label: "Practise", to: "practise" }} right={active ? <span className="timer" aria-label="Answer time">{fmtTime(elapsed)}</span> : undefined} />
+      <p className="muted" style={{ margin: "16px 0 8px" }}>Answer out loud in under 2 minutes, with numbers, then tick the rubric honestly. {CAN_RECORD ? "Recordings stay on this device and are never synced." : "Recording works in the installed app; here the timer still runs."}</p>
+      <p className="t-subhead" style={{ marginBottom: 12 }}><b>{planDone} of 12</b> plan questions answered in under 2 minutes with every rubric point met (a readiness signal).</p>
+      <div className="chips" role="group" aria-label="Filter questions" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+        {CATS.map((c) => <Button key={c.value} small kind={cat === c.value ? "prominent" : "tinted"} aria-pressed={cat === c.value} onClick={() => setCat(c.value)}>{c.label}</Button>)}
+      </div>
       <div className="stack">
-        {content.interview.map((q, k) => (
-          <div key={k} className="card stack">
-            <p className="t-headline">{k + 1}. {q}</p>
-            <div className="row" style={{ flexWrap: "wrap" }}>
-              {CAN_RECORD && (rec ? <Button kind="destructive" small onClick={() => rec.stop()}><Icon.mic /> Stop</Button> : <Button small onClick={() => start(k)}><Icon.mic /> Record Answer</Button>)}
-              <Button kind="plain" small onClick={() => setOpen(open === k ? null : k)}>{open === k ? "Hide" : "Show"} Model Answer</Button>
+        {bank.map((q) => {
+          const sc = data.practiceScores[q.id];
+          const running = active?.id === q.id;
+          return (
+            <div key={q.id} className="card stack">
+              <div className="row row--between" style={{ alignItems: "baseline" }}>
+                <span className="eyebrow">{q.fromPlan ? "PLAN" : q.category.toUpperCase()} · MODULE {q.moduleId}</span>
+                {sc?.bestSeconds !== undefined && <span className={`badge ${sc.bestSeconds <= LIMIT ? "badge--ok" : ""}`}>best {fmtTime(sc.bestSeconds)}</span>}
+              </div>
+              <p className="t-headline">{q.n}. {q.prompt}</p>
+              <div className="row" style={{ flexWrap: "wrap" }}>
+                {running ? <Button kind="destructive" small onClick={stop}><Icon.mic /> Stop · {fmtTime(Math.max(0, LIMIT - elapsed))} left</Button>
+                  : <Button small disabled={!!active} onClick={() => start(q.id)}><Icon.mic /> {CAN_RECORD ? "Record 2-Minute Answer" : "Start 2-Minute Answer"}</Button>}
+                <Button kind="plain" small onClick={() => setOpen(open === q.id ? null : q.id)}>{open === q.id ? "Hide" : "Show"} Model Answer</Button>
+                <Button kind="plain" small onClick={() => go(`module/${q.moduleId}`)}>Module {q.moduleId}</Button>
+              </div>
+              {urls[q.id] && <audio controls src={urls[q.id]} style={{ width: "100%" }} aria-label={`Your recorded answer to question ${q.n}`} />}
+              {open === q.id && <>
+                <div className="prose" style={{ background: "var(--fill-2)", padding: 12, borderRadius: 12 }} dangerouslySetInnerHTML={{ __html: q.answer }} />
+                <div className="list-section-header">Your answer had…</div>
+                <RubricTicks id={q.id} rubric={q.rubric} />
+              </>}
             </div>
-            {urls[k] && <audio controls src={urls[k]} style={{ width: "100%" }} aria-label={`Your recorded answer to question ${k + 1}`} />}
-            {open === k && <p className="t-subhead" style={{ background: "var(--fill-2)", padding: 12, borderRadius: 12 }}>{MODEL_ANSWERS[k] ?? "Model answer written in Stage 4."}</p>}
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
 }
 
+// ---------- Case studies (90-minute timed, starter workbook, model answer) ----------
 export function Cases() {
-  const [active, setActive] = useState<number | null>(null);
-  const [left, setLeft] = useState(90 * 60);
-  useEffect(() => { if (active === null) return; setLeft(90 * 60); const id = setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000); return () => clearInterval(id); }, [active]);
+  const { data } = useApp();
   return (
     <div className="screen">
-      <Toolbar title="Case Studies" back={{ label: "Practise", to: "practise" }} right={active !== null ? <span className="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span> : undefined} />
-      <p className="muted" style={{ margin: "16px 0" }}>From your plan. 90 minutes each, timed. Full datasets and model answers arrive in Stage 4; for now, build them in Excel from the brief and time yourself.</p>
-      <div className="list">{content.cases.map((c, k) => <ListRow key={k} lead={k + 1} title={c} sub={active === k ? "Timer running" : "Tap to start the 90-minute timer"} onClick={() => setActive(active === k ? null : k)} />)}</div>
+      <Toolbar title="Case Studies" back={{ label: "Practise", to: "practise" }} />
+      <p className="muted" style={{ margin: "16px 0" }}>The four cases from your plan. 90 minutes each, timed, with a starter workbook and a model answer to mark yourself against.</p>
+      <div className="list">{content.caseStudies.map((c) => {
+        const sc = data.practiceScores[c.id];
+        return <ListRow key={c.id} lead={c.n} title={c.title} sub={sc?.attempts ? `${sc.ticks.length} of ${c.rubric.length} rubric points · ${sc.attempts} attempt${sc.attempts > 1 ? "s" : ""}` : `${c.minutes} minutes`} done={!!sc && sc.ticks.length === c.rubric.length} onClick={() => go(`case/${c.n}`)} />;
+      })}</div>
     </div>
   );
 }
 
+export function CaseView({ n }: { n: string }) {
+  const { data, put, toast } = useApp();
+  const c = content.caseStudies.find((x) => String(x.n) === n);
+  const [started, setStarted] = useState<number | null>(null);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [, setTick] = useState(0);
+  useEffect(() => { if (!started) return; const t = setInterval(() => setTick((x) => x + 1), 1000); return () => clearInterval(t); }, [started]);
+  if (!c) return <div className="screen"><Empty title="Case not found" body="Go back to Case Studies." /></div>;
+  const left = started ? Math.max(0, c.minutes * 60 - Math.floor((Date.now() - started) / 1000)) : c.minutes * 60;
+  const cur = data.practiceScores[c.id];
+  const download = async () => {
+    setBusy(true);
+    try { toast(await saveFile(c.workbook.fileName, await buildXlsx(c.workbook), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")); } finally { setBusy(false); }
+  };
+  const finish = async () => {
+    const secs = started ? Math.floor((Date.now() - started) / 1000) : 0;
+    await put("practiceScores", { ...(cur ?? { id: c.id, ticks: [] }), id: c.id, attempts: (cur?.attempts ?? 0) + 1, lastSeconds: secs, lastAt: Date.now() } as unknown as Rec);
+    setStarted(null); setShowAnswer(true);
+  };
+  return (
+    <div className="screen">
+      <Toolbar title={`Case ${c.n}`} back={{ label: "Cases", to: "cases" }} right={started ? <span className="timer" aria-label="Time left">{fmtTime(left)}</span> : undefined} />
+      <div className="stack-lg" style={{ marginTop: 16, maxWidth: 720 }}>
+        <header className="stack"><div className="eyebrow">CASE STUDY · {c.minutes} MINUTES</div><h1 className="t-title-1" style={{ fontWeight: 700 }}>{c.title}</h1></header>
+        <div className="prose card" dangerouslySetInnerHTML={{ __html: c.brief }} />
+        <div className="row" style={{ flexWrap: "wrap" }}>
+          <Button onClick={download} disabled={busy}><Icon.download /> {busy ? "Preparing…" : "Download Case Workbook"}</Button>
+          {started ? <Button kind="success" onClick={finish}>I'm Done: Show Model Answer</Button>
+            : <Button kind="prominent" onClick={() => { setStarted(Date.now()); setShowAnswer(false); }}><Icon.timer /> Start {c.minutes}-Minute Timer</Button>}
+        </div>
+        {!started && !showAnswer && <Button kind="plain" small onClick={() => setShowAnswer(true)}>Show model answer without timing</Button>}
+        {showAnswer && <>
+          <section className="card prose" aria-label="Model answer" dangerouslySetInnerHTML={{ __html: c.answer }} />
+          <div className="list-section-header">Mark yourself: your answer had…</div>
+          <RubricTicks id={c.id} rubric={c.rubric} />
+        </>}
+      </div>
+    </div>
+  );
+}

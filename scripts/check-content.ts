@@ -95,6 +95,28 @@ for (const mod of content.modules.filter((m) => m.status === "ready")) {
   console.log(`✓ ${p} ${mod.title}: ${mod.lessons.length} lessons, ${mod.questions.length} questions (${pool.length} auto-markable, ${objectives.size} objectives), ${mod.flashcards.length} flashcards, explainer ${mod.explainer?.duration}s, ${Object.keys(calcs).length} calcs`);
 }
 
+// ---------- interview bank and case studies ----------
+{
+  const bank = content.interviewBank ?? [];
+  const planQs = bank.filter((q) => q.fromPlan);
+  if (planQs.length !== content.interview.length) err(`interview bank: ${planQs.length} plan questions, plan has ${content.interview.length}`);
+  for (const q of bank) {
+    const words = q.answer.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+    if (!q.prompt || !q.answer) err(`${q.id}: missing prompt or answer`);
+    if (q.rubric.length < 3) err(`${q.id}: rubric needs 3 or more points`);
+    if (words > 300) err(`${q.id}: model answer is ${words} words (over two minutes spoken)`);
+    if (q.moduleId && !content.modules.some((m) => m.id === q.moduleId)) err(`${q.id}: unknown module ${q.moduleId}`);
+  }
+  const cs = content.caseStudies ?? [];
+  if (cs.length !== content.cases.length) err(`case studies: ${cs.length}, plan has ${content.cases.length}`);
+  for (const c of cs) {
+    if (c.rubric.length < 4) err(`${c.id}: rubric needs 4 or more points`);
+    const hasCheck = c.workbook.sheets.some((sh) => sh.rows.some((r) => r[0] === "All checks"));
+    if (!hasCheck) err(`${c.id}: workbook has no "All checks" cell`);
+  }
+  console.log(`✓ Interview bank: ${bank.length} questions (${planQs.length} from the plan); ${cs.length} case studies with workbooks and model answers`);
+}
+
 const outline = content.modules.filter((m) => m.status !== "ready").length;
 console.log(`  ${outline} modules are outline-only (written in Stage 3).`);
 for (const w of warn) console.log(`! ${w}`);

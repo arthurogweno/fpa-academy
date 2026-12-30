@@ -1,0 +1,269 @@
+## technical | 1.2 | plan
+? Walk me through the three financial statements and how they link.
+> The income statement shows performance over a period: revenue less costs gives net income. The balance sheet shows what the business owns and owes at a date, and assets always equal liabilities plus equity. The cash flow statement shows how cash moved: operating, investing and financing.
+> They link in three places. Net income flows into retained earnings on the balance sheet and is the first line of the cash flow statement. The cash flow adjusts for non-cash items such as depreciation and for changes in working capital. And closing cash on the cash flow statement equals cash on the balance sheet.
+> Example: Mlo Bora's first year made net income of {{kes:m12_netIncome}}, but operating cash flow was {{kes:m12_cfo}}, because {{kes:m12_receivables}} was still owed by customers. Closing cash of {{kes:m12_closingCash}} matches the balance sheet, and the balance sheet balances.
+* Purpose of each statement in one line
+* The three links: net income → retained earnings; net income → cash flow; closing cash → balance sheet
+* A numeric example
+* Under two minutes
+
+## technical | 4.4 | plan
+? Depreciation rises by 10. Walk me through the effect on all three statements.
+> I'll assume a 30% tax rate. Income statement: operating profit falls 10, tax falls 3, so net income changes by {{num:m44_depNi}}.
+> Cash flow: start with net income, minus 7; add back depreciation, plus 10, because it isn't cash. Cash from operations rises {{num:m44_depCash}}: the tax saved.
+> Balance sheet: cash up 3, PP&E down 10, so total assets change by {{num:m44_depAssets}}. Retained earnings down 7, so equity down 7. Assets down 7, liabilities and equity down 7: it balances.
+* States the tax rate first
+* NI −7, cash +3, assets −7, equity −7
+* Statements in order
+* Finishes with the balance check
+
+## planning | 2.2 | plan
+? How would you build a revenue forecast for a business you don't know?
+> First I'd find out how the business earns money and break revenue into drivers: volume times price, or customers times revenue per customer. For a school-feeding kitchen, that's meals (enrolment × attendance × uptake) times income per meal.
+> Then I'd forecast each driver from history, management plans and external data such as inflation and school calendars, and check it against capacity: a kitchen can't serve more than it can cook.
+> I'd show a base case with an upside and a downside, state the key assumptions, and name the one or two drivers that move the answer most. In my driver model for one kitchen, {{int:m22_meals}} meals at KES {{num:m22_incomePerMeal}} gave income of {{kes:m22_income}}, and subsidy per meal was the most sensitive driver.
+> Finally I'd agree the drivers with the people who run the business and track forecast accuracy each month.
+* Driver decomposition, not a top-down growth %
+* Sources: history, management, external data
+* Capacity and sense checks
+* Range and key sensitivities
+* Agree with the business; track accuracy
+
+## planning | 2.1 | plan
+? What's the difference between a budget, a forecast and a rolling forecast, and when is each one right?
+> A budget is the annual plan the organisation commits to. It sets targets and allocates resources, and it doesn't change during the year, so it's used for accountability.
+> A forecast is the current best estimate of where we'll land, updated as facts change. It's used for decisions.
+> A rolling forecast always looks the same distance ahead, for example 12 months, adding a month as each one ends. It avoids the "cliff" at year end, when a static forecast only sees {{int:m22_staticVisibilityOct}} months ahead in October.
+> Use the budget for accountability, the forecast for decisions this year, and a rolling forecast when the environment changes fast, as donor funding and food prices do in school feeding.
+* Clear definition of each
+* Purpose: accountability vs decisions
+* The year-end visibility point
+* When each is right, with an example
+
+## analysis | 2.3 | plan
+? Revenue is 5% under budget but gross profit is on budget. What could explain it?
+> If revenue fell 5% but gross profit didn't, cost of sales fell by more than revenue, so gross margin rose. With a budget of 100 revenue and 40 gross profit, actual revenue of 95 and gross profit of 40 means margin went from 40% to {{dec1:m44_actGmPct}}%.
+> Possible causes: a mix shift away from low-margin products; lower input prices, such as a cheaper supplier; lower volume concentrated in low-margin lines; or a timing or accounting issue, such as costs not yet recorded.
+> I'd check it with a price, volume and mix bridge and by looking at cut-off on cost accruals before calling it good news.
+* Shows the margin arithmetic
+* At least three causes, including mix and timing
+* How to verify (PVM bridge, cut-off)
+* Doesn't assume it's good news
+
+## analysis | 2.3 | plan
+? How do you split a variance into price, volume and mix?
+> Volume effect: the change in quantity times the budget rate. Mix effect: the change in the share of each product, at budget rates. Rate or price effect: the change in rate times actual quantity. Together with fixed costs, they bridge exactly from budget to actual.
+> In Kayole's February bridge: budget surplus {{kes:m23_budSurplus}}; volume +{{int:m23_volume}} from 2,000 extra meals; mix {{kes:m23_mix}} because more pupils took the lower-margin enriched plate; rate {{kes:m23_rate}}, mostly rice; fixed costs {{kes:m23_fixedVar}}; actual {{kes:m23_actSurplus}}. The bridge closes to the shilling.
+> I'd then split the rate effect into input price and usage: rice price {{kes:m23_ricePrice}} and over-portioning {{kes:m23_riceUsage}}, because they have different owners.
+* Correct definitions and conventions
+* A bridge that closes, with numbers
+* Price vs usage split with owners
+* Waterfall mentioned
+
+## analysis | 4.2 | plan
+? Which 5 KPIs would you track for a school-feeding programme, and why?
+> Cost per meal: the core efficiency measure, owned by kitchen leads, monthly. Meals served against plan, or uptake rate: reach and volume, weekly. Grams per plate against the recipe standard: the biggest controllable cost driver; one extra gram of rice on 76,000 plates costs about {{kes:m42_costPerGram}} a month. Fee collection rate: cash and sustainability, weekly. And a quality measure, such as nutrition compliance or pupil satisfaction, so cost cutting doesn't harm children.
+> Each KPI has an owner, a target and a frequency. Together they cover cost, reach, cash and quality.
+* Five KPIs covering cost, reach, cash and quality
+* A reason for each
+* Owners, targets, frequency
+* A quality guardrail
+
+## technical | 1.4 | plan
+? How do you know a model is wrong? What checks do you build in?
+> I assume every model is wrong until the checks pass. I build in: a balance check on every period; a cash proof, where cash on the cash flow equals cash on the balance sheet; sub-totals that reconcile to source data such as the trial balance; and no hard-coded numbers inside formulas.
+> Then sense checks: growth and margins against history, the biggest movements explained, signs right. A sensitivity test should move results in the expected direction.
+> All checks roll up to one "all checks" cell at the top. And a second person reviews the inputs and logic before anything important goes out.
+* Integrity checks: balance, cash proof, reconciliations
+* No hard-codes; consistent formulas
+* Sense and sensitivity checks
+* Master check cell and peer review
+
+## behavioural | 4.2 | plan
+? Tell me about a time your analysis changed a decision.
+> Use your own real story. A model built from this course: one kitchen's surplus was KES 104k below budget. I built a price and usage bridge and found rice portions three grams over the standard, about {{kes:m42_excessFeb}} a month. I took three options with their values to the kitchen lead.
+> She switched to 75-gram scoops with a daily weigh-in. Portions fell to 75.2 grams, and we saved {{kes:m42_savedTotal}} in three months. What I learned: I asked her view first, and she already knew why portions had grown.
+* STAR structure with a learning
+* "I" actions
+* A measurable result
+* True, your own story in the interview
+
+## planning | 2.5 | plan
+? How would you forecast 13 weeks of cash for a business with lumpy receipts?
+> I'd use a direct method: receipts and payments week by week, starting from today's bank balance.
+> Receipts by source and timing: donor tranches on their agreed dates, fees by the collection pattern. Payments by type: payroll dates, supplier terms, rent and tax dates.
+> The key output is the lowest point and when it happens. In my NGO example, opening cash of {{kes:m25_openingCash}} dipped to {{kes:m25_minCash}} in week {{int:m25_minWeek}} when a donor tranche arrived late, below the KES 2m buffer, so we deferred a payment and lined up a short facility.
+> I'd roll it forward every week and track accuracy against actuals.
+* Direct method from bank balance
+* Receipts and payments by timing
+* Lowest point and buffer
+* Actions and weekly roll-forward
+
+## valuation | 3.4 | plan
+? What is WACC, and why might it be higher in Kenya than in the US?
+> WACC is the weighted average cost of capital: the cost of equity and the after-tax cost of debt, weighted by their long-run shares at market values. It's the return a business must earn to satisfy all its funders, and the discount rate for free cash flow to the firm.
+> It's higher in Kenya mainly because the shilling risk-free rate is higher: Kenya's 10-year government bond yielded roughly 11–12.5% during 2026, reflecting higher inflation and sovereign risk. Investors also add a country risk premium to the equity risk premium, and borrowing costs are higher.
+> In my valuation module I used 12% + 1.0 × 7% = {{dec1:m34_rPct}}% for a Kenyan food business.
+* Definition with weights and after-tax debt
+* Higher shilling risk-free rate, with a dated figure
+* Country risk premium and dearer debt
+* An example
+
+## tools | 3.6 | plan
+? How do you use AI in your work, and how do you check what it produces?
+> I use AI to draft formulas, code and first-draft commentary, and to review my models for hard-codes. I give it the data and tell it to use only those numbers.
+> Then I check every output: I split a draft into claims and verify each number, sign and cause against the source. In one exercise an AI-drafted commentary had {{int:m36_errors}} errors in {{int:m36_claims}} claims: a copied digit, a flipped sign and an invented cause. I keep an error log and update my prompts from it.
+> I never paste personal or confidential data into tools my organisation hasn't approved, and I own the final answer.
+* Specific uses
+* Grounding: give it the data
+* Claim-by-claim verification and an error log
+* Data protection and accountability
+
+## technical | 1.2 | extra
+? What is working capital, and why does a growing business need cash?
+> Working capital is the cash tied up in running the business: receivables plus inventory plus prepayments, less payables and accruals.
+> A growing business sells more on credit and holds more stock before it's paid, so cash goes out before it comes in. In Mlo Bora's first year, customers owed {{kes:m12_receivables}} at year end, about {{int:dso}} days of sales, while suppliers were owed only {{kes:m12_payables}}. That's why operating cash flow was below net income.
+> To manage it: collect faster, agree longer supplier terms where fair, and hold less stock.
+* Definition
+* Why growth consumes cash
+* A numeric example (DSO)
+* Levers
+
+## technical | 3.4 | extra
+? Why isn't EBITDA the same as cash flow?
+> EBITDA ignores tax, capital spending and working capital. Free cash flow to the firm subtracts all three: EBIT after tax, plus depreciation, minus capex, minus the increase in working capital.
+> In my valuation of Mlo Bora, 2028 EBITDA was {{kes:m34_ebitda28}} but free cash flow was only {{kes:m34_fcff28}}, because of KES 1.5m of capex, tax and a working-capital build. Using EBITDA as cash would overstate value badly.
+* The three missing items
+* FCFF formula
+* A numeric example
+* Consequence for valuation
+
+## valuation | 1.3 | extra
+? NPV or IRR: which do you rely on, and why?
+> NPV, because it measures value created in shillings at the required return. IRR is useful for explaining returns, but it can mislead: projects with unusual cash flows can have several IRRs, and IRR favours small, quick projects over larger ones that create more value.
+> For the Ruiru kitchen in my course, NPV was {{kes:m13_npv}} at the cost of capital and IRR {{dec1:m13_irrPct}}%. I'd show both, with payback for risk, but decide on NPV.
+* NPV as the decision rule
+* IRR's limits
+* An example
+* Payback as a risk measure
+
+## planning | 2.1 | extra
+? How do you build a driver-based budget?
+> Start with the drivers that cause cost and income: meals, recipe grams, prices per kilogram, staff per thousand meals, fees and grants per meal. Get each from operations and history.
+> Build cost per meal from recipe grams times prices: in my model, {{kes2:m22_varPerMeal}} of variable cost per meal and {{kes2:m22_costPerMeal}} in total. Then income and cash follow from the same drivers.
+> Run a sensitivity to find the drivers that matter, phase the budget by school days, and agree the drivers, not just the totals, with budget holders.
+* Driver tree from operations
+* Cost per meal built up
+* Sensitivity and phasing
+* Agreement on drivers
+
+## analysis | 2.6 | extra
+? How do you measure and improve forecast accuracy?
+> Measure accuracy with MAPE, the average absolute percentage error, and bias, whether you're consistently over or under. Bias matters as much as accuracy: a forecast that's always 5% high leads to bad decisions.
+> Back-test methods on history. In my course, a naive forecast had a MAPE of {{dec1:m26_mapeNaive}}%, seasonal naive {{dec1:m26_mapeSnaive}}%, and seasonal naive with growth {{dec1:m26_mapeSnaiveG}}%.
+> Then improve: fix the biggest-error drivers, update monthly, and record why each big miss happened.
+* MAPE and bias defined
+* Back-testing
+* A comparison with numbers
+* Learning from misses
+
+## tools | 3.1 | extra
+? What would you put on a one-page dashboard for a kitchen manager?
+> A title that states the answer, then three to five KPI cards: cost per meal against target, meals against plan, grams per plate, gas per meal. A trend line for cost per meal against target by month, and a sorted bar of the drivers behind any gap. Detail at the bottom or on a drill-through page.
+> One accent colour for what needs attention, grey for the rest, a data-as-at date and a source. Built as a star schema with measures, so it refreshes without manual work.
+* Answer-first title
+* Few KPIs that the manager controls
+* Trend and breakdown
+* Design and data hygiene
+
+## tools | 3.2 | extra
+? Write a SQL query that shows each kitchen's food spend by month and the change from the previous month.
+> SELECT kitchen, month, amount, amount - LAG(amount) OVER (PARTITION BY kitchen ORDER BY month) AS change FROM gl_entries WHERE account = 5100 ORDER BY kitchen, month;
+> PARTITION BY keeps kitchens separate; the first month shows NULL because there's no previous month. On the course data, Mukuru's food rose {{kes:m32_foodMoMMukuru}} from January to February and Kayole's {{kes:m32_foodMoMKayole}}, so Mukuru is where I'd look next.
+* WHERE on the food account
+* LAG with PARTITION BY and ORDER BY
+* Explains the NULL first row
+* Interprets the result
+
+## tools | 3.3 | extra
+? Tell me about a task you automated.
+> Use your own real example. A model: our petty-cash variance took about {{int:m33_minutesManual}} minutes a month by hand. I wrote a pandas script that reads the exports, cleans codes and amounts, removes fee rows, merges with the budget and writes an Excel report, with checks that stop it if totals don't tie.
+> It runs in {{int:m33_minutesScript}} minutes: about {{dec1:m33_hoursSavedYear}} hours a year back, and fewer errors. I documented it so a colleague can run it.
+* Before and after time
+* What the script does
+* Built-in checks
+* Documentation and ownership
+
+## valuation | 3.4 | extra
+? Explain a DCF in two minutes.
+> A DCF values a business as the present value of the cash it will generate. Forecast free cash flow to the firm for five or so years; discount it at WACC; add a terminal value for the years after; that's enterprise value. Subtract debt and add cash to get equity value.
+> For Mlo Bora: free cash flow from the three-statement model, 19% discount rate, 6% terminal growth: enterprise value {{kes:m34_ev}}, equity {{kes:m34_equity}}. {{dec1:m34_tvShare}}% of the value is the terminal value, so I'd show a sensitivity on the discount rate and growth, and cross-check with multiples.
+* Steps in order
+* EV to equity bridge
+* An example
+* Terminal value share and sensitivity
+
+## planning | 3.5 | extra
+? What's the difference between a sensitivity, a scenario and a stress test?
+> A sensitivity changes one driver at a time to see which matters most. A scenario changes several drivers together to tell a coherent story: base, bull, bear. A stress test is a severe but plausible scenario designed to see whether we'd survive.
+> A reverse stress test works backwards: what would break us? For an NGO with KES 7m of headroom over its minimum reserve, a donor cut of {{dec1:m35_reverseCutPct}}% would breach it, and if the donor stopped entirely, reserves would last {{dec1:m35_runwayMonths}} months. That's what goes to the board, with a trigger-based playbook.
+* Clear distinctions
+* Reverse stress test
+* Numbers and a limit
+* Playbook link
+
+## behavioural | 4.1 | extra
+? How do you deliver bad news to a manager?
+> Early, privately, and with a plan. I lead with the answer and the size ("we'll miss the surplus by about KES 1m"), then the causes, then options with their values, and what I need from them.
+> I never surprise a manager in front of their boss, and I don't soften the number. I follow up in writing so we agree on the facts.
+* Early and private
+* Answer first with a number
+* Options, not just problems
+* No softening; written follow-up
+
+## behavioural | 4.2 | extra
+? A manager disagrees with your numbers. How do you handle it?
+> First I check I'm right: inputs, logic and the source data. Then I ask what they're seeing; often they know something the ledger doesn't.
+> If the evidence supports a change, I update the numbers and say so. If not, I explain with data, offer a scenario that reflects their view, clearly labelled, and record both views. If I'm pressed to report something misleading, I escalate.
+* Check yourself first
+* Listen for operational facts
+* Evidence-based response and scenarios
+* Integrity and escalation
+
+## behavioural | 1.4 | extra
+? Tell me about a mistake you made at work.
+> Pick a real, moderate mistake you caught and fixed. Structure: what happened, how you found it, what you did immediately, and the control you added so it can't recur.
+> A model answer: "I coded a supplier payment to the wrong kitchen; it showed up as an odd variance in my monthly check. I corrected the journal the same day, told my manager, and added a lookup check that flags any kitchen code not matching the supplier's usual site."
+* A real, moderate mistake
+* Ownership, not blame
+* Immediate fix
+* A lasting control
+
+## career | 4.4 | extra
+? Why FP&A, and why this organisation?
+> Why FP&A: as an accountant close to operations, I've seen how much better decisions get when someone turns the numbers into a story about drivers. I want to do that full time.
+> Why here: name something specific from their annual report or strategy, and connect one of your projects to it. For example, "Your plan to expand into new counties is exactly the kind of decision my ten-kitchen appraisal was built for."
+> Close with what you'd bring in the first six months.
+* Personal, specific motivation
+* Evidence you researched them
+* A link to your own work
+* Forward-looking close
+
+## sector | 2.1 | extra
+? How does food inflation affect a school-feeding budget, and how would you plan for it?
+> Food is the largest cost, so food inflation hits cost per meal directly. Kenya's annual CPI inflation was about {{dec1:m26_cpiYoyNov26}}% in November 2026, and food prices can swing faster than the headline rate.
+> I'd budget food from recipe grams times expected prices, using KNBS food price data and supplier quotes, with a sensitivity. In my budget case, a 10% food price overrun would cut the surplus by {{kes:c1_sensFood}}. Then mitigate: fixed-price contracts for staples, monthly price triggers, and menu costing reviews.
+* Food as the biggest cost driver
+* A dated inflation figure
+* Driver-based budgeting and sensitivity
+* Mitigations and triggers
+
+## sector | 2.5 | extra
+? What's the difference between restricted and unrestricted funds, and why does it matter for cash planning?
+> Restricted funds can only be spent on what the donor specified, such as meals in one county or a kitchen build. Unrestricted funds can be used for any purpose, including overheads.
+> It matters because an NGO can have plenty of cash in the bank and still be short of money it's allowed to spend on salaries or rent. A cash forecast should show restricted and unrestricted balances separately, and each donor's funds should be traced to the spending they allow.
+* Clear definitions
+* The "cash but can't spend it" point
+* Separate tracking in the forecast
+* Donor traceability

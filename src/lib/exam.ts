@@ -45,6 +45,21 @@ export function buildExam(bank: Question[], size: number, seed: number): Questio
   return out;
 }
 
+/**
+ * Phase exam: an equal share of questions from every module in the phase (the remainder going to
+ * the first modules), each share spread across that module's objectives. Shuffled at the end.
+ */
+export function buildPhaseExam(banks: Question[][], size: number, seed: number): Question[] {
+  const rand = mulberry32(seed);
+  const n = banks.length;
+  const out: Question[] = [];
+  banks.forEach((bank, i) => {
+    const share = Math.floor(size / n) + (i < size % n ? 1 : 0);
+    out.push(...buildExam(bank, share, seed + i + 1));
+  });
+  return shuffle(out, rand);
+}
+
 /** Weak spots: most-missed first, then least recently wrong. */
 export function weakSpots(bank: Question[], stats: Record<string, QuestionStat | undefined>, size: number): Question[] {
   return bank

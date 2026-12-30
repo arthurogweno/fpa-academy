@@ -1,15 +1,51 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import contentJson from "../generated/content.json";
+import contentJson from "@content";
 import type {
   Content, Module, ModuleProgress, PhaseExamProgress, Attempt, QuestionStat, Session, JournalEntry,
-  RubricScore, CheckpointState, ForecastEntry, ProjectState, LogEntry, Settings, SyncMeta,
+  RubricScore, CheckpointState, ForecastEntry, ProjectState, LogEntry, Settings, SyncMeta, PracticeScore,
 } from "../lib/types";
 import { IDBAdapter, MemoryAdapter, STORES, type Adapter, type Rec, type StoreName, exportSnapshot, importSnapshot } from "../lib/store";
 import type { CardState } from "../lib/fsrs";
 import { moduleStatuses, checks, isBalanced, emptyProgress, type ModuleStatus } from "../lib/gating";
 import { eatDate } from "../lib/time";
 
-export const content = contentJson as unknown as Content;
+export const content = contentJson as unknown as Content & { core?: boolean };
+
+// ---------- On-demand module content ----------
+// The installable app ships a light "core" content file and fetches each module's lessons, questions,
+// flashcards, illustrations, explainer and exercise the first time a screen needs them (the service
+// worker caches them for offline use). The one-file preview carries everything, so nothing is fetched.
+const loadedMods = new Set<string>();
+const inflight = new Map<string, Promise<void>>();
+export const isModuleLoaded = (id: string) => !content.core || loadedMods.has(id);
+export function loadModule(id: string): Promise<void> {
+  if (isModuleLoaded(id)) return Promise.resolve();
+  let p = inflight.get(id);
+  if (!p) {
+    p = fetch(`content/${id}.json`).then((r) => { if (!r.ok) throw new Error(`content ${id}: ${r.status}`); return r.json(); })
+      .then((heavy) => { Object.assign(content.modules.find((m) => m.id === id)!, heavy, { stub: false }); loadedMods.add(id); })
+      .finally(() => inflight.delete(id));
+    inflight.set(id, p);
+  }
+  return p;
+}
+export const loadAllModules = () => Promise.all(content.modules.map((m) => loadModule(m.id))).then(() => undefined);
+/** True once every listed module's full content is in memory; starts loading if not. */
+export function useModules(ids: string[]): { ready: boolean; failed: boolean } {
+  const [, bump] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const ready = ids.every(isModuleLoaded);
+  const key = ids.join(",");
+  useEffect(() => {
+    if (ready) return;
+    let live = true;
+    setFailed(false);
+    Promise.all(ids.map(loadModule)).then(() => live && bump((x) => x + 1)).catch(() => live && setFailed(true));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, ready]);
+  return { ready, failed };
+}
 export const ALLOWED_EMAIL = "aa.ogweno@gmail.com";
 export const PROGRAMME_START = "2027-01-04";
 
@@ -28,6 +64,7 @@ export type Data = {
   forecastLog: Record<string, ForecastEntry>;
   projects: Record<string, ProjectState>;
   log: Record<string, LogEntry>;
+  practiceScores: Record<string, PracticeScore>;
 };
 
 const defaultSettings = (): Settings => ({
@@ -69,7 +106,7 @@ export function AppProvider({ children, adapter: given }: { children: React.Reac
   const [data, setData] = useState<Data>(() => ({
     settings: defaultSettings(), syncMeta: { id: "sync", schema: 1, updatedAt: 0 },
     moduleProgress: {}, phaseExams: {}, attempts: {}, questionStats: {}, cards: {}, sessions: {}, journal: {},
-    rubric: {}, checkpoints: {}, forecastLog: {}, projects: {}, log: {},
+    rubric: {}, checkpoints: {}, forecastLog: {}, projects: {}, log: {}, practiceScores: {},
   }));
   const [toastMsg, setToast] = useState<string | null>(null);
   const [balancedJustNow, setBalancedJustNow] = useState<string | null>(null);
@@ -86,7 +123,7 @@ export function AppProvider({ children, adapter: given }: { children: React.Reac
       attempts: toMap(all.attempts ?? []), questionStats: toMap(all.questionStats ?? []), cards: toMap(all.cards ?? []),
       sessions: toMap(all.sessions ?? []), journal: toMap(all.journal ?? []), rubric: toMap(all.rubric ?? []),
       checkpoints: toMap(all.checkpoints ?? []), forecastLog: toMap(all.forecastLog ?? []), projects: toMap(all.projects ?? []),
-      log: toMap(all.log ?? []),
+      log: toMap(all.log ?? []), practiceScores: toMap(all.practiceScores ?? []),
     });
     setReady(true);
   }, [adapter]);

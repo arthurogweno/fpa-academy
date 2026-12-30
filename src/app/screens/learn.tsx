@@ -9,7 +9,7 @@ import { saveFile, CAN_PRINT, PREVIEW } from "../platform";
 import { prefersReducedMotion } from "../../lib/spring";
 import type { Module } from "../../lib/types";
 
-const statusLabel: Record<ModuleStatus, string> = { balanced: "Balances", available: "Up next", locked: "Locked", manual: "Unlocked by you", outline: "Coming in Stage 3" };
+const statusLabel: Record<ModuleStatus, string> = { balanced: "Balances", available: "Up next", locked: "Locked", manual: "Unlocked by you", outline: "Outline" };
 
 export function Path() {
   const { data, statuses } = useApp();
@@ -54,6 +54,12 @@ export function Path() {
           </section>
         );
       })}
+      <section aria-label="Capstone" style={{ marginTop: 24 }}>
+        <div className="list-section-header">Finish line</div>
+        <div className="list">
+          <ListRow lead={<Icon.flag />} title="Capstone and readiness" sub="Board memo, interview readiness and the six signs you're ready to apply" onClick={() => go("capstone")} />
+        </div>
+      </section>
     </div>
   );
 }

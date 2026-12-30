@@ -1,11 +1,12 @@
 import React, { useRef, useState } from "react";
-import { useApp, content, ALLOWED_EMAIL } from "../state";
+import { useApp, content, ALLOWED_EMAIL, loadAllModules } from "../state";
 import { Button, Toolbar, ListRow, Icon, go, Sheet, HoursChart, RadarChart, Segmented, Ring } from "../ui";
 import { monthEnd, fmtDate, weekStart, addDays, fmtHours, daysBetween } from "../../lib/time";
 import { toBackupJSON, fromBackupJSON, type Rec } from "../../lib/store";
 import { GoogleSync, syncOnce, SCOPES } from "../../lib/sync";
 import { sheetRows } from "../sheetRows";
 import type { ProjectState } from "../../lib/types";
+import { phaseExamPassed } from "../../lib/gating";
 import { saveFile, CAN_SYNC } from "../platform";
 
 // ---------- Projects ----------
@@ -199,6 +200,7 @@ export function Settings() {
         c.requestAccessToken({ prompt: meta.lastSyncAt ? "" : "consent" });
       });
       const local = await exportAll();
+      await loadAllModules(); // the Sheet's Weak spots tab needs every module's question objectives
       const r = await syncOnce({ sync: new GoogleSync(token), allowedEmail: ALLOWED_EMAIL, local, driveFileId: meta.driveFileId, sheetId: meta.sheetId, sheetRows });
       await importAll(r.merged, "merge");
       await put("syncMeta", { ...meta, id: "sync", lastSyncAt: Date.now(), driveFileId: r.driveFileId, sheetId: r.sheetId, lastError: undefined } as unknown as Rec);
@@ -253,6 +255,68 @@ export function Settings() {
             <p className="t-subhead">Curriculum: your 18-month FP&amp;A plan ({content.modules.length} modules, built {new Date(content.generatedAt).toLocaleDateString("en-GB")}). Design follows Apple's Human Interface Guidelines (apple-look skill) and Apple's fluid-motion principles (apple-motion skill).</p>
           </div>
         </section>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Capstone and readiness ----------
+export function Capstone() {
+  const { data, put, statuses, toast } = useApp();
+  const [reviewer, setReviewer] = useState(data.projects["7"]?.reviewer ?? "");
+  const balanced = content.modules.filter((m) => statuses[m.id] === "balanced").length;
+  const phasesPassed = content.phases.filter((ph) => phaseExamPassed(ph.n, data.phaseExams)).length;
+  const p7: ProjectState = data.projects["7"] ?? { id: "7", status: "not-started", ticks: [], links: [], updatedAt: 0 };
+  const p7Criteria = content.projects.find((p) => p.n === 7)!.excellent.split(/;\s*/).filter(Boolean).length;
+  const boardReady = p7.status === "published" && p7.ticks.length >= p7Criteria && !!p7.reviewer;
+  const published = content.projects.filter((p) => data.projects[String(p.n)]?.status === "published").length;
+  const planQs = content.interviewBank.filter((q) => q.fromPlan);
+  const answered = planQs.filter((q) => (data.practiceScores[q.id]?.bestSeconds ?? 999) <= 120 && (data.practiceScores[q.id]?.ticks.length ?? 0) === q.rubric.length).length;
+  const casesDone = content.caseStudies.filter((c) => (data.practiceScores[c.id]?.ticks.length ?? 0) === c.rubric.length).length;
+  const mocks = data.practiceScores["mocks"]?.attempts ?? 0;
+  const self = new Set(data.practiceScores["readiness"]?.ticks ?? []);
+  // The plan's six signs: 0 projects, 1 model in 4 h, 2 PL-300, 3 real deliverable, 4 interview answers, 5 mentor
+  const auto: Record<number, boolean> = { 0: published === 7, 4: answered === planQs.length };
+  const signs = content.readiness.map((t, i) => ({ t, auto: i in auto, met: i in auto ? auto[i] : self.has(i) }));
+  const ready = signs.every((s) => s.met) && mocks >= 10 && boardReady;
+  const tick = (i: number) => { const n = new Set(self); n.has(i) ? n.delete(i) : n.add(i); put("practiceScores", { id: "readiness", ticks: [...n].sort(), attempts: 0 } as unknown as Rec); };
+  return (
+    <div className="screen">
+      <Toolbar title="Capstone" back={{ label: "Path", to: "path" }} />
+      <div className="stack-lg" style={{ marginTop: 16, maxWidth: 720 }}>
+        <header className="stack"><div className="eyebrow">THE FINISH LINE</div><h1 className="t-title-1" style={{ fontWeight: 700 }}>Capstone and readiness</h1>
+          <p className="muted">Everything the plan says must be true before you apply, in one place. Items marked "auto" update from your work in the app.</p></header>
+        {ready && <p className="balances"><Icon.check /> Ready to apply. Every signal is met.</p>}
+        <section aria-label="Programme"><div className="list-section-header">The programme</div>
+          <div className="list">
+            <ListRow lead={<Ring value={balanced / content.modules.length} size={32} stroke={4} done={balanced === content.modules.length} />} title={`${balanced} of ${content.modules.length} modules balance`} sub="Learn · Practise · Do it · Exam" onClick={() => go("path")} />
+            <ListRow lead={<Ring value={phasesPassed / content.phases.length} size={32} stroke={4} done={phasesPassed === content.phases.length} />} title={`${phasesPassed} of ${content.phases.length} phase exams passed`} sub="85% or more, 40 questions across every module in the phase" onClick={() => go("path")} />
+          </div></section>
+        <section aria-label="Board memo"><div className="list-section-header">Capstone: project 7 board memo</div>
+          <div className="list">
+            <ListRow lead={boardReady ? <Icon.check /> : 7} done={boardReady} title="Board-style investment memo" sub={`${STATUS[p7.status]} · ${p7.ticks.length} of ${p7Criteria} "excellent" points`} onClick={() => go("project/7")} />
+            <ListRow lead="4.3" title="Module 4.3: the ten-kitchens case" sub="Lessons, model, risks and the memo structure" onClick={() => go("module/4.3")} />
+          </div>
+          <div className="card stack" style={{ marginTop: 12 }}>
+            <label htmlFor="rev" className="t-subhead"><b>Rated board-ready by</b> (a finance professional you trust)</label>
+            <div className="row"><input id="rev" className="field grow" value={reviewer} placeholder="Name and role" onChange={(e) => setReviewer(e.target.value)} />
+              <Button small onClick={async () => { await put("projects", { ...p7, reviewer: reviewer.trim() || undefined, reviewedAt: reviewer.trim() ? new Date().toISOString().slice(0, 10) : undefined } as unknown as Rec); toast(reviewer.trim() ? "Review recorded." : "Review cleared."); }}>Save</Button></div>
+            {p7.reviewer && <p className="t-footnote muted">Recorded {p7.reviewedAt}: {p7.reviewer}</p>}
+          </div></section>
+        <section aria-label="Interview readiness"><div className="list-section-header">Interview readiness</div>
+          <div className="list">
+            <ListRow lead={<Ring value={answered / planQs.length} size={32} stroke={4} done={answered === planQs.length} />} title={`${answered} of ${planQs.length} plan questions in under 2 minutes`} sub="With every rubric point met" onClick={() => go("interview")} />
+            <ListRow lead={<Ring value={casesDone / content.caseStudies.length} size={32} stroke={4} done={casesDone === content.caseStudies.length} />} title={`${casesDone} of ${content.caseStudies.length} timed cases`} sub="Every rubric point met" onClick={() => go("cases")} />
+            <ListRow lead={<Ring value={Math.min(1, mocks / 10)} size={32} stroke={4} done={mocks >= 10} />} title={`${mocks} of 10 mock interviews`} sub="With a peer or mentor, scored and logged"
+              trail={<Button small onClick={(e) => { e.stopPropagation(); put("practiceScores", { id: "mocks", ticks: [], attempts: mocks + 1, lastAt: Date.now() } as unknown as Rec); toast(`Mock interview ${mocks + 1} logged.`); }}>Log One</Button>} />
+          </div></section>
+        <section aria-label="Signs you're ready to apply"><div className="list-section-header">Signs you're ready to apply (from your plan)</div>
+          <div className="list">{signs.map((s, i) => (
+            <label key={i} className="list-row" style={{ cursor: s.auto ? "default" : "pointer" }}>
+              <input type="checkbox" checked={s.met} disabled={s.auto} onChange={() => tick(i)} style={{ width: 22, height: 22, accentColor: "var(--balanced)" }} />
+              <span className="grow">{s.t}</span>{s.auto && <span className="badge">auto</span>}
+            </label>))}
+          </div></section>
       </div>
     </div>
   );

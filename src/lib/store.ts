@@ -3,7 +3,7 @@ import type { Stamped } from "./types.ts";
 /** Every user-data store. Recordings are local-only and never synced. */
 export const STORES = [
   "settings", "moduleProgress", "phaseExams", "attempts", "questionStats", "cards",
-  "sessions", "journal", "rubric", "checkpoints", "forecastLog", "projects", "log",
+  "sessions", "journal", "rubric", "checkpoints", "forecastLog", "projects", "log", "practiceScores",
   "syncMeta", "recordings",
 ] as const;
 export type StoreName = (typeof STORES)[number];
@@ -28,7 +28,7 @@ export class MemoryAdapter implements Adapter {
 
 export class IDBAdapter implements Adapter {
   private db: Promise<IDBDatabase>;
-  constructor(name = "fpa-academy", version = 1) {
+  constructor(name = "fpa-academy", version = 2) {
     this.db = new Promise((resolve, reject) => {
       const req = indexedDB.open(name, version);
       req.onupgradeneeded = () => {

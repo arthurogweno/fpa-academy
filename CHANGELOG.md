@@ -1,5 +1,25 @@
 # Changelog
 
+## Stage 4, v1.0.0 — 2026-12-30
+### Added
+- **Interview bank:** 28 questions (the plan's 12 plus 16 more across technical, planning, analysis, valuation, tools, behavioural, sector and career). Every model answer takes under two minutes to say, and every number in it is computed from the module calcs. Each has a self-check rubric, a 2-minute timer, local recording in the installed app, and a best-time record. Filters by category.
+- **Case studies:** the plan's four 90-minute cases, each with a starter workbook whose self-checks turn TRUE (verified in LibreOffice), a model answer and a rubric. New datasets: a two-kitchen 2029 budget from six drivers (case 1) and a messy purchases export with a hidden duplicate payment (case 2). Cases 3 and 4 use modules 4.3 and 4.4.
+- **Exams:** phase exams now draw an equal share of 40 questions from every module in the phase, and have the same 24-hour cool-off after a failed attempt as module exams.
+- **Capstone and readiness screen:** modules balanced, phase exams, the project 7 board memo with a "rated board-ready by" record, interview and case progress, a mock-interview log, and the plan's six signs you're ready to apply (two update automatically).
+- **Weekly email:** `apps-script/Code.gs` for the progress Sheet sends a Sunday 18:00 (Nairobi) summary to aa.ogweno@gmail.com: hours vs target, exams that week, weak topics, next week's focus. It refuses to run under any other account. Three unit tests run it against mocked Google services.
+- **Progress Sheet:** new Focus and Weak spots tabs for the email; older Sheets get the new tabs added automatically.
+- **SETUP.md:** local run, GitHub Pages deployment, Google Cloud project, OAuth consent screen in Testing, client ID, the weekly email, quotas and troubleshooting.
+- **Deployment:** `.github/workflows/deploy.yml` checks, builds and publishes to GitHub Pages.
+- **Performance:** module content now loads on demand (first load 188 KB instead of about 550 KB compressed); the service worker precaches every module after install for offline use. `scripts/perf.mjs` measures with Lighthouse's mobile throttling and scoring curves: estimated score 99, plus an accessibility check across 11 screens with no issues found.
+
+### Fixed
+- `sharp` (used to draw the app icons at build time) was missing from devDependencies.
+
+### Known gaps
+- Lighthouse itself couldn't run in the build environment; run it in Chrome DevTools after deploying (SETUP.md, Part 2).
+- Google sign-in, Drive sync and the email script are tested against mocks; they go live once you complete SETUP.md Parts 3 and 4.
+- Videos and pages are confirmed by search listings; re-verify before relying on them.
+
 ## Stage 3, Phase 4 — 2026-12-30
 ### Added
 - Modules 4.1 to 4.4 written to the same standard: 16 lessons, 163 questions (every option explained), 62 flashcards, four animated explainers (70–88 s), four starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 20 free resources. All 22 modules of the syllabus are now written: 95 lessons, 909 questions, 466 flashcards.

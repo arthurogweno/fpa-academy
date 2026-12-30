@@ -184,7 +184,7 @@ function mockGoogle(email: string) {
   };
   return { fetchFn, calls, get stored() { return stored; } };
 }
-const rows = () => ({ Modules: [["x"]], Exams: [], Hours: [], Rubric: [], Journal: [] });
+const rows = () => ({ Focus: [], Modules: [["x"]], Exams: [], Hours: [], "Weak spots": [], Rubric: [], Journal: [] });
 test("sync: creates backup + sheet first time, merges remote next time", async () => {
   const g = mockGoogle("aa.ogweno@gmail.com");
   const sync = new GoogleSync("t", g.fetchFn as typeof fetch);
@@ -195,6 +195,7 @@ test("sync: creates backup + sheet first time, merges remote next time", async (
   const r2 = await syncOnce({ sync, allowedEmail: "aa.ogweno@gmail.com", local: { journal: [{ id: "d2", updatedAt: 2 }] }, driveFileId: "f1", sheetId: "s1", sheetRows: rows });
   assert.deepEqual(r2.merged.journal!.map((r) => r.id).sort(), ["d1", "d2"]);
   assert.ok(g.calls.some((c) => c.startsWith("PATCH /upload/drive")));
+  assert.ok(g.calls.some((c) => c.includes(":batchUpdate")), "adds missing tabs to an older sheet");
 });
 test("sync refuses any other Google account", async () => {
   const g = mockGoogle("someone@gmail.com");
@@ -242,4 +243,16 @@ test("expressions: precedence, functions and Excel-style finance", () => {
   assert.equal(out.gp, 150);
   assert.throws(() => evaluate("foo(1)", {}));
   assert.equal(evaluate("1.5e3 + 0.25", {}), 1500.25);
+});
+
+test("phase exam draws an equal share from every module in the phase", async () => {
+  const { buildPhaseExam } = await import("../src/lib/exam.ts");
+  const mods = (content as unknown as { modules: { phase: number; questions: unknown[] }[] }).modules.filter((m) => m.phase === 3);
+  const exam = buildPhaseExam(mods.map((m) => m.questions) as Parameters<typeof buildPhaseExam>[0], 40, 7);
+  assert.equal(exam.length, 40);
+  const per = new Map<string, number>();
+  for (const q of exam) per.set(q.moduleId, (per.get(q.moduleId) ?? 0) + 1);
+  assert.equal(per.size, mods.length);
+  for (const n of per.values()) assert.ok(n === 6 || n === 7, `share ${n}`);
+  assert.equal(new Set(exam.map((q) => q.id)).size, 40, "no duplicates");
 });

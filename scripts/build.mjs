@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from "no
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { splitContent } from "./split-content.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist"), SINGLE = join(ROOT, "dist-single");
@@ -15,11 +16,14 @@ rmSync(DIST, { recursive: true, force: true }); rmSync(SINGLE, { recursive: true
 mkdirSync(DIST, { recursive: true }); mkdirSync(SINGLE, { recursive: true });
 const stamp = new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 12);
 
+const chunks = splitContent(ROOT, DIST);
 const opts = (outdir, preview) => ({
   entryPoints: [join(ROOT, "src/main.tsx")],
   bundle: true, minify: true, sourcemap: false, format: "iife", target: ["es2022", "chrome110", "safari16"],
   jsx: "automatic", loader: { ".json": "json" }, outdir, entryNames: "app", write: true,
   define: { "process.env.NODE_ENV": '"production"', __PREVIEW__: String(preview) }, legalComments: "none",
+  // The installable app loads module content on demand; the one-file preview carries everything.
+  alias: { "@content": join(ROOT, preview ? "src/generated/content.json" : "src/generated/content-core.json") },
 });
 await build(opts(DIST, false));
 const TMP = join(ROOT, ".preview-build");
@@ -29,7 +33,7 @@ rmSync(TMP, { recursive: true, force: true });
 
 const html = readFileSync(join(ROOT, "public/index.html"), "utf8");
 writeFileSync(join(DIST, "index.html"), html.replace("<!--STYLE-->", '<link rel="stylesheet" href="app.css" />').replace("<!--SCRIPT-->", '<script src="app.js" defer></script>'));
-writeFileSync(join(DIST, "sw.js"), readFileSync(join(ROOT, "public/sw.js"), "utf8").replace("__BUILD__", stamp));
+writeFileSync(join(DIST, "sw.js"), readFileSync(join(ROOT, "public/sw.js"), "utf8").replace("__BUILD__", stamp).replace("/*__CHUNKS__*/", chunks.map((c) => `"./${c}"`).join(", ")));
 copyFileSync(join(ROOT, "public/manifest.webmanifest"), join(DIST, "manifest.webmanifest"));
 
 // Icons: ledger-ink tile with a double underline (the "balances" mark)

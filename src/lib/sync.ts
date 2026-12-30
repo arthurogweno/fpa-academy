@@ -15,7 +15,7 @@ export const SCOPES = [
 
 export const BACKUP_NAME = "fpa-academy.json";
 export const SHEET_TITLE = "FP&A Academy — Progress";
-export const SHEET_TABS = ["Modules", "Exams", "Hours", "Rubric", "Journal"] as const;
+export const SHEET_TABS = ["Focus", "Modules", "Exams", "Hours", "Weak spots", "Rubric", "Journal"] as const;
 
 type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -65,7 +65,17 @@ export class GoogleSync {
   }
 
   async ensureSheet(existingId?: string): Promise<string> {
-    if (existingId) return existingId;
+    if (existingId) {
+      // Sheets made by older versions may lack newer tabs: add any that are missing.
+      const r = await this.call(`https://sheets.googleapis.com/v4/spreadsheets/${existingId}?fields=sheets.properties.title`);
+      const have = new Set((((await r.json()) as { sheets?: { properties: { title: string } }[] }).sheets ?? []).map((x) => x.properties.title));
+      const missing = SHEET_TABS.filter((t) => !have.has(t));
+      if (missing.length) await this.call(`https://sheets.googleapis.com/v4/spreadsheets/${existingId}:batchUpdate`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requests: missing.map((t) => ({ addSheet: { properties: { title: t } } })) }),
+      });
+      return existingId;
+    }
     const r = await this.call("https://sheets.googleapis.com/v4/spreadsheets", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ properties: { title: SHEET_TITLE, timeZone: "Africa/Nairobi" }, sheets: SHEET_TABS.map((t) => ({ properties: { title: t } })) }),
@@ -74,9 +84,9 @@ export class GoogleSync {
   }
 
   async writeSheet(sheetId: string, tabs: Record<(typeof SHEET_TABS)[number], (string | number)[][]>) {
-    const data = SHEET_TABS.map((t) => ({ range: `${t}!A1`, values: tabs[t] }));
+    const data = SHEET_TABS.map((t) => ({ range: `'${t}'!A1`, values: tabs[t] }));
     await this.call(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values:batchClear`, {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ranges: SHEET_TABS.map((t) => `${t}!A:Z`) }),
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ranges: SHEET_TABS.map((t) => `'${t}'!A:Z`) }),
     });
     await this.call(`https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values:batchUpdate`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ valueInputOption: "RAW", data }),

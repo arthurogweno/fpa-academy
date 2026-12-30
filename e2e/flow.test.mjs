@@ -248,3 +248,44 @@ test("Keyboard: every tab reachable and focus is visible", async () => {
   assert.notEqual(outline, "none");
   await ctx.close();
 });
+
+test("Interview bank, case studies and capstone work end to end", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
+  await page.goto(base);
+  await page.getByRole("button", { name: "Get Started" }).click();
+  // Interview bank: filter, time an answer, reveal the model answer, tick the rubric
+  await page.goto(base + "#/interview");
+  await page.getByRole("button", { name: "Plan's 12" }).click();
+  assert.equal(await page.locator(".card .t-headline").count(), 12);
+  const first = page.locator(".card").first();
+  await first.getByRole("button", { name: /2-Minute Answer/ }).click();
+  await page.waitForTimeout(1200);
+  await first.getByRole("button", { name: /Stop/ }).click();
+  await first.locator(".prose").waitFor();
+  const boxes = first.locator('input[type="checkbox"]');
+  for (let i = 0; i < await boxes.count(); i++) await boxes.nth(i).check();
+  await first.locator(".badge--ok").waitFor();
+  await shot(page, "40-interview");
+  // Case 2: timer, model answer, rubric
+  await page.goto(base + "#/case/2");
+  await page.getByRole("button", { name: /Start 90-Minute Timer/ }).click();
+  await page.getByText(/1:29:5\d|89:5\d/).first().waitFor();
+  await page.getByRole("button", { name: /Show Model Answer/ }).click();
+  await page.getByText("KES 1,085,000").first().waitFor();
+  const cb = page.locator('input[type="checkbox"]');
+  for (let i = 0; i < await cb.count(); i++) await cb.nth(i).check();
+  await shot(page, "41-case-2");
+  await page.goto(base + "#/cases");
+  await page.getByText("5 of 5 rubric points").waitFor();
+  // Capstone: counts update from the work above; log a mock interview
+  await page.goto(base + "#/capstone");
+  await page.getByText("1 of 12 plan questions in under 2 minutes").waitFor();
+  await page.getByText("1 of 4 timed cases").waitFor();
+  await page.getByRole("button", { name: "Log One" }).click();
+  await page.getByText("1 of 10 mock interviews").waitFor();
+  await shot(page, "42-capstone");
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});

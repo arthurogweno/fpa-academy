@@ -72,10 +72,14 @@ export type Checkpoint = { month: number; by: string; text: string };
 export type RubricDim = { name: string; five: string; targets: number[] };
 export type TimetableRow = { day: string; fpa: number; cpa: number; what: string };
 
+export type InterviewQ = { id: string; n: number; category: string; moduleId: string; fromPlan: boolean; prompt: string; answer: string; rubric: string[] };
+export type CaseStudy = { id: string; n: number; title: string; minutes: number; brief: string; answer: string; rubric: string[]; workbook: WorkbookSpec };
+
 export type Content = {
   generatedAt: string;
+  interviewBank: InterviewQ[]; caseStudies: CaseStudy[];
   phases: Phase[]; modules: Module[]; projects: Project[]; checkpoints: Checkpoint[];
-  rubric: RubricDim[]; rubricQuarters: string[]; interview: string[]; cases: string[];
+  rubric: RubricDim[]; rubricQuarters: string[]; interview: string[]; cases: string[]; readiness: string[];
   timetable: TimetableRow[]; habits: string[];
 };
 
@@ -110,7 +114,9 @@ export type JournalEntry = Stamped & { id: string; date: string; what: string; w
 export type RubricScore = Stamped & { id: string; scores: number[] };
 export type CheckpointState = Stamped & { id: string; done: boolean; note?: string };
 export type ForecastEntry = Stamped & { id: string; date: string; what: string; predicted: number; actual?: number };
-export type ProjectState = Stamped & { id: string; status: "not-started" | "in-progress" | "published"; ticks: number[]; links: string[] };
+export type ProjectState = Stamped & { id: string; status: "not-started" | "in-progress" | "published"; ticks: number[]; links: string[]; reviewer?: string; reviewedAt?: string };
+/** Self-scores for interview questions (iv-n) and case studies (case-n). */
+export type PracticeScore = Stamped & { id: string; ticks: number[]; attempts: number; lastSeconds?: number; bestSeconds?: number; lastAt?: number };
 export type LogEntry = Stamped & { id: string; at: number; kind: string; detail: string };
 export type Settings = Stamped & {
   id: "settings"; startDate: string; narration: boolean; onboarded: boolean;
