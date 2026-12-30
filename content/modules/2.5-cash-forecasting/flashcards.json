@@ -1,0 +1,127 @@
+[
+ {
+  "id": "2.5-c-01",
+  "front": "13-week cash forecast?",
+  "back": "A weekly direct-method forecast of receipts and payments for one quarter."
+ },
+ {
+  "id": "2.5-c-02",
+  "front": "Direct vs indirect cash method?",
+  "back": "Direct lists receipts and payments; indirect starts from profit."
+ },
+ {
+  "id": "2.5-c-03",
+  "front": "Why 13 weeks?",
+  "back": "Long enough to see the next gap; short enough to forecast reliably."
+ },
+ {
+  "id": "2.5-c-04",
+  "front": "Closing cash each week?",
+  "back": "Opening + receipts − payments; next opening = this closing."
+ },
+ {
+  "id": "2.5-c-05",
+  "front": "Opening balance of the forecast?",
+  "back": "The actual bank balance (all accounts) on the start date."
+ },
+ {
+  "id": "2.5-c-06",
+  "front": "Minimum cash buffer?",
+  "back": "The floor the organisation won't go below; judge the forecast against it."
+ },
+ {
+  "id": "2.5-c-07",
+  "front": "Low point?",
+  "back": "The week with the lowest closing cash."
+ },
+ {
+  "id": "2.5-c-08",
+  "front": "Excel for the low-point week?",
+  "back": "=INDEX(weeks, MATCH(MIN(closing), closing, 0))."
+ },
+ {
+  "id": "2.5-c-09",
+  "front": "Committed vs discretionary payments?",
+  "back": "Committed can't easily move (salaries, rent, loans); discretionary can."
+ },
+ {
+  "id": "2.5-c-10",
+  "front": "Chakula Bora low point?",
+  "back": "KES 0.3m in week 8, KES 1.7m below the KES 2m buffer."
+ },
+ {
+  "id": "2.5-c-11",
+  "front": "Normal school week net burn?",
+  "back": "KES 550,000 (fees 900k in; food 1.3m and gas 150k out)."
+ },
+ {
+  "id": "2.5-c-12",
+  "front": "Why food is paid in arrears?",
+  "back": "Suppliers are paid a week after delivery."
+ },
+ {
+  "id": "2.5-c-13",
+  "front": "Funding gap?",
+  "back": "Weeks below the buffer even when the year is fully funded."
+ },
+ {
+  "id": "2.5-c-14",
+  "front": "Three kinds of lever?",
+  "back": "Timing, spending, funding."
+ },
+ {
+  "id": "2.5-c-15",
+  "front": "Effect of deferring the boiler?",
+  "back": "Low point rises to KES 2.1m."
+ },
+ {
+  "id": "2.5-c-16",
+  "front": "Cost of the 4-week donor delay?",
+  "back": "KES 6.65m of headroom at the worst point."
+ },
+ {
+  "id": "2.5-c-17",
+  "front": "Restricted cash?",
+  "back": "Cash usable only for a specific purpose; forecast separately."
+ },
+ {
+  "id": "2.5-c-18",
+  "front": "Bridge facility?",
+  "back": "Short-term borrowing for a timing gap; arrange before you need it."
+ },
+ {
+  "id": "2.5-c-19",
+  "front": "Weekly routine?",
+  "back": "Record actuals, compare, explain, fix drivers, roll forward."
+ },
+ {
+  "id": "2.5-c-20",
+  "front": "Cumulative error?",
+  "back": "(Actual − forecast) over the period ÷ forecast."
+ },
+ {
+  "id": "2.5-c-21",
+  "front": "Timing vs amount error?",
+  "back": "Right amount wrong week vs wrong amount; timing tends to cancel."
+ },
+ {
+  "id": "2.5-c-22",
+  "front": "Bias?",
+  "back": "Consistent over- or under-forecasting; look for patterns."
+ },
+ {
+  "id": "2.5-c-23",
+  "front": "Weekly pack contents?",
+  "back": "Cash vs buffer chart, low point, forecast vs actual, changes, decisions."
+ },
+ {
+  "id": "2.5-c-24",
+  "front": "Chakula Bora weeks 1–4 error?",
+  "back": "−3.1%: within the 10% target."
+ },
+ {
+  "id": "2.5-c-25",
+  "front": "Proof of mastery for 2.5?",
+  "back": "Forecast vs actual within 10% over 4 weeks."
+ }
+]

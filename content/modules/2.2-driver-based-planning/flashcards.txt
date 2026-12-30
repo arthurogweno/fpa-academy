@@ -1,0 +1,25 @@
+Driver? :: An operational quantity or rate that causes a financial result.
+Four qualities of a good driver? :: Causal, measurable, visible/controllable, few.
+Volume vs rate driver? :: Volume = how much activity; rate = price or usage per unit.
+Step cost? :: Fixed until activity crosses a threshold, then jumps (e.g. cooks).
+Leading indicator? :: A driver that signals future results early (quotes, enrolment, KNBS inflation).
+Kayole ingredient cost per meal? :: KES 23.09 (rice 11.25, beans 6.80, oil 2.64, veg 2.40).
+Kayole variable cost per meal? :: KES 24.89 including gas.
+Kayole monthly surplus? :: KES 145,680 on 88,000 meals.
+Driver tree? :: A headline number broken into causes down to measurable leaves.
+Draw vs build a driver tree? :: Draw top-down; build bottom-up.
+MECE? :: Mutually exclusive, collectively exhaustive.
+Allowed operations between tree levels? :: +, −, ×, ÷. Anything more means a missing driver.
+Contribution per meal? :: Income per meal − variable cost per meal (KES 6.11).
+Break-even volume? :: Fixed costs ÷ contribution per unit (≈64,157 meals).
+Timing driver? :: The rule for when a P&L item becomes cash (e.g. suppliers paid in 30 days).
+Sensitivity analysis? :: Move one input; measure the effect on the result.
+Tornado chart? :: Sensitivity bars sorted largest to smallest.
+Elasticity? :: % change in result ÷ % change in driver.
+Kayole's top two drivers? :: Donor subsidy and rice price.
+Sensitivity vs scenario? :: Sensitivity = one driver at a time; scenario = several together.
+Rolling forecast? :: Always looks a fixed period ahead; adds a period each update.
+Three steps of a roll? :: Lock actuals, re-forecast, add a period.
+Budget vs rolling forecast? :: Budget = commitment/yardstick; rolling forecast = best estimate.
+Rolling forecast success factors? :: Mindset, driver-based models, alignment with decisions, systems/process.
+Proof of mastery for 2.2? :: Change three inputs; P&L and cash update with nothing breaking.

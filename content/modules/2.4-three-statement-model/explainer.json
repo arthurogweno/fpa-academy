@@ -1,0 +1,17 @@
+{
+  "id": "2.4-explainer",
+  "moduleId": "2.4",
+  "title": "How cash closes a three-statement model",
+  "duration": 94,
+  "illustration": "cash-close",
+  "steps": [
+    { "at": 0, "caption": "Every line but cash is built. Cash closes the model.", "narration": "Mlo Bora's twenty twenty-eight forecast. Every balance sheet line is built except one: cash. Watch how the cash flow closes the model.", "state": { "step": 0 } },
+    { "at": 11, "caption": "Start: net income KES 1,071,000.", "narration": "Start with net income: one million and seventy-one thousand shillings.", "state": { "step": 1 } },
+    { "at": 20, "caption": "Add back depreciation: +900,000.", "narration": "Add back depreciation. It reduced profit, but no cash left the business.", "state": { "step": 2 } },
+    { "at": 30, "caption": "Working capital: −256,055.", "narration": "Then working capital. Receivables and stock grew with sales, so cash is tied up. Payables grew too, which helps. Net, minus two hundred and fifty-six thousand.", "state": { "step": 3 } },
+    { "at": 44, "caption": "Cash from operations: 1,714,945.", "narration": "That gives cash from operations of one point seven one million.", "state": { "step": 4 } },
+    { "at": 53, "caption": "Capex, loan repayment, dividend.", "narration": "Now spend it: one and a half million on equipment, four hundred thousand to repay the loan, and a dividend of two hundred and ninety thousand.", "state": { "step": 5 } },
+    { "at": 66, "caption": "Closing cash: 4,584,445.", "narration": "Net cash flow is minus four hundred and seventy-six thousand. Closing cash: four point five eight million.", "state": { "step": 6 } },
+    { "at": 77, "caption": "It balances. No plug.", "narration": "Put that cash on the balance sheet. Assets equal liabilities plus equity, to the shilling. No plug. If it doesn't balance, don't force it. Find the broken link.", "state": { "step": 7 } }
+  ]
+}

@@ -1,0 +1,25 @@
+Four parts of a time series? :: Level, trend, seasonality, noise.
+Naive forecast? :: Next period = this period.
+Seasonal naive forecast? :: Next period = same period last year.
+Moving average weakness? :: It lags and can't anticipate seasonal dips.
+Why quote year-on-year growth? :: It removes seasonality.
+Kenya CPI Nov 2026 y/y? :: 7.6% (158.30 vs 147.08), per KNBS.
+Baseline forecast? :: A simple method any model must beat.
+SLOPE? :: Change per unit of the driver (e.g. per month).
+INTERCEPT? :: The fitted line's value at zero.
+FORECAST.LINEAR? :: The fitted line's value at a chosen point.
+R²? :: Share of variation explained, 0–1. Fit, not foresight.
+Residual? :: Actual − fitted.
+Extrapolation risk? :: Trends change; keep regression horizons short.
+Seasonal index? :: Month ÷ year's average month, averaged over years.
+Multiplicative seasonality? :: Swings proportional to the level.
+Deseasonalise? :: Divide each value by its seasonal index.
+FORECAST.ETS? :: Exponential triple smoothing: level, trend, seasonality, recent data weighted more.
+History needed for ETS? :: At least two full seasons.
+Known future events? :: Add with judgement or drivers; statistics can't see them.
+Back-testing? :: Forecast held-out past data using only earlier data.
+MAPE? :: Mean of |actual − forecast| ÷ actual.
+Bias? :: Mean of forecast − actual; shows direction.
+WAPE? :: Σ|errors| ÷ Σ actuals; stable when actuals are small.
+Back-test winner on Jul–Dec 2027? :: Seasonal naive × growth: MAPE ≈ 2.2%, almost no bias.
+Proof of mastery for 2.6? :: Back-test on the last 12 months and report MAPE.

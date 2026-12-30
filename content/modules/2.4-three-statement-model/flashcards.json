@@ -1,0 +1,127 @@
+[
+ {
+  "id": "2.4-c-01",
+  "front": "Three-statement model?",
+  "back": "An integrated forecast of income statement, balance sheet and cash flow from one set of drivers."
+ },
+ {
+  "id": "2.4-c-02",
+  "front": "Balancing item?",
+  "back": "Cash, from the cash flow statement. Never a plug."
+ },
+ {
+  "id": "2.4-c-03",
+  "front": "Build order?",
+  "back": "Inputs → IS → schedules → BS (ex cash) → CF → cash to BS → checks."
+ },
+ {
+  "id": "2.4-c-04",
+  "front": "Why interest on the opening balance?",
+  "back": "It avoids a circular reference."
+ },
+ {
+  "id": "2.4-c-05",
+  "front": "Revenue driver options?",
+  "back": "Growth rate (quick) or volume × price (defensible)."
+ },
+ {
+  "id": "2.4-c-06",
+  "front": "Variable vs fixed cost modelling?",
+  "back": "Variable as % of revenue; fixed as amounts."
+ },
+ {
+  "id": "2.4-c-07",
+  "front": "Operating leverage?",
+  "back": "Margins rise with volume because some costs are fixed."
+ },
+ {
+  "id": "2.4-c-08",
+  "front": "Tax in a loss year?",
+  "back": "MAX(0, PBT) × rate unless losses can be used."
+ },
+ {
+  "id": "2.4-c-09",
+  "front": "PP&E corkscrew?",
+  "back": "Opening + capex − depreciation = closing."
+ },
+ {
+  "id": "2.4-c-10",
+  "front": "Depreciation triangle?",
+  "back": "Depreciation tracked by capex vintage."
+ },
+ {
+  "id": "2.4-c-11",
+  "front": "Working capital in a model?",
+  "back": "Receivables = revenue × DSO ÷ 365; stock and payables on COGS × days ÷ 365."
+ },
+ {
+  "id": "2.4-c-12",
+  "front": "Every schedule's two outputs?",
+  "back": "Closing balance → BS; movement → CF."
+ },
+ {
+  "id": "2.4-c-13",
+  "front": "Debt balance going negative?",
+  "back": "Repayment = MIN(scheduled amount, opening balance)."
+ },
+ {
+  "id": "2.4-c-14",
+  "front": "Retained earnings roll-forward?",
+  "back": "Opening + net income − dividends = closing."
+ },
+ {
+  "id": "2.4-c-15",
+  "front": "Mlo Bora 2028 net income?",
+  "back": "KES 1,071,000 (below 2027 because of depreciation and rent)."
+ },
+ {
+  "id": "2.4-c-16",
+  "front": "Mlo Bora 2028 cash from operations?",
+  "back": "KES 1,714,945."
+ },
+ {
+  "id": "2.4-c-17",
+  "front": "Mlo Bora 2028 closing cash?",
+  "back": "KES 4,584,445."
+ },
+ {
+  "id": "2.4-c-18",
+  "front": "Mlo Bora 2032 cash?",
+  "back": "KES 9,712,157; loan fully repaid."
+ },
+ {
+  "id": "2.4-c-19",
+  "front": "Debugging an imbalance?",
+  "back": "First broken year; recognise the difference; half/double = sign; check roll-forwards and RE."
+ },
+ {
+  "id": "2.4-c-20",
+  "front": "Plug?",
+  "back": "A forced number that hides an error. Never use one."
+ },
+ {
+  "id": "2.4-c-21",
+  "front": "Handling circularity?",
+  "back": "Avoid (opening balances, prior-year dividends) or iterate with a circuit breaker and document."
+ },
+ {
+  "id": "2.4-c-22",
+  "front": "Four integrity checks?",
+  "back": "BS balances; CF cash = BS cash; RE rolls forward; no negative balances."
+ },
+ {
+  "id": "2.4-c-23",
+  "front": "Scenario switch?",
+  "back": "Base/low/high on Inputs with a selector feeding one live value."
+ },
+ {
+  "id": "2.4-c-24",
+  "front": "Restating?",
+  "back": "Rearranging reported statements into your model's layout."
+ },
+ {
+  "id": "2.4-c-25",
+  "front": "Proof of mastery for 2.4?",
+  "back": "Balances every period, with integrity checks, built in 6 hours or less."
+ }
+]

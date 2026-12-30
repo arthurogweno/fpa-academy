@@ -1,0 +1,13 @@
+{
+  "title": "Mlo Bora five-year three-statement model, then Safaricom",
+  "brief": "Download the starter workbook. The **Inputs** sheet holds five years of drivers and Mlo Bora's opening balance sheet at 31 December 2027 (from module 1.2).\n\n1. Build the income statement, schedules (PP&E with a depreciation triangle, working capital, debt, equity), balance sheet and cash flow for 2028–2032.\n2. On **Model**, link the summary rows: net income, cash, total assets, total liabilities + equity and the balance check. **All checks** turns TRUE when 2028 net income is {{kes:ni28}}, 2032 cash is {{kes:cash32}} and the model balances every year.\n3. Add a scenario switch for cost of goods sold (55% base, 57% low).\n4. Time yourself. Then build Safaricom's model (portfolio project 1) from its annual reports.\n\n*Proof of mastery for this module (from your plan): the model balances in every period, with integrity checks, built in 6 hours or less.*",
+  "rubric": [
+    "Income statement, schedules, balance sheet and cash flow built from Inputs only",
+    "Depreciation triangle by capex vintage",
+    "\"All checks\" TRUE: balances 2028–2032; net income 2028 {{kes:ni28}}; cash 2032 {{kes:cash32}}",
+    "No plugs and no unexplained circular references",
+    "Scenario switch for cost of goods sold works without breaking checks",
+    "Build time logged (target 6 hours or less)",
+    "Safaricom model started: three years of restated actuals and five-year drivers"
+  ]
+}

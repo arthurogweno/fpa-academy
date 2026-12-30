@@ -1,0 +1,1114 @@
+[
+ {
+  "id": "2.4-q-01",
+  "type": "mcq",
+  "objective": "Architecture",
+  "difficulty": 1,
+  "prompt": "In a three-statement model, which balance-sheet line is usually the balancing item?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cash, computed from the cash flow statement",
+    "correct": true,
+    "why": "Right. Every other line comes from a schedule."
+   },
+   {
+    "id": "b",
+    "text": "Retained earnings, typed in",
+    "correct": false,
+    "why": "Retained earnings come from net income and dividends."
+   },
+   {
+    "id": "c",
+    "text": "Payables",
+    "correct": false,
+    "why": "Payables come from DPO."
+   },
+   {
+    "id": "d",
+    "text": "Any line that makes it balance",
+    "correct": false,
+    "why": "That's a plug, and it hides errors."
+   }
+  ],
+  "explanation": "Cash closes the model; no plugs."
+ },
+ {
+  "id": "2.4-q-02",
+  "type": "mcq",
+  "objective": "Architecture",
+  "difficulty": 1,
+  "prompt": "What do you need before forecasting the first year's balance sheet?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An opening balance sheet (the last actual)",
+    "correct": true,
+    "why": "Right. Every corkscrew starts from it."
+   },
+   {
+    "id": "b",
+    "text": "Next year's budget only",
+    "correct": false,
+    "why": "Without opening balances nothing can roll forward."
+   },
+   {
+    "id": "c",
+    "text": "The auditor's opinion",
+    "correct": false,
+    "why": "Useful context, not a model input."
+   },
+   {
+    "id": "d",
+    "text": "A five-year strategy document only",
+    "correct": false,
+    "why": "Strategy informs drivers; balances still need a starting point."
+   }
+  ],
+  "explanation": "Opening + flows = closing."
+ },
+ {
+  "id": "2.4-q-03",
+  "type": "mcq",
+  "objective": "Architecture",
+  "difficulty": 2,
+  "prompt": "What is a sensible build order?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Inputs → income statement → schedules → balance sheet (ex cash) → cash flow → cash to balance sheet → checks",
+    "correct": true,
+    "why": "Right. You never wait for a number you haven't built."
+   },
+   {
+    "id": "b",
+    "text": "Balance sheet → cash flow → income statement → inputs",
+    "correct": false,
+    "why": "Backwards; you'd be typing numbers."
+   },
+   {
+    "id": "c",
+    "text": "Cash flow first, then everything else",
+    "correct": false,
+    "why": "The cash flow needs the other statements."
+   },
+   {
+    "id": "d",
+    "text": "Checks first",
+    "correct": false,
+    "why": "Checks test what's built; they come last."
+   }
+  ],
+  "explanation": "Plan the order before building."
+ },
+ {
+  "id": "2.4-q-04",
+  "type": "mcq",
+  "objective": "Architecture",
+  "difficulty": 2,
+  "prompt": "Why does charging interest on the opening loan balance avoid circularity?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The opening balance is known before this year's cash is calculated, so interest doesn't depend on its own result",
+    "correct": true,
+    "why": "Right. Opening balances break the loop."
+   },
+   {
+    "id": "b",
+    "text": "Opening balances are always zero",
+    "correct": false,
+    "why": "They're not."
+   },
+   {
+    "id": "c",
+    "text": "Excel ignores interest",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "d",
+    "text": "Interest isn't in the cash flow",
+    "correct": false,
+    "why": "It is, through net income."
+   }
+  ],
+  "explanation": "Opening balances break the loop."
+ },
+ {
+  "id": "2.4-q-05",
+  "type": "numeric",
+  "objective": "Architecture",
+  "difficulty": 1,
+  "prompt": "2027 revenue was KES 12,000,000. Forecast growth for 2028 is 25%. What is 2028 revenue?",
+  "answer": {
+   "value": 15000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "revenue28"
+  },
+  "explanation": "12,000,000 × 1.25 = 15,000,000."
+ },
+ {
+  "id": "2.4-q-06",
+  "type": "numeric",
+  "objective": "Architecture",
+  "difficulty": 2,
+  "prompt": "Growth after 2028 is 20%, 15%, 10% and 8%. What is 2032 revenue?",
+  "answer": {
+   "value": 24591600,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "revenue32"
+  },
+  "explanation": "15,000,000 × 1.20 × 1.15 × 1.10 × 1.08 = 24,591,600."
+ },
+ {
+  "id": "2.4-q-07",
+  "type": "spot-error",
+  "objective": "Architecture",
+  "difficulty": 2,
+  "prompt": "A model's revenue sheet runs 2028–2032 in columns C–G, but the balance sheet runs 2027–2032 in columns C–H. What's the risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Formulas linking sheets will pick up the wrong year; keep one timeline on every sheet",
+    "correct": true,
+    "why": "Right. Column D must mean the same year everywhere."
+   },
+   {
+    "id": "b",
+    "text": "None if headers are labelled",
+    "correct": false,
+    "why": "Formulas use columns, not labels."
+   },
+   {
+    "id": "c",
+    "text": "Excel will flag it",
+    "correct": false,
+    "why": "Excel can't know which year a column means; it calculates silently."
+   },
+   {
+    "id": "d",
+    "text": "Only the first year is affected",
+    "correct": false,
+    "why": "Every link across those sheets is off by a year."
+   }
+  ],
+  "explanation": "One timeline (module 1.4)."
+ },
+ {
+  "id": "2.4-q-08",
+  "type": "mcq",
+  "objective": "Architecture",
+  "difficulty": 3,
+  "prompt": "When is a monthly three-statement model needed rather than an annual one?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When decisions depend on within-year timing, such as funding gaps or covenant tests",
+    "correct": true,
+    "why": "Right. Pick the shortest period the decision needs."
+   },
+   {
+    "id": "b",
+    "text": "Always",
+    "correct": false,
+    "why": "Monthly detail adds work without value for strategic plans."
+   },
+   {
+    "id": "c",
+    "text": "Never",
+    "correct": false,
+    "why": "Cash and covenants often need months."
+   },
+   {
+    "id": "d",
+    "text": "Only for listed companies",
+    "correct": false,
+    "why": "Any organisation with tight cash may need it."
+   }
+  ],
+  "explanation": "Fit the period to the decision."
+ },
+ {
+  "id": "2.4-q-09",
+  "type": "mcq",
+  "objective": "Income statement",
+  "difficulty": 1,
+  "prompt": "Which line is best forecast as a percentage of revenue for Mlo Bora?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cost of goods sold (mostly food)",
+    "correct": true,
+    "why": "Right. Food moves with meals and revenue."
+   },
+   {
+    "id": "b",
+    "text": "Rent",
+    "correct": false,
+    "why": "Rent is fixed by the lease."
+   },
+   {
+    "id": "c",
+    "text": "Depreciation",
+    "correct": false,
+    "why": "It comes from the PP&E schedule."
+   },
+   {
+    "id": "d",
+    "text": "Interest",
+    "correct": false,
+    "why": "It comes from the debt schedule."
+   }
+  ],
+  "explanation": "Variable costs as %, fixed costs as amounts."
+ },
+ {
+  "id": "2.4-q-10",
+  "type": "numeric",
+  "objective": "Income statement",
+  "difficulty": 2,
+  "prompt": "2028: revenue 15,000,000; COGS 55%; salaries 20%; other 3%; rent 630,000. What's EBITDA?",
+  "answer": {
+   "value": 2670000,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "ebitda28"
+  },
+  "explanation": "15,000,000 × (1 − 0.55 − 0.20 − 0.03) − 630,000 = 3,300,000 − 630,000 = 2,670,000."
+ },
+ {
+  "id": "2.4-q-11",
+  "type": "numeric",
+  "objective": "Income statement",
+  "difficulty": 2,
+  "prompt": "Depreciation on 2027 equipment is KES 600,000 a year. 2028 capex is KES 1,500,000 with a five-year life. What's 2028 depreciation?",
+  "answer": {
+   "value": 900000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "dep28"
+  },
+  "explanation": "600,000 + 1,500,000 ÷ 5 = 900,000."
+ },
+ {
+  "id": "2.4-q-12",
+  "type": "numeric",
+  "objective": "Income statement",
+  "difficulty": 2,
+  "prompt": "EBITDA 2,670,000; depreciation 900,000; interest 240,000; tax 30%. What's 2028 net income?",
+  "answer": {
+   "value": 1071000,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "ni28"
+  },
+  "explanation": "EBIT 1,770,000 − 240,000 = PBT 1,530,000. Tax 459,000. Net income 1,071,000."
+ },
+ {
+  "id": "2.4-q-13",
+  "type": "mcq",
+  "objective": "Income statement",
+  "difficulty": 2,
+  "prompt": "Revenue grows 25% in 2028 but net income falls slightly. What's the most likely reason?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Depreciation rises with new capex and rent rises, while gross margin stays the same",
+    "correct": true,
+    "why": "Right. Investment hits profit before it pays back."
+   },
+   {
+    "id": "b",
+    "text": "Interest jumps",
+    "correct": false,
+    "why": "Interest falls as the loan is repaid."
+   },
+   {
+    "id": "c",
+    "text": "The tax rate rose",
+    "correct": false,
+    "why": "It's 30% throughout."
+   },
+   {
+    "id": "d",
+    "text": "Revenue was overstated",
+    "correct": false,
+    "why": "The driver is clear; costs explain it."
+   }
+  ],
+  "explanation": "Models reveal trade-offs between growth and profit."
+ },
+ {
+  "id": "2.4-q-14",
+  "type": "mcq",
+  "objective": "Income statement",
+  "difficulty": 2,
+  "prompt": "Why model fixed costs as amounts rather than percentages of revenue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So margins improve with scale (operating leverage), as they do in reality",
+    "correct": true,
+    "why": "Right. Model costs the way they behave."
+   },
+   {
+    "id": "b",
+    "text": "Because percentages are harder to compute",
+    "correct": false,
+    "why": "They're easy."
+   },
+   {
+    "id": "c",
+    "text": "Fixed costs never change",
+    "correct": false,
+    "why": "They change with contracts and inflation, not with volume."
+   },
+   {
+    "id": "d",
+    "text": "Auditors require it",
+    "correct": false,
+    "why": "It's about realism."
+   }
+  ],
+  "explanation": "Model costs the way they behave."
+ },
+ {
+  "id": "2.4-q-15",
+  "type": "spot-error",
+  "objective": "Income statement",
+  "difficulty": 2,
+  "prompt": "A model computes tax as PBT × 30% in a loss year and shows a tax credit. What's the issue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The business won't receive cash for a loss; use MAX(0, PBT) × rate unless losses can be used against other profits",
+    "correct": true,
+    "why": "Right. Model tax the way it actually works."
+   },
+   {
+    "id": "b",
+    "text": "Tax should be 25%",
+    "correct": false,
+    "why": "The rate isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "Tax should be on revenue",
+    "correct": false,
+    "why": "Corporate tax is on profit."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "It overstates profit and cash in loss years."
+   }
+  ],
+  "explanation": "Model tax the way it actually works."
+ },
+ {
+  "id": "2.4-q-16",
+  "type": "numeric",
+  "objective": "Income statement",
+  "difficulty": 3,
+  "prompt": "If COGS were 57% of revenue instead of 55% in 2028 (revenue 15,000,000), what would net income be? (Tax 30%; other lines unchanged.)",
+  "answer": {
+   "value": 861000,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "ni28hi"
+  },
+  "explanation": "Gross profit falls by 300,000, so PBT falls to 1,230,000; tax 369,000; net income 861,000."
+ },
+ {
+  "id": "2.4-q-17",
+  "type": "numeric",
+  "objective": "Income statement",
+  "difficulty": 1,
+  "prompt": "What is the 2028 EBITDA margin as a decimal (EBITDA 2,670,000 on revenue 15,000,000)? (3 decimal places.)",
+  "answer": {
+   "value": 0.178,
+   "tolerance": 0.0005,
+   "calc": "ebitdaMargin28"
+  },
+  "explanation": "2,670,000 ÷ 15,000,000 = 0.178 (17.8%)."
+ },
+ {
+  "id": "2.4-q-18",
+  "type": "mcq",
+  "objective": "Schedules",
+  "difficulty": 1,
+  "prompt": "What does a PP&E corkscrew calculate?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Opening + capex − depreciation = closing",
+    "correct": true,
+    "why": "Right. Every balance has a corkscrew or a driver."
+   },
+   {
+    "id": "b",
+    "text": "Revenue − costs = profit",
+    "correct": false,
+    "why": "That's the income statement."
+   },
+   {
+    "id": "c",
+    "text": "Receivables × days",
+    "correct": false,
+    "why": "That's a working-capital calculation (wrongly stated)."
+   },
+   {
+    "id": "d",
+    "text": "Cash in − cash out",
+    "correct": false,
+    "why": "That's the cash flow."
+   }
+  ],
+  "explanation": "Every balance has a corkscrew or a driver."
+ },
+ {
+  "id": "2.4-q-19",
+  "type": "numeric",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "Opening PP&E is 2,400,000; 2028 capex 1,500,000; depreciation 900,000. What's closing PP&E?",
+  "answer": {
+   "value": 3000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "ppe28"
+  },
+  "explanation": "2,400,000 + 1,500,000 − 900,000 = 3,000,000."
+ },
+ {
+  "id": "2.4-q-20",
+  "type": "numeric",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "2028 revenue is 15,000,000 and DSO is 45 days. What are closing receivables? (Nearest shilling.)",
+  "answer": {
+   "value": 1849315,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "ar28"
+  },
+  "explanation": "15,000,000 × 45 ÷ 365 = 1,849,315."
+ },
+ {
+  "id": "2.4-q-21",
+  "type": "numeric",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "Receivables rise from 1,500,000 to 1,849,315. What's the effect on operating cash flow? (Minus if outflow.)",
+  "answer": {
+   "value": -349315,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "dAR28"
+  },
+  "explanation": "An asset increase uses cash: −349,315."
+ },
+ {
+  "id": "2.4-q-22",
+  "type": "numeric",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "2028 COGS is 8,250,000 and DPO is 44 days. What are closing payables? (Nearest shilling.)",
+  "answer": {
+   "value": 994521,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "ap28"
+  },
+  "explanation": "8,250,000 × 44 ÷ 365 = 994,521."
+ },
+ {
+  "id": "2.4-q-23",
+  "type": "numeric",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "Opening retained earnings 1,162,000; 2028 net income 1,071,000; dividend 290,500. What are closing retained earnings?",
+  "answer": {
+   "value": 1942500,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "re28"
+  },
+  "explanation": "1,162,000 + 1,071,000 − 290,500 = 1,942,500."
+ },
+ {
+  "id": "2.4-q-24",
+  "type": "numeric",
+  "objective": "Schedules",
+  "difficulty": 3,
+  "prompt": "Depreciation in 2031: the 2027 equipment still charges 600,000; 2028 capex 1,500,000 and 2029–2031 capex of 1,000,000 a year each depreciate over five years. What's 2031 depreciation?",
+  "answer": {
+   "value": 1500000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "dep31"
+  },
+  "explanation": "600,000 + 300,000 + 3 × 200,000 = 1,500,000."
+ },
+ {
+  "id": "2.4-q-25",
+  "type": "mcq",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "Why track depreciation by capex vintage?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each year's capex depreciates over its own life and stops when fully depreciated",
+    "correct": true,
+    "why": "Right. One blended rate gets later years wrong."
+   },
+   {
+    "id": "b",
+    "text": "Because Excel can't depreciate totals",
+    "correct": false,
+    "why": "It can; the logic is the issue."
+   },
+   {
+    "id": "c",
+    "text": "To make the model longer",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "d",
+    "text": "Vintages are only for tax",
+    "correct": false,
+    "why": "They matter for accounting depreciation too."
+   }
+  ],
+  "explanation": "Depreciation triangle."
+ },
+ {
+  "id": "2.4-q-26",
+  "type": "spot-error",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "A debt schedule keeps subtracting KES 400,000 a year after the loan reaches zero, leaving −400,000 in 2033. What's the fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Limit repayments to the opening balance, e.g. repayment = MIN(400,000, opening loan)",
+    "correct": true,
+    "why": "Right. Balances shouldn't go negative."
+   },
+   {
+    "id": "b",
+    "text": "Ignore it; it's outside the horizon",
+    "correct": false,
+    "why": "It will break the model if extended."
+   },
+   {
+    "id": "c",
+    "text": "Change the interest rate",
+    "correct": false,
+    "why": "Not related."
+   },
+   {
+    "id": "d",
+    "text": "Make repayments zero every year",
+    "correct": false,
+    "why": "That ignores the actual repayment profile."
+   }
+  ],
+  "explanation": "Guard balances with MIN/MAX."
+ },
+ {
+  "id": "2.4-q-27",
+  "type": "mcq",
+  "objective": "Schedules",
+  "difficulty": 2,
+  "prompt": "Every schedule has two outputs. What are they?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The closing balance (to the balance sheet) and the movement (to the cash flow)",
+    "correct": true,
+    "why": "Right. Balance to BS, movement to CF."
+   },
+   {
+    "id": "b",
+    "text": "Revenue and cost",
+    "correct": false,
+    "why": "Those are income-statement items."
+   },
+   {
+    "id": "c",
+    "text": "Opening balance and next year's budget",
+    "correct": false,
+    "why": "Not the outputs."
+   },
+   {
+    "id": "d",
+    "text": "A chart and a table",
+    "correct": false,
+    "why": "Presentation, not model outputs."
+   }
+  ],
+  "explanation": "Balance to BS, movement to CF."
+ },
+ {
+  "id": "2.4-q-28",
+  "type": "mcq",
+  "objective": "Cash and balancing",
+  "difficulty": 1,
+  "prompt": "In the indirect cash flow, an increase in payables is:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Added, because the business kept cash it still owes",
+    "correct": true,
+    "why": "Right. Liabilities up → cash up."
+   },
+   {
+    "id": "b",
+    "text": "Subtracted",
+    "correct": false,
+    "why": "Increases in liabilities provide cash."
+   },
+   {
+    "id": "c",
+    "text": "Ignored",
+    "correct": false,
+    "why": "It's a real cash effect."
+   },
+   {
+    "id": "d",
+    "text": "Shown in investing",
+    "correct": false,
+    "why": "It's operating."
+   }
+  ],
+  "explanation": "Liabilities up → cash up."
+ },
+ {
+  "id": "2.4-q-29",
+  "type": "numeric",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "Net income 1,071,000; depreciation 900,000; working-capital changes total −256,055. What's 2028 cash from operations?",
+  "answer": {
+   "value": 1714945,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "cfo28"
+  },
+  "explanation": "1,071,000 + 900,000 − 256,055 = 1,714,945."
+ },
+ {
+  "id": "2.4-q-30",
+  "type": "numeric",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "Opening cash 5,060,000. Cash from operations 1,714,945; capex −1,500,000; financing −690,500. What's closing cash?",
+  "answer": {
+   "value": 4584445,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "cash28"
+  },
+  "explanation": "5,060,000 + 1,714,945 − 1,500,000 − 690,500 = 4,584,445."
+ },
+ {
+  "id": "2.4-q-31",
+  "type": "numeric",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "What's 2028 free cash flow (cash from operations 1,714,945; capex 1,500,000)?",
+  "answer": {
+   "value": 214945,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "fcf28"
+  },
+  "explanation": "1,714,945 − 1,500,000 = 214,945."
+ },
+ {
+  "id": "2.4-q-32",
+  "type": "mcq",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "Your balance sheet is off by exactly KES 290,500 in 2028, the dividend amount. What's the likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The dividend is in retained earnings but missing from the cash flow (or vice versa)",
+    "correct": true,
+    "why": "Right. The difference is a number you recognise."
+   },
+   {
+    "id": "b",
+    "text": "Tax is wrong",
+    "correct": false,
+    "why": "The difference matches the dividend, not tax."
+   },
+   {
+    "id": "c",
+    "text": "Revenue growth is wrong",
+    "correct": false,
+    "why": "Growth changes both sides consistently."
+   },
+   {
+    "id": "d",
+    "text": "Rounding",
+    "correct": false,
+    "why": "290,500 isn't rounding."
+   }
+  ],
+  "explanation": "Recognise the difference, then search for it."
+ },
+ {
+  "id": "2.4-q-33",
+  "type": "mcq",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "The imbalance is exactly double a payables movement. What does that suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A sign error: the movement was subtracted instead of added",
+    "correct": true,
+    "why": "Right. Double means wrong sign."
+   },
+   {
+    "id": "b",
+    "text": "Payables were counted three times",
+    "correct": false,
+    "why": "That would be triple."
+   },
+   {
+    "id": "c",
+    "text": "The opening balance is missing",
+    "correct": false,
+    "why": "That gives a different pattern."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; doubling is normal",
+    "correct": false,
+    "why": "Imbalances aren't normal."
+   }
+  ],
+  "explanation": "Half or double usually means a sign."
+ },
+ {
+  "id": "2.4-q-34",
+  "type": "mcq",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "Where should you start debugging an imbalance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first year that doesn't balance; later years inherit its error",
+    "correct": true,
+    "why": "Right. First broken year first."
+   },
+   {
+    "id": "b",
+    "text": "The last year",
+    "correct": false,
+    "why": "Errors compound there, making them harder to read."
+   },
+   {
+    "id": "c",
+    "text": "The inputs sheet",
+    "correct": false,
+    "why": "Inputs rarely cause imbalances by themselves."
+   },
+   {
+    "id": "d",
+    "text": "Turn on iterative calculation",
+    "correct": false,
+    "why": "That can hide errors."
+   }
+  ],
+  "explanation": "First broken year first."
+ },
+ {
+  "id": "2.4-q-35",
+  "type": "spot-error",
+  "objective": "Cash and balancing",
+  "difficulty": 3,
+  "prompt": "A modeller adds a line \"Balancing adjustment\" to other liabilities equal to assets − liabilities − equity. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's a plug: it forces a balance and hides whatever link is broken",
+    "correct": true,
+    "why": "Right. Find and fix the error instead."
+   },
+   {
+    "id": "b",
+    "text": "It should go to assets",
+    "correct": false,
+    "why": "A plug anywhere hides the error."
+   },
+   {
+    "id": "c",
+    "text": "It should be rounded",
+    "correct": false,
+    "why": "Rounding doesn't fix a hidden error."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; many models do this",
+    "correct": false,
+    "why": "Many bad models do."
+   }
+  ],
+  "explanation": "Never plug."
+ },
+ {
+  "id": "2.4-q-36",
+  "type": "mcq",
+  "objective": "Cash and balancing",
+  "difficulty": 3,
+  "prompt": "If you calculate interest on the average loan balance, what must you manage?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The circular reference (interest affects cash and debt, which affect interest): use iteration with a circuit breaker, and document it",
+    "correct": true,
+    "why": "Right. Avoid, or control and document, circularity."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; averages are always safe",
+    "correct": false,
+    "why": "Averages create circularity when the balance depends on interest."
+   },
+   {
+    "id": "c",
+    "text": "The tax rate",
+    "correct": false,
+    "why": "Unrelated."
+   },
+   {
+    "id": "d",
+    "text": "Dividends",
+    "correct": false,
+    "why": "Unrelated unless they depend on the same loop."
+   }
+  ],
+  "explanation": "Avoid, or control and document, circularity."
+ },
+ {
+  "id": "2.4-q-37",
+  "type": "numeric",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "The loan falls from 2,000,000 to 1,600,000 during 2028 at 12%. What's interest on the average balance?",
+  "answer": {
+   "value": 216000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "avgLoan28Interest"
+  },
+  "explanation": "(2,000,000 + 1,600,000) ÷ 2 × 12% = 216,000 (vs 240,000 on the opening balance)."
+ },
+ {
+  "id": "2.4-q-38",
+  "type": "mcq",
+  "objective": "Checks and portfolio",
+  "difficulty": 1,
+  "prompt": "Which is NOT one of the standard integrity checks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Revenue grows every year",
+    "correct": true,
+    "why": "Right. That's an assumption, not an integrity check."
+   },
+   {
+    "id": "b",
+    "text": "The balance sheet balances in every year",
+    "correct": false,
+    "why": "A core check."
+   },
+   {
+    "id": "c",
+    "text": "Cash-flow closing cash equals balance-sheet cash",
+    "correct": false,
+    "why": "A core check."
+   },
+   {
+    "id": "d",
+    "text": "Retained earnings roll forward",
+    "correct": false,
+    "why": "A core check."
+   }
+  ],
+  "explanation": "Integrity checks test the wiring, not the assumptions."
+ },
+ {
+  "id": "2.4-q-39",
+  "type": "numeric",
+  "objective": "Checks and portfolio",
+  "difficulty": 2,
+  "prompt": "Running the base case to 2032, what is Mlo Bora's closing cash? (Nearest shilling, from the model.)",
+  "answer": {
+   "value": 9712157,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "cash32"
+  },
+  "explanation": "The model gives 9,712,157 after five years of free cash flow, loan repayments and dividends."
+ },
+ {
+  "id": "2.4-q-40",
+  "type": "numeric",
+  "objective": "Checks and portfolio",
+  "difficulty": 3,
+  "prompt": "In the low case (COGS 57% every year), 2032 cash is 8,447,035. How much lower is it than the base case of 9,712,157? (Minus sign.)",
+  "answer": {
+   "value": -1265122,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "cashImpactHi"
+  },
+  "explanation": "8,447,035 − 9,712,157 = −1,265,122."
+ },
+ {
+  "id": "2.4-q-41",
+  "type": "mcq",
+  "objective": "Checks and portfolio",
+  "difficulty": 2,
+  "prompt": "How should a scenario switch be built?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Base, low and high values side by side on the inputs sheet, with a selector cell and CHOOSE/INDEX feeding one live value",
+    "correct": true,
+    "why": "Right. Formulas only ever use the live value."
+   },
+   {
+    "id": "b",
+    "text": "Separate copies of the model for each scenario",
+    "correct": false,
+    "why": "Copies drift apart."
+   },
+   {
+    "id": "c",
+    "text": "Overwrite the inputs each time",
+    "correct": false,
+    "why": "You lose the base case."
+   },
+   {
+    "id": "d",
+    "text": "Type scenario values into formulas",
+    "correct": false,
+    "why": "Hard-codes break the model."
+   }
+  ],
+  "explanation": "One model, one switch."
+ },
+ {
+  "id": "2.4-q-42",
+  "type": "mcq",
+  "objective": "Checks and portfolio",
+  "difficulty": 2,
+  "prompt": "For your Safaricom model, what must you do with the reported statements before forecasting?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restate them into your model's consistent layout, noting how lines were grouped",
+    "correct": true,
+    "why": "Right. Actuals and forecasts must line up."
+   },
+   {
+    "id": "b",
+    "text": "Copy them exactly as printed, line by line",
+    "correct": false,
+    "why": "Layouts differ by year and are often too detailed."
+   },
+   {
+    "id": "c",
+    "text": "Ignore the balance sheet",
+    "correct": false,
+    "why": "You need it to open the model."
+   },
+   {
+    "id": "d",
+    "text": "Use only the income statement",
+    "correct": false,
+    "why": "A three-statement model needs all three."
+   }
+  ],
+  "explanation": "Restate, then forecast."
+ },
+ {
+  "id": "2.4-q-43",
+  "type": "mcq",
+  "objective": "Checks and portfolio",
+  "difficulty": 3,
+  "prompt": "What makes a three-statement model a strong portfolio piece?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It balances every year with visible checks, has a scenario switch, and comes with a one-page summary of what it says",
+    "correct": true,
+    "why": "Right. Evidence plus insight."
+   },
+   {
+    "id": "b",
+    "text": "It has as many lines as possible",
+    "correct": false,
+    "why": "Size isn't quality."
+   },
+   {
+    "id": "c",
+    "text": "It uses macros",
+    "correct": false,
+    "why": "Macros reduce transparency."
+   },
+   {
+    "id": "d",
+    "text": "It copies a template",
+    "correct": false,
+    "why": "Interviewers want your own work."
+   }
+  ],
+  "explanation": "Model + conclusion."
+ },
+ {
+  "id": "2.4-q-44",
+  "type": "case",
+  "objective": "Checks and portfolio",
+  "difficulty": 3,
+  "prompt": "In 4–6 sentences, summarise what Mlo Bora's five-year model says for its board (revenue 12.0m → 24.6m; 2028 net income dips to 1.07m from 1.16m; cumulative free cash flow 8.45m; loan repaid by 2032; cash 9.7m in 2032; a 2-point food-cost rise cuts 2032 cash by 1.27m).",
+  "modelAnswer": "The base case grows revenue from KES 12.0m to KES 24.6m by 2032 (15% a year), funded entirely from operations: the bank loan is repaid by 2032 and cash builds to KES 9.7m after dividends. 2028 profit dips slightly to KES 1.07m because new equipment and rent rise ahead of the revenue they support. Over five years the business generates KES 8.5m of free cash flow. The key sensitivity is food cost: a two-point rise in cost of goods sold every year would leave 2032 cash KES 1.3m lower, so a food-price contract is worth pursuing. The growing cash balance raises a strategic question for the board: invest in new kitchens or increase dividends.",
+  "rubric": [
+   "Leads with growth and how it's funded",
+   "Explains the 2028 profit dip",
+   "Quantifies free cash flow and the cash position",
+   "Names the key sensitivity with its effect",
+   "Ends with a decision for the board"
+  ],
+  "explanation": "A model isn't finished until it says something."
+ },
+ {
+  "id": "2.4-q-45",
+  "type": "excel",
+  "objective": "Cash and balancing",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, build the full Mlo Bora model and link the Model summary rows so All checks is TRUE.",
+  "modelAnswer": "Income statement from Inputs; depreciation triangle (600,000 on 2027 assets to 2031 plus capex ÷ 5 by vintage); working capital from days; prepaid = rent ÷ 2; accrued = salaries ÷ 12; tax payable = this year's tax; loan − 400,000 a year; interest 12% on opening loan; dividend 25% of prior-year net income; cash flow indirect; closing cash to the balance sheet. 2028 net income 1,071,000; 2032 cash 9,712,157; balance check 0 in every year.",
+  "rubric": [
+   "Built only from Inputs; no plugs",
+   "Depreciation by vintage",
+   "All checks TRUE",
+   "Scenario switch added"
+  ],
+  "explanation": "Portfolio project 1 starts here."
+ }
+]

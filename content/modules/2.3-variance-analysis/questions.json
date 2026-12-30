@@ -1,0 +1,1059 @@
+[
+ {
+  "id": "2.3-q-01",
+  "type": "mcq",
+  "objective": "Variance basics",
+  "difficulty": 1,
+  "prompt": "A cost came in below budget. When is that called a favourable variance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When lower cost means higher profit than planned, which is the usual case for costs",
+    "correct": true,
+    "why": "Right. Favourable means better for profit."
+   },
+   {
+    "id": "b",
+    "text": "Only when revenue is also above budget",
+    "correct": false,
+    "why": "Each line is judged on its own effect on profit."
+   },
+   {
+    "id": "c",
+    "text": "Never; all variances are bad",
+    "correct": false,
+    "why": "Variances can be good or bad."
+   },
+   {
+    "id": "d",
+    "text": "Only if the board approves it",
+    "correct": false,
+    "why": "Labels describe the effect, not approval."
+   }
+  ],
+  "explanation": "Favourable/adverse describe the effect on profit."
+ },
+ {
+  "id": "2.3-q-02",
+  "type": "numeric",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "Budget cost per standard plate is KES 24.89; actual is KES 25.92 on 76,000 plates. What's the flexed cost variance? (Use a minus sign if adverse.)",
+  "answer": {
+   "value": -78280,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "stdRate"
+  },
+  "explanation": "Flexed budget 76,000 × 24.89 = 1,891,640. Actual 76,000 × 25.92 = 1,969,920. Variance −78,280."
+ },
+ {
+  "id": "2.3-q-03",
+  "type": "numeric",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "Budget: 80,000 standard plates at KES 24.89 and 8,000 enriched plates at KES 34. What's the budgeted variable cost?",
+  "answer": {
+   "value": 2263200,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "budVarCost"
+  },
+  "explanation": "80,000 × 24.89 + 8,000 × 34 = 1,991,200 + 272,000 = 2,263,200."
+ },
+ {
+  "id": "2.3-q-04",
+  "type": "numeric",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "Flex that budget to actual volumes: 76,000 standard plates and 14,000 enriched plates, at budget cost per plate. What's the flexed budget?",
+  "answer": {
+   "value": 2367640,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "flexVarCost"
+  },
+  "explanation": "76,000 × 24.89 + 14,000 × 34 = 1,891,640 + 476,000 = 2,367,640."
+ },
+ {
+  "id": "2.3-q-05",
+  "type": "numeric",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "Actual variable cost was KES 2,452,920 against the flexed budget of KES 2,367,640. What's the flexed variance? (Use a minus sign if adverse.)",
+  "answer": {
+   "value": -85280,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "flexFoodVar"
+  },
+  "explanation": "2,367,640 − 2,452,920 = −85,280 (adverse)."
+ },
+ {
+  "id": "2.3-q-06",
+  "type": "mcq",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "The standard plate's static cost variance is +21,280 (favourable), but its flexed variance is −78,280 (adverse). What happened?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fewer plates were served, which lowered cost, while cost per plate rose; the static comparison hid the overspend",
+    "correct": true,
+    "why": "Right. Flexing separates volume from cost control."
+   },
+   {
+    "id": "b",
+    "text": "The flexed budget is wrong",
+    "correct": false,
+    "why": "It's correct; it shows cost control at actual volume."
+   },
+   {
+    "id": "c",
+    "text": "Both are favourable",
+    "correct": false,
+    "why": "The flexed variance is adverse."
+   },
+   {
+    "id": "d",
+    "text": "Fixed costs explain the gap",
+    "correct": false,
+    "why": "These are variable costs only."
+   }
+  ],
+  "explanation": "Always flex variable costs."
+ },
+ {
+  "id": "2.3-q-07",
+  "type": "mcq",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "Which costs should be flexed to actual volume?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Variable costs such as food and gas",
+    "correct": true,
+    "why": "Right. They're expected to move with volume."
+   },
+   {
+    "id": "b",
+    "text": "Rent",
+    "correct": false,
+    "why": "Fixed: it stays at budget whatever the volume."
+   },
+   {
+    "id": "c",
+    "text": "The audit fee",
+    "correct": false,
+    "why": "It's fixed by contract, so it stays at budget."
+   },
+   {
+    "id": "d",
+    "text": "Every cost line",
+    "correct": false,
+    "why": "Flexing fixed costs would hide real overspends or savings."
+   }
+  ],
+  "explanation": "Flex what varies."
+ },
+ {
+  "id": "2.3-q-08",
+  "type": "mcq",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "What's a sensible materiality rule for explaining variances?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Explain variances above a threshold (e.g. 5% and KES 50,000) and any recurring same-direction variances",
+    "correct": true,
+    "why": "Right. Focus on what matters, including trends."
+   },
+   {
+    "id": "b",
+    "text": "Explain every variance above zero",
+    "correct": false,
+    "why": "Too much noise."
+   },
+   {
+    "id": "c",
+    "text": "Explain only favourable variances",
+    "correct": false,
+    "why": "Adverse ones matter too."
+   },
+   {
+    "id": "d",
+    "text": "Explain only variances above 50%",
+    "correct": false,
+    "why": "Too high; material issues would be missed."
+   }
+  ],
+  "explanation": "Thresholds plus trends."
+ },
+ {
+  "id": "2.3-q-09",
+  "type": "spot-error",
+  "objective": "Variance basics",
+  "difficulty": 2,
+  "prompt": "A report shows \"Food: −85,280\" with no other label. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The sign convention isn't stated, so readers can't tell whether it's good or bad",
+    "correct": true,
+    "why": "Right. Label F/A or state \"+ = favourable\"."
+   },
+   {
+    "id": "b",
+    "text": "The number is too precise",
+    "correct": false,
+    "why": "Precision isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "Food shouldn't be reported",
+    "correct": false,
+    "why": "It's the biggest cost."
+   },
+   {
+    "id": "d",
+    "text": "It should be in thousands",
+    "correct": false,
+    "why": "Rounding helps readability, but the sign problem remains."
+   }
+  ],
+  "explanation": "State your sign convention on every report."
+ },
+ {
+  "id": "2.3-q-10",
+  "type": "mcq",
+  "objective": "Variance basics",
+  "difficulty": 3,
+  "prompt": "A December accrual was too low and January's cost is high as a result. How should January's commentary treat it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "As a timing variance that relates to December and won't recur",
+    "correct": true,
+    "why": "Right. Separate timing from permanent effects."
+   },
+   {
+    "id": "b",
+    "text": "As a permanent cost increase",
+    "correct": false,
+    "why": "It reverses; it isn't a trend."
+   },
+   {
+    "id": "c",
+    "text": "Ignore it because it's December's fault",
+    "correct": false,
+    "why": "It still affects January's numbers and must be explained."
+   },
+   {
+    "id": "d",
+    "text": "Restate December's management accounts",
+    "correct": false,
+    "why": "Usually not done; explain it in January."
+   }
+  ],
+  "explanation": "Always say whether a variance is timing or permanent."
+ },
+ {
+  "id": "2.3-q-11",
+  "type": "mcq",
+  "objective": "Price and volume",
+  "difficulty": 1,
+  "prompt": "In a standard price-volume split, how is the volume effect calculated?",
+  "options": [
+   {
+    "id": "a",
+    "text": "(Actual quantity − budget quantity) × budget rate",
+    "correct": true,
+    "why": "Right. Volume is valued at the budget rate."
+   },
+   {
+    "id": "b",
+    "text": "(Actual rate − budget rate) × actual quantity",
+    "correct": false,
+    "why": "That's the rate effect."
+   },
+   {
+    "id": "c",
+    "text": "Actual quantity × actual rate",
+    "correct": false,
+    "why": "That's the actual total."
+   },
+   {
+    "id": "d",
+    "text": "Budget quantity × budget rate",
+    "correct": false,
+    "why": "That's the budget total."
+   }
+  ],
+  "explanation": "Volume at budget rate; rate at actual volume."
+ },
+ {
+  "id": "2.3-q-12",
+  "type": "numeric",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "Budget: 88,000 meals at an average contribution of KES 5.9182. Actual meals: 90,000. What's the volume effect on surplus? (Nearest shilling.)",
+  "answer": {
+   "value": 11836,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "volume"
+  },
+  "explanation": "(90,000 − 88,000) × 5.9182 = 11,836."
+ },
+ {
+  "id": "2.3-q-13",
+  "type": "numeric",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "Fixed costs were budgeted at KES 392,000 and came in at KES 410,000. What's the fixed-cost effect on surplus? (Use a minus sign if adverse.)",
+  "answer": {
+   "value": -18000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "fixedVar"
+  },
+  "explanation": "392,000 − 410,000 = −18,000."
+ },
+ {
+  "id": "2.3-q-14",
+  "type": "numeric",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "Budget contribution is KES 520,800 and budget fixed costs are KES 392,000. What's the budget surplus?",
+  "answer": {
+   "value": 128800,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "budSurplus"
+  },
+  "explanation": "520,800 − 392,000 = 128,800."
+ },
+ {
+  "id": "2.3-q-15",
+  "type": "numeric",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "Budget surplus KES 128,800; actual surplus KES 25,080. What's the total surplus variance? (Use a minus sign if adverse.)",
+  "answer": {
+   "value": -103720,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "totalVar"
+  },
+  "explanation": "25,080 − 128,800 = −103,720."
+ },
+ {
+  "id": "2.3-q-16",
+  "type": "mcq",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "Revenue rose from 10m to 12m and volume rose 10%. Using the standard convention, what are the volume and price effects?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Volume +1m (10m × 10%); price +1m (the rest)",
+    "correct": true,
+    "why": "Right. Budget price × volume change, then actual volume × price change."
+   },
+   {
+    "id": "b",
+    "text": "Volume +2m; price 0",
+    "correct": false,
+    "why": "Volume explains only 10%."
+   },
+   {
+    "id": "c",
+    "text": "Volume +1.2m; price +0.8m",
+    "correct": false,
+    "why": "That uses actual price for volume."
+   },
+   {
+    "id": "d",
+    "text": "Both 0",
+    "correct": false,
+    "why": "Revenue changed, so effects aren't zero."
+   }
+  ],
+  "explanation": "Volume at budget rate first."
+ },
+ {
+  "id": "2.3-q-17",
+  "type": "mcq",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "Why must a bridge close exactly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Otherwise some of the variance is unexplained or double-counted",
+    "correct": true,
+    "why": "Right. Build a closing check."
+   },
+   {
+    "id": "b",
+    "text": "Because waterfall charts can't show gaps",
+    "correct": false,
+    "why": "They can; it's about completeness."
+   },
+   {
+    "id": "c",
+    "text": "Auditors require it",
+    "correct": false,
+    "why": "It's an analysis standard, not an audit rule."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't need to",
+    "correct": false,
+    "why": "An unclosed bridge isn't finished."
+   }
+  ],
+  "explanation": "Budget + effects = actual."
+ },
+ {
+  "id": "2.3-q-18",
+  "type": "spot-error",
+  "objective": "Price and volume",
+  "difficulty": 3,
+  "prompt": "An analyst computes volume = (AQ − BQ) × actual rate and rate = (AR − BR) × actual quantity, and the bars add to more than the total variance. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Using actual rate in the volume effect double-counts the joint effect",
+    "correct": true,
+    "why": "Right. Use budget rate for volume, actual quantity for rate."
+   },
+   {
+    "id": "b",
+    "text": "The bars should be multiplied, not added",
+    "correct": false,
+    "why": "Effects are additive."
+   },
+   {
+    "id": "c",
+    "text": "The budget is wrong",
+    "correct": false,
+    "why": "The method is wrong."
+   },
+   {
+    "id": "d",
+    "text": "Waterfalls always overstate variance",
+    "correct": false,
+    "why": "Not when built consistently."
+   }
+  ],
+  "explanation": "Consistent conventions make bridges close."
+ },
+ {
+  "id": "2.3-q-19",
+  "type": "mcq",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "For a surplus bridge, which unit rate should the volume and rate effects use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Contribution per unit (price − variable cost)",
+    "correct": true,
+    "why": "Right. Fixed costs then get their own step."
+   },
+   {
+    "id": "b",
+    "text": "Revenue per unit only",
+    "correct": false,
+    "why": "That ignores variable cost."
+   },
+   {
+    "id": "c",
+    "text": "Fixed cost per unit",
+    "correct": false,
+    "why": "Fixed costs don't vary with volume."
+   },
+   {
+    "id": "d",
+    "text": "Total cost per unit",
+    "correct": false,
+    "why": "Mixing fixed into a unit rate distorts the volume effect."
+   }
+  ],
+  "explanation": "Contribution for profit bridges."
+ },
+ {
+  "id": "2.3-q-20",
+  "type": "mcq",
+  "objective": "Price and volume",
+  "difficulty": 3,
+  "prompt": "Why should the order of bridge steps stay the same every month?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Different orders give slightly different numbers when effects interact; consistency keeps months comparable",
+    "correct": true,
+    "why": "Right. Readers can compare bars month to month."
+   },
+   {
+    "id": "b",
+    "text": "Excel requires a fixed order",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "c",
+    "text": "The board prefers alphabetical order",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "d",
+    "text": "Order never matters",
+    "correct": false,
+    "why": "It matters when effects interact."
+   }
+  ],
+  "explanation": "State the order and keep it."
+ },
+ {
+  "id": "2.3-q-21",
+  "type": "numeric",
+  "objective": "Price and volume",
+  "difficulty": 3,
+  "prompt": "Budget contribution is KES 520,800 on 88,000 meals. What's the budget average contribution per meal? (4 decimal places.)",
+  "answer": {
+   "value": 5.9182,
+   "tolerance": 0.0001,
+   "unit": "KES",
+   "calc": "budAvgContr"
+  },
+  "explanation": "520,800 ÷ 88,000 = 5.9182."
+ },
+ {
+  "id": "2.3-q-22",
+  "type": "mcq",
+  "objective": "Mix and efficiency",
+  "difficulty": 1,
+  "prompt": "What does a mix effect measure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The profit change from selling a different proportion of products with different unit contributions",
+    "correct": true,
+    "why": "Right. It isolates the shift in proportions."
+   },
+   {
+    "id": "b",
+    "text": "The change from mixing ingredients",
+    "correct": false,
+    "why": "\"Mix\" means the proportions of products sold, not recipes."
+   },
+   {
+    "id": "c",
+    "text": "The effect of price changes",
+    "correct": false,
+    "why": "That's the rate effect."
+   },
+   {
+    "id": "d",
+    "text": "The effect of total volume",
+    "correct": false,
+    "why": "That's the volume effect."
+   }
+  ],
+  "explanation": "Mix matters when products earn different margins."
+ },
+ {
+  "id": "2.3-q-23",
+  "type": "numeric",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "Actual: 76,000 standard plates (budget contribution KES 6.11) and 14,000 enriched (KES 4.00). Total 90,000 meals; budget average contribution KES 5.9182. What's the mix effect? (Nearest shilling; minus if adverse.)",
+  "answer": {
+   "value": -12276,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "mix"
+  },
+  "explanation": "Σ actual qty × budget contribution = 76,000 × 6.11 + 14,000 × 4.00 = 464,360 + 56,000 = 520,360. Actual total at the budget average = 90,000 × 5.9182 = 532,636. Mix = 520,360 − 532,636 = −12,276."
+ },
+ {
+  "id": "2.3-q-24",
+  "type": "numeric",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "Standard plate contribution fell from KES 6.11 to KES 5.08 on 76,000 plates; enriched fell from KES 4.00 to KES 3.50 on 14,000 plates. What's the rate effect after mix?",
+  "answer": {
+   "value": -85280,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "rate"
+  },
+  "explanation": "76,000 × (−1.03) + 14,000 × (−0.50) = −78,280 − 7,000 = −85,280."
+ },
+ {
+  "id": "2.3-q-25",
+  "type": "numeric",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "Rice used: 5,928 kg. Standard price KES 150/kg; actual KES 160/kg. What's the rice price variance? (Minus if adverse.)",
+  "answer": {
+   "value": -59280,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "ricePrice"
+  },
+  "explanation": "(160 − 150) × 5,928 = 59,280 adverse: −59,280."
+ },
+ {
+  "id": "2.3-q-26",
+  "type": "numeric",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "76,000 plates should use 75 g of rice each (5,700 kg); 5,928 kg were used. At the standard KES 150/kg, what's the usage variance? (Minus if adverse.)",
+  "answer": {
+   "value": -34200,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "riceUsage"
+  },
+  "explanation": "(5,928 − 5,700) × 150 = 34,200 adverse: −34,200."
+ },
+ {
+  "id": "2.3-q-27",
+  "type": "numeric",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "Beans: 3,040 kg used at KES 165/kg against a standard of KES 170/kg. What's the beans price variance? (Plus if favourable.)",
+  "answer": {
+   "value": 15200,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "beansPrice"
+  },
+  "explanation": "(170 − 165) × 3,040 = +15,200."
+ },
+ {
+  "id": "2.3-q-28",
+  "type": "mcq",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "Who usually owns a material usage variance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Operations (the kitchen), which controls portions and waste",
+    "correct": true,
+    "why": "Right. Price is usually procurement's."
+   },
+   {
+    "id": "b",
+    "text": "Procurement",
+    "correct": false,
+    "why": "Procurement owns price, not usage."
+   },
+   {
+    "id": "c",
+    "text": "The board",
+    "correct": false,
+    "why": "Too high-level."
+   },
+   {
+    "id": "d",
+    "text": "External auditors",
+    "correct": false,
+    "why": "Auditors don't manage operations."
+   }
+  ],
+  "explanation": "Split variances to point them at their owners."
+ },
+ {
+  "id": "2.3-q-29",
+  "type": "mcq",
+  "objective": "Mix and efficiency",
+  "difficulty": 2,
+  "prompt": "Why use the standard price in the usage variance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So the usage variance measures quantity only, and the price effect isn't counted twice",
+    "correct": true,
+    "why": "Right. Each effect is measured once."
+   },
+   {
+    "id": "b",
+    "text": "Because actual prices are unknown",
+    "correct": false,
+    "why": "They're known."
+   },
+   {
+    "id": "c",
+    "text": "Because standard prices are always higher",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "d",
+    "text": "It's optional",
+    "correct": false,
+    "why": "Using actual price double-counts the joint effect."
+   }
+  ],
+  "explanation": "Price × actual qty; usage × standard price."
+ },
+ {
+  "id": "2.3-q-30",
+  "type": "mcq",
+  "objective": "Mix and efficiency",
+  "difficulty": 3,
+  "prompt": "The enriched-plate share rose from 9% to 16% because the programme targeted early-years pupils. How should commentary describe the mix effect?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Report the KES 12k cost and note the shift was intended under the early-years target",
+    "correct": true,
+    "why": "Right. FP&A reports the effect; leaders judge it."
+   },
+   {
+    "id": "b",
+    "text": "Call it an adverse performance failure",
+    "correct": false,
+    "why": "It was a strategic choice."
+   },
+   {
+    "id": "c",
+    "text": "Leave it out because it was intended",
+    "correct": false,
+    "why": "It still affects the surplus and the forecast."
+   },
+   {
+    "id": "d",
+    "text": "Hide it inside the rate effect",
+    "correct": false,
+    "why": "That makes the bridge less useful."
+   }
+  ],
+  "explanation": "Context turns numbers into decisions."
+ },
+ {
+  "id": "2.3-q-31",
+  "type": "spot-error",
+  "objective": "Mix and efficiency",
+  "difficulty": 3,
+  "prompt": "Procurement switched to cheaper, lower-quality rice; the price variance is favourable but the usage variance is adverse by more. What should the analysis say?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The two are linked: cheaper rice needed bigger portions, so the net effect is adverse",
+    "correct": true,
+    "why": "Right. Look at price and usage together."
+   },
+   {
+    "id": "b",
+    "text": "Procurement did well; the kitchen did badly",
+    "correct": false,
+    "why": "That misses the link."
+   },
+   {
+    "id": "c",
+    "text": "Ignore usage because price is favourable",
+    "correct": false,
+    "why": "The net effect is what matters."
+   },
+   {
+    "id": "d",
+    "text": "Report only the net figure",
+    "correct": false,
+    "why": "The split is what explains the cause."
+   }
+  ],
+  "explanation": "Interactions matter."
+ },
+ {
+  "id": "2.3-q-32",
+  "type": "numeric",
+  "objective": "Mix and efficiency",
+  "difficulty": 3,
+  "prompt": "What's the total rice variance (price plus usage) on the standard plate?",
+  "answer": {
+   "value": -93480,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "riceTotal"
+  },
+  "explanation": "−59,280 + −34,200 = −93,480, which equals 76,000 × (12.48 − 11.25)."
+ },
+ {
+  "id": "2.3-q-33",
+  "type": "mcq",
+  "objective": "Commentary",
+  "difficulty": 1,
+  "prompt": "Which is the best first line of a variance commentary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"February surplus KES 25k vs KES 129k budget (KES 104k adverse), mainly rice price and portions.\"",
+    "correct": true,
+    "why": "Right. The answer first, with sizes."
+   },
+   {
+    "id": "b",
+    "text": "\"Please see the attached tables.\"",
+    "correct": false,
+    "why": "Pushes the work to the reader."
+   },
+   {
+    "id": "c",
+    "text": "\"There were various variances this month.\"",
+    "correct": false,
+    "why": "Says nothing."
+   },
+   {
+    "id": "d",
+    "text": "\"Food cost was above budget due to higher food costs.\"",
+    "correct": false,
+    "why": "Repeats the number without a cause."
+   }
+  ],
+  "explanation": "Lead with the answer."
+ },
+ {
+  "id": "2.3-q-34",
+  "type": "mcq",
+  "objective": "Commentary",
+  "difficulty": 2,
+  "prompt": "Which four questions should commentary answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "What happened, why, so what, now what",
+    "correct": true,
+    "why": "Right. Explain, interpret, act."
+   },
+   {
+    "id": "b",
+    "text": "Who, where, when, how much",
+    "correct": false,
+    "why": "Missing the cause and the action."
+   },
+   {
+    "id": "c",
+    "text": "Budget, actual, variance, percentage",
+    "correct": false,
+    "why": "Those are the numbers, not the commentary."
+   },
+   {
+    "id": "d",
+    "text": "Revenue, cost, profit, cash",
+    "correct": false,
+    "why": "Those are lines, not questions."
+   }
+  ],
+  "explanation": "Explain, interpret, act."
+ },
+ {
+  "id": "2.3-q-35",
+  "type": "mcq",
+  "objective": "Commentary",
+  "difficulty": 2,
+  "prompt": "Why describe variances with drivers (\"78 g a plate vs 75 g\") rather than account codes (\"5203 over budget\")?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Managers can act on drivers; account codes mean nothing to them",
+    "correct": true,
+    "why": "Right. Drivers point to actions."
+   },
+   {
+    "id": "b",
+    "text": "Account codes are confidential",
+    "correct": false,
+    "why": "Not usually."
+   },
+   {
+    "id": "c",
+    "text": "Drivers are always smaller numbers",
+    "correct": false,
+    "why": "Size isn't the point."
+   },
+   {
+    "id": "d",
+    "text": "Accounts change every month",
+    "correct": false,
+    "why": "They're stable; the issue is meaning."
+   }
+  ],
+  "explanation": "Speak operations language."
+ },
+ {
+  "id": "2.3-q-36",
+  "type": "spot-error",
+  "objective": "Commentary",
+  "difficulty": 2,
+  "prompt": "A commentary says: \"Costs were high due to timing.\" What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Which item, how much, why it's timing, and when it reverses",
+    "correct": true,
+    "why": "Right. \"Timing\" without detail invites follow-up questions."
+   },
+   {
+    "id": "b",
+    "text": "A chart",
+    "correct": false,
+    "why": "Charts help, but the words still say nothing."
+   },
+   {
+    "id": "c",
+    "text": "The word \"adverse\"",
+    "correct": false,
+    "why": "Labels don't fix vagueness."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; timing is a full explanation",
+    "correct": false,
+    "why": "It isn't, without specifics."
+   }
+  ],
+  "explanation": "Be specific."
+ },
+ {
+  "id": "2.3-q-37",
+  "type": "mcq",
+  "objective": "Commentary",
+  "difficulty": 2,
+  "prompt": "Which action line is strongest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Kitchen manager to re-train servers on 75 g scoops by 10 March; FP&A to report rice grams per plate weekly.\"",
+    "correct": true,
+    "why": "Right. Action, owner, date, measure."
+   },
+   {
+    "id": "b",
+    "text": "\"Costs need to be controlled.\"",
+    "correct": false,
+    "why": "No owner, no date."
+   },
+   {
+    "id": "c",
+    "text": "\"We will look into it.\"",
+    "correct": false,
+    "why": "No action, owner or date: nothing will happen."
+   },
+   {
+    "id": "d",
+    "text": "\"Management should consider options.\"",
+    "correct": false,
+    "why": "No commitment."
+   }
+  ],
+  "explanation": "One owner, one date."
+ },
+ {
+  "id": "2.3-q-38",
+  "type": "mcq",
+  "objective": "Commentary",
+  "difficulty": 3,
+  "prompt": "Why separate controllable from uncontrollable causes in commentary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Managers lose trust if blamed for things they can't control, and actions should target what can change",
+    "correct": true,
+    "why": "Right. Fairness builds partnership."
+   },
+   {
+    "id": "b",
+    "text": "Uncontrollable variances should be left out",
+    "correct": false,
+    "why": "They still affect results and the forecast."
+   },
+   {
+    "id": "c",
+    "text": "Controllable variances are always larger",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "d",
+    "text": "Auditors require it",
+    "correct": false,
+    "why": "It's a management-reporting practice."
+   }
+  ],
+  "explanation": "Fair commentary builds partnership."
+ },
+ {
+  "id": "2.3-q-39",
+  "type": "mcq",
+  "objective": "Commentary",
+  "difficulty": 2,
+  "prompt": "The rice contract now fixes the price at KES 155/kg from March. Where else should that information go?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Into the rolling forecast, as an updated rice-price driver",
+    "correct": true,
+    "why": "Right. Commentary and forecast should agree."
+   },
+   {
+    "id": "b",
+    "text": "Nowhere; it's a procurement matter",
+    "correct": false,
+    "why": "It changes future costs."
+   },
+   {
+    "id": "c",
+    "text": "Into last month's actuals",
+    "correct": false,
+    "why": "Actuals don't change."
+   },
+   {
+    "id": "d",
+    "text": "Into the budget, replacing 150",
+    "correct": false,
+    "why": "The budget stays as the yardstick."
+   }
+  ],
+  "explanation": "Variances inform forecasts."
+ },
+ {
+  "id": "2.3-q-40",
+  "type": "case",
+  "objective": "Commentary",
+  "difficulty": 3,
+  "prompt": "Write the three-line commentary for Kayole's February (budget surplus KES 128,800; actual KES 25,080; volume +11,836; mix −12,276; rate −85,280 including rice price −59,280 and usage −34,200; fixed −18,000 from gas-outage overtime).",
+  "modelAnswer": "February surplus KES 25k vs KES 129k budget (KES 104k adverse): rice cost KES 93k more (price KES 59k, over-portioning KES 34k), more enriched plates KES 12k, overtime during the gas outage KES 18k, partly offset by 2,000 extra meals (+KES 12k). The rice price is fixed at KES 155/kg from March and the enriched mix follows the early-years target, so both are reflected in the forecast; the portioning gap is controllable. Action: kitchen manager to re-train servers on 75 g scoops by 10 March; FP&A to add rice grams per plate to the weekly dashboard.",
+  "rubric": [
+   "Line 1 states the total and ranks the causes with sizes",
+   "Separates price (uncontrollable) from usage (controllable)",
+   "Notes what continues and feeds the forecast",
+   "Names an owner, an action and a date",
+   "Under about 100 words"
+  ],
+  "explanation": "Three lines a manager acts on."
+ },
+ {
+  "id": "2.3-q-41",
+  "type": "excel",
+  "objective": "Price and volume",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, complete the Bridge sheet so All checks is TRUE, and add a waterfall chart.",
+  "modelAnswer": "Budget surplus =Data!B2*(Data!C2-Data!D2)+Data!B3*(Data!C3-Data!D3)-Data!B4 (128,800). Volume =(Data!B7+Data!B8-Data!B2-Data!B3)*budget average contribution (11,836). Mix =Data!B7*(Data!C2-Data!D2)+Data!B8*(Data!C3-Data!D3)-(Data!B7+Data!B8)*budget average (−12,276). Rate =Data!B7*((Data!C7-Data!D7)-(Data!C2-Data!D2))+Data!B8*((Data!C8-Data!D8)-(Data!C3-Data!D3)) (−85,280). Fixed =Data!B4-Data!B9 (−18,000). Actual =25,080. Rice price =(Data!C13-Data!C12)*Data!B13/1000*Data!B7, entered as −59,280.",
+  "rubric": [
+   "All effects computed from the Data sheet",
+   "Bridge closes; All checks TRUE",
+   "Waterfall chart in the right order",
+   "Rice price variance on the sheet"
+  ],
+  "explanation": "This waterfall sits at the top of every monthly pack."
+ }
+]

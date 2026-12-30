@@ -1,0 +1,270 @@
+## mcq | Variance basics | 1
+A cost came in below budget. When is that called a favourable variance?
++ When lower cost means higher profit than planned, which is the usual case for costs :: Right. Favourable means better for profit.
+- Only when revenue is also above budget :: Each line is judged on its own effect on profit.
+- Never; all variances are bad :: Variances can be good or bad.
+- Only if the board approves it :: Labels describe the effect, not approval.
+= Favourable/adverse describe the effect on profit.
+
+## numeric | Variance basics | 2 | stdRate | -78280 | 1 | KES
+Budget cost per standard plate is KES 24.89; actual is KES 25.92 on 76,000 plates. What's the flexed cost variance? (Use a minus sign if adverse.)
+= Flexed budget 76,000 × 24.89 = 1,891,640. Actual 76,000 × 25.92 = 1,969,920. Variance −78,280.
+
+## numeric | Variance basics | 2 | budVarCost | 2263200 | 1 | KES
+Budget: 80,000 standard plates at KES 24.89 and 8,000 enriched plates at KES 34. What's the budgeted variable cost?
+= 80,000 × 24.89 + 8,000 × 34 = 1,991,200 + 272,000 = 2,263,200.
+
+## numeric | Variance basics | 2 | flexVarCost | 2367640 | 1 | KES
+Flex that budget to actual volumes: 76,000 standard plates and 14,000 enriched plates, at budget cost per plate. What's the flexed budget?
+= 76,000 × 24.89 + 14,000 × 34 = 1,891,640 + 476,000 = 2,367,640.
+
+## numeric | Variance basics | 2 | flexFoodVar | -85280 | 1 | KES
+Actual variable cost was KES 2,452,920 against the flexed budget of KES 2,367,640. What's the flexed variance? (Use a minus sign if adverse.)
+= 2,367,640 − 2,452,920 = −85,280 (adverse).
+
+## mcq | Variance basics | 2
+The standard plate's static cost variance is +21,280 (favourable), but its flexed variance is −78,280 (adverse). What happened?
++ Fewer plates were served, which lowered cost, while cost per plate rose; the static comparison hid the overspend :: Right. Flexing separates volume from cost control.
+- The flexed budget is wrong :: It's correct; it shows cost control at actual volume.
+- Both are favourable :: The flexed variance is adverse.
+- Fixed costs explain the gap :: These are variable costs only.
+= Always flex variable costs.
+
+## mcq | Variance basics | 2
+Which costs should be flexed to actual volume?
++ Variable costs such as food and gas :: Right. They're expected to move with volume.
+- Rent :: Fixed: it stays at budget whatever the volume.
+- The audit fee :: It's fixed by contract, so it stays at budget.
+- Every cost line :: Flexing fixed costs would hide real overspends or savings.
+= Flex what varies.
+
+## mcq | Variance basics | 2
+What's a sensible materiality rule for explaining variances?
++ Explain variances above a threshold (e.g. 5% and KES 50,000) and any recurring same-direction variances :: Right. Focus on what matters, including trends.
+- Explain every variance above zero :: Too much noise.
+- Explain only favourable variances :: Adverse ones matter too.
+- Explain only variances above 50% :: Too high; material issues would be missed.
+= Thresholds plus trends.
+
+## spot-error | Variance basics | 2
+A report shows "Food: −85,280" with no other label. What's the problem?
++ The sign convention isn't stated, so readers can't tell whether it's good or bad :: Right. Label F/A or state "+ = favourable".
+- The number is too precise :: Precision isn't the issue.
+- Food shouldn't be reported :: It's the biggest cost.
+- It should be in thousands :: Rounding helps readability, but the sign problem remains.
+= State your sign convention on every report.
+
+## mcq | Variance basics | 3
+A December accrual was too low and January's cost is high as a result. How should January's commentary treat it?
++ As a timing variance that relates to December and won't recur :: Right. Separate timing from permanent effects.
+- As a permanent cost increase :: It reverses; it isn't a trend.
+- Ignore it because it's December's fault :: It still affects January's numbers and must be explained.
+- Restate December's management accounts :: Usually not done; explain it in January.
+= Always say whether a variance is timing or permanent.
+
+## mcq | Price and volume | 1
+In a standard price-volume split, how is the volume effect calculated?
++ (Actual quantity − budget quantity) × budget rate :: Right. Volume is valued at the budget rate.
+- (Actual rate − budget rate) × actual quantity :: That's the rate effect.
+- Actual quantity × actual rate :: That's the actual total.
+- Budget quantity × budget rate :: That's the budget total.
+= Volume at budget rate; rate at actual volume.
+
+## numeric | Price and volume | 2 | volume | 11836 | 1 | KES
+Budget: 88,000 meals at an average contribution of KES 5.9182. Actual meals: 90,000. What's the volume effect on surplus? (Nearest shilling.)
+= (90,000 − 88,000) × 5.9182 = 11,836.
+
+## numeric | Price and volume | 2 | fixedVar | -18000 | 0 | KES
+Fixed costs were budgeted at KES 392,000 and came in at KES 410,000. What's the fixed-cost effect on surplus? (Use a minus sign if adverse.)
+= 392,000 − 410,000 = −18,000.
+
+## numeric | Price and volume | 2 | budSurplus | 128800 | 1 | KES
+Budget contribution is KES 520,800 and budget fixed costs are KES 392,000. What's the budget surplus?
+= 520,800 − 392,000 = 128,800.
+
+## numeric | Price and volume | 2 | totalVar | -103720 | 1 | KES
+Budget surplus KES 128,800; actual surplus KES 25,080. What's the total surplus variance? (Use a minus sign if adverse.)
+= 25,080 − 128,800 = −103,720.
+
+## mcq | Price and volume | 2
+Revenue rose from 10m to 12m and volume rose 10%. Using the standard convention, what are the volume and price effects?
++ Volume +1m (10m × 10%); price +1m (the rest) :: Right. Budget price × volume change, then actual volume × price change.
+- Volume +2m; price 0 :: Volume explains only 10%.
+- Volume +1.2m; price +0.8m :: That uses actual price for volume.
+- Both 0 :: Revenue changed, so effects aren't zero.
+= Volume at budget rate first.
+
+## mcq | Price and volume | 2
+Why must a bridge close exactly?
++ Otherwise some of the variance is unexplained or double-counted :: Right. Build a closing check.
+- Because waterfall charts can't show gaps :: They can; it's about completeness.
+- Auditors require it :: It's an analysis standard, not an audit rule.
+- It doesn't need to :: An unclosed bridge isn't finished.
+= Budget + effects = actual.
+
+## spot-error | Price and volume | 3
+An analyst computes volume = (AQ − BQ) × actual rate and rate = (AR − BR) × actual quantity, and the bars add to more than the total variance. Why?
++ Using actual rate in the volume effect double-counts the joint effect :: Right. Use budget rate for volume, actual quantity for rate.
+- The bars should be multiplied, not added :: Effects are additive.
+- The budget is wrong :: The method is wrong.
+- Waterfalls always overstate variance :: Not when built consistently.
+= Consistent conventions make bridges close.
+
+## mcq | Price and volume | 2
+For a surplus bridge, which unit rate should the volume and rate effects use?
++ Contribution per unit (price − variable cost) :: Right. Fixed costs then get their own step.
+- Revenue per unit only :: That ignores variable cost.
+- Fixed cost per unit :: Fixed costs don't vary with volume.
+- Total cost per unit :: Mixing fixed into a unit rate distorts the volume effect.
+= Contribution for profit bridges.
+
+## mcq | Price and volume | 3
+Why should the order of bridge steps stay the same every month?
++ Different orders give slightly different numbers when effects interact; consistency keeps months comparable :: Right. Readers can compare bars month to month.
+- Excel requires a fixed order :: It doesn't.
+- The board prefers alphabetical order :: Not the reason.
+- Order never matters :: It matters when effects interact.
+= State the order and keep it.
+
+## numeric | Price and volume | 3 | budAvgContr | 5.9182 | 0.0001 | KES
+Budget contribution is KES 520,800 on 88,000 meals. What's the budget average contribution per meal? (4 decimal places.)
+= 520,800 ÷ 88,000 = 5.9182.
+
+## mcq | Mix and efficiency | 1
+What does a mix effect measure?
++ The profit change from selling a different proportion of products with different unit contributions :: Right. It isolates the shift in proportions.
+- The change from mixing ingredients :: "Mix" means the proportions of products sold, not recipes.
+- The effect of price changes :: That's the rate effect.
+- The effect of total volume :: That's the volume effect.
+= Mix matters when products earn different margins.
+
+## numeric | Mix and efficiency | 2 | mix | -12276 | 1 | KES
+Actual: 76,000 standard plates (budget contribution KES 6.11) and 14,000 enriched (KES 4.00). Total 90,000 meals; budget average contribution KES 5.9182. What's the mix effect? (Nearest shilling; minus if adverse.)
+= Σ actual qty × budget contribution = 76,000 × 6.11 + 14,000 × 4.00 = 464,360 + 56,000 = 520,360. Actual total at the budget average = 90,000 × 5.9182 = 532,636. Mix = 520,360 − 532,636 = −12,276.
+
+## numeric | Mix and efficiency | 2 | rate | -85280 | 1 | KES
+Standard plate contribution fell from KES 6.11 to KES 5.08 on 76,000 plates; enriched fell from KES 4.00 to KES 3.50 on 14,000 plates. What's the rate effect after mix?
+= 76,000 × (−1.03) + 14,000 × (−0.50) = −78,280 − 7,000 = −85,280.
+
+## numeric | Mix and efficiency | 2 | ricePrice | -59280 | 0 | KES
+Rice used: 5,928 kg. Standard price KES 150/kg; actual KES 160/kg. What's the rice price variance? (Minus if adverse.)
+= (160 − 150) × 5,928 = 59,280 adverse: −59,280.
+
+## numeric | Mix and efficiency | 2 | riceUsage | -34200 | 0 | KES
+76,000 plates should use 75 g of rice each (5,700 kg); 5,928 kg were used. At the standard KES 150/kg, what's the usage variance? (Minus if adverse.)
+= (5,928 − 5,700) × 150 = 34,200 adverse: −34,200.
+
+## numeric | Mix and efficiency | 2 | beansPrice | 15200 | 0 | KES
+Beans: 3,040 kg used at KES 165/kg against a standard of KES 170/kg. What's the beans price variance? (Plus if favourable.)
+= (170 − 165) × 3,040 = +15,200.
+
+## mcq | Mix and efficiency | 2
+Who usually owns a material usage variance?
++ Operations (the kitchen), which controls portions and waste :: Right. Price is usually procurement's.
+- Procurement :: Procurement owns price, not usage.
+- The board :: Too high-level.
+- External auditors :: Auditors don't manage operations.
+= Split variances to point them at their owners.
+
+## mcq | Mix and efficiency | 2
+Why use the standard price in the usage variance?
++ So the usage variance measures quantity only, and the price effect isn't counted twice :: Right. Each effect is measured once.
+- Because actual prices are unknown :: They're known.
+- Because standard prices are always higher :: Not necessarily.
+- It's optional :: Using actual price double-counts the joint effect.
+= Price × actual qty; usage × standard price.
+
+## mcq | Mix and efficiency | 3
+The enriched-plate share rose from 9% to 16% because the programme targeted early-years pupils. How should commentary describe the mix effect?
++ Report the KES 12k cost and note the shift was intended under the early-years target :: Right. FP&A reports the effect; leaders judge it.
+- Call it an adverse performance failure :: It was a strategic choice.
+- Leave it out because it was intended :: It still affects the surplus and the forecast.
+- Hide it inside the rate effect :: That makes the bridge less useful.
+= Context turns numbers into decisions.
+
+## spot-error | Mix and efficiency | 3
+Procurement switched to cheaper, lower-quality rice; the price variance is favourable but the usage variance is adverse by more. What should the analysis say?
++ The two are linked: cheaper rice needed bigger portions, so the net effect is adverse :: Right. Look at price and usage together.
+- Procurement did well; the kitchen did badly :: That misses the link.
+- Ignore usage because price is favourable :: The net effect is what matters.
+- Report only the net figure :: The split is what explains the cause.
+= Interactions matter.
+
+## numeric | Mix and efficiency | 3 | riceTotal | -93480 | 0 | KES
+What's the total rice variance (price plus usage) on the standard plate?
+= −59,280 + −34,200 = −93,480, which equals 76,000 × (12.48 − 11.25).
+
+## mcq | Commentary | 1
+Which is the best first line of a variance commentary?
++ "February surplus KES 25k vs KES 129k budget (KES 104k adverse), mainly rice price and portions." :: Right. The answer first, with sizes.
+- "Please see the attached tables." :: Pushes the work to the reader.
+- "There were various variances this month." :: Says nothing.
+- "Food cost was above budget due to higher food costs." :: Repeats the number without a cause.
+= Lead with the answer.
+
+## mcq | Commentary | 2
+Which four questions should commentary answer?
++ What happened, why, so what, now what :: Right. Explain, interpret, act.
+- Who, where, when, how much :: Missing the cause and the action.
+- Budget, actual, variance, percentage :: Those are the numbers, not the commentary.
+- Revenue, cost, profit, cash :: Those are lines, not questions.
+= Explain, interpret, act.
+
+## mcq | Commentary | 2
+Why describe variances with drivers ("78 g a plate vs 75 g") rather than account codes ("5203 over budget")?
++ Managers can act on drivers; account codes mean nothing to them :: Right. Drivers point to actions.
+- Account codes are confidential :: Not usually.
+- Drivers are always smaller numbers :: Size isn't the point.
+- Accounts change every month :: They're stable; the issue is meaning.
+= Speak operations language.
+
+## spot-error | Commentary | 2
+A commentary says: "Costs were high due to timing." What's missing?
++ Which item, how much, why it's timing, and when it reverses :: Right. "Timing" without detail invites follow-up questions.
+- A chart :: Charts help, but the words still say nothing.
+- The word "adverse" :: Labels don't fix vagueness.
+- Nothing; timing is a full explanation :: It isn't, without specifics.
+= Be specific.
+
+## mcq | Commentary | 2
+Which action line is strongest?
++ "Kitchen manager to re-train servers on 75 g scoops by 10 March; FP&A to report rice grams per plate weekly." :: Right. Action, owner, date, measure.
+- "Costs need to be controlled." :: No owner, no date.
+- "We will look into it." :: No action, owner or date: nothing will happen.
+- "Management should consider options." :: No commitment.
+= One owner, one date.
+
+## mcq | Commentary | 3
+Why separate controllable from uncontrollable causes in commentary?
++ Managers lose trust if blamed for things they can't control, and actions should target what can change :: Right. Fairness builds partnership.
+- Uncontrollable variances should be left out :: They still affect results and the forecast.
+- Controllable variances are always larger :: Not necessarily.
+- Auditors require it :: It's a management-reporting practice.
+= Fair commentary builds partnership.
+
+## mcq | Commentary | 2
+The rice contract now fixes the price at KES 155/kg from March. Where else should that information go?
++ Into the rolling forecast, as an updated rice-price driver :: Right. Commentary and forecast should agree.
+- Nowhere; it's a procurement matter :: It changes future costs.
+- Into last month's actuals :: Actuals don't change.
+- Into the budget, replacing 150 :: The budget stays as the yardstick.
+= Variances inform forecasts.
+
+## case | Commentary | 3
+Write the three-line commentary for Kayole's February (budget surplus KES 128,800; actual KES 25,080; volume +11,836; mix −12,276; rate −85,280 including rice price −59,280 and usage −34,200; fixed −18,000 from gas-outage overtime).
+> February surplus KES 25k vs KES 129k budget (KES 104k adverse): rice cost KES 93k more (price KES 59k, over-portioning KES 34k), more enriched plates KES 12k, overtime during the gas outage KES 18k, partly offset by 2,000 extra meals (+KES 12k). The rice price is fixed at KES 155/kg from March and the enriched mix follows the early-years target, so both are reflected in the forecast; the portioning gap is controllable. Action: kitchen manager to re-train servers on 75 g scoops by 10 March; FP&A to add rice grams per plate to the weekly dashboard.
+* Line 1 states the total and ranks the causes with sizes
+* Separates price (uncontrollable) from usage (controllable)
+* Notes what continues and feeds the forecast
+* Names an owner, an action and a date
+* Under about 100 words
+= Three lines a manager acts on.
+
+## excel | Price and volume | 2
+In the starter workbook, complete the Bridge sheet so All checks is TRUE, and add a waterfall chart.
+> Budget surplus =Data!B2*(Data!C2-Data!D2)+Data!B3*(Data!C3-Data!D3)-Data!B4 (128,800). Volume =(Data!B7+Data!B8-Data!B2-Data!B3)*budget average contribution (11,836). Mix =Data!B7*(Data!C2-Data!D2)+Data!B8*(Data!C3-Data!D3)-(Data!B7+Data!B8)*budget average (−12,276). Rate =Data!B7*((Data!C7-Data!D7)-(Data!C2-Data!D2))+Data!B8*((Data!C8-Data!D8)-(Data!C3-Data!D3)) (−85,280). Fixed =Data!B4-Data!B9 (−18,000). Actual =25,080. Rice price =(Data!C13-Data!C12)*Data!B13/1000*Data!B7, entered as −59,280.
+* All effects computed from the Data sheet
+* Bridge closes; All checks TRUE
+* Waterfall chart in the right order
+* Rice price variance on the sheet
+= This waterfall sits at the top of every monthly pack.

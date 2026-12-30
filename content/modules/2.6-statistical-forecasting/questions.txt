@@ -1,0 +1,274 @@
+## mcq | Patterns and baselines | 1
+Which pattern explains why the cluster's meals collapse every April, August and December?
++ Seasonality: the school calendar repeats every year :: Right. Holidays recur at the same time each year.
+- Trend :: Trend is the long-run direction, not a repeating dip.
+- Noise :: Noise is random; these dips are predictable.
+- Level :: Level is the typical size, not the repeating pattern.
+= Level, trend, seasonality, noise.
+
+## mcq | Patterns and baselines | 1
+What does a seasonal naive forecast for August 2028 use?
++ August 2027's value :: Right. Same season, last year.
+- July 2028's forecast :: That's a naive-style forecast.
+- The average of the last three months :: That's a moving average.
+- The 2027 annual average :: That ignores the August pattern.
+= Same month last year.
+
+## numeric | Patterns and baselines | 1 | ma3Mar27 | 319 | 0.01 | '000 meals
+Meals in January, February and March 2027 were 313, 327 and 317 (thousand). What's the three-month moving average for March?
+= (313 + 327 + 317) ÷ 3 = 319.
+
+## mcq | Patterns and baselines | 2
+The three-month moving average at the end of March is 319, but April's actual is 104. Why does the moving average fail here?
++ It lags and can't anticipate a seasonal holiday :: Right. Moving averages smooth noise; they don't know about seasons.
+- The average was computed wrongly :: The arithmetic is right.
+- April's data is an error :: April is a holiday month.
+- Moving averages always over-forecast :: They lag in both directions.
+= Use seasonal methods for seasonal data.
+
+## numeric | Patterns and baselines | 2 | yoyGrowthPct | 13.47 | 0.01 | %
+Total meals were 2,807 thousand in 2026 and 3,185 thousand in 2027. What's year-on-year growth, in %? (2 decimal places.)
+= 3,185 ÷ 2,807 − 1 = 13.47%.
+
+## numeric | Patterns and baselines | 2 | cpiYoyNov26 | 7.63 | 0.01 | %
+KNBS's overall CPI was 147.08 in November 2025 and 158.30 in November 2026. What's year-on-year inflation, in %? (2 decimal places.)
+= 158.30 ÷ 147.08 − 1 = 7.63%, reported as 7.6%.
+
+## numeric | Patterns and baselines | 2 | cpiMomNov26 | 0.44 | 0.01 | %
+The CPI was 157.60 in October 2026 and 158.30 in November 2026. What's the month-on-month change, in %? (2 decimal places.)
+= 158.30 ÷ 157.60 − 1 = 0.44%.
+
+## mcq | Patterns and baselines | 2
+Why is year-on-year growth usually quoted for a seasonal series?
++ Comparing the same month a year apart removes the seasonal pattern :: Right. Month-on-month changes are dominated by seasonality.
+- It's always larger :: Not necessarily.
+- KNBS doesn't publish monthly data :: It does, every month; the reason is seasonality.
+- Month-on-month is illegal to publish :: No such rule.
+= Like with like.
+
+## mcq | Patterns and baselines | 2
+Why set a baseline forecast before building a sophisticated model?
++ If the model can't beat the baseline, its complexity adds nothing :: Right.
+- Baselines are always the best forecasts :: Often good, not always best.
+- Auditors require baselines :: It's a forecasting discipline.
+- Baselines replace back-testing :: Baselines are what you back-test against.
+= Beat the baseline or use it.
+
+## spot-error | Patterns and baselines | 2
+An analyst forecasts every month of 2028 as December 2027's value. What's wrong?
++ December is a holiday month, so a naive forecast from it badly under-forecasts every term month :: Right. Naive ignores seasonality.
+- The forecast should use November :: That would still ignore seasonality.
+- The forecast should be the annual total :: That's not a monthly forecast.
+- Nothing; naive is standard :: Naive is a baseline, and a poor one here.
+= Match the method to the pattern.
+
+## mcq | Trend and regression | 1
+Which Excel function returns the line's value at a future point?
++ FORECAST.LINEAR :: Right. It uses the fitted slope and intercept.
+- SLOPE :: That returns the rate of change only.
+- RSQ :: That returns the goodness of fit.
+- AVERAGE :: That ignores the trend.
+= SLOPE, INTERCEPT, FORECAST.LINEAR, RSQ.
+
+## numeric | Trend and regression | 2 | slope | 0.7007 | 0.0005 |
+The 2027 price index by month (1–12) is 100.0, 100.9, 101.1, 102.4, 102.6, 103.9, 104.0, 104.8, 105.9, 106.1, 107.3, 107.6. What's the regression slope (index points per month)? (4 decimal places.)
+= =SLOPE(index, month) = 0.7007.
+
+## numeric | Trend and regression | 2 | priceM13 | 108.44 | 0.01 |
+With intercept 99.3288 and slope 0.7007, what's the forecast index for month 13? (2 decimal places.)
+= 99.3288 + 0.7007 × 13 = 108.44.
+
+## numeric | Trend and regression | 2 | r2 | 0.99 | 0.005 |
+What's the R² of that regression, to 2 decimal places?
+= =RSQ(index, month) ≈ 0.99: the line explains about 99% of the variation.
+
+## mcq | Trend and regression | 2
+An R² of 0.99 on a time trend means:
++ The straight line fits the past data very closely; it doesn't prove the trend will continue :: Right.
+- The forecast will be 99% accurate :: R² describes fit to the past, not future accuracy.
+- Prices will rise 99% :: R² isn't a growth rate.
+- Time causes prices to rise :: Correlation with time isn't causation.
+= Fit is not foresight.
+
+## mcq | Trend and regression | 2
+Why shouldn't you fit a straight line to the raw monthly meals series?
++ The holiday months pull the line around; deseasonalise first or use a seasonal method :: Right.
+- Meals can't be regressed :: They can, after handling seasonality.
+- The line would be too steep :: Steepness isn't the issue.
+- Excel can't do it :: It can; the result would be misleading.
+= Handle seasonality before trend.
+
+## mcq | Trend and regression | 3
+You regress meals on enrolment across 40 kitchens and get a strong fit. What's the main caution?
++ Correlation isn't causation; other factors (location, school size) may drive both :: Right. Look for a mechanism and check residuals.
+- Regression only works over time :: It works across units too.
+- 40 kitchens are too many :: More data helps.
+- Strong fits are always wrong :: Not at all; they just need interpreting carefully.
+= Explain why, not just how well.
+
+## spot-error | Trend and regression | 3
+A 12-month regression of the price index is used to forecast prices five years ahead. What's the risk?
++ Extrapolating far beyond the data; trends change, so keep regression horizons short and add judgement :: Right.
+- The slope is too small :: Size isn't the issue.
+- Five years is too short :: The opposite.
+- Regression can't forecast :: It can, within limits.
+= Short horizons for statistical extrapolation.
+
+## mcq | Trend and regression | 2
+What's a residual?
++ Actual minus fitted value :: Right. Patterns in residuals show what the model misses.
+- The intercept :: That's the line's starting value.
+- The forecast :: That's the fitted value in the future.
+- The slope squared :: Not a regression concept.
+= Check residuals for patterns.
+
+## mcq | Seasonality and ETS | 1
+How is a month's seasonal index calculated in the classical method?
++ Each year, divide the month by that year's monthly average; then average the ratios across years :: Right.
+- Divide the month by the annual total :: That gives a share, not an index around 1.
+- Subtract last year's value :: That's a difference, not an index.
+- Use the moving average :: That smooths; it doesn't measure seasonality.
+= Ratio to average, averaged.
+
+## numeric | Seasonality and ETS | 2 | idxAug | 0.349 | 0.002 |
+August 2026 was 83 against a 2026 monthly average of 233.92; August 2027 was 91 against 265.42. What's the August seasonal index (average of the two ratios)? (3 decimal places.)
+= (83 ÷ 233.92 + 91 ÷ 265.42) ÷ 2 = (0.355 + 0.343) ÷ 2 = 0.349.
+
+## numeric | Seasonality and ETS | 2 | fcJan28 | 356.5 | 0.5 | '000 meals
+Next year's average month is 265.42 × 1.1347 = 301.2 thousand meals, and January's index is 1.1839. What's the January 2028 forecast? (1 decimal place.)
+= 301.2 × 1.1839 ≈ 356.5 thousand meals.
+
+## mcq | Seasonality and ETS | 2
+Why does multiplicative seasonality suit school meals better than additive?
++ Holidays cut meals by a proportion, so the gap grows as the programme grows :: Right.
+- Additive is never used :: It suits series with constant-size swings.
+- Multiplicative is easier in Excel :: Ease isn't the reason.
+- Meals can't be negative :: True, but not the main reason.
+= Match the model to how the pattern behaves.
+
+## mcq | Seasonality and ETS | 2
+What does FORECAST.ETS do?
++ Forecasts with exponential triple smoothing, updating level, trend and seasonality and weighting recent data more :: Right.
+- Fits a straight line :: That's FORECAST.LINEAR.
+- Averages the last three values :: That's a moving average.
+- Copies last year's values :: That's seasonal naive.
+= Excel's built-in seasonal forecaster.
+
+## mcq | Seasonality and ETS | 2
+For monthly data with a yearly pattern, what value can you give FORECAST.ETS's seasonality argument?
++ 12, or leave it blank for automatic detection :: Right. Check what Excel detects with FORECAST.ETS.SEASONALITY.
+- 1 :: That would mean no seasonality.
+- 365 :: That's for daily data with a yearly pattern.
+- 4 :: That's for quarterly data.
+= Season length in periods.
+
+## mcq | Seasonality and ETS | 2
+How much history does ETS need to learn a yearly pattern reasonably?
++ At least two full seasons (24 months for monthly data) :: Right.
+- One month :: Far too little.
+- Six months :: Not even one full season.
+- Ten years minimum :: More helps, but two seasons is a practical minimum.
+= More seasons, more reliable patterns.
+
+## spot-error | Seasonality and ETS | 3
+A new school contract starts in March 2028 and adds 15% more meals. The analyst relies on FORECAST.ETS alone. What's missing?
++ ETS only knows history; known future events must be added with judgement or drivers :: Right.
+- ETS should use 24 as seasonality :: Not the issue.
+- The contract should be ignored :: It's a known, material change.
+- ETS automatically includes contracts :: It can't know about them.
+= Statistics plus known events.
+
+## mcq | Seasonality and ETS | 3
+School terms start a week earlier in 2028 than in 2027. What does that do to month-based seasonal indices?
++ It shifts meals between months, so last year's indices will mis-state some months; forecasting school days × meals per day avoids this :: Right.
+- Nothing; indices adjust automatically :: They're based on last year's calendar.
+- It doubles every index :: Calendar shifts move meals between months; they don't scale indices.
+- It only affects December :: It affects the months at term boundaries.
+= Drivers beat calendars when calendars move.
+
+## mcq | Error and back-testing | 1
+What is back-testing?
++ Testing a method on past data it wasn't fitted to :: Right. It's the fair test.
+- Testing a forecast's formulas :: That's model review.
+- Comparing the forecast with the budget :: That's a variance, not a back-test.
+- Testing the backup files :: "Back" refers to testing on past data, not file backups.
+= Hide recent data, forecast it, measure the error.
+
+## numeric | Error and back-testing | 1 | mapeExample | 8.33 | 0.01 | %
+Actuals 100, 80, 120; forecasts 90, 88, 114. What's the MAPE, in %? (2 decimal places.)
+= Errors 10%, 10%, 5%; mean = 8.33%.
+
+## numeric | Error and back-testing | 2 | mapeSnaiveG | 2.24 | 0.01 | %
+Holding out Jul–Dec 2027, the seasonal-naive-with-growth method has absolute percentage errors averaging to what MAPE, in %? (2 decimal places, from the model.)
+= The model gives 2.24%: the lowest of the three methods.
+
+## numeric | Error and back-testing | 2 | mapeSnaive | 10.89 | 0.01 | %
+What's the MAPE of plain seasonal naive (same month 2026) on the same hold-out? (2 decimal places, from the model.)
+= 10.89%: it captures the holidays but misses 2027's growth.
+
+## mcq | Error and back-testing | 2
+Seasonal naive's bias on the hold-out is about −28 thousand meals a month. What does that mean?
++ It under-forecasts consistently, because it ignores growth :: Right. Negative bias = forecast below actual.
+- It over-forecasts :: That would be positive bias.
+- It has no systematic error :: The consistent sign shows a systematic error.
+- The data is wrong :: The method is missing growth.
+= Bias shows direction.
+
+## mcq | Error and back-testing | 2
+Why can MAPE mislead for December, when actuals are small?
++ A small absolute miss becomes a large percentage when the actual is small :: Right. Consider MAE or WAPE.
+- December data is unreliable :: Not necessarily.
+- MAPE ignores December :: It includes every month.
+- MAPE only works for annual data :: It works for any period.
+= Know your measure's weaknesses.
+
+## mcq | Error and back-testing | 2
+What's WAPE?
++ Sum of absolute errors ÷ sum of actuals :: Right. More stable than MAPE when some actuals are small.
+- Weighted average price error :: Not this measure.
+- The square root of MAPE :: Not a standard measure.
+- MAPE for weekly data :: The W stands for weighted.
+= Weighted absolute percentage error.
+
+## spot-error | Error and back-testing | 3
+An analyst reports "our model's MAPE is 1.5%", measured on the same months used to fit it. What's wrong?
++ It's in-sample error, which flatters the model; test on held-out data :: Right.
+- 1.5% is too low to be believable :: It may be real in-sample; the issue is method.
+- MAPE should be in shillings :: MAPE is a percentage by definition.
+- Nothing :: It overstates real-world accuracy.
+= Out-of-sample or it doesn't count.
+
+## mcq | Error and back-testing | 2
+What's a rolling-origin back-test?
++ Repeatedly forecasting the next period from all data up to that point, stepping forward one period at a time :: Right. It uses more data for a fairer test.
+- Testing only the most recent month :: Too little evidence.
+- Rolling the forecast into the budget :: Not a back-test.
+- Back-testing on random months :: Time order must be respected.
+= Step the origin forward.
+
+## mcq | Error and back-testing | 3
+How should a forecast be reported to leaders?
++ With its expected error, e.g. "357,000 meals in January (back-tested MAPE about 2%)" :: Right. Leaders can size buffers.
+- As a single number only :: Hides the uncertainty.
+- As a range with no central estimate :: Hard to plan with.
+- Without mentioning the method :: Transparency builds trust.
+= Number plus error.
+
+## case | Error and back-testing | 3
+Your manager asks: "Should we use Excel's FORECAST.ETS for next year's meals plan?" Answer in 4–6 sentences using back-testing.
+> I'd test it before relying on it. Holding out July–December 2027 and forecasting from earlier data, a simple seasonal-naive-with-growth method scored a MAPE of about 2.2% with almost no bias, while plain seasonal naive scored 10.9% because it missed growth. I'd run FORECAST.ETS through the same back-test and use whichever has the lower error and bias. Either way, statistics only see history: known changes such as the new school contract in March and any shift in term dates need to be added as drivers. I'd report the plan with its expected error so we can size the food-stock buffer.
+* Proposes back-testing rather than a yes/no
+* Quotes MAPE (and bias) for at least two methods
+* Chooses by out-of-sample performance
+* Adds known future events and calendar effects
+* Reports the forecast with its error
+= Let the data choose; let judgement add what data can't know.
+
+## excel | Trend and regression | 2
+In the starter workbook, complete the Price index regression and the Back-test sheet so All checks is TRUE.
+> B2 =SLOPE('Price index'!C2:C13,'Price index'!B2:B13) = 0.7007. B3 =FORECAST.LINEAR(13,'Price index'!C2:C13,'Price index'!B2:B13) = 108.44. Naive MAPE 126.5; seasonal naive 10.9; seasonal naive × growth (growth = SUM(Jan–Jun 2027) ÷ SUM(Jan–Jun 2026) − 1 = 13.65%) 2.2. Winner: seasonal naive × growth.
+* Regression functions used, not typed results
+* Three MAPEs computed on Jul–Dec 2027 only
+* All checks TRUE
+* Winner explained in words
+= Back-testing is the habit that makes forecasts trustworthy.

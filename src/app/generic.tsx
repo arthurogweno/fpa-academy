@@ -25,7 +25,9 @@ export function CalcIllustration({ spec, caption }: { spec: CalcSpec; caption: s
   const reset = () => setVals(Object.fromEntries(spec.inputs.map((i) => [i.id, i.value])));
   const chart = spec.chart;
   const chartVals = chart?.items.map((it) => ({ label: it.label, v: out[it.id] ?? 0 })) ?? [];
-  const maxAbs = Math.max(1, ...chartVals.map((c) => Math.abs(c.v)), chart?.type === "waterfall" ? Math.abs(chartVals.reduce((a, c) => a + c.v, 0)) : 0);
+  // Scale so every bar fits: for waterfalls, include every running total, not just the items.
+  const runs = chartVals.reduce<number[]>((a, c) => [...a, (a[a.length - 1] ?? 0) + c.v], []);
+  const maxAbs = Math.max(1, ...chartVals.map((c) => Math.abs(c.v)), ...(chart?.type === "waterfall" ? runs.map(Math.abs) : [0]));
   let running = 0;
   return (
     <figure className="illus" style={{ margin: 0 }} aria-label="Interactive calculator">

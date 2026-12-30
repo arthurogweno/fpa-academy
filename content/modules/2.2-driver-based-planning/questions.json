@@ -1,0 +1,1065 @@
+[
+ {
+  "id": "2.2-q-01",
+  "type": "mcq",
+  "objective": "Drivers",
+  "difficulty": 1,
+  "prompt": "Which is the best example of a driver for food cost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Meals served × grams per meal × price per kg",
+    "correct": true,
+    "why": "Right. Each part is measurable and causes the cost."
+   },
+   {
+    "id": "b",
+    "text": "Last year's food cost plus 10%",
+    "correct": false,
+    "why": "That's an incremental line item, not a driver."
+   },
+   {
+    "id": "c",
+    "text": "Head-office rent",
+    "correct": false,
+    "why": "It doesn't cause food cost."
+   },
+   {
+    "id": "d",
+    "text": "The number of board meetings",
+    "correct": false,
+    "why": "No causal link to food."
+   }
+  ],
+  "explanation": "Drivers cause the result and can be measured."
+ },
+ {
+  "id": "2.2-q-02",
+  "type": "mcq",
+  "objective": "Drivers",
+  "difficulty": 1,
+  "prompt": "Which property is NOT required of a good driver?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It must be a financial account in the ledger",
+    "correct": true,
+    "why": "Right. Drivers are usually operational, not accounting entries."
+   },
+   {
+    "id": "b",
+    "text": "It causes the cost or revenue",
+    "correct": false,
+    "why": "Causality is essential."
+   },
+   {
+    "id": "c",
+    "text": "Someone already measures it",
+    "correct": false,
+    "why": "Otherwise the model can't be updated."
+   },
+   {
+    "id": "d",
+    "text": "Managers can see or influence it",
+    "correct": false,
+    "why": "That's what makes it useful."
+   }
+  ],
+  "explanation": "Causal, measurable, visible, few."
+ },
+ {
+  "id": "2.2-q-03",
+  "type": "numeric",
+  "objective": "Drivers",
+  "difficulty": 1,
+  "prompt": "A meal uses 75 g of rice at KES 150 per kg. What's the rice cost per meal?",
+  "answer": {
+   "value": 11.25,
+   "tolerance": 0.001,
+   "unit": "KES",
+   "calc": "riceCost"
+  },
+  "explanation": "0.075 × 150 = 11.25."
+ },
+ {
+  "id": "2.2-q-04",
+  "type": "numeric",
+  "objective": "Drivers",
+  "difficulty": 2,
+  "prompt": "Rice 75 g at KES 150/kg, beans 40 g at KES 170/kg, oil 8 ml at KES 330/litre, vegetables 30 g at KES 80/kg. What's the ingredient cost per meal?",
+  "answer": {
+   "value": 23.09,
+   "tolerance": 0.001,
+   "unit": "KES",
+   "calc": "ingredientsPerMeal"
+  },
+  "explanation": "11.25 + 6.80 + 2.64 + 2.40 = 23.09."
+ },
+ {
+  "id": "2.2-q-05",
+  "type": "numeric",
+  "objective": "Drivers",
+  "difficulty": 2,
+  "prompt": "Variable cost is KES 24.89 a meal (ingredients plus gas) on 88,000 meals, and fixed costs are KES 392,000. What's the total cost per meal? (2 decimal places.)",
+  "answer": {
+   "value": 29.34,
+   "tolerance": 0.01,
+   "unit": "KES",
+   "calc": "costPerMeal"
+  },
+  "explanation": "(88,000 × 24.89 + 392,000) ÷ 88,000 = 2,582,320 ÷ 88,000 = 29.34."
+ },
+ {
+  "id": "2.2-q-06",
+  "type": "numeric",
+  "objective": "Drivers",
+  "difficulty": 2,
+  "prompt": "Income is KES 31 a meal on 88,000 meals and total cost is KES 2,582,320. What's the monthly surplus?",
+  "answer": {
+   "value": 145680,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "surplus"
+  },
+  "explanation": "2,728,000 − 2,582,320 = 145,680."
+ },
+ {
+  "id": "2.2-q-07",
+  "type": "mcq",
+  "objective": "Drivers",
+  "difficulty": 2,
+  "prompt": "How should cooks be modelled when one cook is needed per 400 meals a day?",
+  "options": [
+   {
+    "id": "a",
+    "text": "As a step cost: ROUNDUP(meals per day ÷ 400) cooks × pay",
+    "correct": true,
+    "why": "Right. Cooks come in whole people."
+   },
+   {
+    "id": "b",
+    "text": "As a variable cost per meal",
+    "correct": false,
+    "why": "That would model fractions of a cook."
+   },
+   {
+    "id": "c",
+    "text": "As a fixed cost that never changes",
+    "correct": false,
+    "why": "It does change when meals cross a threshold."
+   },
+   {
+    "id": "d",
+    "text": "As a percentage of revenue",
+    "correct": false,
+    "why": "No causal link."
+   }
+  ],
+  "explanation": "Model each cost the way it really behaves."
+ },
+ {
+  "id": "2.2-q-08",
+  "type": "mcq",
+  "objective": "Drivers",
+  "difficulty": 2,
+  "prompt": "Which is a leading indicator for next term's food cost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Supplier price quotes and KNBS food inflation",
+    "correct": true,
+    "why": "Right. They signal costs before they hit."
+   },
+   {
+    "id": "b",
+    "text": "Last term's actual food cost",
+    "correct": false,
+    "why": "That's a lagging result."
+   },
+   {
+    "id": "c",
+    "text": "The audit fee",
+    "correct": false,
+    "why": "Unrelated."
+   },
+   {
+    "id": "d",
+    "text": "The number of board members",
+    "correct": false,
+    "why": "Unrelated."
+   }
+  ],
+  "explanation": "Leading indicators let forecasts move early."
+ },
+ {
+  "id": "2.2-q-09",
+  "type": "spot-error",
+  "objective": "Drivers",
+  "difficulty": 2,
+  "prompt": "A driver model has 180 drivers for one kitchen, including separate drivers for each spice. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Too many drivers: the model is slow to update and hard to understand, and most add little",
+    "correct": true,
+    "why": "Right. A handful of drivers usually explains most of the result."
+   },
+   {
+    "id": "b",
+    "text": "Not enough drivers",
+    "correct": false,
+    "why": "The opposite."
+   },
+   {
+    "id": "c",
+    "text": "Spices should be fixed costs",
+    "correct": false,
+    "why": "Possibly, but the core problem is complexity."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; more drivers means more accuracy",
+    "correct": false,
+    "why": "Detail doesn't equal accuracy."
+   }
+  ],
+  "explanation": "Few, material drivers."
+ },
+ {
+  "id": "2.2-q-10",
+  "type": "mcq",
+  "objective": "Drivers",
+  "difficulty": 3,
+  "prompt": "Why separate volume drivers from rate drivers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So variances can later be split into volume (more meals) and rate (dearer food) effects",
+    "correct": true,
+    "why": "Right. It sets up module 2.3."
+   },
+   {
+    "id": "b",
+    "text": "Because Excel requires it",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "c",
+    "text": "To make the model longer",
+    "correct": false,
+    "why": "Length isn't the goal."
+   },
+   {
+    "id": "d",
+    "text": "Because rates never change",
+    "correct": false,
+    "why": "They do; that's why we track them."
+   }
+  ],
+  "explanation": "Volume × rate is the most useful structure in FP&A."
+ },
+ {
+  "id": "2.2-q-11",
+  "type": "mcq",
+  "objective": "Driver trees",
+  "difficulty": 1,
+  "prompt": "How should a driver tree be drawn and built?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Drawn from the top down, built in the spreadsheet from the leaves up",
+    "correct": true,
+    "why": "Right. Think from the result; build from the causes."
+   },
+   {
+    "id": "b",
+    "text": "Drawn and built from the bottom up",
+    "correct": false,
+    "why": "Start with the result leaders care about."
+   },
+   {
+    "id": "c",
+    "text": "Built from the top down with typed totals",
+    "correct": false,
+    "why": "Typed totals are line items, not drivers."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't matter",
+    "correct": false,
+    "why": "The direction matters for clarity and for formulas."
+   }
+  ],
+  "explanation": "Top-down thinking, bottom-up building."
+ },
+ {
+  "id": "2.2-q-12",
+  "type": "mcq",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "What does MECE mean for a driver tree?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Branches don't overlap and together cover everything",
+    "correct": true,
+    "why": "Right. No double counting, nothing missing."
+   },
+   {
+    "id": "b",
+    "text": "Every branch has the same value",
+    "correct": false,
+    "why": "Not required."
+   },
+   {
+    "id": "c",
+    "text": "The tree has exactly four levels",
+    "correct": false,
+    "why": "No fixed number."
+   },
+   {
+    "id": "d",
+    "text": "Every leaf is a cost",
+    "correct": false,
+    "why": "Leaves can be volumes, rates or prices."
+   }
+  ],
+  "explanation": "Test it: the leaves must rebuild the top number exactly."
+ },
+ {
+  "id": "2.2-q-13",
+  "type": "numeric",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "Income per meal is KES 31 and variable cost per meal is KES 24.89. What's the contribution per meal?",
+  "answer": {
+   "value": 6.11,
+   "tolerance": 0.001,
+   "unit": "KES",
+   "calc": "contributionPerMeal"
+  },
+  "explanation": "31 − 24.89 = 6.11."
+ },
+ {
+  "id": "2.2-q-14",
+  "type": "numeric",
+  "objective": "Driver trees",
+  "difficulty": 3,
+  "prompt": "Fixed costs are KES 392,000 a month and contribution is KES 6.11 a meal. How many meals a month does the kitchen need to break even? (Nearest whole meal.)",
+  "answer": {
+   "value": 64157,
+   "tolerance": 1,
+   "unit": "meals",
+   "calc": "breakevenMeals"
+  },
+  "explanation": "392,000 ÷ 6.11 = 64,157 meals."
+ },
+ {
+  "id": "2.2-q-15",
+  "type": "numeric",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "In January, income of KES 2,728,000 is received and fixed costs of KES 392,000 are paid; food and gas are paid in February. By how much does cash rise in January?",
+  "answer": {
+   "value": 2336000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "janCashSurplus"
+  },
+  "explanation": "2,728,000 − 392,000 = 2,336,000."
+ },
+ {
+  "id": "2.2-q-16",
+  "type": "numeric",
+  "objective": "Driver trees",
+  "difficulty": 3,
+  "prompt": "Change three inputs: meals 4,600 a day, rice KES 165/kg, cook pay KES 23,000. Variable cost becomes KES 26.015 a meal on 92,000 meals; fixed costs become KES 403,000. Income is KES 31 a meal. What's the new monthly surplus?",
+  "answer": {
+   "value": 55620,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "changedSurplus"
+  },
+  "explanation": "Income 2,852,000 − variable 2,393,380 − fixed 403,000 = 55,620."
+ },
+ {
+  "id": "2.2-q-17",
+  "type": "mcq",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "Why build the P&L and cash forecast from the same drivers?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So they always agree on volumes and prices, and differ only in timing",
+    "correct": true,
+    "why": "Right. One set of drivers, two views."
+   },
+   {
+    "id": "b",
+    "text": "Because cash equals profit",
+    "correct": false,
+    "why": "It doesn't; timing differs."
+   },
+   {
+    "id": "c",
+    "text": "To save disk space",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "d",
+    "text": "Because auditors require it",
+    "correct": false,
+    "why": "It's good practice, not an audit requirement."
+   }
+  ],
+  "explanation": "Timing drivers turn P&L lines into cash lines."
+ },
+ {
+  "id": "2.2-q-18",
+  "type": "spot-error",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "A model's January cash forecast shows food paid in January, but suppliers are paid after 30 days. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The timing driver is missing; January's food should be a February payment",
+    "correct": true,
+    "why": "Right. The cash forecast is just the P&L relabelled."
+   },
+   {
+    "id": "b",
+    "text": "Food should be excluded from cash",
+    "correct": false,
+    "why": "It's a real payment, just later."
+   },
+   {
+    "id": "c",
+    "text": "Cash should equal surplus",
+    "correct": false,
+    "why": "Cash and profit differ because of timing."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "January's cash is overstated as an outflow."
+   }
+  ],
+  "explanation": "Add payment terms as drivers."
+ },
+ {
+  "id": "2.2-q-19",
+  "type": "mcq",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "Which split is NOT a good driver-tree split?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cost = a complex formula with nested IFs and lookups linking two levels",
+    "correct": true,
+    "why": "Right. If simple maths can't link levels, a driver is missing."
+   },
+   {
+    "id": "b",
+    "text": "Surplus = income − cost",
+    "correct": false,
+    "why": "Simple subtraction."
+   },
+   {
+    "id": "c",
+    "text": "Income = meals × income per meal",
+    "correct": false,
+    "why": "Simple multiplication."
+   },
+   {
+    "id": "d",
+    "text": "Meals = meals per day × days",
+    "correct": false,
+    "why": "Simple multiplication."
+   }
+  ],
+  "explanation": "Use +, −, × and ÷ only."
+ },
+ {
+  "id": "2.2-q-20",
+  "type": "mcq",
+  "objective": "Driver trees",
+  "difficulty": 3,
+  "prompt": "What's the quickest check that a driver tree is built correctly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rebuild the top number from the leaves and check it matches exactly",
+    "correct": true,
+    "why": "Right. Build it as a check cell."
+   },
+   {
+    "id": "b",
+    "text": "Ask a manager if it looks right",
+    "correct": false,
+    "why": "Useful, but not a check."
+   },
+   {
+    "id": "c",
+    "text": "Compare with last year's total",
+    "correct": false,
+    "why": "That's reasonableness, not integrity."
+   },
+   {
+    "id": "d",
+    "text": "Count the leaves",
+    "correct": false,
+    "why": "The count says nothing about correctness."
+   }
+  ],
+  "explanation": "Integrity check: leaves → top."
+ },
+ {
+  "id": "2.2-q-21",
+  "type": "mcq",
+  "objective": "Sensitivity",
+  "difficulty": 1,
+  "prompt": "What is a tornado chart?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sensitivity bars sorted from the largest effect to the smallest",
+    "correct": true,
+    "why": "Right. The shape looks like a tornado."
+   },
+   {
+    "id": "b",
+    "text": "A chart of weather risks",
+    "correct": false,
+    "why": "The name comes from the chart's funnel shape, not the weather."
+   },
+   {
+    "id": "c",
+    "text": "A waterfall chart",
+    "correct": false,
+    "why": "A waterfall bridges from one value to another."
+   },
+   {
+    "id": "d",
+    "text": "A pie chart of costs",
+    "correct": false,
+    "why": "Pie charts show shares, not sensitivities."
+   }
+  ],
+  "explanation": "It shows which drivers matter most."
+ },
+ {
+  "id": "2.2-q-22",
+  "type": "numeric",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "Rice costs KES 11.25 a meal on 88,000 meals. If the rice price rises 10%, by how much does monthly surplus change? (Use a minus sign.)",
+  "answer": {
+   "value": -99000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "sensRice"
+  },
+  "explanation": "−0.10 × 11.25 × 88,000 = −99,000."
+ },
+ {
+  "id": "2.2-q-23",
+  "type": "numeric",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "The donor subsidy is KES 16 a meal on 88,000 meals. If it falls 10%, by how much does monthly surplus change? (Use a minus sign.)",
+  "answer": {
+   "value": -140800,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "sensSubsidy"
+  },
+  "explanation": "−1.6 × 88,000 = −140,800."
+ },
+ {
+  "id": "2.2-q-24",
+  "type": "numeric",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "Contribution is KES 6.11 a meal. If meals rise 10% from 88,000, by how much does surplus rise (fixed costs unchanged)?",
+  "answer": {
+   "value": 53768,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "sensMeals"
+  },
+  "explanation": "8,800 × 6.11 = 53,768."
+ },
+ {
+  "id": "2.2-q-25",
+  "type": "mcq",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "Which two drivers matter most for Kayole's surplus?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The donor subsidy and the rice price",
+    "correct": true,
+    "why": "Right. A 10% move in either costs KES 99,000–141,000 a month."
+   },
+   {
+    "id": "b",
+    "text": "Vegetables and oil",
+    "correct": false,
+    "why": "Each is worth about KES 21,000–23,000."
+   },
+   {
+    "id": "c",
+    "text": "Overheads and cook pay",
+    "correct": false,
+    "why": "Together about KES 39,000."
+   },
+   {
+    "id": "d",
+    "text": "School days and gas",
+    "correct": false,
+    "why": "Not the largest effects."
+   }
+  ],
+  "explanation": "Focus forecasting effort and contracts on the top bars."
+ },
+ {
+  "id": "2.2-q-26",
+  "type": "mcq",
+  "objective": "Sensitivity",
+  "difficulty": 3,
+  "prompt": "Why can equal-percentage sensitivities mislead?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Drivers have different realistic ranges: rice can swing far more than headcount",
+    "correct": true,
+    "why": "Right. Use realistic ranges once you've done a first pass."
+   },
+   {
+    "id": "b",
+    "text": "Percentages can't be applied to prices",
+    "correct": false,
+    "why": "They can; the issue is that likely ranges differ."
+   },
+   {
+    "id": "c",
+    "text": "Sensitivities always overstate risk",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "d",
+    "text": "Tornado charts need equal percentages",
+    "correct": false,
+    "why": "They can use any ranges."
+   }
+  ],
+  "explanation": "Likelihood matters as well as impact."
+ },
+ {
+  "id": "2.2-q-27",
+  "type": "mcq",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "A 10% subsidy cut reduces Kayole's surplus by about 97%. What does that tell you?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The surplus is highly elastic to subsidy because the margin is thin",
+    "correct": true,
+    "why": "Right. Small driver changes cause large result changes."
+   },
+   {
+    "id": "b",
+    "text": "The subsidy is too high",
+    "correct": false,
+    "why": "Elasticity says nothing about the right level."
+   },
+   {
+    "id": "c",
+    "text": "The model is wrong",
+    "correct": false,
+    "why": "Thin margins naturally produce high elasticities."
+   },
+   {
+    "id": "d",
+    "text": "Subsidy doesn't matter",
+    "correct": false,
+    "why": "The opposite."
+   }
+  ],
+  "explanation": "Thin margins → high sensitivity."
+ },
+ {
+  "id": "2.2-q-28",
+  "type": "spot-error",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "An analyst presents one-way sensitivities as \"our forecast range for next year\". What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One-way sensitivities are what-ifs for one driver at a time, not a forecast range; drivers move together in reality",
+    "correct": true,
+    "why": "Right. Use scenarios for ranges (module 3.5)."
+   },
+   {
+    "id": "b",
+    "text": "Sensitivities should use 50% changes",
+    "correct": false,
+    "why": "The size isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "Forecast ranges are never useful",
+    "correct": false,
+    "why": "They are, when built properly."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "It misrepresents what the analysis shows."
+   }
+  ],
+  "explanation": "Sensitivities choose drivers; scenarios combine them."
+ },
+ {
+  "id": "2.2-q-29",
+  "type": "mcq",
+  "objective": "Sensitivity",
+  "difficulty": 2,
+  "prompt": "What should FP&A do with a sensitivity result showing rice price as a top driver?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Consider a fixed-price contract, track rice prices monthly, and spend more time forecasting it",
+    "correct": true,
+    "why": "Right. Turn analysis into action."
+   },
+   {
+    "id": "b",
+    "text": "Remove rice from the menu",
+    "correct": false,
+    "why": "An operational decision beyond the analysis."
+   },
+   {
+    "id": "c",
+    "text": "Ignore it, since prices can't be controlled",
+    "correct": false,
+    "why": "Contracts and monitoring reduce the risk."
+   },
+   {
+    "id": "d",
+    "text": "Report it once and move on",
+    "correct": false,
+    "why": "Top drivers belong on the monthly dashboard."
+   }
+  ],
+  "explanation": "Analysis → contracts, KPIs and forecast effort."
+ },
+ {
+  "id": "2.2-q-30",
+  "type": "mcq",
+  "objective": "Rolling forecasts",
+  "difficulty": 1,
+  "prompt": "What is a rolling forecast?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A forecast that always looks a fixed period ahead, adding a period each update",
+    "correct": true,
+    "why": "Right. The horizon never shrinks."
+   },
+   {
+    "id": "b",
+    "text": "The budget re-issued every month",
+    "correct": false,
+    "why": "The budget is a fixed commitment."
+   },
+   {
+    "id": "c",
+    "text": "A forecast that only covers the current month",
+    "correct": false,
+    "why": "Too short to support decisions."
+   },
+   {
+    "id": "d",
+    "text": "A forecast of rolling stock",
+    "correct": false,
+    "why": "\"Rolling\" refers to the moving time window, not vehicles."
+   }
+  ],
+  "explanation": "Always twelve months (or four quarters) ahead."
+ },
+ {
+  "id": "2.2-q-31",
+  "type": "numeric",
+  "objective": "Rolling forecasts",
+  "difficulty": 1,
+  "prompt": "A January–December budget is viewed on 1 October. How many months ahead does it cover?",
+  "answer": {
+   "value": 3,
+   "tolerance": 0,
+   "unit": "months",
+   "calc": "staticVisibilityOct"
+  },
+  "explanation": "October, November and December: 3 months."
+ },
+ {
+  "id": "2.2-q-32",
+  "type": "mcq",
+  "objective": "Rolling forecasts",
+  "difficulty": 2,
+  "prompt": "At each quarterly roll, what are the three steps?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Lock the finished quarter as actual, re-forecast the remaining quarters, add a new quarter at the end",
+    "correct": true,
+    "why": "Right. That keeps the horizon at four quarters."
+   },
+   {
+    "id": "b",
+    "text": "Rebuild the whole budget from scratch",
+    "correct": false,
+    "why": "That's too slow and defeats the purpose."
+   },
+   {
+    "id": "c",
+    "text": "Change the targets to match actuals",
+    "correct": false,
+    "why": "That mixes forecasting with target-setting."
+   },
+   {
+    "id": "d",
+    "text": "Delete the oldest forecast quarter without adding one",
+    "correct": false,
+    "why": "The horizon would shrink."
+   }
+  ],
+  "explanation": "Lock, re-forecast, extend."
+ },
+ {
+  "id": "2.2-q-33",
+  "type": "mcq",
+  "objective": "Rolling forecasts",
+  "difficulty": 2,
+  "prompt": "Why should a rolling forecast use less detail than the budget?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Detail creates work, not accuracy; drivers at kitchen and major-line level are enough",
+    "correct": true,
+    "why": "Right. It keeps updates to days."
+   },
+   {
+    "id": "b",
+    "text": "Detail is forbidden in forecasts",
+    "correct": false,
+    "why": "There's no rule; it's about effort."
+   },
+   {
+    "id": "c",
+    "text": "Forecasts are less important",
+    "correct": false,
+    "why": "They support decisions; that's why speed matters."
+   },
+   {
+    "id": "d",
+    "text": "Budgets don't need detail either",
+    "correct": false,
+    "why": "Budgets often need line detail for grant reporting."
+   }
+  ],
+  "explanation": "Fit the detail to the decision."
+ },
+ {
+  "id": "2.2-q-34",
+  "type": "mcq",
+  "objective": "Rolling forecasts",
+  "difficulty": 2,
+  "prompt": "What's the risk of using the rolling forecast as a performance target?",
+  "options": [
+   {
+    "id": "a",
+    "text": "People bias it towards what they want to be judged on, so it stops being a best estimate",
+    "correct": true,
+    "why": "Right. Keep forecasting separate from target-setting."
+   },
+   {
+    "id": "b",
+    "text": "Targets would become too easy",
+    "correct": false,
+    "why": "Possible, but the core problem is bias."
+   },
+   {
+    "id": "c",
+    "text": "It would be updated too often",
+    "correct": false,
+    "why": "Frequency isn't the issue."
+   },
+   {
+    "id": "d",
+    "text": "No risk",
+    "correct": false,
+    "why": "Practitioners warn against mixing the two."
+   }
+  ],
+  "explanation": "Budget = yardstick; forecast = best estimate."
+ },
+ {
+  "id": "2.2-q-35",
+  "type": "mcq",
+  "objective": "Rolling forecasts",
+  "difficulty": 2,
+  "prompt": "Which is a common success factor for rolling forecasts?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Driver-based models that can be updated quickly",
+    "correct": true,
+    "why": "Right. Without drivers, each roll is a rebuild."
+   },
+   {
+    "id": "b",
+    "text": "Monthly re-approval by the board",
+    "correct": false,
+    "why": "Too heavy; boards approve budgets, not every forecast."
+   },
+   {
+    "id": "c",
+    "text": "Forecasting every GL account",
+    "correct": false,
+    "why": "Too much detail."
+   },
+   {
+    "id": "d",
+    "text": "Keeping the forecast secret",
+    "correct": false,
+    "why": "It must be used in decisions."
+   }
+  ],
+  "explanation": "Drivers, light detail, alignment with decisions."
+ },
+ {
+  "id": "2.2-q-36",
+  "type": "spot-error",
+  "objective": "Rolling forecasts",
+  "difficulty": 3,
+  "prompt": "A team updates its rolling forecast every quarter but never compares past forecasts with actuals. What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Forecast accuracy tracking, so the team can learn which drivers it misjudges",
+    "correct": true,
+    "why": "Right. Module 2.6 covers error measures."
+   },
+   {
+    "id": "b",
+    "text": "A longer horizon",
+    "correct": false,
+    "why": "The horizon isn't the problem."
+   },
+   {
+    "id": "c",
+    "text": "More detail",
+    "correct": false,
+    "why": "Detail won't improve accuracy without feedback."
+   },
+   {
+    "id": "d",
+    "text": "A new budget",
+    "correct": false,
+    "why": "The budget is separate."
+   }
+  ],
+  "explanation": "Measure forecast error, then improve."
+ },
+ {
+  "id": "2.2-q-37",
+  "type": "mcq",
+  "objective": "Rolling forecasts",
+  "difficulty": 3,
+  "prompt": "Why are rolling forecasts especially useful for NGOs?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Grants start and end mid-year, so a 12-month view shows funding gaps early enough to act",
+    "correct": true,
+    "why": "Right. Early sight of a gap gives time to fundraise or adjust."
+   },
+   {
+    "id": "b",
+    "text": "NGOs don't need budgets",
+    "correct": false,
+    "why": "They do, often per grant."
+   },
+   {
+    "id": "c",
+    "text": "Donors require rolling forecasts",
+    "correct": false,
+    "why": "Some may, but the value is seeing gaps early."
+   },
+   {
+    "id": "d",
+    "text": "NGO costs never change",
+    "correct": false,
+    "why": "They change with enrolment and prices."
+   }
+  ],
+  "explanation": "See the gap 9–12 months ahead."
+ },
+ {
+  "id": "2.2-q-38",
+  "type": "numeric",
+  "objective": "Rolling forecasts",
+  "difficulty": 1,
+  "prompt": "A rolling forecast is updated quarterly. How many updates a year?",
+  "answer": {
+   "value": 4,
+   "tolerance": 0,
+   "unit": "updates",
+   "calc": "rollingUpdatesYear"
+  },
+  "explanation": "4."
+ },
+ {
+  "id": "2.2-q-39",
+  "type": "case",
+  "objective": "Sensitivity",
+  "difficulty": 3,
+  "prompt": "Your manager asks: \"If the donor cuts the subsidy by 10% next term, what happens to Kayole and what should we do?\" Answer in 4–6 sentences using the driver model.",
+  "modelAnswer": "A 10% subsidy cut (KES 16 to 14.40 a meal) reduces Kayole's monthly surplus by about KES 141,000, from KES 146,000 to about KES 5,000, so the kitchen would roughly break even. The subsidy is the most sensitive driver in the model, ahead of the rice price (KES 99,000 for a 10% rise). To protect the surplus we could lock a fixed-price rice contract, review portion sizes with the nutrition lead, or seek top-up funding for the gap of about KES 1.4m a year across a full school year. I'd also check whether the cut applies to all kitchens, because the cluster effect is three times larger. I recommend we confirm the donor's intention now and bring options to next month's review.",
+  "rubric": [
+   "Quantifies the effect with the model",
+   "Compares with other drivers (ranking)",
+   "Offers concrete levers",
+   "Considers the wider (cluster or annual) impact",
+   "Recommends a next step with timing"
+  ],
+  "explanation": "Driver models turn \"what if\" questions into minutes, not days."
+ },
+ {
+  "id": "2.2-q-40",
+  "type": "excel",
+  "objective": "Driver trees",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, build the Model sheet from Drivers so All checks is TRUE, then run the three-input test.",
+  "modelAnswer": "Meals =Drivers!C8*Drivers!C9 (88,000). Ingredient cost per meal =SUMPRODUCT(Drivers!B2:B5/1000,Drivers!C2:C5) (23.09). Variable per meal =B3+Drivers!C10 (24.89). Variable cost =B2*B4. Fixed =Drivers!C11*Drivers!C12+Drivers!C13 (392,000). Total =B5+B6. Cost per meal =B7/B2 (29.34). Income =B2*(Drivers!C14+Drivers!C15). Surplus =B9-B7 (145,680). Cash in January =B9-B6. Test: meals 4,600, rice 165, pay 23,000 → surplus 55,620.",
+  "rubric": [
+   "All lines linked to Drivers; SUMPRODUCT used",
+   "All checks TRUE",
+   "Cash line uses the payment timing",
+   "Three-input test runs cleanly"
+  ],
+  "explanation": "This is the module's proof of mastery."
+ }
+]

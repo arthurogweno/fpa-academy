@@ -1,0 +1,13 @@
+{
+  "title": "Back-test forecasting methods, then forecast Kenya's CPI",
+  "brief": "Download the starter workbook. It holds 24 months of a cluster's meals (Jan 2026–Dec 2027) and a 12-month food-price index.\n\n1. On **Price index**, compute SLOPE, INTERCEPT, RSQ and FORECAST.LINEAR for months 13–15.\n2. On **Meals**, chart the series, build seasonal indices and a 2028 forecast, and compare with FORECAST.ETS.\n3. On **Back-test**, hold out Jul–Dec 2027 and compute MAPE for naive, seasonal naive and seasonal naive × growth. **All checks** turns TRUE when the slope ({{num:slope}}) and the winning MAPE ({{dec1:mapeSnaiveG}}) are right.\n4. The plan's exercise: download Kenya's monthly CPI from KNBS (overall index, at least 36 months), back-test FORECAST.ETS and a seasonal-naive baseline on the last 12 months, and report MAPE and bias.\n\n*Proof of mastery for this module (from your plan): back-test on the last 12 months and report the error (MAPE).*",
+  "rubric": [
+    "Price-index regression: slope {{num:slope}}, R² {{num:r2}}, month-13 forecast {{num:priceM13}}",
+    "Seasonal indices and a 2028 monthly forecast; compared with FORECAST.ETS",
+    "\"All checks\" TRUE",
+    "Back-test table with MAPE and bias for three methods; winner explained",
+    "KNBS CPI downloaded (with source and date) and back-tested on the last 12 months",
+    "MAPE and bias reported for the CPI forecast, with a baseline comparison",
+    "Forecast-accuracy entry added to the Forecast log"
+  ]
+}

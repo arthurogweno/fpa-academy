@@ -1,0 +1,749 @@
+{
+ "thirteen-week": {
+  "kind": "calc",
+  "formula": "Closing cash each week = opening + receipts − payments. Move the donor's arrival week and the boiler purchase, and watch the lowest point.",
+  "inputs": [
+   {
+    "id": "open",
+    "label": "Opening cash (week 1)",
+    "min": 5000000,
+    "max": 15000000,
+    "step": 250000,
+    "value": 10500000,
+    "unit": "KES"
+   },
+   {
+    "id": "dw",
+    "label": "Week Donor A's KES 12m arrives",
+    "min": 1,
+    "max": 13,
+    "step": 1,
+    "value": 9
+   },
+   {
+    "id": "cw",
+    "label": "Week the KES 1.8m boiler is paid",
+    "min": 1,
+    "max": 13,
+    "step": 1,
+    "value": 6
+   },
+   {
+    "id": "fees",
+    "label": "Parent fees per school week",
+    "min": 500000,
+    "max": 1300000,
+    "step": 25000,
+    "value": 900000,
+    "unit": "KES"
+   }
+  ],
+  "formulas": [
+   {
+    "id": "c0",
+    "expr": "open"
+   },
+   {
+    "id": "c1",
+    "expr": "c0 + fees + if(dw == 1, 12000000, 0) + 0 - (0 + 150000 + 0 + 250000 + if(cw == 1, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c2",
+    "expr": "c1 + fees + if(dw == 2, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 2, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c3",
+    "expr": "c2 + fees + if(dw == 3, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 3, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c4",
+    "expr": "c3 + fees + if(dw == 4, 12000000, 0) + 0 - (1300000 + 150000 + 2400000 + 0 + if(cw == 4, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c5",
+    "expr": "c4 + fees + if(dw == 5, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 250000 + if(cw == 5, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c6",
+    "expr": "c5 + fees + if(dw == 6, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 6, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c7",
+    "expr": "c6 + fees + if(dw == 7, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 7, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c8",
+    "expr": "c7 + fees + if(dw == 8, 12000000, 0) + 0 - (1300000 + 150000 + 2400000 + 0 + if(cw == 8, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c9",
+    "expr": "c8 + fees + if(dw == 9, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 250000 + if(cw == 9, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c10",
+    "expr": "c9 + fees + if(dw == 10, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 10, 1800000, 0) + 500000)"
+   },
+   {
+    "id": "c11",
+    "expr": "c10 + fees + if(dw == 11, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 11, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c12",
+    "expr": "c11 + fees + if(dw == 12, 12000000, 0) + 0 - (1300000 + 150000 + 0 + 0 + if(cw == 12, 1800000, 0) + 0)"
+   },
+   {
+    "id": "c13",
+    "expr": "c12 + 0 + if(dw == 13, 12000000, 0) + 5000000 - (1300000 + 0 + 2400000 + 0 + if(cw == 13, 1800000, 0) + 0)"
+   },
+   {
+    "id": "low",
+    "expr": "min(c1, c2, c3, c4, c5, c6, c7, c8, c9, c10, c11, c12, c13)"
+   },
+   {
+    "id": "head",
+    "expr": "low - 2000000"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "low",
+    "label": "Lowest closing cash",
+    "format": "kes",
+    "good": "pos"
+   },
+   {
+    "id": "head",
+    "label": "Headroom over the KES 2m buffer at the low point",
+    "format": "kes",
+    "good": "pos"
+   },
+   {
+    "id": "c13",
+    "label": "Week 13 closing cash",
+    "format": "kes"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "Wk 1",
+     "id": "c1"
+    },
+    {
+     "label": "Wk 2",
+     "id": "c2"
+    },
+    {
+     "label": "Wk 3",
+     "id": "c3"
+    },
+    {
+     "label": "Wk 4",
+     "id": "c4"
+    },
+    {
+     "label": "Wk 5",
+     "id": "c5"
+    },
+    {
+     "label": "Wk 6",
+     "id": "c6"
+    },
+    {
+     "label": "Wk 7",
+     "id": "c7"
+    },
+    {
+     "label": "Wk 8",
+     "id": "c8"
+    },
+    {
+     "label": "Wk 9",
+     "id": "c9"
+    },
+    {
+     "label": "Wk 10",
+     "id": "c10"
+    },
+    {
+     "label": "Wk 11",
+     "id": "c11"
+    },
+    {
+     "label": "Wk 12",
+     "id": "c12"
+    },
+    {
+     "label": "Wk 13",
+     "id": "c13"
+    }
+   ]
+  }
+ },
+ "direct-indirect": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "ind",
+    "label": "Indirect (monthly/annual)",
+    "x": 6,
+    "y": 14,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "dir",
+    "label": "Direct (weekly)",
+    "x": 284,
+    "y": 14,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "ni",
+    "label": "Starts from profit",
+    "x": 6,
+    "y": 100,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "rp",
+    "label": "Receipts − payments",
+    "x": 284,
+    "y": 100,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "use1",
+    "label": "Strategy, 3-statement models",
+    "x": 6,
+    "y": 186,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "use2",
+    "label": "Liquidity: can we pay Friday?",
+    "x": 284,
+    "y": 186,
+    "w": 250,
+    "h": 50
+   }
+  ],
+  "edges": [
+   {
+    "from": "ind",
+    "to": "ni"
+   },
+   {
+    "from": "ni",
+    "to": "use1"
+   },
+   {
+    "from": "dir",
+    "to": "rp"
+   },
+   {
+    "from": "rp",
+    "to": "use2"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Two ways to forecast cash. Both are right; they answer different questions.",
+    "active": [
+     "ind",
+     "dir"
+    ]
+   },
+   {
+    "caption": "Indirect: start from net income and adjust for non-cash items and working capital (module 2.4). Good for months and years.",
+    "active": [
+     "ind",
+     "ni",
+     "use1"
+    ]
+   },
+   {
+    "caption": "Direct: list actual cash receipts and payments by week: fees in, donor tranches in, suppliers, salaries, rent out.",
+    "active": [
+     "dir",
+     "rp"
+    ]
+   },
+   {
+    "caption": "The direct 13-week forecast answers the treasury question: will we have enough cash each week, and when is the low point?",
+    "active": [
+     "dir",
+     "rp",
+     "use2"
+    ],
+    "values": {
+     "use2": "low point: week 8"
+    }
+   },
+   {
+    "caption": "Thirteen weeks is a quarter: long enough to see the next funding gap, short enough to forecast each payment with confidence.",
+    "active": [
+     "dir",
+     "use2"
+    ]
+   }
+  ]
+ },
+ "gap-levers": {
+  "kind": "steps",
+  "width": 540,
+  "height": 260,
+  "nodes": [
+   {
+    "id": "gap",
+    "label": "Gap: KES 1.7m below buffer, week 8",
+    "x": 120,
+    "y": 10,
+    "w": 300,
+    "h": 52
+   },
+   {
+    "id": "timing",
+    "label": "Shift timing",
+    "x": 6,
+    "y": 110,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "cut",
+    "label": "Cut or defer spend",
+    "x": 185,
+    "y": 110,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "fund",
+    "label": "Bridge funding",
+    "x": 364,
+    "y": 110,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "dec",
+    "label": "Decide by week 5",
+    "x": 185,
+    "y": 200,
+    "w": 170,
+    "h": 52
+   }
+  ],
+  "edges": [
+   {
+    "from": "gap",
+    "to": "timing"
+   },
+   {
+    "from": "gap",
+    "to": "cut"
+   },
+   {
+    "from": "gap",
+    "to": "fund"
+   },
+   {
+    "from": "timing",
+    "to": "dec"
+   },
+   {
+    "from": "cut",
+    "to": "dec"
+   },
+   {
+    "from": "fund",
+    "to": "dec"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Donor A's KES 12m tranche slipped from week 5 to week 9. Cash bottoms out at KES 0.3m in week 8, KES 1.7m below the KES 2m buffer.",
+    "active": [
+     "gap"
+    ],
+    "values": {
+     "gap": "0.3m in week 8"
+    }
+   },
+   {
+    "caption": "Lever 1, timing: defer the boiler from week 6 to week 10. Low point rises to KES 2.1m, back above the buffer.",
+    "active": [
+     "gap",
+     "timing"
+    ],
+    "values": {
+     "timing": "+1.8m"
+    }
+   },
+   {
+    "caption": "Lever 2, spend: delay non-urgent repairs, renegotiate a supplier's payment date, stagger term purchases.",
+    "active": [
+     "gap",
+     "cut"
+    ]
+   },
+   {
+    "caption": "Lever 3, funding: ask Donor A to release part of the tranche early, or arrange a short overdraft facility before you need it.",
+    "active": [
+     "gap",
+     "fund"
+    ]
+   },
+   {
+    "caption": "Decide early. The forecast's value is time: the decision is needed by week 5, three weeks before the low point, not on the Friday payroll is due.",
+    "active": [
+     "timing",
+     "cut",
+     "fund",
+     "dec"
+    ],
+    "values": {
+     "dec": "3 weeks' notice"
+    }
+   }
+  ]
+ },
+ "weekly-roll": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "fc",
+    "label": "Week 1–4 forecast",
+    "x": 6,
+    "y": 14,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "act",
+    "label": "Week 1–4 actual",
+    "x": 185,
+    "y": 14,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "err",
+    "label": "Error analysis",
+    "x": 364,
+    "y": 14,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "roll",
+    "label": "Roll: add week 14",
+    "x": 185,
+    "y": 110,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "learn",
+    "label": "Fix the driver",
+    "x": 364,
+    "y": 110,
+    "w": 170,
+    "h": 52
+   },
+   {
+    "id": "kpi",
+    "label": "Accuracy within 10%",
+    "x": 185,
+    "y": 190,
+    "w": 170,
+    "h": 44
+   }
+  ],
+  "edges": [
+   {
+    "from": "fc",
+    "to": "act"
+   },
+   {
+    "from": "act",
+    "to": "err"
+   },
+   {
+    "from": "err",
+    "to": "learn"
+   },
+   {
+    "from": "learn",
+    "to": "roll"
+   },
+   {
+    "from": "err",
+    "to": "kpi"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Every week, the 13-week forecast is compared with what actually happened, then rolled forward.",
+    "active": [
+     "fc",
+     "act",
+     "err",
+     "roll"
+    ]
+   },
+   {
+    "caption": "Weeks 1–4: forecast net flow −3.55m, actual −3.66m. Cumulative error 3.1%: within the 10% target.",
+    "active": [
+     "fc",
+     "act",
+     "kpi"
+    ],
+    "values": {
+     "kpi": "3.1%"
+    }
+   },
+   {
+    "caption": "Look at each week: the biggest miss was week 2, −120,000, a supplier paid a week early.",
+    "active": [
+     "act",
+     "err"
+    ],
+    "values": {
+     "err": "week 2: −120k"
+    }
+   },
+   {
+    "caption": "Fix the cause, not the number: update the payment-timing driver for that supplier.",
+    "active": [
+     "err",
+     "learn"
+    ]
+   },
+   {
+    "caption": "Then roll: drop week 1, add week 14, and re-forecast weeks 2–14 with what you now know.",
+    "active": [
+     "learn",
+     "roll"
+    ]
+   },
+   {
+    "caption": "Track accuracy every week. Over time, the misses shrink, and leaders start to trust the forecast.",
+    "active": [
+     "err",
+     "kpi",
+     "roll"
+    ]
+   }
+  ]
+ },
+ "week-path": {
+  "kind": "steps",
+  "width": 540,
+  "height": 220,
+  "nodes": [
+   {
+    "id": "w1",
+    "label": "Wk 1",
+    "x": 6,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w2",
+    "label": "Wk 2",
+    "x": 47,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w3",
+    "label": "Wk 3",
+    "x": 88,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w4",
+    "label": "Wk 4",
+    "x": 129,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w5",
+    "label": "Wk 5",
+    "x": 170,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w6",
+    "label": "Wk 6",
+    "x": 211,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w7",
+    "label": "Wk 7",
+    "x": 252,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w8",
+    "label": "Wk 8",
+    "x": 293,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w9",
+    "label": "Wk 9",
+    "x": 334,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w10",
+    "label": "Wk 10",
+    "x": 375,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w11",
+    "label": "Wk 11",
+    "x": 416,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w12",
+    "label": "Wk 12",
+    "x": 457,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "w13",
+    "label": "Wk 13",
+    "x": 498,
+    "y": 60,
+    "w": 38,
+    "h": 56
+   },
+   {
+    "id": "buf",
+    "label": "Buffer KES 2m",
+    "x": 180,
+    "y": 160,
+    "w": 180,
+    "h": 44
+   }
+  ],
+  "edges": [],
+  "steps": [
+   {
+    "caption": "Chakula Bora Trust: KES 10.5m in the bank, 13 weeks ahead. Each box is a week's closing cash (KES m).",
+    "active": [
+     "w1"
+    ],
+    "values": {
+     "w1": "11.0"
+    }
+   },
+   {
+    "caption": "School weeks burn about KES 0.55m: fees in, food and gas out.",
+    "active": [
+     "w1",
+     "w2",
+     "w3"
+    ],
+    "values": {
+     "w1": "11.0",
+     "w2": "10.45",
+     "w3": "9.9"
+    }
+   },
+   {
+    "caption": "Week 4: salaries of KES 2.4m. Cash drops to 6.95.",
+    "active": [
+     "w4"
+    ],
+    "values": {
+     "w4": "6.95"
+    }
+   },
+   {
+    "caption": "Week 6: the KES 1.8m boiler. Down to 3.8.",
+    "active": [
+     "w5",
+     "w6"
+    ],
+    "values": {
+     "w4": "6.95",
+     "w5": "6.15",
+     "w6": "3.8"
+    }
+   },
+   {
+    "caption": "Week 8: salaries again. Cash hits its low point: KES 0.3m, below the KES 2m buffer.",
+    "active": [
+     "w7",
+     "w8",
+     "buf"
+    ],
+    "values": {
+     "w7": "3.25",
+     "w8": "0.3"
+    }
+   },
+   {
+    "caption": "Week 9: Donor A's KES 12m finally arrives. Cash jumps to 11.5.",
+    "active": [
+     "w9"
+    ],
+    "values": {
+     "w8": "0.3",
+     "w9": "11.5"
+    }
+   },
+   {
+    "caption": "By week 13 cash is 10.65. The quarter looks fine on average; week 8 is the problem. Only a weekly view shows it.",
+    "active": [
+     "w8",
+     "w13",
+     "buf"
+    ],
+    "values": {
+     "w8": "0.3",
+     "w13": "10.65"
+    }
+   }
+  ]
+ }
+}

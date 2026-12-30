@@ -1,0 +1,13 @@
+{
+  "title": "Budget a kitchen cluster from an assumptions book",
+  "brief": "Download the starter workbook. The **Assumptions** sheet holds every assumption for the Eastlands cluster's 2028 budget, with sources.\n\n1. On **Budget**, build each kitchen's budget using only links to Assumptions: meals, food, gas, cooks (rounded up with ROUNDUP), cook pay, overheads, and the cluster supervisor. **All checks** turns TRUE when the total ({{kes:total}}) and cost per meal (KES {{num:costPerMeal}}) are right.\n2. Add a **Levers** block: one cook per 450 meals, and food inflation at 5%. Show the cost per meal for each and both together.\n3. Add a **Phasing** sheet that splits food by school days into terms.\n4. Write a five-line note to leadership on the gap to the KES 28 target, with the options.\n\nThen build the same budget for one real cluster you work with.\n\n*Proof of mastery for this module (from your plan): all budget lines trace to a documented assumption.*",
+  "rubric": [
+    "Every budget cell is a formula linked to the Assumptions sheet",
+    "\"All checks\" TRUE: total {{kes:total}}, KES {{num:costPerMeal}} a meal",
+    "Levers block shows KES {{num:cpm450}}, KES {{num:cpmFood5}} and KES {{num:cpmBoth}}",
+    "Phasing by school days adds back to the annual total",
+    "Every assumption has a source, owner and date; judgement calls have a reason",
+    "Five-line leadership note: gap, levers, remaining decision",
+    "Applied to one real cluster"
+  ]
+}

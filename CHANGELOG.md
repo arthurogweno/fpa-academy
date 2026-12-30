@@ -1,5 +1,26 @@
 # Changelog
 
+## Stage 3, Phase 2 — 2026-12-30
+### Added
+- Modules 2.1 to 2.6 written to the Phase 1 standard: 25 lessons with all nine layers, 246 questions, 150 flashcards, six animated explainers (80–94 s), six starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 38 free videos and official pages.
+  - 2.1 Budgeting: the Eastlands cluster budget built from an assumptions book; top-down vs bottom-up gap (KES 30.72 vs KES 28 a meal) with priced levers; incremental vs zero-based; the budget calendar; phasing by school days. Food-inflation assumption anchored to KNBS (Nov 2026).
+  - 2.2 Driver-based planning: a cost-per-meal driver tree (recipe grams × price per kg), P&L and cash from the same drivers, sensitivity ranking, rolling forecasts; the plan's three-input proof test.
+  - 2.3 Variance analysis: flexed budgets, a price/volume/mix/rate bridge that closes to the shilling, rice price and usage variances, and three-line commentary.
+  - 2.4 Three-statement model: Mlo Bora's five-year forecast from its 1.2 balance sheet; schedules, depreciation by vintage, no circularity; balances every year; the Safaricom portfolio brief.
+  - 2.5 Cash forecasting: a 13-week direct forecast for an NGO with a late donor tranche, levers, and weekly accuracy tracking.
+  - 2.6 Statistical forecasting: patterns and baselines, regression, seasonal indices and FORECAST.ETS, and a back-test (MAPE and bias); real KNBS CPI data points.
+- Lesson front matter with an unquoted ": " is now quoted automatically.
+- Authoring: a bare "Right." on a correct option takes the first sentence of the explanation, so every correct option still says why.
+
+### Fixed
+- Waterfall charts could draw bars past the track when a running total exceeded every single bar; the scale now includes running totals.
+- A unit test still expected module 1.2 to be outline-only; replaced with tests that 1.2 becomes available after 1.1 and that unwritten modules are never offered.
+
+### Known gaps
+- Videos are confirmed by search listings; re-verify before release.
+- The 2.4 starter workbook checks the model's key outputs and balance row; the full model is the learner's build.
+- Phases 3 and 4, then Stage 4 (exams, interview bank, capstone, weekly email, SETUP.md, Lighthouse, deploy).
+
 ## Stage 3, Phase 1 — 2026-12-30
 ### Added
 - Modules 1.2 to 1.6 written to the same standard as 1.1: 22 lessons with all nine layers, 209 questions (every option explained), 125 flashcards, five animated explainers (72–98 s, captions and narration), five starter workbooks whose self-checks turn TRUE (verified by recalculating filled-in copies in LibreOffice), and 37 free videos and official pages.

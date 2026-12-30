@@ -1,0 +1,13 @@
+{
+  "title": "Cost-per-meal driver model that survives change",
+  "brief": "Download the starter workbook. The **Drivers** sheet holds the recipe (grams and price per kg) and the volume, staffing and funding drivers for one kitchen.\n\n1. On **Model**, build January's P&L from the drivers: meals, ingredient cost per meal (SUMPRODUCT), variable and fixed cost, cost per meal, income and surplus. **All checks** turns TRUE at a surplus of {{kes:surplus}}.\n2. Add a cash line that pays food and gas the following month.\n3. Add a sensitivity table (each driver ±10%) and a sorted bar chart.\n4. Run the three-input test: meals 4,600 a day, rice KES 165/kg, cook pay KES 23,000. Nothing should break; surplus becomes {{kes:changedSurplus}}.\n5. Extend to 12 months and simulate one quarterly roll.\n\n*Proof of mastery for this module (from your plan): change three inputs and the P&L and cash update with nothing breaking.*",
+  "rubric": [
+    "Every model line built from the Drivers sheet; SUMPRODUCT for the recipe",
+    "\"All checks\" TRUE: surplus {{kes:surplus}}, KES {{num:costPerMeal}} a meal",
+    "Cash line pays food and gas a month later",
+    "Sorted sensitivity table and chart; subsidy and rice at the top",
+    "Three-input test runs with no errors: surplus {{kes:changedSurplus}}",
+    "12-month model with one simulated quarterly roll and a three-line note",
+    "Applied to a real kitchen's cost per meal"
+  ]
+}

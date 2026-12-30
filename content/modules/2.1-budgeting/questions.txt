@@ -1,0 +1,262 @@
+## mcq | Budget approaches | 1
+Which is NOT one of the main jobs of a budget?
++ Recording last year's transactions :: Right. That's accounting. A budget plans the future.
+- Turning strategy into numbers :: That's the planning job of a budget.
+- Allocating resources between teams :: Allocation is a core budget job.
+- Giving a yardstick to compare actuals against :: That's the control job.
+= Plan, allocate, coordinate, control.
+
+## mcq | Budget approaches | 1
+What's the main weakness of a purely top-down budget?
++ It can be unrealistic, because the people doing the work haven't tested it :: Right. Targets need to meet reality.
+- It takes too long to build :: Top-down is usually the fast approach.
+- It ignores strategy :: Top-down starts from strategy.
+- It always comes in too high :: That's a typical bottom-up problem (slack).
+= Targets set ambition; bottom-up builds test it.
+
+## mcq | Budget approaches | 1
+What's a common weakness of bottom-up budgets?
++ Managers add slack, so costs come in high :: Right. People protect themselves with cushions.
+- Nobody owns them :: Bottom-up budgets are owned by those who build them; that's their strength.
+- They can't use drivers :: Bottom-up budgets are often driver-based.
+- They're always too optimistic on cost :: Usually the opposite.
+= Challenge sessions exist to remove slack.
+
+## numeric | Budget approaches | 1 | meals | 2295000 | 0 | meals
+The cluster serves 13,500 meals a day for 170 school days. How many meals a year?
+= 13,500 × 170 = 2,295,000.
+
+## numeric | Budget approaches | 2 | foodPerMeal | 22.032 | 0.001 | KES
+Food cost per meal was KES 20.40 in 2027. The budget assumes 8% food inflation. What is the 2028 food cost per meal? (3 decimal places.)
+= 20.40 × 1.08 = 22.032.
+
+## numeric | Budget approaches | 2 | cooks | 34 | 0 | cooks
+Kitchens serve 4,400, 5,200 and 3,900 meals a day. The standard is one cook per 400 meals, rounded up per kitchen. How many cooks in total?
+= 11 + 13 + 10 (9.75 rounds up) = 34.
+
+## numeric | Budget approaches | 2 | costPerMeal | 30.72 | 0.01 | KES
+The bottom-up total is KES 70,510,440 for 2,295,000 meals. What is the cost per meal? (2 decimal places.)
+= 70,510,440 ÷ 2,295,000 = 30.72.
+
+## numeric | Budget approaches | 2 | gapTotal | 6250440 | 1 | KES
+Leadership's target is KES 28 a meal. How far is the bottom-up total of KES 70,510,440 above target for 2,295,000 meals, in KES?
+= 2,295,000 × 28 = 64,260,000. Gap 70,510,440 − 64,260,000 = 6,250,440.
+
+## numeric | Budget approaches | 3 | staffSaving450 | 792000 | 0 | KES
+Moving to one cook per 450 meals (rounded up per kitchen) gives 10 + 12 + 9 = 31 cooks instead of 34. Cooks earn KES 22,000 a month for 12 months. What's the annual saving?
+= 3 cooks × 22,000 × 12 = 792,000.
+
+## mcq | Budget approaches | 2
+The bottom-up budget is above the top-down target. What should FP&A do?
++ Explain why they differ, quantify the levers to close the gap, and let leaders decide on any remaining gap :: Right. FP&A prices the choices; leaders make them.
+- Cut every line by the same percentage until it fits :: Across-the-board cuts ignore where costs come from and create unrealistic budgets.
+- Submit the bottom-up figure and ignore the target :: That ignores the funding constraint.
+- Adjust the assumptions quietly until it fits :: That's manipulation, and it will fail in the actuals.
+= Show the gap, the levers and the trade-offs.
+
+## spot-error | Budget approaches | 2
+A kitchen's submission shows every cost line exactly 15% above last year, although enrolment is flat. What does this suggest?
++ Slack: a blanket uplift not linked to any change in activity or price :: Right. Ask for the drivers behind each line.
+- Accurate inflation :: Inflation varies by line; a flat 15% everywhere isn't a forecast.
+- A formula error in the template :: Possible, but a uniform uplift is a classic sign of padding.
+- Nothing unusual :: Costs rising 15% with flat activity needs explaining.
+= Driver-based submissions make slack visible.
+
+## mcq | Budget methods | 1
+What is zero-based budgeting?
++ Building each line from zero and justifying it, instead of starting from last year :: Right. Every line must earn its place.
+- A budget where income equals spending :: That's a balanced budget (and a personal-finance use of the term).
+- A budget with zero growth :: That's a flat budget.
+- A budget that ignores fixed costs :: ZBB covers all lines it's applied to.
+= ZBB finds waste but takes time.
+
+## numeric | Budget methods | 1 | incrementalTransport | 1260000 | 0 | KES
+Transport cost KES 1,200,000 last year. An incremental budget adds 5%. What's the budget?
+= 1,200,000 × 1.05 = 1,260,000.
+
+## numeric | Budget methods | 2 | zbbTransport | 918000 | 0 | KES
+Zero-based: 3 deliveries a week for 34 school weeks to each of 3 kitchens, at KES 3,000 a delivery. What's the budget?
+= 3 × 34 × 3 × 3,000 = 918,000.
+
+## mcq | Budget methods | 2
+The zero-based transport budget is KES 342,000 below the incremental one. What should you conclude?
++ There are questions to answer about last year's spend (holiday trips, emergency runs, half-empty vans) before setting the budget :: Right. ZBB's value is the questions it raises.
+- Cut the budget by 342,000 immediately :: There may be valid reasons for some of the extra spend.
+- The incremental budget is correct :: It simply carries last year forward.
+- The ZBB is wrong because it's lower :: Lower isn't wrong; it needs testing.
+= Investigate the gap, then decide.
+
+## mcq | Budget methods | 2
+Which line is the best candidate for zero-based budgeting?
++ Consultants and travel, which have grown faster than activity :: Right. Discretionary, growing lines are where ZBB pays back.
+- Rent under a fixed five-year lease :: Fixed by contract; ZBB adds nothing.
+- Statutory audit fee agreed in a contract :: Largely fixed.
+- Depreciation :: Determined by past capex and policy.
+= Zero-base on a rotation, starting with discretionary lines.
+
+## mcq | Budget methods | 2
+What is activity-based budgeting?
++ Building costs from activities × cost per activity (e.g. deliveries × cost per delivery) :: Right. It links cost to the work.
+- Budgeting only for active kitchens :: That's not the meaning.
+- Budgeting by department headcount :: Headcount can be one driver, but ABB is about activities.
+- A budget built by the most active managers :: The name refers to activities that cause cost, not to people.
+= ABB is the basis of driver-based planning.
+
+## spot-error | Budget methods | 3
+A ZBB review sets transport at KES 918,000 without agreeing how many deliveries a week the kitchens need. What's missing?
++ An agreed service level; without it the number is just a guess and will be disputed :: Right. Define the activity and its level before pricing it.
+- A 5% inflation uplift :: Inflation matters, but the service level is the gap.
+- Last year's actual :: ZBB deliberately doesn't start from last year.
+- Nothing; the number is low, which is good :: A number nobody agrees to won't be delivered.
+= Service level first, price second.
+
+## mcq | Budget methods | 3
+Why is zero-basing everything every year usually a bad idea?
++ It takes huge effort and goodwill; rotating a few lines a year gets most of the benefit :: Right. Focus where waste is likely.
+- ZBB is illegal for NGOs :: There's no such rule.
+- ZBB always increases costs :: It often reduces them.
+- Auditors don't accept ZBB :: Auditors audit actuals, not budgeting methods.
+= Use each method where it fits.
+
+## mcq | Budget process | 1
+What is an assumptions book?
++ The single documented list of budget assumptions with values, sources, owners and dates :: Right. Everyone budgets on the same basis.
+- A book of accounting policies :: That's in the annual report notes.
+- The board's minutes :: Minutes record decisions, not budget inputs.
+- A list of risks :: Risks may be noted alongside, but assumptions are the inputs.
+= One place, linked everywhere.
+
+## mcq | Budget process | 1
+In what order do these budget steps usually happen?
++ Targets and assumptions → submissions → consolidation → challenge → approval → phasing :: Right. Each step needs the one before.
+- Submissions → targets → approval → challenge → assumptions → phasing :: Targets and assumptions must come first.
+- Approval → submissions → challenge → targets → phasing → consolidation :: Approval comes near the end.
+- Phasing → approval → targets → submissions → challenge → consolidation :: Phasing comes last.
+= Work backwards from the approval date.
+
+## mcq | Budget process | 2
+Why lock assumption cells in the submission template?
++ So every kitchen budgets on the same assumptions and only enters what it owns :: Right. Different inflation rates in each submission make consolidation meaningless.
+- To stop FP&A changing them :: FP&A owns them and can change them centrally.
+- Because Excel requires it :: It doesn't.
+- To hide them :: They should be visible, just not editable by submitters.
+= Standard templates prevent inconsistent budgets.
+
+## mcq | Budget process | 2
+What should a challenge-session pack for each kitchen contain?
++ Last year actual, this year forecast, next year request, and the drivers behind the main lines :: Right. That's enough to test the plan in a short meeting.
+- Only next year's total :: A total can't be challenged.
+- The full general ledger :: Far too much detail.
+- Other kitchens' budgets only :: Comparisons help, but the kitchen's own drivers come first.
+= Compare years and test drivers.
+
+## spot-error | Budget process | 2
+A budget is approved, but nobody can explain why the total moved from KES 74m in v1 to KES 70.5m in v3. What control is missing?
++ A version log recording each change, its reason and its effect :: Right. Module 1.4's change log applies to budgets too.
+- More challenge sessions :: Sessions create changes; the log records them.
+- A higher target :: The target isn't the issue.
+- A cash forecast :: Important, but not the missing control here.
+= Log every change between versions.
+
+## mcq | Budget process | 3
+A budget's profit and loss is balanced, but the organisation could still run out of cash in March. Why?
++ Timing: costs fall in term months while donor tranches may arrive later; the P&L doesn't show when cash moves :: Right. Budgets need a monthly cash view (module 2.5).
+- The budget has slack :: Slack affects totals, not timing.
+- Depreciation is too high :: Depreciation isn't cash.
+- The board approved it too early :: Approval timing doesn't create a cash gap.
+= Always finish with a monthly cash and funding view.
+
+## mcq | Budget process | 2
+Why separate the budget from the forecast?
++ The budget is a commitment set once; the forecast is the best current estimate, updated as things change :: Right. Mixing them biases the forecast.
+- They're the same thing :: They have different purposes.
+- Forecasts are only for listed companies :: Every organisation benefits from forecasts.
+- The forecast replaces the budget after January :: The budget stays as the yardstick; the forecast adds the outlook.
+= Commitment vs best estimate.
+
+## mcq | Assumptions and phasing | 1
+Which belongs in the assumptions book for food inflation?
++ Value 8%, source KNBS (10.8% in Nov 2026), owner FP&A, date, and a note on why 8% :: Right. Value, source, owner, date and reason.
+- Just "8%" :: A bare number can't be defended.
+- "Inflation will be high" :: Not a usable assumption.
+- KNBS's whole CPI report :: Link to it; summarise the number you use.
+= Judgement assumptions need reasons.
+
+## numeric | Assumptions and phasing | 2 | term1Food | 18440784 | 1 | KES
+The annual food budget is KES 50,563,440. Term 1 has 62 of the year's 170 school days. How much food cost should be phased into term 1?
+= 50,563,440 × 62 ÷ 170 = 18,440,784.
+
+## numeric | Assumptions and phasing | 2 | straightLineQuarter | 12640860 | 0 | KES
+If the same food budget were spread evenly across four quarters, how much would each quarter get?
+= 50,563,440 ÷ 4 = 12,640,860.
+
+## mcq | Assumptions and phasing | 2
+Why is phasing food cost by twelfths a problem for a school-feeding budget?
++ Meals follow school days, so holiday months look like savings and term months look like overspends :: Right. The monthly variance report becomes noise.
+- Twelfths are harder to calculate :: They're easier; that's why people use them.
+- Auditors require school-day phasing :: It's about useful reporting, not audit.
+- It changes the annual total :: The annual total stays the same; the months are wrong.
+= Phase by the activity's real timing.
+
+## numeric | Assumptions and phasing | 2 | donorNeed | 36085440 | 1 | KES
+Total cost is KES 70,510,440. Parents pay KES 15 a meal on 2,295,000 meals. How much must donors fund?
+= Parent income 34,425,000. Donor need 70,510,440 − 34,425,000 = 36,085,440.
+
+## numeric | Assumptions and phasing | 2 | foodSharePct | 71.71 | 0.01 | %
+Food is KES 50,563,440 of the KES 70,510,440 total. What share is food, in %? (2 decimal places.)
+= 50,563,440 ÷ 70,510,440 = 71.71%.
+
+## spot-error | Assumptions and phasing | 2
+A budget formula reads `=B4*170*20.4*1.08`. What's wrong with it?
++ School days, food cost and inflation are hard-coded instead of linked to the assumptions book :: Right. Change any of them and this line won't update.
+- It should divide by 170 :: Multiplying by school days is correct.
+- 1.08 should be 0.08 :: 1.08 applies 8% growth correctly; the issue is hard-coding.
+- Nothing; it gives the right answer :: Right today, wrong after the next change.
+= Every budget line links to the assumptions sheet.
+
+## mcq | Assumptions and phasing | 3
+Which assumptions deserve the closest monthly watch in this cluster budget?
++ Food cost per meal and meals per day, which drive about three-quarters of cost :: Right. Watch what moves the total most.
+- Supervisor pay :: One salary, small share.
+- Overheads per kitchen :: Relatively small and stable.
+- The number of kitchens :: Fixed for the year.
+= Identify key sensitivities and track them.
+
+## mcq | Assumptions and phasing | 2
+How should salaries be phased in a school-year budget?
++ By payroll months: staff are paid every month, including holidays :: Right. Phase each line by when the cost actually falls.
+- By school days :: Staff are usually paid in holidays too.
+- All in January :: Salaries are monthly.
+- Only in term months :: That would understate holiday costs and overstate term costs.
+= Different lines, different phasing.
+
+## numeric | Assumptions and phasing | 1 | schoolDays | 170 | 0 | days
+Term 1 has 62 school days, term 2 has 63 and term 3 has 45. How many school days in the year?
+= 62 + 63 + 45 = 170.
+
+## case | Budget approaches | 3
+Write the five-line note to leadership on the Eastlands budget: bottom-up KES 30.72 a meal, target KES 28, levers worth KES 0.35 (staffing) and KES 0.61 (food contract), giving KES 29.77 together.
+> The bottom-up 2028 budget for the Eastlands cluster is KES 70.5m, or KES 30.72 a meal, KES 2.72 above the KES 28 target (KES 6.25m for the year). Food is 72% of cost, driven by 8% food inflation. Two operational levers are realistic: one cook per 450 meals (−KES 0.35 a meal) and a bulk food contract holding inflation at 5% (−KES 0.61 a meal), together bringing us to KES 29.77. Closing the last KES 1.77 a meal (about KES 4.1m) needs a leadership decision: additional donor funding, a menu change, or a revised target. I recommend approving both levers now and agreeing the funding route before the board meeting.
+* States the bottom-up figure, the target and the gap in KES and per meal
+* Names the cost driver behind the gap
+* Quantifies each lever and the combined result
+* Frames the remaining gap as a decision with options
+* Ends with a clear recommendation
+= Budget notes should give leaders choices, with prices.
+
+## excel | Budget approaches | 2
+In the starter workbook, build the cluster budget on the Budget sheet using only links to Assumptions, so All checks is TRUE.
+> Kayole column: meals/day =Assumptions!C5; meals/year =B2*SUM(Assumptions!C2:C4); food =B3*Assumptions!C8*(1+Assumptions!C9); gas =B3*Assumptions!C10; cooks =ROUNDUP(B2/Assumptions!C11,0); cook pay =B6*Assumptions!C12*12; overheads =Assumptions!C13*12; supervisor =Assumptions!C14*12 (Kayole only); total =SUM(B4,B5,B7:B9); cost per meal =B10/B3. Same for Mukuru and Kibera. Cluster total 70,510,440; KES 30.72 a meal.
+* Every cell links to Assumptions
+* ROUNDUP used for cooks per kitchen
+* All checks TRUE
+* Cost per meal by kitchen shown
+= Your template for every budget you build.
+
+## numeric | Budget approaches | 2 | cpmBoth | 29.77 | 0.01 | KES
+With one cook per 450 meals and food inflation held to 5%, the cluster's total cost falls to KES 68,313,900 for 2,295,000 meals. What is the new cost per meal? (2 decimal places.)
+= 68,313,900 ÷ 2,295,000 = 29.77. Still KES 1.77 above target.
+
+## numeric | Budget methods | 2 | schoolWeeks | 34 | 0 | weeks
+A school year has 170 school days and kitchens operate five days a week. How many school weeks is that?
+= 170 ÷ 5 = 34 weeks, the volume used in the zero-based transport budget.

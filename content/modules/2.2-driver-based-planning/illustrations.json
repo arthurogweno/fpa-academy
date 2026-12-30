@@ -1,0 +1,99 @@
+{
+  "driver-tree": {
+    "kind": "calc",
+    "formula": "Cost per meal = Σ (grams ÷ 1000 × price per kg) + gas per meal + fixed costs ÷ meals",
+    "inputs": [
+      { "id": "mpd", "label": "Meals per day", "min": 3000, "max": 6000, "step": 50, "value": 4400 },
+      { "id": "rice", "label": "Rice price per kg", "min": 100, "max": 220, "step": 1, "value": 150, "unit": "KES" },
+      { "id": "riceg", "label": "Rice grams per meal", "min": 50, "max": 110, "step": 1, "value": 75 },
+      { "id": "beans", "label": "Beans price per kg", "min": 120, "max": 240, "step": 1, "value": 170, "unit": "KES" },
+      { "id": "subsidy", "label": "Donor subsidy per meal", "min": 10, "max": 22, "step": 0.5, "value": 16, "unit": "KES" }
+    ],
+    "formulas": [
+      { "id": "meals", "expr": "mpd * 20" },
+      { "id": "ricec", "expr": "riceg / 1000 * rice" },
+      { "id": "beansc", "expr": "40 / 1000 * beans" },
+      { "id": "otherc", "expr": "8 / 1000 * 330 + 30 / 1000 * 80 + 1.8" },
+      { "id": "fixedc", "expr": "392000 / meals" },
+      { "id": "cpm", "expr": "ricec + beansc + otherc + fixedc" },
+      { "id": "surplus", "expr": "meals * (15 + subsidy) - meals * (ricec + beansc + otherc) - 392000" }
+    ],
+    "outputs": [
+      { "id": "cpm", "label": "Cost per meal", "format": "kes" },
+      { "id": "meals", "label": "Meals in the month", "format": "int" },
+      { "id": "surplus", "label": "Monthly surplus", "format": "kes", "good": "pos" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Rice", "id": "ricec" }, { "label": "Beans", "id": "beansc" }, { "label": "Oil, veg, gas", "id": "otherc" }, { "label": "Fixed share", "id": "fixedc" } ], "total": "Cost per meal" }
+  },
+  "tree-build": {
+    "kind": "steps", "width": 540, "height": 300,
+    "nodes": [
+      { "id": "surplus", "label": "Surplus", "x": 200, "y": 6, "w": 140, "h": 48 },
+      { "id": "income", "label": "Income", "x": 30, "y": 90, "w": 140, "h": 48 },
+      { "id": "cost", "label": "Cost", "x": 370, "y": 90, "w": 140, "h": 48 },
+      { "id": "meals", "label": "Meals", "x": 200, "y": 160, "w": 140, "h": 48 },
+      { "id": "rate", "label": "Fee + subsidy", "x": 10, "y": 240, "w": 150, "h": 48 },
+      { "id": "recipe", "label": "Grams × KES/kg", "x": 290, "y": 240, "w": 120, "h": 48 },
+      { "id": "fixed", "label": "Cooks & overheads", "x": 420, "y": 240, "w": 116, "h": 48 },
+      { "id": "days", "label": "Days × meals/day", "x": 170, "y": 240, "w": 110, "h": 48 }
+    ],
+    "edges": [
+      { "from": "income", "to": "surplus" }, { "from": "cost", "to": "surplus" },
+      { "from": "meals", "to": "income" }, { "from": "rate", "to": "income" },
+      { "from": "meals", "to": "cost" }, { "from": "recipe", "to": "cost" }, { "from": "fixed", "to": "cost" },
+      { "from": "days", "to": "meals" }
+    ],
+    "steps": [
+      { "caption": "Start at the top: the number leaders care about, the kitchen's monthly surplus.", "active": ["surplus"], "values": { "surplus": "145,680" } },
+      { "caption": "Surplus = income − cost. Split it.", "active": ["surplus", "income", "cost"] },
+      { "caption": "Both depend on one operational driver: meals. 4,400 a day × 20 days = 88,000.", "active": ["meals", "days"], "values": { "meals": "88,000" } },
+      { "caption": "Income = meals × (parent fee + donor subsidy) = 88,000 × KES 31.", "active": ["income", "meals", "rate"], "values": { "income": "2,728,000" } },
+      { "caption": "Variable cost = meals × recipe: grams per meal × price per kg for each ingredient, plus gas. KES 24.89 a meal.", "active": ["cost", "meals", "recipe"], "values": { "recipe": "24.89/meal" } },
+      { "caption": "Fixed cost doesn't move with meals: 11 cooks and overheads, KES 392,000.", "active": ["cost", "fixed"], "values": { "fixed": "392,000" } },
+      { "caption": "Every leaf is something a manager can see and act on. Change a leaf, and the whole tree updates.", "active": ["surplus", "income", "cost", "meals", "rate", "recipe", "fixed", "days"] }
+    ]
+  },
+  "sensitivity": {
+    "kind": "calc",
+    "formula": "Effect on monthly surplus of moving each driver by the same percentage. The longest bars are the drivers to watch.",
+    "inputs": [
+      { "id": "pct", "label": "Change in each driver", "min": 0.01, "max": 0.25, "step": 0.01, "value": 0.1, "unit": "%" }
+    ],
+    "formulas": [
+      { "id": "subsidy", "expr": "0 - pct * 16 * 88000" },
+      { "id": "rice", "expr": "0 - pct * 11.25 * 88000" },
+      { "id": "beans", "expr": "0 - pct * 6.8 * 88000" },
+      { "id": "meals", "expr": "pct * 88000 * 6.11" },
+      { "id": "fixed", "expr": "0 - pct * 392000" },
+      { "id": "oil", "expr": "0 - pct * 2.64 * 88000" },
+      { "id": "veg", "expr": "0 - pct * 2.4 * 88000" }
+    ],
+    "outputs": [
+      { "id": "subsidy", "label": "Subsidy falls", "format": "kes", "good": "pos" },
+      { "id": "rice", "label": "Rice price rises", "format": "kes", "good": "pos" },
+      { "id": "meals", "label": "Meals rise", "format": "kes", "good": "pos" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Subsidy ↓", "id": "subsidy" }, { "label": "Rice ↑", "id": "rice" }, { "label": "Beans ↑", "id": "beans" }, { "label": "Meals ↑", "id": "meals" }, { "label": "Fixed ↑", "id": "fixed" }, { "label": "Oil ↑", "id": "oil" }, { "label": "Veg ↑", "id": "veg" } ] }
+  },
+  "rolling-window": {
+    "kind": "steps", "width": 540, "height": 230,
+    "nodes": [
+      { "id": "q1", "label": "Q1 28", "x": 6, "y": 30, "w": 82, "h": 46 },
+      { "id": "q2", "label": "Q2 28", "x": 94, "y": 30, "w": 82, "h": 46 },
+      { "id": "q3", "label": "Q3 28", "x": 182, "y": 30, "w": 82, "h": 46 },
+      { "id": "q4", "label": "Q4 28", "x": 270, "y": 30, "w": 82, "h": 46 },
+      { "id": "q5", "label": "Q1 29", "x": 358, "y": 30, "w": 82, "h": 46 },
+      { "id": "q6", "label": "Q2 29", "x": 446, "y": 30, "w": 88, "h": 46 },
+      { "id": "act", "label": "Actuals", "x": 30, "y": 150, "w": 150, "h": 50 },
+      { "id": "fc", "label": "Forecast (next 4 quarters)", "x": 220, "y": 150, "w": 290, "h": 50 }
+    ],
+    "edges": [ { "from": "act", "to": "fc", "label": "re-forecast" } ],
+    "steps": [
+      { "caption": "January 2028: actuals none yet; the forecast covers Q1 to Q4 2028, the same as the budget.", "active": ["q1", "q2", "q3", "q4", "fc"] },
+      { "caption": "April: Q1 is now actual. A static budget sees only 9 months ahead. The rolling forecast adds Q1 2029.", "active": ["act", "q1", "q2", "q3", "q4", "q5", "fc"], "values": { "q1": "actual" } },
+      { "caption": "July: Q2 actual too. The window rolls again, adding Q2 2029. Always four quarters ahead.", "active": ["act", "q1", "q2", "q3", "q4", "q5", "q6", "fc"], "values": { "q1": "actual", "q2": "actual" } },
+      { "caption": "October: Q3 is actual. A static budget now looks only 3 months ahead; the rolling forecast still looks 12, out to Q3 2029. That's the point.", "active": ["q3", "q4", "q5", "q6", "fc"], "values": { "q3": "actual" } },
+      { "caption": "Each update uses drivers, so it takes days, not weeks. The budget stays as the yardstick; the rolling forecast is the outlook.", "active": ["act", "fc"] }
+    ]
+  }
+}

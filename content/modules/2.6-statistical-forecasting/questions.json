@@ -1,0 +1,1081 @@
+[
+ {
+  "id": "2.6-q-01",
+  "type": "mcq",
+  "objective": "Patterns and baselines",
+  "difficulty": 1,
+  "prompt": "Which pattern explains why the cluster's meals collapse every April, August and December?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Seasonality: the school calendar repeats every year",
+    "correct": true,
+    "why": "Right. Holidays recur at the same time each year."
+   },
+   {
+    "id": "b",
+    "text": "Trend",
+    "correct": false,
+    "why": "Trend is the long-run direction, not a repeating dip."
+   },
+   {
+    "id": "c",
+    "text": "Noise",
+    "correct": false,
+    "why": "Noise is random; these dips are predictable."
+   },
+   {
+    "id": "d",
+    "text": "Level",
+    "correct": false,
+    "why": "Level is the typical size, not the repeating pattern."
+   }
+  ],
+  "explanation": "Level, trend, seasonality, noise."
+ },
+ {
+  "id": "2.6-q-02",
+  "type": "mcq",
+  "objective": "Patterns and baselines",
+  "difficulty": 1,
+  "prompt": "What does a seasonal naive forecast for August 2028 use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "August 2027's value",
+    "correct": true,
+    "why": "Right. Same season, last year."
+   },
+   {
+    "id": "b",
+    "text": "July 2028's forecast",
+    "correct": false,
+    "why": "That's a naive-style forecast."
+   },
+   {
+    "id": "c",
+    "text": "The average of the last three months",
+    "correct": false,
+    "why": "That's a moving average."
+   },
+   {
+    "id": "d",
+    "text": "The 2027 annual average",
+    "correct": false,
+    "why": "That ignores the August pattern."
+   }
+  ],
+  "explanation": "Same month last year."
+ },
+ {
+  "id": "2.6-q-03",
+  "type": "numeric",
+  "objective": "Patterns and baselines",
+  "difficulty": 1,
+  "prompt": "Meals in January, February and March 2027 were 313, 327 and 317 (thousand). What's the three-month moving average for March?",
+  "answer": {
+   "value": 319,
+   "tolerance": 0.01,
+   "unit": "'000 meals",
+   "calc": "ma3Mar27"
+  },
+  "explanation": "(313 + 327 + 317) ÷ 3 = 319."
+ },
+ {
+  "id": "2.6-q-04",
+  "type": "mcq",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "The three-month moving average at the end of March is 319, but April's actual is 104. Why does the moving average fail here?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It lags and can't anticipate a seasonal holiday",
+    "correct": true,
+    "why": "Right. Moving averages smooth noise; they don't know about seasons."
+   },
+   {
+    "id": "b",
+    "text": "The average was computed wrongly",
+    "correct": false,
+    "why": "The arithmetic is right."
+   },
+   {
+    "id": "c",
+    "text": "April's data is an error",
+    "correct": false,
+    "why": "April is a holiday month."
+   },
+   {
+    "id": "d",
+    "text": "Moving averages always over-forecast",
+    "correct": false,
+    "why": "They lag in both directions."
+   }
+  ],
+  "explanation": "Use seasonal methods for seasonal data."
+ },
+ {
+  "id": "2.6-q-05",
+  "type": "numeric",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "Total meals were 2,807 thousand in 2026 and 3,185 thousand in 2027. What's year-on-year growth, in %? (2 decimal places.)",
+  "answer": {
+   "value": 13.47,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "yoyGrowthPct"
+  },
+  "explanation": "3,185 ÷ 2,807 − 1 = 13.47%."
+ },
+ {
+  "id": "2.6-q-06",
+  "type": "numeric",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "KNBS's overall CPI was 147.08 in November 2025 and 158.30 in November 2026. What's year-on-year inflation, in %? (2 decimal places.)",
+  "answer": {
+   "value": 7.63,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "cpiYoyNov26"
+  },
+  "explanation": "158.30 ÷ 147.08 − 1 = 7.63%, reported as 7.6%."
+ },
+ {
+  "id": "2.6-q-07",
+  "type": "numeric",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "The CPI was 157.60 in October 2026 and 158.30 in November 2026. What's the month-on-month change, in %? (2 decimal places.)",
+  "answer": {
+   "value": 0.44,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "cpiMomNov26"
+  },
+  "explanation": "158.30 ÷ 157.60 − 1 = 0.44%."
+ },
+ {
+  "id": "2.6-q-08",
+  "type": "mcq",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "Why is year-on-year growth usually quoted for a seasonal series?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Comparing the same month a year apart removes the seasonal pattern",
+    "correct": true,
+    "why": "Right. Month-on-month changes are dominated by seasonality."
+   },
+   {
+    "id": "b",
+    "text": "It's always larger",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "c",
+    "text": "KNBS doesn't publish monthly data",
+    "correct": false,
+    "why": "It does, every month; the reason is seasonality."
+   },
+   {
+    "id": "d",
+    "text": "Month-on-month is illegal to publish",
+    "correct": false,
+    "why": "No such rule."
+   }
+  ],
+  "explanation": "Like with like."
+ },
+ {
+  "id": "2.6-q-09",
+  "type": "mcq",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "Why set a baseline forecast before building a sophisticated model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "If the model can't beat the baseline, its complexity adds nothing",
+    "correct": true,
+    "why": "Right. Beat the baseline or use it."
+   },
+   {
+    "id": "b",
+    "text": "Baselines are always the best forecasts",
+    "correct": false,
+    "why": "Often good, not always best."
+   },
+   {
+    "id": "c",
+    "text": "Auditors require baselines",
+    "correct": false,
+    "why": "It's a forecasting discipline."
+   },
+   {
+    "id": "d",
+    "text": "Baselines replace back-testing",
+    "correct": false,
+    "why": "Baselines are what you back-test against."
+   }
+  ],
+  "explanation": "Beat the baseline or use it."
+ },
+ {
+  "id": "2.6-q-10",
+  "type": "spot-error",
+  "objective": "Patterns and baselines",
+  "difficulty": 2,
+  "prompt": "An analyst forecasts every month of 2028 as December 2027's value. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "December is a holiday month, so a naive forecast from it badly under-forecasts every term month",
+    "correct": true,
+    "why": "Right. Naive ignores seasonality."
+   },
+   {
+    "id": "b",
+    "text": "The forecast should use November",
+    "correct": false,
+    "why": "That would still ignore seasonality."
+   },
+   {
+    "id": "c",
+    "text": "The forecast should be the annual total",
+    "correct": false,
+    "why": "That's not a monthly forecast."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; naive is standard",
+    "correct": false,
+    "why": "Naive is a baseline, and a poor one here."
+   }
+  ],
+  "explanation": "Match the method to the pattern."
+ },
+ {
+  "id": "2.6-q-11",
+  "type": "mcq",
+  "objective": "Trend and regression",
+  "difficulty": 1,
+  "prompt": "Which Excel function returns the line's value at a future point?",
+  "options": [
+   {
+    "id": "a",
+    "text": "FORECAST.LINEAR",
+    "correct": true,
+    "why": "Right. It uses the fitted slope and intercept."
+   },
+   {
+    "id": "b",
+    "text": "SLOPE",
+    "correct": false,
+    "why": "That returns the rate of change only."
+   },
+   {
+    "id": "c",
+    "text": "RSQ",
+    "correct": false,
+    "why": "That returns the goodness of fit."
+   },
+   {
+    "id": "d",
+    "text": "AVERAGE",
+    "correct": false,
+    "why": "That ignores the trend."
+   }
+  ],
+  "explanation": "SLOPE, INTERCEPT, FORECAST.LINEAR, RSQ."
+ },
+ {
+  "id": "2.6-q-12",
+  "type": "numeric",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "The 2027 price index by month (1–12) is 100.0, 100.9, 101.1, 102.4, 102.6, 103.9, 104.0, 104.8, 105.9, 106.1, 107.3, 107.6. What's the regression slope (index points per month)? (4 decimal places.)",
+  "answer": {
+   "value": 0.7007,
+   "tolerance": 0.0005,
+   "calc": "slope"
+  },
+  "explanation": "=SLOPE(index, month) = 0.7007."
+ },
+ {
+  "id": "2.6-q-13",
+  "type": "numeric",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "With intercept 99.3288 and slope 0.7007, what's the forecast index for month 13? (2 decimal places.)",
+  "answer": {
+   "value": 108.44,
+   "tolerance": 0.01,
+   "calc": "priceM13"
+  },
+  "explanation": "99.3288 + 0.7007 × 13 = 108.44."
+ },
+ {
+  "id": "2.6-q-14",
+  "type": "numeric",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "What's the R² of that regression, to 2 decimal places?",
+  "answer": {
+   "value": 0.99,
+   "tolerance": 0.005,
+   "calc": "r2"
+  },
+  "explanation": "=RSQ(index, month) ≈ 0.99: the line explains about 99% of the variation."
+ },
+ {
+  "id": "2.6-q-15",
+  "type": "mcq",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "An R² of 0.99 on a time trend means:",
+  "options": [
+   {
+    "id": "a",
+    "text": "The straight line fits the past data very closely; it doesn't prove the trend will continue",
+    "correct": true,
+    "why": "Right. Fit is not foresight."
+   },
+   {
+    "id": "b",
+    "text": "The forecast will be 99% accurate",
+    "correct": false,
+    "why": "R² describes fit to the past, not future accuracy."
+   },
+   {
+    "id": "c",
+    "text": "Prices will rise 99%",
+    "correct": false,
+    "why": "R² isn't a growth rate."
+   },
+   {
+    "id": "d",
+    "text": "Time causes prices to rise",
+    "correct": false,
+    "why": "Correlation with time isn't causation."
+   }
+  ],
+  "explanation": "Fit is not foresight."
+ },
+ {
+  "id": "2.6-q-16",
+  "type": "mcq",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "Why shouldn't you fit a straight line to the raw monthly meals series?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The holiday months pull the line around; deseasonalise first or use a seasonal method",
+    "correct": true,
+    "why": "Right. Handle seasonality before trend."
+   },
+   {
+    "id": "b",
+    "text": "Meals can't be regressed",
+    "correct": false,
+    "why": "They can, after handling seasonality."
+   },
+   {
+    "id": "c",
+    "text": "The line would be too steep",
+    "correct": false,
+    "why": "Steepness isn't the issue."
+   },
+   {
+    "id": "d",
+    "text": "Excel can't do it",
+    "correct": false,
+    "why": "It can; the result would be misleading."
+   }
+  ],
+  "explanation": "Handle seasonality before trend."
+ },
+ {
+  "id": "2.6-q-17",
+  "type": "mcq",
+  "objective": "Trend and regression",
+  "difficulty": 3,
+  "prompt": "You regress meals on enrolment across 40 kitchens and get a strong fit. What's the main caution?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Correlation isn't causation; other factors (location, school size) may drive both",
+    "correct": true,
+    "why": "Right. Look for a mechanism and check residuals."
+   },
+   {
+    "id": "b",
+    "text": "Regression only works over time",
+    "correct": false,
+    "why": "It works across units too."
+   },
+   {
+    "id": "c",
+    "text": "40 kitchens are too many",
+    "correct": false,
+    "why": "More data helps."
+   },
+   {
+    "id": "d",
+    "text": "Strong fits are always wrong",
+    "correct": false,
+    "why": "Not at all; they just need interpreting carefully."
+   }
+  ],
+  "explanation": "Explain why, not just how well."
+ },
+ {
+  "id": "2.6-q-18",
+  "type": "spot-error",
+  "objective": "Trend and regression",
+  "difficulty": 3,
+  "prompt": "A 12-month regression of the price index is used to forecast prices five years ahead. What's the risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Extrapolating far beyond the data; trends change, so keep regression horizons short and add judgement",
+    "correct": true,
+    "why": "Right. Short horizons for statistical extrapolation."
+   },
+   {
+    "id": "b",
+    "text": "The slope is too small",
+    "correct": false,
+    "why": "Size isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "Five years is too short",
+    "correct": false,
+    "why": "The opposite."
+   },
+   {
+    "id": "d",
+    "text": "Regression can't forecast",
+    "correct": false,
+    "why": "It can, within limits."
+   }
+  ],
+  "explanation": "Short horizons for statistical extrapolation."
+ },
+ {
+  "id": "2.6-q-19",
+  "type": "mcq",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "What's a residual?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Actual minus fitted value",
+    "correct": true,
+    "why": "Right. Patterns in residuals show what the model misses."
+   },
+   {
+    "id": "b",
+    "text": "The intercept",
+    "correct": false,
+    "why": "That's the line's starting value."
+   },
+   {
+    "id": "c",
+    "text": "The forecast",
+    "correct": false,
+    "why": "That's the fitted value in the future."
+   },
+   {
+    "id": "d",
+    "text": "The slope squared",
+    "correct": false,
+    "why": "Not a regression concept."
+   }
+  ],
+  "explanation": "Check residuals for patterns."
+ },
+ {
+  "id": "2.6-q-20",
+  "type": "mcq",
+  "objective": "Seasonality and ETS",
+  "difficulty": 1,
+  "prompt": "How is a month's seasonal index calculated in the classical method?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each year, divide the month by that year's monthly average; then average the ratios across years",
+    "correct": true,
+    "why": "Right. Ratio to average, averaged."
+   },
+   {
+    "id": "b",
+    "text": "Divide the month by the annual total",
+    "correct": false,
+    "why": "That gives a share, not an index around 1."
+   },
+   {
+    "id": "c",
+    "text": "Subtract last year's value",
+    "correct": false,
+    "why": "That's a difference, not an index."
+   },
+   {
+    "id": "d",
+    "text": "Use the moving average",
+    "correct": false,
+    "why": "That smooths; it doesn't measure seasonality."
+   }
+  ],
+  "explanation": "Ratio to average, averaged."
+ },
+ {
+  "id": "2.6-q-21",
+  "type": "numeric",
+  "objective": "Seasonality and ETS",
+  "difficulty": 2,
+  "prompt": "August 2026 was 83 against a 2026 monthly average of 233.92; August 2027 was 91 against 265.42. What's the August seasonal index (average of the two ratios)? (3 decimal places.)",
+  "answer": {
+   "value": 0.349,
+   "tolerance": 0.002,
+   "calc": "idxAug"
+  },
+  "explanation": "(83 ÷ 233.92 + 91 ÷ 265.42) ÷ 2 = (0.355 + 0.343) ÷ 2 = 0.349."
+ },
+ {
+  "id": "2.6-q-22",
+  "type": "numeric",
+  "objective": "Seasonality and ETS",
+  "difficulty": 2,
+  "prompt": "Next year's average month is 265.42 × 1.1347 = 301.2 thousand meals, and January's index is 1.1839. What's the January 2028 forecast? (1 decimal place.)",
+  "answer": {
+   "value": 356.5,
+   "tolerance": 0.5,
+   "unit": "'000 meals",
+   "calc": "fcJan28"
+  },
+  "explanation": "301.2 × 1.1839 ≈ 356.5 thousand meals."
+ },
+ {
+  "id": "2.6-q-23",
+  "type": "mcq",
+  "objective": "Seasonality and ETS",
+  "difficulty": 2,
+  "prompt": "Why does multiplicative seasonality suit school meals better than additive?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Holidays cut meals by a proportion, so the gap grows as the programme grows",
+    "correct": true,
+    "why": "Right. Match the model to how the pattern behaves."
+   },
+   {
+    "id": "b",
+    "text": "Additive is never used",
+    "correct": false,
+    "why": "It suits series with constant-size swings."
+   },
+   {
+    "id": "c",
+    "text": "Multiplicative is easier in Excel",
+    "correct": false,
+    "why": "Ease isn't the reason."
+   },
+   {
+    "id": "d",
+    "text": "Meals can't be negative",
+    "correct": false,
+    "why": "True, but not the main reason."
+   }
+  ],
+  "explanation": "Match the model to how the pattern behaves."
+ },
+ {
+  "id": "2.6-q-24",
+  "type": "mcq",
+  "objective": "Seasonality and ETS",
+  "difficulty": 2,
+  "prompt": "What does FORECAST.ETS do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Forecasts with exponential triple smoothing, updating level, trend and seasonality and weighting recent data more",
+    "correct": true,
+    "why": "Right. Excel's built-in seasonal forecaster."
+   },
+   {
+    "id": "b",
+    "text": "Fits a straight line",
+    "correct": false,
+    "why": "That's FORECAST.LINEAR."
+   },
+   {
+    "id": "c",
+    "text": "Averages the last three values",
+    "correct": false,
+    "why": "That's a moving average."
+   },
+   {
+    "id": "d",
+    "text": "Copies last year's values",
+    "correct": false,
+    "why": "That's seasonal naive."
+   }
+  ],
+  "explanation": "Excel's built-in seasonal forecaster."
+ },
+ {
+  "id": "2.6-q-25",
+  "type": "mcq",
+  "objective": "Seasonality and ETS",
+  "difficulty": 2,
+  "prompt": "For monthly data with a yearly pattern, what value can you give FORECAST.ETS's seasonality argument?",
+  "options": [
+   {
+    "id": "a",
+    "text": "12, or leave it blank for automatic detection",
+    "correct": true,
+    "why": "Right. Check what Excel detects with FORECAST.ETS.SEASONALITY."
+   },
+   {
+    "id": "b",
+    "text": "1",
+    "correct": false,
+    "why": "That would mean no seasonality."
+   },
+   {
+    "id": "c",
+    "text": "365",
+    "correct": false,
+    "why": "That's for daily data with a yearly pattern."
+   },
+   {
+    "id": "d",
+    "text": "4",
+    "correct": false,
+    "why": "That's for quarterly data."
+   }
+  ],
+  "explanation": "Season length in periods."
+ },
+ {
+  "id": "2.6-q-26",
+  "type": "mcq",
+  "objective": "Seasonality and ETS",
+  "difficulty": 2,
+  "prompt": "How much history does ETS need to learn a yearly pattern reasonably?",
+  "options": [
+   {
+    "id": "a",
+    "text": "At least two full seasons (24 months for monthly data)",
+    "correct": true,
+    "why": "Right. More seasons, more reliable patterns."
+   },
+   {
+    "id": "b",
+    "text": "One month",
+    "correct": false,
+    "why": "Far too little."
+   },
+   {
+    "id": "c",
+    "text": "Six months",
+    "correct": false,
+    "why": "Not even one full season."
+   },
+   {
+    "id": "d",
+    "text": "Ten years minimum",
+    "correct": false,
+    "why": "More helps, but two seasons is a practical minimum."
+   }
+  ],
+  "explanation": "More seasons, more reliable patterns."
+ },
+ {
+  "id": "2.6-q-27",
+  "type": "spot-error",
+  "objective": "Seasonality and ETS",
+  "difficulty": 3,
+  "prompt": "A new school contract starts in March 2028 and adds 15% more meals. The analyst relies on FORECAST.ETS alone. What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "ETS only knows history; known future events must be added with judgement or drivers",
+    "correct": true,
+    "why": "Right. Statistics plus known events."
+   },
+   {
+    "id": "b",
+    "text": "ETS should use 24 as seasonality",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "c",
+    "text": "The contract should be ignored",
+    "correct": false,
+    "why": "It's a known, material change."
+   },
+   {
+    "id": "d",
+    "text": "ETS automatically includes contracts",
+    "correct": false,
+    "why": "It can't know about them."
+   }
+  ],
+  "explanation": "Statistics plus known events."
+ },
+ {
+  "id": "2.6-q-28",
+  "type": "mcq",
+  "objective": "Seasonality and ETS",
+  "difficulty": 3,
+  "prompt": "School terms start a week earlier in 2028 than in 2027. What does that do to month-based seasonal indices?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It shifts meals between months, so last year's indices will mis-state some months; forecasting school days × meals per day avoids this",
+    "correct": true,
+    "why": "Right. Drivers beat calendars when calendars move."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; indices adjust automatically",
+    "correct": false,
+    "why": "They're based on last year's calendar."
+   },
+   {
+    "id": "c",
+    "text": "It doubles every index",
+    "correct": false,
+    "why": "Calendar shifts move meals between months; they don't scale indices."
+   },
+   {
+    "id": "d",
+    "text": "It only affects December",
+    "correct": false,
+    "why": "It affects the months at term boundaries."
+   }
+  ],
+  "explanation": "Drivers beat calendars when calendars move."
+ },
+ {
+  "id": "2.6-q-29",
+  "type": "mcq",
+  "objective": "Error and back-testing",
+  "difficulty": 1,
+  "prompt": "What is back-testing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Testing a method on past data it wasn't fitted to",
+    "correct": true,
+    "why": "Right. It's the fair test."
+   },
+   {
+    "id": "b",
+    "text": "Testing a forecast's formulas",
+    "correct": false,
+    "why": "That's model review."
+   },
+   {
+    "id": "c",
+    "text": "Comparing the forecast with the budget",
+    "correct": false,
+    "why": "That's a variance, not a back-test."
+   },
+   {
+    "id": "d",
+    "text": "Testing the backup files",
+    "correct": false,
+    "why": "\"Back\" refers to testing on past data, not file backups."
+   }
+  ],
+  "explanation": "Hide recent data, forecast it, measure the error."
+ },
+ {
+  "id": "2.6-q-30",
+  "type": "numeric",
+  "objective": "Error and back-testing",
+  "difficulty": 1,
+  "prompt": "Actuals 100, 80, 120; forecasts 90, 88, 114. What's the MAPE, in %? (2 decimal places.)",
+  "answer": {
+   "value": 8.33,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "mapeExample"
+  },
+  "explanation": "Errors 10%, 10%, 5%; mean = 8.33%."
+ },
+ {
+  "id": "2.6-q-31",
+  "type": "numeric",
+  "objective": "Error and back-testing",
+  "difficulty": 2,
+  "prompt": "Holding out Jul–Dec 2027, the seasonal-naive-with-growth method has absolute percentage errors averaging to what MAPE, in %? (2 decimal places, from the model.)",
+  "answer": {
+   "value": 2.24,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "mapeSnaiveG"
+  },
+  "explanation": "The model gives 2.24%: the lowest of the three methods."
+ },
+ {
+  "id": "2.6-q-32",
+  "type": "numeric",
+  "objective": "Error and back-testing",
+  "difficulty": 2,
+  "prompt": "What's the MAPE of plain seasonal naive (same month 2026) on the same hold-out? (2 decimal places, from the model.)",
+  "answer": {
+   "value": 10.89,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "mapeSnaive"
+  },
+  "explanation": "10.89%: it captures the holidays but misses 2027's growth."
+ },
+ {
+  "id": "2.6-q-33",
+  "type": "mcq",
+  "objective": "Error and back-testing",
+  "difficulty": 2,
+  "prompt": "Seasonal naive's bias on the hold-out is about −28 thousand meals a month. What does that mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It under-forecasts consistently, because it ignores growth",
+    "correct": true,
+    "why": "Right. Negative bias = forecast below actual."
+   },
+   {
+    "id": "b",
+    "text": "It over-forecasts",
+    "correct": false,
+    "why": "That would be positive bias."
+   },
+   {
+    "id": "c",
+    "text": "It has no systematic error",
+    "correct": false,
+    "why": "The consistent sign shows a systematic error."
+   },
+   {
+    "id": "d",
+    "text": "The data is wrong",
+    "correct": false,
+    "why": "The method is missing growth."
+   }
+  ],
+  "explanation": "Bias shows direction."
+ },
+ {
+  "id": "2.6-q-34",
+  "type": "mcq",
+  "objective": "Error and back-testing",
+  "difficulty": 2,
+  "prompt": "Why can MAPE mislead for December, when actuals are small?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A small absolute miss becomes a large percentage when the actual is small",
+    "correct": true,
+    "why": "Right. Consider MAE or WAPE."
+   },
+   {
+    "id": "b",
+    "text": "December data is unreliable",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "c",
+    "text": "MAPE ignores December",
+    "correct": false,
+    "why": "It includes every month."
+   },
+   {
+    "id": "d",
+    "text": "MAPE only works for annual data",
+    "correct": false,
+    "why": "It works for any period."
+   }
+  ],
+  "explanation": "Know your measure's weaknesses."
+ },
+ {
+  "id": "2.6-q-35",
+  "type": "mcq",
+  "objective": "Error and back-testing",
+  "difficulty": 2,
+  "prompt": "What's WAPE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sum of absolute errors ÷ sum of actuals",
+    "correct": true,
+    "why": "Right. More stable than MAPE when some actuals are small."
+   },
+   {
+    "id": "b",
+    "text": "Weighted average price error",
+    "correct": false,
+    "why": "Not this measure."
+   },
+   {
+    "id": "c",
+    "text": "The square root of MAPE",
+    "correct": false,
+    "why": "Not a standard measure."
+   },
+   {
+    "id": "d",
+    "text": "MAPE for weekly data",
+    "correct": false,
+    "why": "The W stands for weighted."
+   }
+  ],
+  "explanation": "Weighted absolute percentage error."
+ },
+ {
+  "id": "2.6-q-36",
+  "type": "spot-error",
+  "objective": "Error and back-testing",
+  "difficulty": 3,
+  "prompt": "An analyst reports \"our model's MAPE is 1.5%\", measured on the same months used to fit it. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's in-sample error, which flatters the model; test on held-out data",
+    "correct": true,
+    "why": "Right. Out-of-sample or it doesn't count."
+   },
+   {
+    "id": "b",
+    "text": "1.5% is too low to be believable",
+    "correct": false,
+    "why": "It may be real in-sample; the issue is method."
+   },
+   {
+    "id": "c",
+    "text": "MAPE should be in shillings",
+    "correct": false,
+    "why": "MAPE is a percentage by definition."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "It overstates real-world accuracy."
+   }
+  ],
+  "explanation": "Out-of-sample or it doesn't count."
+ },
+ {
+  "id": "2.6-q-37",
+  "type": "mcq",
+  "objective": "Error and back-testing",
+  "difficulty": 2,
+  "prompt": "What's a rolling-origin back-test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Repeatedly forecasting the next period from all data up to that point, stepping forward one period at a time",
+    "correct": true,
+    "why": "Right. It uses more data for a fairer test."
+   },
+   {
+    "id": "b",
+    "text": "Testing only the most recent month",
+    "correct": false,
+    "why": "Too little evidence."
+   },
+   {
+    "id": "c",
+    "text": "Rolling the forecast into the budget",
+    "correct": false,
+    "why": "Not a back-test."
+   },
+   {
+    "id": "d",
+    "text": "Back-testing on random months",
+    "correct": false,
+    "why": "Time order must be respected."
+   }
+  ],
+  "explanation": "Step the origin forward."
+ },
+ {
+  "id": "2.6-q-38",
+  "type": "mcq",
+  "objective": "Error and back-testing",
+  "difficulty": 3,
+  "prompt": "How should a forecast be reported to leaders?",
+  "options": [
+   {
+    "id": "a",
+    "text": "With its expected error, e.g. \"357,000 meals in January (back-tested MAPE about 2%)\"",
+    "correct": true,
+    "why": "Right. Leaders can size buffers."
+   },
+   {
+    "id": "b",
+    "text": "As a single number only",
+    "correct": false,
+    "why": "Hides the uncertainty."
+   },
+   {
+    "id": "c",
+    "text": "As a range with no central estimate",
+    "correct": false,
+    "why": "Hard to plan with."
+   },
+   {
+    "id": "d",
+    "text": "Without mentioning the method",
+    "correct": false,
+    "why": "Transparency builds trust."
+   }
+  ],
+  "explanation": "Number plus error."
+ },
+ {
+  "id": "2.6-q-39",
+  "type": "case",
+  "objective": "Error and back-testing",
+  "difficulty": 3,
+  "prompt": "Your manager asks: \"Should we use Excel's FORECAST.ETS for next year's meals plan?\" Answer in 4–6 sentences using back-testing.",
+  "modelAnswer": "I'd test it before relying on it. Holding out July–December 2027 and forecasting from earlier data, a simple seasonal-naive-with-growth method scored a MAPE of about 2.2% with almost no bias, while plain seasonal naive scored 10.9% because it missed growth. I'd run FORECAST.ETS through the same back-test and use whichever has the lower error and bias. Either way, statistics only see history: known changes such as the new school contract in March and any shift in term dates need to be added as drivers. I'd report the plan with its expected error so we can size the food-stock buffer.",
+  "rubric": [
+   "Proposes back-testing rather than a yes/no",
+   "Quotes MAPE (and bias) for at least two methods",
+   "Chooses by out-of-sample performance",
+   "Adds known future events and calendar effects",
+   "Reports the forecast with its error"
+  ],
+  "explanation": "Let the data choose; let judgement add what data can't know."
+ },
+ {
+  "id": "2.6-q-40",
+  "type": "excel",
+  "objective": "Trend and regression",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, complete the Price index regression and the Back-test sheet so All checks is TRUE.",
+  "modelAnswer": "B2 =SLOPE('Price index'!C2:C13,'Price index'!B2:B13) = 0.7007. B3 =FORECAST.LINEAR(13,'Price index'!C2:C13,'Price index'!B2:B13) = 108.44. Naive MAPE 126.5; seasonal naive 10.9; seasonal naive × growth (growth = SUM(Jan–Jun 2027) ÷ SUM(Jan–Jun 2026) − 1 = 13.65%) 2.2. Winner: seasonal naive × growth.",
+  "rubric": [
+   "Regression functions used, not typed results",
+   "Three MAPEs computed on Jul–Dec 2027 only",
+   "All checks TRUE",
+   "Winner explained in words"
+  ],
+  "explanation": "Back-testing is the habit that makes forecasts trustworthy."
+ }
+]

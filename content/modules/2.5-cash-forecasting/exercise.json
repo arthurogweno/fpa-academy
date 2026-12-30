@@ -1,0 +1,13 @@
+{
+  "title": "13-week cash forecast for an NGO with lumpy donor inflows",
+  "brief": "Download the starter workbook. The **13-week forecast** sheet has Chakula Bora Trust's expected receipts and payments by week from 3 January 2028, an opening balance and a KES 2m buffer.\n\n1. Fill in net cash flow, opening and closing cash and headroom for all 13 weeks. **All checks** turns TRUE when week 13 closes at {{kes:closing13}} and the low point is {{kes:minCash}}.\n2. Add scenario cells for the donor's arrival week and the boiler week; show the low point and its week for: on time (week 5), late (week 9), late with the boiler in week 10.\n3. Write the three-line recommendation to the Finance Director.\n4. Simulate four weeks of actuals, measure cumulative error, explain the biggest miss and roll forward one week.\n\n*Proof of mastery for this module (from your plan): forecast vs actual within 10% over 4 weeks on real or simulated data.*",
+  "rubric": [
+    "Closing cash rolls correctly week to week; headroom line against the buffer",
+    "\"All checks\" TRUE: low point {{kes:minCash}} in week {{int:minWeek}}",
+    "Scenario cells: on time {{kes:minOnTime}}, late {{kes:minCash}}, boiler deferred {{kes:minDefer}}",
+    "Three-line recommendation with levers and a decision date",
+    "Four weeks of actuals compared; cumulative error within 10%",
+    "Biggest miss explained as timing or amount, and the driver fixed",
+    "Applied to your organisation's real weekly cash, if available"
+  ]
+}

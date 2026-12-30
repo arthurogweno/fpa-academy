@@ -1,0 +1,127 @@
+[
+ {
+  "id": "2.6-c-01",
+  "front": "Four parts of a time series?",
+  "back": "Level, trend, seasonality, noise."
+ },
+ {
+  "id": "2.6-c-02",
+  "front": "Naive forecast?",
+  "back": "Next period = this period."
+ },
+ {
+  "id": "2.6-c-03",
+  "front": "Seasonal naive forecast?",
+  "back": "Next period = same period last year."
+ },
+ {
+  "id": "2.6-c-04",
+  "front": "Moving average weakness?",
+  "back": "It lags and can't anticipate seasonal dips."
+ },
+ {
+  "id": "2.6-c-05",
+  "front": "Why quote year-on-year growth?",
+  "back": "It removes seasonality."
+ },
+ {
+  "id": "2.6-c-06",
+  "front": "Kenya CPI Nov 2026 y/y?",
+  "back": "7.6% (158.30 vs 147.08), per KNBS."
+ },
+ {
+  "id": "2.6-c-07",
+  "front": "Baseline forecast?",
+  "back": "A simple method any model must beat."
+ },
+ {
+  "id": "2.6-c-08",
+  "front": "SLOPE?",
+  "back": "Change per unit of the driver (e.g. per month)."
+ },
+ {
+  "id": "2.6-c-09",
+  "front": "INTERCEPT?",
+  "back": "The fitted line's value at zero."
+ },
+ {
+  "id": "2.6-c-10",
+  "front": "FORECAST.LINEAR?",
+  "back": "The fitted line's value at a chosen point."
+ },
+ {
+  "id": "2.6-c-11",
+  "front": "R²?",
+  "back": "Share of variation explained, 0–1. Fit, not foresight."
+ },
+ {
+  "id": "2.6-c-12",
+  "front": "Residual?",
+  "back": "Actual − fitted."
+ },
+ {
+  "id": "2.6-c-13",
+  "front": "Extrapolation risk?",
+  "back": "Trends change; keep regression horizons short."
+ },
+ {
+  "id": "2.6-c-14",
+  "front": "Seasonal index?",
+  "back": "Month ÷ year's average month, averaged over years."
+ },
+ {
+  "id": "2.6-c-15",
+  "front": "Multiplicative seasonality?",
+  "back": "Swings proportional to the level."
+ },
+ {
+  "id": "2.6-c-16",
+  "front": "Deseasonalise?",
+  "back": "Divide each value by its seasonal index."
+ },
+ {
+  "id": "2.6-c-17",
+  "front": "FORECAST.ETS?",
+  "back": "Exponential triple smoothing: level, trend, seasonality, recent data weighted more."
+ },
+ {
+  "id": "2.6-c-18",
+  "front": "History needed for ETS?",
+  "back": "At least two full seasons."
+ },
+ {
+  "id": "2.6-c-19",
+  "front": "Known future events?",
+  "back": "Add with judgement or drivers; statistics can't see them."
+ },
+ {
+  "id": "2.6-c-20",
+  "front": "Back-testing?",
+  "back": "Forecast held-out past data using only earlier data."
+ },
+ {
+  "id": "2.6-c-21",
+  "front": "MAPE?",
+  "back": "Mean of |actual − forecast| ÷ actual."
+ },
+ {
+  "id": "2.6-c-22",
+  "front": "Bias?",
+  "back": "Mean of forecast − actual; shows direction."
+ },
+ {
+  "id": "2.6-c-23",
+  "front": "WAPE?",
+  "back": "Σ|errors| ÷ Σ actuals; stable when actuals are small."
+ },
+ {
+  "id": "2.6-c-24",
+  "front": "Back-test winner on Jul–Dec 2027?",
+  "back": "Seasonal naive × growth: MAPE ≈ 2.2%, almost no bias."
+ },
+ {
+  "id": "2.6-c-25",
+  "front": "Proof of mastery for 2.6?",
+  "back": "Back-test on the last 12 months and report MAPE."
+ }
+]

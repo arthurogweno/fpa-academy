@@ -59,7 +59,13 @@ blocks.forEach((b, i) => {
     id, type, objective, difficulty: Number(diff),
     prompt: prompt.join("\n").trim(),
   };
-  if (type === "mcq" || type === "spot-error") q.options = options;
+  if (type === "mcq" || type === "spot-error") {
+    // A bare "Right." on the correct option borrows the first sentence of the explanation,
+    // so every correct option still says why it's right.
+    const first = expl.join(" ").trim().split(/(?<=[.!?])\s/)[0] ?? "";
+    for (const o of options) if (o.correct && o.why.length < 10 && first) o.why = `${o.why} ${first}`.trim();
+    q.options = options;
+  }
   if (type === "numeric") {
     const [, , , calc, value, tol, unit] = head;
     q.answer = { value: Number(value), tolerance: Number(tol), unit: unit || undefined, calc };

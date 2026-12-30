@@ -1,0 +1,16 @@
+{
+  "id": "2.2-explainer",
+  "moduleId": "2.2",
+  "title": "Building a driver tree from the top down",
+  "duration": 80,
+  "illustration": "tree-build",
+  "steps": [
+    { "at": 0, "caption": "Start with the number leaders care about.", "narration": "Start at the top, with the number leaders care about: the kitchen's monthly surplus, one hundred and forty-five thousand shillings.", "state": { "step": 0 } },
+    { "at": 11, "caption": "Surplus = income − cost.", "narration": "Split it with simple maths. Surplus is income minus cost.", "state": { "step": 1 } },
+    { "at": 19, "caption": "Meals drive both: 88,000.", "narration": "Both depend on one operational driver: meals. Four thousand four hundred a day, for twenty days.", "state": { "step": 2 } },
+    { "at": 30, "caption": "Income = meals × KES 31.", "narration": "Income is meals times the parent fee plus the donor subsidy: thirty-one shillings a meal.", "state": { "step": 3 } },
+    { "at": 41, "caption": "Variable cost = meals × recipe.", "narration": "Variable cost is meals times the recipe: grams of each ingredient times its price per kilo, plus gas. Twenty-four eighty-nine a meal.", "state": { "step": 4 } },
+    { "at": 55, "caption": "Fixed cost: cooks and overheads.", "narration": "Fixed costs don't move with meals: eleven cooks and the overheads.", "state": { "step": 5 } },
+    { "at": 64, "caption": "Change a leaf; the tree updates.", "narration": "Now every leaf is something a manager can see and change. Move a leaf, and the whole tree, the profit and loss and the cash, update together.", "state": { "step": 6 } }
+  ]
+}

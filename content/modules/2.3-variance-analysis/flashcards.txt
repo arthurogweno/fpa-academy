@@ -1,0 +1,25 @@
+Favourable variance? :: Better for profit than plan (revenue above, cost below).
+Static budget? :: The budget at the originally planned volume.
+Flexed budget? :: Budget rates × actual volume.
+Why flex variable costs? :: To separate volume from cost control.
+Should fixed costs be flexed? :: No. They stay at budget whatever the volume.
+Materiality rule? :: Explain variances above a threshold (e.g. 5% and KES 50k) plus recurring trends.
+Timing vs permanent variance? :: Timing reverses (e.g. late invoice); permanent doesn't (e.g. price rise).
+Volume effect? :: (Actual qty − budget qty) × budget rate.
+Rate effect? :: (Actual rate − budget rate) × actual qty.
+Rate for a profit bridge? :: Contribution per unit; fixed costs as a separate step.
+Bridge must…? :: Close exactly: budget + effects = actual.
+Bridge order? :: Volume → mix → rate → fixed. Keep it consistent.
+Mix effect? :: Σ actual qty × budget unit contribution − actual total × budget average contribution.
+Material price variance? :: (Actual price − standard price) × actual quantity used.
+Material usage variance? :: (Actual qty − standard qty for actual output) × standard price.
+Who owns price vs usage? :: Procurement owns price; operations owns usage.
+Kayole Feb: budget vs actual surplus? :: KES 128,800 → KES 25,080 (−103,720).
+Kayole Feb bridge? :: Volume +11,836; mix −12,276; rate −85,280; fixed −18,000.
+Rice price and usage variances? :: −59,280 (price) and −34,200 (usage).
+Standard plate: static vs flexed variance? :: +21,280 static (looks good) vs −78,280 flexed (cost per plate up).
+Four questions of commentary? :: What happened, why, so what, now what.
+First line of commentary? :: The answer: total variance and the main causes with sizes.
+Drivers or account codes? :: Drivers ("78 g vs 75 g"), not codes.
+Strong action line? :: Action, owner, date, and how it will be measured.
+Proof of mastery for 2.3? :: A three-line commentary that a manager acts on.

@@ -1,0 +1,10 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "Time-series patterns and simple baselines",
+    "Trend and linear regression",
+    "Seasonality and FORECAST.ETS",
+    "Forecast error and back-testing"
+  ]
+}

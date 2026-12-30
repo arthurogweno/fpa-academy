@@ -1,0 +1,18 @@
+{
+  "1": [
+    { "youtubeId": "Mas4bKbc1Q8", "title": "Beginning Forecast Functions in Excel", "channel": "YouTube (Excel educator)", "start": 0, "end": 0, "why": "A tour of FORECAST.LINEAR, FORECAST.ETS, seasonality and Forecast Sheet: the toolkit for this module.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "url": "https://capitalfm.africa/higher-food-electricity-and-transport-prices-push-inflation-to-7-6pc-in-november/", "title": "Kenya inflation 7.6% in November 2026 (KNBS CPI)", "channel": "Capital FM", "start": 0, "end": 0, "why": "Report of the KNBS release behind this lesson's CPI example. For the exercise, download the series from KNBS directly.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "2": [
+    { "youtubeId": "XmOIfoEy2Xk", "title": "Predict Outcome Value with SLOPE and INTERCEPT Functions in Excel", "channel": "YouTube (Excel educator)", "start": 0, "end": 0, "why": "SLOPE and INTERCEPT to build y = mx + b and predict a value: exactly this lesson's method.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "f5Ui8_oUVzI", "title": "Linear Regression in Excel: Predictions and Residuals", "channel": "YouTube (statistics educator)", "start": 0, "end": 0, "why": "Turns slope and intercept into predictions and residuals, the check this lesson recommends.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "youtubeId": "mUv91N6YgUs", "title": "FORECAST.ETS Function (Exponential Triple Smoothing) in Excel", "channel": "YouTube (Excel educator)", "start": 0, "end": 0, "why": "How FORECAST.ETS predicts with exponential triple smoothing, and how Forecast Sheet relates to it.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "ALKIM32xA7M", "title": "How to use FORECAST.ETS.SEASONALITY function in Excel", "channel": "YouTube (Excel educator)", "start": 0, "end": 0, "why": "Checking the season length Excel detects before you trust an ETS forecast.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "youtubeId": "4Zu2ON4kYsM", "title": "Time Series 101: MAPE Forecast Accuracy", "channel": "YouTube (forecasting educator)", "start": 0, "end": 0, "why": "MAPE explained with visuals.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "5Q6R7Wq8_Ak", "title": "Why MAPE is the Worst Forecast KPI.", "channel": "YouTube (demand-forecasting author)", "start": 0, "end": 0, "why": "A deliberately provocative counterpoint on MAPE's weaknesses: watch it to understand when to use MAE or WAPE instead.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ]
+}

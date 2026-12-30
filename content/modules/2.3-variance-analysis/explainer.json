@@ -1,0 +1,15 @@
+{
+  "id": "2.3-explainer",
+  "moduleId": "2.3",
+  "title": "Walking the bridge from budget to actual",
+  "duration": 82,
+  "illustration": "bridge-steps",
+  "steps": [
+    { "at": 0, "caption": "Budget KES 128,800. Actual KES 25,080. Why?", "narration": "Kayole kitchen, February. Budget surplus: one hundred and twenty-nine thousand. Actual: twenty-five thousand. Let's walk the bridge.", "state": { "step": 0 } },
+    { "at": 12, "caption": "Volume: +11,836.", "narration": "First, volume. Two thousand more meals than planned, each worth the budget average of five ninety-two. Plus eleven thousand eight hundred.", "state": { "step": 1 } },
+    { "at": 25, "caption": "Mix: −12,276.", "narration": "Next, mix. More pupils took the enriched plate, which earns less per meal. Minus twelve thousand.", "state": { "step": 2 } },
+    { "at": 37, "caption": "Rate: −85,280.", "narration": "Then rate. Rice was dearer, and servers used seventy-eight grams instead of seventy-five. Each standard plate cost a shilling more. Minus eighty-five thousand.", "state": { "step": 3 } },
+    { "at": 52, "caption": "Fixed: −18,000.", "narration": "Fixed costs: overtime during a gas outage. Minus eighteen thousand.", "state": { "step": 4 } },
+    { "at": 62, "caption": "The bridge closes at 25,080.", "narration": "Add every step to the budget, and you land exactly on the actual. The biggest bar is rice. That's where the commentary, and the action, should start.", "state": { "step": 5 } }
+  ]
+}

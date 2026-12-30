@@ -1,0 +1,16 @@
+{
+  "id": "2.5-explainer",
+  "moduleId": "2.5",
+  "title": "Thirteen weeks, one low point",
+  "duration": 88,
+  "illustration": "week-path",
+  "steps": [
+    { "at": 0, "caption": "KES 10.5m in the bank, 13 weeks ahead.", "narration": "Chakula Bora Trust starts the term with ten and a half million shillings in the bank. Let's walk the next thirteen weeks.", "state": { "step": 0 } },
+    { "at": 10, "caption": "School weeks burn about KES 0.55m.", "narration": "Each school week, fees come in, but food and gas cost more. Cash drifts down about half a million a week.", "state": { "step": 1 } },
+    { "at": 22, "caption": "Week 4: payday.", "narration": "Week four is payday. Two point four million in salaries. Cash drops below seven million.", "state": { "step": 2 } },
+    { "at": 33, "caption": "Week 6: the boiler.", "narration": "Week six, a new boiler: one point eight million.", "state": { "step": 3 } },
+    { "at": 43, "caption": "Week 8: the low point, KES 0.3m.", "narration": "Week eight is payday again. Cash falls to three hundred thousand shillings, far below the two million buffer.", "state": { "step": 4 } },
+    { "at": 56, "caption": "Week 9: the donor pays.", "narration": "In week nine, the donor's twelve million finally arrives, four weeks later than first promised.", "state": { "step": 5 } },
+    { "at": 67, "caption": "The quarter is fine. Week 8 isn't.", "narration": "By week thirteen, cash is back above ten million. On average the quarter looks fine. But week eight is a payday you might not meet. Only a weekly forecast shows it, early enough to act.", "state": { "step": 6 } }
+  ]
+}

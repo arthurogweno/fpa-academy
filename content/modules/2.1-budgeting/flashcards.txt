@@ -1,0 +1,25 @@
+Four jobs of a budget? :: Plan, allocate, coordinate, control.
+Top-down budgeting? :: Leadership sets targets first; fast and strategic, can be unrealistic.
+Bottom-up budgeting? :: Built by the people doing the work; realistic and owned, slow, prone to slack.
+Hybrid budgeting? :: Targets from the top, builds from the bottom, FP&A quantifies the gap and levers.
+Budget gap? :: Bottom-up build minus top-down target.
+Budgetary slack? :: Padding costs or understating revenue to make targets easy.
+Incremental budgeting? :: Last year adjusted for known changes. Carries waste forward.
+Zero-based budgeting? :: Every line justified from zero. Finds waste; takes time.
+Activity-based budgeting? :: Activities × cost per activity.
+Where to use ZBB? :: Discretionary, growing or poorly understood lines, on a rotation.
+Service level? :: The agreed amount of an activity, e.g. 3 deliveries a week.
+Budget calendar steps? :: Kick-off & targets → assumptions → submissions → consolidation → challenge → approval → phasing.
+Why lock assumptions in templates? :: So everyone budgets on the same basis.
+Challenge pack contents? :: Last year actual, current forecast, next year request, drivers.
+Budget vs forecast? :: Budget = commitment set once; forecast = best current estimate.
+Assumptions book fields? :: What, unit, value, source, owner, date, reason.
+Phasing? :: Splitting the annual budget into months by when the cost happens.
+Phase food in a school budget by? :: School days.
+Phase salaries by? :: Payroll months.
+Eastlands cluster cost per meal (bottom-up)? :: KES 30.72 vs target KES 28; gap KES 6.25m.
+Food share of Eastlands cost? :: About 72%.
+Two levers and result? :: 1 cook per 450 meals + 5% food inflation → KES 29.77.
+Donor need? :: Total cost − parent fees = KES 36.1m.
+Why a monthly cash view? :: A balanced P&L can still run out of cash when income arrives later than costs.
+Proof of mastery for 2.1? :: All budget lines trace to a documented assumption.

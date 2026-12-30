@@ -1,0 +1,13 @@
+{
+  "title": "Kayole's February budget-vs-actual waterfall and commentary",
+  "brief": "Download the starter workbook. The **Data** sheet holds February's budget and actual quantities, income and cost per meal for two plates, fixed costs, and the rice standard and actual.\n\n1. On **Bridge**, compute the budget surplus, volume, mix, rate and fixed-cost effects and the actual surplus, using the formulas from lessons 2 and 3. **All checks** turns TRUE when the bridge closes and the volume effect is right.\n2. Build a waterfall chart from the bridge.\n3. Split the rice variance into price and usage.\n4. Write the three-line commentary (what, why, so what, now what).\n\nThen do the same for one real month at work.\n\n*Proof of mastery for this module (from your plan): write a three-line commentary that a manager acts on.*",
+  "rubric": [
+    "Bridge built with formulas from the Data sheet",
+    "Volume {{kes:volume}}, mix {{kes:mix}}, rate {{kes:rate}}, fixed {{kes:fixedVar}}",
+    "\"All checks\" TRUE: bridge closes at {{kes:actSurplus}}",
+    "Waterfall chart, ordered budget → volume → mix → rate → fixed → actual",
+    "Rice price {{kes:ricePrice}} and usage {{kes:riceUsage}}",
+    "Three-line commentary with sizes, causes, an owner and a date",
+    "Commentary sent on a real month; manager's action recorded"
+  ]
+}

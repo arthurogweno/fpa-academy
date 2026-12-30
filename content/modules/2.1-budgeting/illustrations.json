@@ -1,0 +1,118 @@
+{
+  "td-bu-gap": {
+    "kind": "calc",
+    "formula": "Bottom-up cost per meal = (food + gas + cooks + overheads + supervisor) ÷ meals. Compare it with leadership's top-down target.",
+    "inputs": [
+      { "id": "food", "label": "Food cost per meal", "min": 18, "max": 26, "step": 0.01, "value": 22.03, "unit": "KES" },
+      { "id": "ratio", "label": "Meals per cook per day", "min": 300, "max": 600, "step": 25, "value": 400 },
+      { "id": "oh", "label": "Overheads per kitchen per month", "min": 80000, "max": 250000, "step": 5000, "value": 150000, "unit": "KES" },
+      { "id": "target", "label": "Top-down target cost per meal", "min": 24, "max": 34, "step": 0.5, "value": 28, "unit": "KES" }
+    ],
+    "formulas": [
+      { "id": "meals", "expr": "13500 * 170" },
+      { "id": "cooks", "expr": "round(4400 / ratio + 0.4999, 0) + round(5200 / ratio + 0.4999, 0) + round(3900 / ratio + 0.4999, 0)" },
+      { "id": "foodT", "expr": "meals * food" },
+      { "id": "gasT", "expr": "meals * 1.8" },
+      { "id": "staffT", "expr": "cooks * 22000 * 12" },
+      { "id": "ohT", "expr": "3 * oh * 12 + 1440000" },
+      { "id": "cpm", "expr": "(foodT + gasT + staffT + ohT) / meals" },
+      { "id": "gap", "expr": "cpm - target" },
+      { "id": "gapT", "expr": "gap * meals" },
+      { "id": "fpm", "expr": "foodT / meals" },
+      { "id": "gpm", "expr": "gasT / meals" },
+      { "id": "spm", "expr": "staffT / meals" },
+      { "id": "opm", "expr": "ohT / meals" }
+    ],
+    "outputs": [
+      { "id": "cpm", "label": "Bottom-up cost per meal", "format": "kes" },
+      { "id": "gap", "label": "Gap to target, per meal", "format": "kes", "good": "neg" },
+      { "id": "gapT", "label": "Gap to target, whole year", "format": "kes", "good": "neg" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Food", "id": "fpm" }, { "label": "Gas", "id": "gpm" }, { "label": "Cooks", "id": "spm" }, { "label": "Overheads", "id": "opm" } ], "total": "Cost per meal" }
+  },
+  "zbb-steps": {
+    "kind": "steps", "width": 520, "height": 250,
+    "nodes": [
+      { "id": "ly", "label": "Last year: 1,200,000", "x": 10, "y": 20, "w": 200, "h": 50 },
+      { "id": "inc", "label": "Incremental: +5%", "x": 10, "y": 100, "w": 200, "h": 50 },
+      { "id": "zero", "label": "Start from zero", "x": 310, "y": 20, "w": 200, "h": 50 },
+      { "id": "act", "label": "Activity × rate", "x": 310, "y": 100, "w": 200, "h": 50 },
+      { "id": "cmp", "label": "Compare & decide", "x": 160, "y": 185, "w": 200, "h": 50 }
+    ],
+    "edges": [ { "from": "ly", "to": "inc" }, { "from": "zero", "to": "act" }, { "from": "inc", "to": "cmp" }, { "from": "act", "to": "cmp" } ],
+    "steps": [
+      { "caption": "Two ways to budget the cluster's delivery transport for 2028.", "active": ["ly", "zero"] },
+      { "caption": "Incremental: take last year's spend and add 5%. Quick, and it carries last year's waste forward.", "active": ["ly", "inc"], "values": { "inc": "1,260,000" } },
+      { "caption": "Zero-based: forget last year. What activity do we actually need? 3 deliveries a week, 34 school weeks, 3 kitchens.", "active": ["zero", "act"] },
+      { "caption": "Price each activity: 306 deliveries × KES 3,000 = KES 918,000.", "active": ["act"], "values": { "act": "918,000" } },
+      { "caption": "The gap, KES 342,000, is a question: what were we paying for last year? Holiday trips? Half-empty vans?", "active": ["inc", "act", "cmp"], "values": { "cmp": "342,000" } }
+    ]
+  },
+  "budget-calendar": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "kick", "label": "Aug: kick-off & targets", "x": 6, "y": 20, "w": 170, "h": 50 },
+      { "id": "assm", "label": "Aug: assumptions book", "x": 185, "y": 20, "w": 170, "h": 50 },
+      { "id": "sub", "label": "Sep: kitchens submit", "x": 364, "y": 20, "w": 170, "h": 50 },
+      { "id": "cons", "label": "Sep: consolidate & check", "x": 364, "y": 110, "w": 170, "h": 50 },
+      { "id": "chal", "label": "Oct: challenge sessions", "x": 185, "y": 110, "w": 170, "h": 50 },
+      { "id": "appr", "label": "Nov: board approval", "x": 6, "y": 110, "w": 170, "h": 50 },
+      { "id": "load", "label": "Dec: load & phase monthly", "x": 185, "y": 200, "w": 170, "h": 50 }
+    ],
+    "edges": [ { "from": "kick", "to": "assm" }, { "from": "assm", "to": "sub" }, { "from": "sub", "to": "cons" }, { "from": "cons", "to": "chal" }, { "from": "chal", "to": "appr" }, { "from": "appr", "to": "load" } ],
+    "steps": [
+      { "caption": "A January–December budget needs about five months. Each step has an owner and a date.", "active": ["kick", "assm", "sub", "cons", "chal", "appr", "load"] },
+      { "caption": "Kick-off: leadership shares strategy and top-down targets (e.g. cost per meal ≤ KES 28).", "active": ["kick"] },
+      { "caption": "FP&A issues the assumptions book: inflation, pay rises, school calendar. Everyone uses the same numbers.", "active": ["kick", "assm"] },
+      { "caption": "Kitchens and departments submit their bottom-up plans in a standard template.", "active": ["assm", "sub"] },
+      { "caption": "FP&A consolidates, checks and compares with the target. First draft: KES 30.72 per meal.", "active": ["sub", "cons"], "values": { "cons": "30.72 vs 28" } },
+      { "caption": "Challenge sessions close the gap: staffing ratios, food contracts, or a change to the target itself.", "active": ["cons", "chal"] },
+      { "caption": "The board approves the budget, with the key assumptions and risks written down.", "active": ["chal", "appr"] },
+      { "caption": "Finally, phase it by month (school days, not twelfths) and load it into the system for reporting.", "active": ["appr", "load"] }
+    ]
+  },
+  "assumption-trace": {
+    "kind": "steps", "width": 520, "height": 270,
+    "nodes": [
+      { "id": "line", "label": "Food cost: 50,563,440", "x": 160, "y": 10, "w": 200, "h": 50 },
+      { "id": "mpd", "label": "Meals/day: 13,500", "x": 6, "y": 110, "w": 160, "h": 50 },
+      { "id": "days", "label": "School days: 170", "x": 180, "y": 110, "w": 160, "h": 50 },
+      { "id": "fpm", "label": "Food per meal: 22.03", "x": 354, "y": 110, "w": 160, "h": 50 },
+      { "id": "run", "label": "2027 run-rate 20.40", "x": 270, "y": 210, "w": 120, "h": 50 },
+      { "id": "inf", "label": "Inflation 8%", "x": 400, "y": 210, "w": 114, "h": 50 },
+      { "id": "src", "label": "Enrolment list", "x": 6, "y": 210, "w": 160, "h": 50 }
+    ],
+    "edges": [
+      { "from": "mpd", "to": "line" }, { "from": "days", "to": "line" }, { "from": "fpm", "to": "line" },
+      { "from": "run", "to": "fpm" }, { "from": "inf", "to": "fpm" }, { "from": "src", "to": "mpd" }
+    ],
+    "steps": [
+      { "caption": "Every budget line should trace back to documented assumptions. Here's the biggest line: food.", "active": ["line"] },
+      { "caption": "Food = meals per day × school days × food cost per meal.", "active": ["line", "mpd", "days", "fpm"] },
+      { "caption": "Meals per day comes from the kitchens' enrolment lists: a source, an owner, a date.", "active": ["mpd", "src"] },
+      { "caption": "Food per meal = 2027 run-rate × (1 + food inflation).", "active": ["fpm", "run", "inf"] },
+      { "caption": "Why 8%? KNBS food inflation was 10.8% in November 2026; FP&A assumes some easing. Write that reason down.", "active": ["inf"], "values": { "inf": "why 8%?" } },
+      { "caption": "Now anyone can challenge a number at its source, and a change to one assumption flows through every line.", "active": ["line", "mpd", "days", "fpm", "run", "inf", "src"] }
+    ]
+  },
+  "td-bu-meet": {
+    "kind": "steps", "width": 520, "height": 260,
+    "nodes": [
+      { "id": "td", "label": "Top-down target", "x": 10, "y": 20, "w": 180, "h": 56 },
+      { "id": "bu", "label": "Bottom-up build", "x": 330, "y": 20, "w": 180, "h": 56 },
+      { "id": "gap", "label": "The gap", "x": 170, "y": 105, "w": 180, "h": 50 },
+      { "id": "lev", "label": "Levers", "x": 330, "y": 190, "w": 180, "h": 56 },
+      { "id": "agree", "label": "Agreed budget", "x": 10, "y": 190, "w": 180, "h": 56 }
+    ],
+    "edges": [ { "from": "td", "to": "gap" }, { "from": "bu", "to": "gap" }, { "from": "gap", "to": "lev" }, { "from": "lev", "to": "agree" } ],
+    "steps": [
+      { "caption": "Every budget is a meeting between two numbers.", "active": ["td", "bu"] },
+      { "caption": "Top-down: leadership wants a cost per meal of KES 28 to fit the funding.", "active": ["td"], "values": { "td": "KES 28.00" } },
+      { "caption": "Bottom-up: the kitchens' plans add up to KES 30.72 per meal.", "active": ["bu"], "values": { "td": "KES 28.00", "bu": "KES 30.72" } },
+      { "caption": "The gap: KES 2.72 a meal, about KES 6.25 million for the year.", "active": ["td", "bu", "gap"], "values": { "gap": "6.25m" } },
+      { "caption": "Lever 1: one cook per 450 meals, not 400. Saves KES 0.35 a meal.", "active": ["gap", "lev"], "values": { "lev": "30.38" } },
+      { "caption": "Lever 2: a bulk food contract holds inflation to 5%. Together: KES 29.77.", "active": ["lev"], "values": { "lev": "29.77" } },
+      { "caption": "Still KES 1.77 short. Leadership must choose: more funding, a menu change, or a higher target. FP&A shows the trade-off; leaders decide.", "active": ["lev", "agree", "td"], "values": { "agree": "decision" } }
+    ]
+  }
+}

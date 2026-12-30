@@ -95,10 +95,15 @@ test("all four checks needed to balance", () => {
   assert.equal(isBalanced(checks(m11, { ...p, exerciseTicks: [0, 1] })), false);
   assert.equal(isBalanced(checks(m11, { ...p, lessonsDone: [] })), false);
 });
-test("balancing 1.1 makes 1.2 the next module (outline until written)", () => {
+test("balancing 1.1 makes 1.2 available and keeps 1.3 locked", () => {
   const st = moduleStatuses(C.modules, { "1.1": balancedProgress(m11) }, {});
   assert.equal(st["1.1"], "balanced");
-  assert.equal(st["1.2"], "outline");
+  assert.equal(st["1.2"], "available");
+  assert.equal(st["1.3"], "locked");
+});
+test("modules not yet written are never offered as available", () => {
+  const st = moduleStatuses(C.modules, {}, {});
+  for (const m of C.modules) if (m.status === "outline") assert.ok(["outline", "locked"].includes(st[m.id]));
 });
 test("unlock anyway marks a locked module as manual", () => {
   const st = moduleStatuses(C.modules, { "1.3": { ...emptyProgress("1.3"), manualUnlock: { at: 1, reason: "Did this at uni" } } }, {});

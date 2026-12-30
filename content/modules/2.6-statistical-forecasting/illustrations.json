@@ -1,0 +1,623 @@
+{
+ "backtest": {
+  "kind": "calc",
+  "formula": "Forecast Jul–Dec 2027 as 'same month last year × (1 + growth)', then compare with what actually happened. MAPE = average of |actual − forecast| ÷ actual.",
+  "inputs": [
+   {
+    "id": "g",
+    "label": "Growth applied to last year's month",
+    "min": -0.1,
+    "max": 0.3,
+    "step": 0.005,
+    "value": 0.1365,
+    "unit": "%"
+   }
+  ],
+  "formulas": [
+   {
+    "id": "f0",
+    "expr": "301 * (1 + g)"
+   },
+   {
+    "id": "e0",
+    "expr": "abs(344 - f0) / 344"
+   },
+   {
+    "id": "d0",
+    "expr": "f0 - 344"
+   },
+   {
+    "id": "f1",
+    "expr": "83 * (1 + g)"
+   },
+   {
+    "id": "e1",
+    "expr": "abs(91 - f1) / 91"
+   },
+   {
+    "id": "d1",
+    "expr": "f1 - 91"
+   },
+   {
+    "id": "f2",
+    "expr": "299 * (1 + g)"
+   },
+   {
+    "id": "e2",
+    "expr": "abs(344 - f2) / 344"
+   },
+   {
+    "id": "d2",
+    "expr": "f2 - 344"
+   },
+   {
+    "id": "f3",
+    "expr": "314 * (1 + g)"
+   },
+   {
+    "id": "e3",
+    "expr": "abs(349 - f3) / 349"
+   },
+   {
+    "id": "d3",
+    "expr": "f3 - 349"
+   },
+   {
+    "id": "f4",
+    "expr": "221 * (1 + g)"
+   },
+   {
+    "id": "e4",
+    "expr": "abs(254 - f4) / 254"
+   },
+   {
+    "id": "d4",
+    "expr": "f4 - 254"
+   },
+   {
+    "id": "f5",
+    "expr": "58 * (1 + g)"
+   },
+   {
+    "id": "e5",
+    "expr": "abs(63 - f5) / 63"
+   },
+   {
+    "id": "d5",
+    "expr": "f5 - 63"
+   },
+   {
+    "id": "mape",
+    "expr": "(e0 + e1 + e2 + e3 + e4 + e5) / 6"
+   },
+   {
+    "id": "bias",
+    "expr": "(d0 + d1 + d2 + d3 + d4 + d5) / 6"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "mape",
+    "label": "MAPE (average % error)",
+    "format": "pct",
+    "good": "neg"
+   },
+   {
+    "id": "bias",
+    "label": "Bias (average forecast − actual, '000 meals)",
+    "format": "num"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "Jul error",
+     "id": "d0"
+    },
+    {
+     "label": "Aug error",
+     "id": "d1"
+    },
+    {
+     "label": "Sep error",
+     "id": "d2"
+    },
+    {
+     "label": "Oct error",
+     "id": "d3"
+    },
+    {
+     "label": "Nov error",
+     "id": "d4"
+    },
+    {
+     "label": "Dec error",
+     "id": "d5"
+    }
+   ]
+  }
+ },
+ "trend-line": {
+  "kind": "calc",
+  "formula": "Fitted line: index = 99.33 + 0.70 × month (R² = 0.99). Extend it to forecast.",
+  "inputs": [
+   {
+    "id": "t",
+    "label": "Month number (Jan 2027 = 1)",
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "value": 13
+   },
+   {
+    "id": "s",
+    "label": "Slope (index points per month)",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01,
+    "value": 0.7
+   }
+  ],
+  "formulas": [
+   {
+    "id": "fc",
+    "expr": "99.3288 + s * t"
+   },
+   {
+    "id": "base",
+    "expr": "99.3288 + s * 12"
+   },
+   {
+    "id": "annual",
+    "expr": "s * 12 / 103.8833"
+   },
+   {
+    "id": "dec",
+    "expr": "107.6"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "fc",
+    "label": "Forecast index for that month",
+    "format": "num"
+   },
+   {
+    "id": "annual",
+    "label": "Trend growth per year (vs the year's average)",
+    "format": "pct"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "Dec 2027 actual",
+     "id": "dec"
+    },
+    {
+     "label": "Fitted month 12",
+     "id": "base"
+    },
+    {
+     "label": "Forecast",
+     "id": "fc"
+    }
+   ]
+  }
+ },
+ "patterns": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "lvl",
+    "label": "Level",
+    "x": 6,
+    "y": 14,
+    "w": 125,
+    "h": 52
+   },
+   {
+    "id": "trend",
+    "label": "Trend",
+    "x": 141,
+    "y": 14,
+    "w": 125,
+    "h": 52
+   },
+   {
+    "id": "seas",
+    "label": "Seasonality",
+    "x": 276,
+    "y": 14,
+    "w": 125,
+    "h": 52
+   },
+   {
+    "id": "noise",
+    "label": "Noise",
+    "x": 411,
+    "y": 14,
+    "w": 125,
+    "h": 52
+   },
+   {
+    "id": "series",
+    "label": "What you observe",
+    "x": 140,
+    "y": 110,
+    "w": 260,
+    "h": 52
+   },
+   {
+    "id": "fc",
+    "label": "Forecast = pattern, not noise",
+    "x": 140,
+    "y": 190,
+    "w": 260,
+    "h": 50
+   }
+  ],
+  "edges": [
+   {
+    "from": "lvl",
+    "to": "series"
+   },
+   {
+    "from": "trend",
+    "to": "series"
+   },
+   {
+    "from": "seas",
+    "to": "series"
+   },
+   {
+    "from": "noise",
+    "to": "series"
+   },
+   {
+    "from": "series",
+    "to": "fc"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Any monthly series is a mix of a few patterns. Forecasting means separating them.",
+    "active": [
+     "lvl",
+     "trend",
+     "seas",
+     "noise",
+     "series"
+    ]
+   },
+   {
+    "caption": "Level: the typical size. The cluster serves about 265,000 meals a month in 2027.",
+    "active": [
+     "lvl"
+    ],
+    "values": {
+     "lvl": "≈265k"
+    }
+   },
+   {
+    "caption": "Trend: steady growth. 2027 was 13.5% above 2026 as new schools joined.",
+    "active": [
+     "trend"
+    ],
+    "values": {
+     "trend": "+13.5%/yr"
+    }
+   },
+   {
+    "caption": "Seasonality: the school calendar. April, August and December are holiday months with 20–40% of a normal month's meals.",
+    "active": [
+     "seas"
+    ],
+    "values": {
+     "seas": "Aug ≈ 0.35×"
+    }
+   },
+   {
+    "caption": "Noise: random week-to-week variation you can't predict. Don't chase it.",
+    "active": [
+     "noise"
+    ]
+   },
+   {
+    "caption": "A good forecast projects level, trend and seasonality, and leaves the noise out. Then you measure how wrong it was (lesson 4).",
+    "active": [
+     "series",
+     "fc"
+    ]
+   }
+  ]
+ },
+ "seasonality": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "raw",
+    "label": "Raw months",
+    "x": 6,
+    "y": 14,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "avg",
+    "label": "÷ year's average",
+    "x": 190,
+    "y": 14,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "idx",
+    "label": "Seasonal index",
+    "x": 374,
+    "y": 14,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "fcbase",
+    "label": "Next year's average",
+    "x": 6,
+    "y": 120,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "mult",
+    "label": "× index",
+    "x": 190,
+    "y": 120,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "fc",
+    "label": "Monthly forecast",
+    "x": 374,
+    "y": 120,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "ets",
+    "label": "FORECAST.ETS does this automatically",
+    "x": 110,
+    "y": 196,
+    "w": 320,
+    "h": 40
+   }
+  ],
+  "edges": [
+   {
+    "from": "raw",
+    "to": "avg"
+   },
+   {
+    "from": "avg",
+    "to": "idx"
+   },
+   {
+    "from": "fcbase",
+    "to": "mult"
+   },
+   {
+    "from": "idx",
+    "to": "mult"
+   },
+   {
+    "from": "mult",
+    "to": "fc"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "The classical way to handle seasonality: measure each month's typical size relative to the year, then apply it to next year.",
+    "active": [
+     "raw",
+     "avg",
+     "idx"
+    ]
+   },
+   {
+    "caption": "Divide each month by that year's monthly average. January 2027: 313 ÷ 265.4 = 1.18.",
+    "active": [
+     "raw",
+     "avg"
+    ],
+    "values": {
+     "avg": "Jan ≈ 1.18"
+    }
+   },
+   {
+    "caption": "Average the two years' ratios: the seasonal index. January 1.18, April 0.39, August 0.35, December 0.24.",
+    "active": [
+     "avg",
+     "idx"
+    ],
+    "values": {
+     "idx": "Aug 0.35"
+    }
+   },
+   {
+    "caption": "Forecast next year's average month: 2027's average × (1 + 13.5% growth) ≈ 301,000 meals.",
+    "active": [
+     "fcbase"
+    ],
+    "values": {
+     "fcbase": "≈301k"
+    }
+   },
+   {
+    "caption": "Multiply by each month's index: January 2028 ≈ 357,000; April 2028 ≈ 117,000.",
+    "active": [
+     "fcbase",
+     "mult",
+     "fc"
+    ],
+    "values": {
+     "fc": "Jan ≈ 357k"
+    }
+   },
+   {
+    "caption": "Excel's FORECAST.ETS fits level, trend and seasonality by exponential smoothing in one function, and Forecast Sheet draws it with confidence bounds. Use it, but understand what it's doing.",
+    "active": [
+     "ets",
+     "fc"
+    ]
+   }
+  ]
+ },
+ "backtest-steps": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "train",
+    "label": "Fit: Jan 2026–Jun 2027",
+    "x": 6,
+    "y": 14,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "hold",
+    "label": "Hold out: Jul–Dec 2027",
+    "x": 284,
+    "y": 14,
+    "w": 250,
+    "h": 50
+   },
+   {
+    "id": "m1",
+    "label": "Naive",
+    "x": 6,
+    "y": 110,
+    "w": 170,
+    "h": 56
+   },
+   {
+    "id": "m2",
+    "label": "Seasonal naive",
+    "x": 185,
+    "y": 110,
+    "w": 170,
+    "h": 56
+   },
+   {
+    "id": "m3",
+    "label": "Seasonal × growth",
+    "x": 364,
+    "y": 110,
+    "w": 170,
+    "h": 56
+   },
+   {
+    "id": "win",
+    "label": "Pick the method that wins out of sample",
+    "x": 110,
+    "y": 190,
+    "w": 320,
+    "h": 44
+   }
+  ],
+  "edges": [
+   {
+    "from": "train",
+    "to": "m1"
+   },
+   {
+    "from": "train",
+    "to": "m2"
+   },
+   {
+    "from": "train",
+    "to": "m3"
+   },
+   {
+    "from": "hold",
+    "to": "win"
+   },
+   {
+    "from": "m1",
+    "to": "win"
+   },
+   {
+    "from": "m2",
+    "to": "win"
+   },
+   {
+    "from": "m3",
+    "to": "win"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Back-testing: pretend it's 30 June 2027. Forecast the next six months using only data you'd have had then.",
+    "active": [
+     "train",
+     "hold"
+    ]
+   },
+   {
+    "caption": "Method 1, naive: next month = this month (June's 343,000). It ignores the August and December holidays.",
+    "active": [
+     "train",
+     "m1"
+    ],
+    "values": {
+     "m1": "MAPE 126%"
+    }
+   },
+   {
+    "caption": "Method 2, seasonal naive: next July = last July. It captures the holidays but misses growth: it under-forecasts every month.",
+    "active": [
+     "m2"
+    ],
+    "values": {
+     "m1": "MAPE 126%",
+     "m2": "MAPE 10.9%"
+    }
+   },
+   {
+    "caption": "Method 3, seasonal naive × growth (13.7%, from the first half of the year): both the pattern and the growth.",
+    "active": [
+     "m3"
+    ],
+    "values": {
+     "m1": "MAPE 126%",
+     "m2": "MAPE 10.9%",
+     "m3": "MAPE 2.2%"
+    }
+   },
+   {
+    "caption": "Compare with what actually happened, Jul–Dec 2027. Method 3 wins: 2.2% average error, almost no bias.",
+    "active": [
+     "hold",
+     "m3",
+     "win"
+    ],
+    "values": {
+     "m3": "MAPE 2.2%"
+    }
+   },
+   {
+    "caption": "The lesson: a simple method that matches the data's patterns beats a fancy one that doesn't. Always back-test before you trust a forecast.",
+    "active": [
+     "win"
+    ]
+   }
+  ]
+ }
+}

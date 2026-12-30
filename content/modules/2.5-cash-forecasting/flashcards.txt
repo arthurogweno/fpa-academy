@@ -1,0 +1,25 @@
+13-week cash forecast? :: A weekly direct-method forecast of receipts and payments for one quarter.
+Direct vs indirect cash method? :: Direct lists receipts and payments; indirect starts from profit.
+Why 13 weeks? :: Long enough to see the next gap; short enough to forecast reliably.
+Closing cash each week? :: Opening + receipts − payments; next opening = this closing.
+Opening balance of the forecast? :: The actual bank balance (all accounts) on the start date.
+Minimum cash buffer? :: The floor the organisation won't go below; judge the forecast against it.
+Low point? :: The week with the lowest closing cash.
+Excel for the low-point week? :: =INDEX(weeks, MATCH(MIN(closing), closing, 0)).
+Committed vs discretionary payments? :: Committed can't easily move (salaries, rent, loans); discretionary can.
+Chakula Bora low point? :: KES 0.3m in week 8, KES 1.7m below the KES 2m buffer.
+Normal school week net burn? :: KES 550,000 (fees 900k in; food 1.3m and gas 150k out).
+Why food is paid in arrears? :: Suppliers are paid a week after delivery.
+Funding gap? :: Weeks below the buffer even when the year is fully funded.
+Three kinds of lever? :: Timing, spending, funding.
+Effect of deferring the boiler? :: Low point rises to KES 2.1m.
+Cost of the 4-week donor delay? :: KES 6.65m of headroom at the worst point.
+Restricted cash? :: Cash usable only for a specific purpose; forecast separately.
+Bridge facility? :: Short-term borrowing for a timing gap; arrange before you need it.
+Weekly routine? :: Record actuals, compare, explain, fix drivers, roll forward.
+Cumulative error? :: (Actual − forecast) over the period ÷ forecast.
+Timing vs amount error? :: Right amount wrong week vs wrong amount; timing tends to cancel.
+Bias? :: Consistent over- or under-forecasting; look for patterns.
+Weekly pack contents? :: Cash vs buffer chart, low point, forecast vs actual, changes, decisions.
+Chakula Bora weeks 1–4 error? :: −3.1%: within the 10% target.
+Proof of mastery for 2.5? :: Forecast vs actual within 10% over 4 weeks.

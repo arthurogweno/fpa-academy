@@ -1,0 +1,270 @@
+## mcq | Direct method | 1
+What does a 13-week cash forecast mainly answer?
++ Whether the organisation will have enough cash each week, and when the low point is :: Right. It's a liquidity tool.
+- Whether the year will be profitable :: That's the income statement's job.
+- How much tax is due at year end :: Tax may appear as a payment, but that isn't the main purpose.
+- What the company is worth :: That's valuation.
+= Profit tells you about the year; cash tells you about Friday.
+
+## mcq | Direct method | 1
+What's the difference between the direct and indirect cash methods?
++ Direct lists receipts and payments; indirect starts from profit and adjusts for non-cash items and working capital :: Right.
+- Direct is for banks only :: Any organisation can use it.
+- Indirect is weekly, direct is annual :: Usually the reverse.
+- They give different closing cash for the same facts :: Built correctly, both reach the same closing cash.
+= Same destination, different routes.
+
+## mcq | Direct method | 2
+Why 13 weeks?
++ One quarter: long enough to see the next funding gap, short enough to forecast each payment with confidence :: Right.
+- It's required by IFRS :: It isn't a reporting standard.
+- Banks close every 13 weeks :: Not the reason.
+- Because 52 ÷ 4 = 13 and nothing else :: The quarter matters, but the reason is the planning horizon.
+= Visibility plus reliability.
+
+## numeric | Direct method | 1 | totalReceipts | 27800000 | 0 | KES
+Over 13 weeks: parent fees KES 10,800,000, Donor A KES 12,000,000 and Donor B KES 5,000,000. What are total receipts?
+= 10,800,000 + 12,000,000 + 5,000,000 = 27,800,000.
+
+## numeric | Direct method | 2 | closing13 | 10650000 | 0 | KES
+Opening cash is KES 10,500,000; total receipts KES 27,800,000; total payments KES 27,650,000. What's closing cash in week 13?
+= 10,500,000 + 27,800,000 − 27,650,000 = 10,650,000.
+
+## mcq | Direct method | 2
+Week 13 closes at KES 10.65m, more than the opening balance. Why is the trust still at risk?
++ The low point within the quarter (week 8) falls below the buffer; averages hide it :: Right. The path matters, not just the end.
+- Because week 13 is a holiday :: The holiday doesn't create the risk.
+- Because donors are unreliable in general :: The specific late tranche causes the risk.
+- It isn't at risk :: Week 8 is below the buffer on a payday.
+= Look at every week, not the total.
+
+## spot-error | Direct method | 2
+A forecast shows food paid in the same week it's cooked, but suppliers are paid a week later. What's the effect?
++ Payments appear a week too early, distorting the weekly path and the low point :: Right. Timing rules matter in a weekly forecast.
+- No effect on any week :: Every week's payment shifts.
+- Total payments are overstated :: The total over a quarter is similar; the timing is wrong.
+- Receipts are wrong :: Receipts aren't affected.
+= Apply payment terms.
+
+## mcq | Direct method | 2
+What should the opening balance of a 13-week forecast equal?
++ The actual bank balance (all accounts, including material M-Pesa and petty-cash floats) on the start date :: Right.
+- Last year's closing budget cash :: Budgets aren't bank balances.
+- Zero :: The forecast must start from reality.
+- The minimum buffer :: The buffer is a target, not a balance.
+= Start from the bank.
+
+## mcq | Direct method | 3
+Why judge the forecast against a minimum buffer rather than zero?
++ Forecasts are uncertain and some payments can't wait; the buffer protects against surprises :: Right.
+- Banks require exactly KES 2m :: The buffer is the organisation's policy (or a covenant).
+- Zero is impossible :: It's possible, and dangerous.
+- It makes the chart look better :: Not the reason.
+= Plan against a floor.
+
+## mcq | Building the forecast | 1
+How is closing cash calculated each week?
++ Opening cash + receipts − payments :: Right. Next week's opening is this week's closing.
+- Receipts − payments only :: That's net flow, not the balance.
+- Opening cash × growth :: Cash isn't a growth rate.
+- Last week's net flow + this week's net flow :: That ignores the opening balance.
+= A cash corkscrew.
+
+## numeric | Building the forecast | 2 | week1Close | 11000000 | 0 | KES
+Week 1: opening KES 10,500,000; fees KES 900,000 in; gas KES 150,000 and rent KES 250,000 out; no food payment (the December holiday). What's closing cash?
+= 10,500,000 + 900,000 − 150,000 − 250,000 = 11,000,000.
+
+## numeric | Building the forecast | 2 | weeklyBurnSchool | 550000 | 0 | KES
+A normal school week: fees KES 900,000 in; food KES 1,300,000 and gas KES 150,000 out. What's the net weekly outflow?
+= 1,300,000 + 150,000 − 900,000 = 550,000.
+
+## numeric | Building the forecast | 2 | week4Net | -2950000 | 0 | KES
+Week 4 is a normal school week plus payday (salaries KES 2,400,000). What's the net cash flow? (Minus sign.)
+= −550,000 − 2,400,000 = −2,950,000.
+
+## numeric | Building the forecast | 2 | minCash | 300000 | 0 | KES
+After week 7 closes at KES 3,250,000, week 8 is a school week with payday. What's week 8's closing cash?
+= 3,250,000 − 550,000 − 2,400,000 = 300,000.
+
+## numeric | Building the forecast | 1 | gapToBuffer | 1700000 | 0 | KES
+The buffer is KES 2,000,000 and the low point is KES 300,000. How far below the buffer is it?
+= 2,000,000 − 300,000 = 1,700,000.
+
+## mcq | Building the forecast | 2
+Which Excel formula finds the week of the lowest closing cash (closing cash in B16:N16, weeks in B1:N1)?
++ =INDEX(B1:N1, MATCH(MIN(B16:N16), B16:N16, 0)) :: Right. MIN finds the value; MATCH finds its position; INDEX returns the week label.
+- =MIN(B1:N1) :: That's the smallest week label, not the low-point week.
+- =MAX(B16:N16) :: That's the highest balance.
+- =AVERAGE(B16:N16) :: That's the average balance.
+= MIN + MATCH + INDEX.
+
+## mcq | Building the forecast | 2
+Why mark payments as committed or discretionary?
++ In a gap, only discretionary payments can be moved or cut :: Right. It shows the room for manoeuvre.
+- Committed payments are always smaller :: Not necessarily.
+- Auditors require it :: It's a management tool.
+- To hide discretionary spend :: The opposite.
+= Know your levers before you need them.
+
+## spot-error | Building the forecast | 3
+Salaries are paid on the 28th of each month. The forecast puts January's payday in week 5 (31 Jan–6 Feb). What's wrong?
++ 28 January falls in week 4 (24–30 January), so payday is a week late in the forecast :: Right. Check paydays against the calendar.
+- Salaries should be spread evenly :: Salaries are paid on one day.
+- Nothing; a week doesn't matter :: A week can move the low point and its timing.
+- Salaries should be in week 1 :: Payday is at month-end.
+= Calendar accuracy matters in a weekly model.
+
+## mcq | Building the forecast | 2
+Why keep the forecast in shillings until the summary?
++ Early rounding causes small mismatches with bank balances; round only for presentation :: Right.
+- Excel can't handle thousands :: It can; the reason is reconciliation, not capability.
+- Shillings are more accurate for donors :: Precision isn't the point; reconciliation is.
+- It doesn't matter :: Small differences add up and confuse reconciliation.
+= Calculate precisely; present rounded.
+
+## mcq | Lumpy inflows | 1
+What is a funding gap?
++ A period when forecast cash falls below the minimum buffer, even if the year is fully funded :: Right.
+- The difference between budget and actual revenue :: That's a variance.
+- A donor that stops funding :: That's a funding loss.
+- The gap between assets and liabilities :: That's equity.
+= Timing, not total.
+
+## numeric | Lumpy inflows | 2 | minOnTime | 6950000 | 0 | KES
+If Donor A's KES 12m arrived on time in week 5, the low point would be at the end of week 4 (just before it arrives). What would it be?
+= Week 4 closes at 6,950,000 in either case; with the tranche in week 5, cash never falls lower.
+
+## numeric | Lumpy inflows | 2 | delayCost | 6650000 | 0 | KES
+How much headroom at the worst point does the four-week delay cost (on-time low point KES 6,950,000 vs late low point KES 300,000)?
+= 6,950,000 − 300,000 = 6,650,000.
+
+## numeric | Lumpy inflows | 2 | minDefer | 2100000 | 0 | KES
+If the KES 1.8m boiler is paid in week 10 instead of week 6, what is the new low point (previously KES 300,000 in week 8)?
+= 300,000 + 1,800,000 = 2,100,000, just above the buffer.
+
+## mcq | Lumpy inflows | 2
+Which is a timing lever?
++ Deferring the boiler purchase from week 6 to week 10 :: Right. Same spend, later week.
+- Cutting food portions :: That's a spending cut affecting the programme.
+- Arranging an overdraft :: That's a funding lever.
+- Raising parent fees :: That changes the amount, not the timing, and takes time.
+= Timing, spending, funding.
+
+## mcq | Lumpy inflows | 2
+Why arrange an overdraft facility before the gap appears?
++ Facilities take weeks to arrange; using one already in place takes a phone call :: Right.
+- Overdrafts are cheaper when arranged early :: Possibly, but the key is availability.
+- Because banks only lend in January :: Banks lend all year; the issue is lead time.
+- It isn't necessary if the donor promises to pay :: Promises slip; that's how this gap arose.
+= Prepare before you need it.
+
+## mcq | Lumpy inflows | 2
+The bank balance includes KES 4m of restricted donor funds for a nutrition study. What does that mean for the forecast?
++ That cash can only be spent on the study, so it can't cover general payroll; forecast it separately :: Right.
+- It can be used for anything in an emergency :: Using restricted funds for other purposes can breach the grant.
+- It should be excluded from the bank reconciliation :: It's still in the bank; it's just restricted.
+- It doesn't matter :: It changes the cash actually available.
+= Restricted vs unrestricted.
+
+## spot-error | Lumpy inflows | 3
+A forecast assumes every donor tranche arrives on the grant-agreement date, although two of the last three were late. What should change?
++ Use realistic dates based on donor contact and history, and run a downside case with late tranches :: Right. Lumpy receipts are where forecasts fail.
+- Assume all tranches are three months late :: Too pessimistic without evidence.
+- Remove donor income from the forecast :: That misrepresents the position.
+- Nothing; the agreement is legally binding :: Binding doesn't mean on time.
+= Forecast what will happen, not what was promised.
+
+## mcq | Lumpy inflows | 3
+When should Chakula Bora's Finance Director decide on the levers for a week-8 gap?
++ By around week 5, while there's still time to act on each lever :: Right. The forecast's value is notice.
+- In week 8 :: Too late to arrange funding or move payments.
+- After week 9, once the donor has paid :: The gap would already have happened.
+- At year end :: Far too late.
+= Decide early.
+
+## mcq | Accuracy and rolling | 1
+What are the steps of the weekly routine?
++ Record actuals, compare, explain misses, fix drivers, roll forward a week :: Right.
+- Rebuild the forecast from scratch :: Too slow, and loses the learning.
+- Copy last week's forecast unchanged :: Nothing improves.
+- Only update the final week :: All remaining weeks need re-forecasting.
+= Compare, learn, roll.
+
+## numeric | Accuracy and rolling | 2 | cumErrPct | -3.1 | 0.05 | %
+Forecast net flow for weeks 1–4 was −3,550,000; actual was −3,660,000. What's the cumulative error as a % of the forecast? (1 decimal place, minus sign if actual is worse.)
+= (−3,660,000 − (−3,550,000)) ÷ 3,550,000 = −110,000 ÷ 3,550,000 = −3.1%.
+
+## mcq | Accuracy and rolling | 2
+Is a cumulative error of −3.1% over four weeks within the plan's proof-of-mastery target?
++ Yes: the target is within 10% over four weeks :: Right.
+- No: any error fails :: The target allows some error.
+- Only if it's positive :: Direction doesn't matter for the 10% test.
+- It can't be judged without a year of data :: The target is four weeks.
+= Within 10% over 4 weeks.
+
+## mcq | Accuracy and rolling | 2
+A supplier was paid in week 2 instead of week 3. What kind of error is that, and what should you fix?
++ A timing error; update that supplier's payment-timing driver :: Right. Fix the cause, not just the number.
+- An amount error; cut the supplier's budget :: The amount was right.
+- A bias; increase every payment :: One miss isn't a bias.
+- No fix needed :: The same miss will repeat.
+= Separate timing from amount.
+
+## mcq | Accuracy and rolling | 2
+Why do timing errors matter less over a full quarter than amount errors?
++ Timing errors tend to cancel out over a few weeks; amount errors don't :: Right. But timing still matters for the low point.
+- Timing errors are always smaller :: Not necessarily.
+- Amount errors are always favourable :: They can go either way and still accumulate.
+- They matter equally over a quarter :: Timing usually cancels over time; amounts accumulate.
+= Both matter, differently.
+
+## spot-error | Accuracy and rolling | 2
+Every week for two months, actual receipts came in 8–12% below forecast. What does that pattern show?
++ Bias: the receipts forecast is consistently optimistic and needs a lower driver :: Right. Patterns across weeks reveal fixable bias.
+- Bad luck :: A consistent direction isn't luck.
+- A one-off timing problem :: It's recurring.
+- Nothing; within 15% is fine :: The consistency is the problem.
+= Look for patterns, not just sizes.
+
+## mcq | Accuracy and rolling | 2
+After comparing week 1, what does "rolling" the forecast mean?
++ Drop the finished week, add a new week 13, and re-forecast the remaining weeks :: Right. Always 13 weeks ahead.
+- Extend the forecast to 26 weeks :: The horizon stays at 13.
+- Delete the forecast and start again :: Rolling keeps the model and updates it.
+- Average the last four weeks :: That isn't a roll.
+= Always look a quarter ahead.
+
+## mcq | Accuracy and rolling | 3
+What belongs in the weekly one-page cash pack?
++ Closing cash vs buffer chart, the low point and its week, last week's forecast vs actual, key changes and decisions needed :: Right.
+- Every transaction from the bank statement :: Too much detail.
+- Only the week 13 balance :: Hides the low point.
+- The annual budget :: Not the purpose.
+= One page, same day, every week.
+
+## numeric | Accuracy and rolling | 1 | maxWeekErr | 120000 | 0 | KES
+The weekly misses were +40,000, −120,000, +30,000 and −60,000. What's the largest absolute weekly error?
+= The largest size, ignoring sign: 120,000 (week 2).
+
+## case | Lumpy inflows | 3
+Write the three-line recommendation to Chakula Bora's Finance Director about the week-8 gap (low point KES 0.3m vs KES 2m buffer; Donor A's KES 12m moved from week 5 to week 9; deferring the KES 1.8m boiler lifts the low point to KES 2.1m).
+> Our 13-week forecast shows cash falling to KES 0.3m in week 8 (payday), KES 1.7m below our KES 2m buffer, because Donor A's KES 12m tranche has moved from week 5 to week 9. I recommend deferring the KES 1.8m boiler purchase to week 10, which lifts the low point to KES 2.1m, and asking Donor A to release KES 3m in week 5 as a cushion. As a backstop, we should arrange a KES 2m overdraft facility now; decisions are needed by week 5.
+* States the low point, its week, the buffer and the cause
+* Quantifies the main lever and its effect
+* Includes a second lever or a funding backstop
+* Sets a decision deadline
+* Three lines, plain language
+= Early, quantified, decided.
+
+## excel | Building the forecast | 2
+In the starter workbook, complete the 13-week forecast so All checks is TRUE, and show the low-point week.
+> Net cash flow B15 =SUM(B3:B5)-SUM(B7:B12), copied across. Closing B16 =B14+B15. Opening C14 =B16, copied across. Headroom B18 =B16-B17. Low point =MIN(B16:N16) = 300,000; week =INDEX(B1:N1,MATCH(MIN(B16:N16),B16:N16,0)) = Wk 8. Week 13 closing 10,650,000.
+* Corkscrew from week to week
+* Headroom against the buffer
+* All checks TRUE
+* Low-point week found with MATCH
+= This is the treasury tool you'll keep using at work.
+
+## numeric | Building the forecast | 1 | weeksBelowBuffer | 1 | 0 | weeks
+Closing cash is above KES 2m in every week except week 8 (KES 0.3m). How many weeks are below the buffer?
+= Just one, but it's a payday week.

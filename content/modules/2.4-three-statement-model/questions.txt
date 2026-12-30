@@ -1,0 +1,286 @@
+## mcq | Architecture | 1
+In a three-statement model, which balance-sheet line is usually the balancing item?
++ Cash, computed from the cash flow statement :: Right. Every other line comes from a schedule.
+- Retained earnings, typed in :: Retained earnings come from net income and dividends.
+- Payables :: Payables come from DPO.
+- Any line that makes it balance :: That's a plug, and it hides errors.
+= Cash closes the model; no plugs.
+
+## mcq | Architecture | 1
+What do you need before forecasting the first year's balance sheet?
++ An opening balance sheet (the last actual) :: Right. Every corkscrew starts from it.
+- Next year's budget only :: Without opening balances nothing can roll forward.
+- The auditor's opinion :: Useful context, not a model input.
+- A five-year strategy document only :: Strategy informs drivers; balances still need a starting point.
+= Opening + flows = closing.
+
+## mcq | Architecture | 2
+What is a sensible build order?
++ Inputs → income statement → schedules → balance sheet (ex cash) → cash flow → cash to balance sheet → checks :: Right. You never wait for a number you haven't built.
+- Balance sheet → cash flow → income statement → inputs :: Backwards; you'd be typing numbers.
+- Cash flow first, then everything else :: The cash flow needs the other statements.
+- Checks first :: Checks test what's built; they come last.
+= Plan the order before building.
+
+## mcq | Architecture | 2
+Why does charging interest on the opening loan balance avoid circularity?
++ The opening balance is known before this year's cash is calculated, so interest doesn't depend on its own result :: Right.
+- Opening balances are always zero :: They're not.
+- Excel ignores interest :: It doesn't.
+- Interest isn't in the cash flow :: It is, through net income.
+= Opening balances break the loop.
+
+## numeric | Architecture | 1 | revenue28 | 15000000 | 0 | KES
+2027 revenue was KES 12,000,000. Forecast growth for 2028 is 25%. What is 2028 revenue?
+= 12,000,000 × 1.25 = 15,000,000.
+
+## numeric | Architecture | 2 | revenue32 | 24591600 | 1 | KES
+Growth after 2028 is 20%, 15%, 10% and 8%. What is 2032 revenue?
+= 15,000,000 × 1.20 × 1.15 × 1.10 × 1.08 = 24,591,600.
+
+## spot-error | Architecture | 2
+A model's revenue sheet runs 2028–2032 in columns C–G, but the balance sheet runs 2027–2032 in columns C–H. What's the risk?
++ Formulas linking sheets will pick up the wrong year; keep one timeline on every sheet :: Right. Column D must mean the same year everywhere.
+- None if headers are labelled :: Formulas use columns, not labels.
+- Excel will flag it :: Excel can't know which year a column means; it calculates silently.
+- Only the first year is affected :: Every link across those sheets is off by a year.
+= One timeline (module 1.4).
+
+## mcq | Architecture | 3
+When is a monthly three-statement model needed rather than an annual one?
++ When decisions depend on within-year timing, such as funding gaps or covenant tests :: Right. Pick the shortest period the decision needs.
+- Always :: Monthly detail adds work without value for strategic plans.
+- Never :: Cash and covenants often need months.
+- Only for listed companies :: Any organisation with tight cash may need it.
+= Fit the period to the decision.
+
+## mcq | Income statement | 1
+Which line is best forecast as a percentage of revenue for Mlo Bora?
++ Cost of goods sold (mostly food) :: Right. Food moves with meals and revenue.
+- Rent :: Rent is fixed by the lease.
+- Depreciation :: It comes from the PP&E schedule.
+- Interest :: It comes from the debt schedule.
+= Variable costs as %, fixed costs as amounts.
+
+## numeric | Income statement | 2 | ebitda28 | 2670000 | 1 | KES
+2028: revenue 15,000,000; COGS 55%; salaries 20%; other 3%; rent 630,000. What's EBITDA?
+= 15,000,000 × (1 − 0.55 − 0.20 − 0.03) − 630,000 = 3,300,000 − 630,000 = 2,670,000.
+
+## numeric | Income statement | 2 | dep28 | 900000 | 0 | KES
+Depreciation on 2027 equipment is KES 600,000 a year. 2028 capex is KES 1,500,000 with a five-year life. What's 2028 depreciation?
+= 600,000 + 1,500,000 ÷ 5 = 900,000.
+
+## numeric | Income statement | 2 | ni28 | 1071000 | 1 | KES
+EBITDA 2,670,000; depreciation 900,000; interest 240,000; tax 30%. What's 2028 net income?
+= EBIT 1,770,000 − 240,000 = PBT 1,530,000. Tax 459,000. Net income 1,071,000.
+
+## mcq | Income statement | 2
+Revenue grows 25% in 2028 but net income falls slightly. What's the most likely reason?
++ Depreciation rises with new capex and rent rises, while gross margin stays the same :: Right. Investment hits profit before it pays back.
+- Interest jumps :: Interest falls as the loan is repaid.
+- The tax rate rose :: It's 30% throughout.
+- Revenue was overstated :: The driver is clear; costs explain it.
+= Models reveal trade-offs between growth and profit.
+
+## mcq | Income statement | 2
+Why model fixed costs as amounts rather than percentages of revenue?
++ So margins improve with scale (operating leverage), as they do in reality :: Right.
+- Because percentages are harder to compute :: They're easy.
+- Fixed costs never change :: They change with contracts and inflation, not with volume.
+- Auditors require it :: It's about realism.
+= Model costs the way they behave.
+
+## spot-error | Income statement | 2
+A model computes tax as PBT × 30% in a loss year and shows a tax credit. What's the issue?
++ The business won't receive cash for a loss; use MAX(0, PBT) × rate unless losses can be used against other profits :: Right.
+- Tax should be 25% :: The rate isn't the issue.
+- Tax should be on revenue :: Corporate tax is on profit.
+- Nothing :: It overstates profit and cash in loss years.
+= Model tax the way it actually works.
+
+## numeric | Income statement | 3 | ni28hi | 861000 | 1 | KES
+If COGS were 57% of revenue instead of 55% in 2028 (revenue 15,000,000), what would net income be? (Tax 30%; other lines unchanged.)
+= Gross profit falls by 300,000, so PBT falls to 1,230,000; tax 369,000; net income 861,000.
+
+## numeric | Income statement | 1 | ebitdaMargin28 | 0.178 | 0.0005 |
+What is the 2028 EBITDA margin as a decimal (EBITDA 2,670,000 on revenue 15,000,000)? (3 decimal places.)
+= 2,670,000 ÷ 15,000,000 = 0.178 (17.8%).
+
+## mcq | Schedules | 1
+What does a PP&E corkscrew calculate?
++ Opening + capex − depreciation = closing :: Right.
+- Revenue − costs = profit :: That's the income statement.
+- Receivables × days :: That's a working-capital calculation (wrongly stated).
+- Cash in − cash out :: That's the cash flow.
+= Every balance has a corkscrew or a driver.
+
+## numeric | Schedules | 2 | ppe28 | 3000000 | 0 | KES
+Opening PP&E is 2,400,000; 2028 capex 1,500,000; depreciation 900,000. What's closing PP&E?
+= 2,400,000 + 1,500,000 − 900,000 = 3,000,000.
+
+## numeric | Schedules | 2 | ar28 | 1849315 | 1 | KES
+2028 revenue is 15,000,000 and DSO is 45 days. What are closing receivables? (Nearest shilling.)
+= 15,000,000 × 45 ÷ 365 = 1,849,315.
+
+## numeric | Schedules | 2 | dAR28 | -349315 | 1 | KES
+Receivables rise from 1,500,000 to 1,849,315. What's the effect on operating cash flow? (Minus if outflow.)
+= An asset increase uses cash: −349,315.
+
+## numeric | Schedules | 2 | ap28 | 994521 | 1 | KES
+2028 COGS is 8,250,000 and DPO is 44 days. What are closing payables? (Nearest shilling.)
+= 8,250,000 × 44 ÷ 365 = 994,521.
+
+## numeric | Schedules | 2 | re28 | 1942500 | 1 | KES
+Opening retained earnings 1,162,000; 2028 net income 1,071,000; dividend 290,500. What are closing retained earnings?
+= 1,162,000 + 1,071,000 − 290,500 = 1,942,500.
+
+## numeric | Schedules | 3 | dep31 | 1500000 | 0 | KES
+Depreciation in 2031: the 2027 equipment still charges 600,000; 2028 capex 1,500,000 and 2029–2031 capex of 1,000,000 a year each depreciate over five years. What's 2031 depreciation?
+= 600,000 + 300,000 + 3 × 200,000 = 1,500,000.
+
+## mcq | Schedules | 2
+Why track depreciation by capex vintage?
++ Each year's capex depreciates over its own life and stops when fully depreciated :: Right. One blended rate gets later years wrong.
+- Because Excel can't depreciate totals :: It can; the logic is the issue.
+- To make the model longer :: Not the reason.
+- Vintages are only for tax :: They matter for accounting depreciation too.
+= Depreciation triangle.
+
+## spot-error | Schedules | 2
+A debt schedule keeps subtracting KES 400,000 a year after the loan reaches zero, leaving −400,000 in 2033. What's the fix?
++ Limit repayments to the opening balance, e.g. repayment = MIN(400,000, opening loan) :: Right. Balances shouldn't go negative.
+- Ignore it; it's outside the horizon :: It will break the model if extended.
+- Change the interest rate :: Not related.
+- Make repayments zero every year :: That ignores the actual repayment profile.
+= Guard balances with MIN/MAX.
+
+## mcq | Schedules | 2
+Every schedule has two outputs. What are they?
++ The closing balance (to the balance sheet) and the movement (to the cash flow) :: Right.
+- Revenue and cost :: Those are income-statement items.
+- Opening balance and next year's budget :: Not the outputs.
+- A chart and a table :: Presentation, not model outputs.
+= Balance to BS, movement to CF.
+
+## mcq | Cash and balancing | 1
+In the indirect cash flow, an increase in payables is:
++ Added, because the business kept cash it still owes :: Right.
+- Subtracted :: Increases in liabilities provide cash.
+- Ignored :: It's a real cash effect.
+- Shown in investing :: It's operating.
+= Liabilities up → cash up.
+
+## numeric | Cash and balancing | 2 | cfo28 | 1714945 | 1 | KES
+Net income 1,071,000; depreciation 900,000; working-capital changes total −256,055. What's 2028 cash from operations?
+= 1,071,000 + 900,000 − 256,055 = 1,714,945.
+
+## numeric | Cash and balancing | 2 | cash28 | 4584445 | 1 | KES
+Opening cash 5,060,000. Cash from operations 1,714,945; capex −1,500,000; financing −690,500. What's closing cash?
+= 5,060,000 + 1,714,945 − 1,500,000 − 690,500 = 4,584,445.
+
+## numeric | Cash and balancing | 2 | fcf28 | 214945 | 1 | KES
+What's 2028 free cash flow (cash from operations 1,714,945; capex 1,500,000)?
+= 1,714,945 − 1,500,000 = 214,945.
+
+## mcq | Cash and balancing | 2
+Your balance sheet is off by exactly KES 290,500 in 2028, the dividend amount. What's the likely cause?
++ The dividend is in retained earnings but missing from the cash flow (or vice versa) :: Right. The difference is a number you recognise.
+- Tax is wrong :: The difference matches the dividend, not tax.
+- Revenue growth is wrong :: Growth changes both sides consistently.
+- Rounding :: 290,500 isn't rounding.
+= Recognise the difference, then search for it.
+
+## mcq | Cash and balancing | 2
+The imbalance is exactly double a payables movement. What does that suggest?
++ A sign error: the movement was subtracted instead of added :: Right. Double means wrong sign.
+- Payables were counted three times :: That would be triple.
+- The opening balance is missing :: That gives a different pattern.
+- Nothing; doubling is normal :: Imbalances aren't normal.
+= Half or double usually means a sign.
+
+## mcq | Cash and balancing | 2
+Where should you start debugging an imbalance?
++ The first year that doesn't balance; later years inherit its error :: Right.
+- The last year :: Errors compound there, making them harder to read.
+- The inputs sheet :: Inputs rarely cause imbalances by themselves.
+- Turn on iterative calculation :: That can hide errors.
+= First broken year first.
+
+## spot-error | Cash and balancing | 3
+A modeller adds a line "Balancing adjustment" to other liabilities equal to assets − liabilities − equity. What's wrong?
++ It's a plug: it forces a balance and hides whatever link is broken :: Right. Find and fix the error instead.
+- It should go to assets :: A plug anywhere hides the error.
+- It should be rounded :: Rounding doesn't fix a hidden error.
+- Nothing; many models do this :: Many bad models do.
+= Never plug.
+
+## mcq | Cash and balancing | 3
+If you calculate interest on the average loan balance, what must you manage?
++ The circular reference (interest affects cash and debt, which affect interest): use iteration with a circuit breaker, and document it :: Right.
+- Nothing; averages are always safe :: Averages create circularity when the balance depends on interest.
+- The tax rate :: Unrelated.
+- Dividends :: Unrelated unless they depend on the same loop.
+= Avoid, or control and document, circularity.
+
+## numeric | Cash and balancing | 2 | avgLoan28Interest | 216000 | 0 | KES
+The loan falls from 2,000,000 to 1,600,000 during 2028 at 12%. What's interest on the average balance?
+= (2,000,000 + 1,600,000) ÷ 2 × 12% = 216,000 (vs 240,000 on the opening balance).
+
+## mcq | Checks and portfolio | 1
+Which is NOT one of the standard integrity checks?
++ Revenue grows every year :: Right. That's an assumption, not an integrity check.
+- The balance sheet balances in every year :: A core check.
+- Cash-flow closing cash equals balance-sheet cash :: A core check.
+- Retained earnings roll forward :: A core check.
+= Integrity checks test the wiring, not the assumptions.
+
+## numeric | Checks and portfolio | 2 | cash32 | 9712157 | 1 | KES
+Running the base case to 2032, what is Mlo Bora's closing cash? (Nearest shilling, from the model.)
+= The model gives 9,712,157 after five years of free cash flow, loan repayments and dividends.
+
+## numeric | Checks and portfolio | 3 | cashImpactHi | -1265122 | 1 | KES
+In the low case (COGS 57% every year), 2032 cash is 8,447,035. How much lower is it than the base case of 9,712,157? (Minus sign.)
+= 8,447,035 − 9,712,157 = −1,265,122.
+
+## mcq | Checks and portfolio | 2
+How should a scenario switch be built?
++ Base, low and high values side by side on the inputs sheet, with a selector cell and CHOOSE/INDEX feeding one live value :: Right. Formulas only ever use the live value.
+- Separate copies of the model for each scenario :: Copies drift apart.
+- Overwrite the inputs each time :: You lose the base case.
+- Type scenario values into formulas :: Hard-codes break the model.
+= One model, one switch.
+
+## mcq | Checks and portfolio | 2
+For your Safaricom model, what must you do with the reported statements before forecasting?
++ Restate them into your model's consistent layout, noting how lines were grouped :: Right. Actuals and forecasts must line up.
+- Copy them exactly as printed, line by line :: Layouts differ by year and are often too detailed.
+- Ignore the balance sheet :: You need it to open the model.
+- Use only the income statement :: A three-statement model needs all three.
+= Restate, then forecast.
+
+## mcq | Checks and portfolio | 3
+What makes a three-statement model a strong portfolio piece?
++ It balances every year with visible checks, has a scenario switch, and comes with a one-page summary of what it says :: Right. Evidence plus insight.
+- It has as many lines as possible :: Size isn't quality.
+- It uses macros :: Macros reduce transparency.
+- It copies a template :: Interviewers want your own work.
+= Model + conclusion.
+
+## case | Checks and portfolio | 3
+In 4–6 sentences, summarise what Mlo Bora's five-year model says for its board (revenue 12.0m → 24.6m; 2028 net income dips to 1.07m from 1.16m; cumulative free cash flow 8.45m; loan repaid by 2032; cash 9.7m in 2032; a 2-point food-cost rise cuts 2032 cash by 1.27m).
+> The base case grows revenue from KES 12.0m to KES 24.6m by 2032 (15% a year), funded entirely from operations: the bank loan is repaid by 2032 and cash builds to KES 9.7m after dividends. 2028 profit dips slightly to KES 1.07m because new equipment and rent rise ahead of the revenue they support. Over five years the business generates KES 8.5m of free cash flow. The key sensitivity is food cost: a two-point rise in cost of goods sold every year would leave 2032 cash KES 1.3m lower, so a food-price contract is worth pursuing. The growing cash balance raises a strategic question for the board: invest in new kitchens or increase dividends.
+* Leads with growth and how it's funded
+* Explains the 2028 profit dip
+* Quantifies free cash flow and the cash position
+* Names the key sensitivity with its effect
+* Ends with a decision for the board
+= A model isn't finished until it says something.
+
+## excel | Cash and balancing | 2
+In the starter workbook, build the full Mlo Bora model and link the Model summary rows so All checks is TRUE.
+> Income statement from Inputs; depreciation triangle (600,000 on 2027 assets to 2031 plus capex ÷ 5 by vintage); working capital from days; prepaid = rent ÷ 2; accrued = salaries ÷ 12; tax payable = this year's tax; loan − 400,000 a year; interest 12% on opening loan; dividend 25% of prior-year net income; cash flow indirect; closing cash to the balance sheet. 2028 net income 1,071,000; 2032 cash 9,712,157; balance check 0 in every year.
+* Built only from Inputs; no plugs
+* Depreciation by vintage
+* All checks TRUE
+* Scenario switch added
+= Portfolio project 1 starts here.

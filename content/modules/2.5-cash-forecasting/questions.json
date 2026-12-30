@@ -1,0 +1,1065 @@
+[
+ {
+  "id": "2.5-q-01",
+  "type": "mcq",
+  "objective": "Direct method",
+  "difficulty": 1,
+  "prompt": "What does a 13-week cash forecast mainly answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Whether the organisation will have enough cash each week, and when the low point is",
+    "correct": true,
+    "why": "Right. It's a liquidity tool."
+   },
+   {
+    "id": "b",
+    "text": "Whether the year will be profitable",
+    "correct": false,
+    "why": "That's the income statement's job."
+   },
+   {
+    "id": "c",
+    "text": "How much tax is due at year end",
+    "correct": false,
+    "why": "Tax may appear as a payment, but that isn't the main purpose."
+   },
+   {
+    "id": "d",
+    "text": "What the company is worth",
+    "correct": false,
+    "why": "That's valuation."
+   }
+  ],
+  "explanation": "Profit tells you about the year; cash tells you about Friday."
+ },
+ {
+  "id": "2.5-q-02",
+  "type": "mcq",
+  "objective": "Direct method",
+  "difficulty": 1,
+  "prompt": "What's the difference between the direct and indirect cash methods?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Direct lists receipts and payments; indirect starts from profit and adjusts for non-cash items and working capital",
+    "correct": true,
+    "why": "Right. Same destination, different routes."
+   },
+   {
+    "id": "b",
+    "text": "Direct is for banks only",
+    "correct": false,
+    "why": "Any organisation can use it."
+   },
+   {
+    "id": "c",
+    "text": "Indirect is weekly, direct is annual",
+    "correct": false,
+    "why": "Usually the reverse."
+   },
+   {
+    "id": "d",
+    "text": "They give different closing cash for the same facts",
+    "correct": false,
+    "why": "Built correctly, both reach the same closing cash."
+   }
+  ],
+  "explanation": "Same destination, different routes."
+ },
+ {
+  "id": "2.5-q-03",
+  "type": "mcq",
+  "objective": "Direct method",
+  "difficulty": 2,
+  "prompt": "Why 13 weeks?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One quarter: long enough to see the next funding gap, short enough to forecast each payment with confidence",
+    "correct": true,
+    "why": "Right. Visibility plus reliability."
+   },
+   {
+    "id": "b",
+    "text": "It's required by IFRS",
+    "correct": false,
+    "why": "It isn't a reporting standard."
+   },
+   {
+    "id": "c",
+    "text": "Banks close every 13 weeks",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "d",
+    "text": "Because 52 ÷ 4 = 13 and nothing else",
+    "correct": false,
+    "why": "The quarter matters, but the reason is the planning horizon."
+   }
+  ],
+  "explanation": "Visibility plus reliability."
+ },
+ {
+  "id": "2.5-q-04",
+  "type": "numeric",
+  "objective": "Direct method",
+  "difficulty": 1,
+  "prompt": "Over 13 weeks: parent fees KES 10,800,000, Donor A KES 12,000,000 and Donor B KES 5,000,000. What are total receipts?",
+  "answer": {
+   "value": 27800000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "totalReceipts"
+  },
+  "explanation": "10,800,000 + 12,000,000 + 5,000,000 = 27,800,000."
+ },
+ {
+  "id": "2.5-q-05",
+  "type": "numeric",
+  "objective": "Direct method",
+  "difficulty": 2,
+  "prompt": "Opening cash is KES 10,500,000; total receipts KES 27,800,000; total payments KES 27,650,000. What's closing cash in week 13?",
+  "answer": {
+   "value": 10650000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "closing13"
+  },
+  "explanation": "10,500,000 + 27,800,000 − 27,650,000 = 10,650,000."
+ },
+ {
+  "id": "2.5-q-06",
+  "type": "mcq",
+  "objective": "Direct method",
+  "difficulty": 2,
+  "prompt": "Week 13 closes at KES 10.65m, more than the opening balance. Why is the trust still at risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The low point within the quarter (week 8) falls below the buffer; averages hide it",
+    "correct": true,
+    "why": "Right. The path matters, not just the end."
+   },
+   {
+    "id": "b",
+    "text": "Because week 13 is a holiday",
+    "correct": false,
+    "why": "The holiday doesn't create the risk."
+   },
+   {
+    "id": "c",
+    "text": "Because donors are unreliable in general",
+    "correct": false,
+    "why": "The specific late tranche causes the risk."
+   },
+   {
+    "id": "d",
+    "text": "It isn't at risk",
+    "correct": false,
+    "why": "Week 8 is below the buffer on a payday."
+   }
+  ],
+  "explanation": "Look at every week, not the total."
+ },
+ {
+  "id": "2.5-q-07",
+  "type": "spot-error",
+  "objective": "Direct method",
+  "difficulty": 2,
+  "prompt": "A forecast shows food paid in the same week it's cooked, but suppliers are paid a week later. What's the effect?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Payments appear a week too early, distorting the weekly path and the low point",
+    "correct": true,
+    "why": "Right. Timing rules matter in a weekly forecast."
+   },
+   {
+    "id": "b",
+    "text": "No effect on any week",
+    "correct": false,
+    "why": "Every week's payment shifts."
+   },
+   {
+    "id": "c",
+    "text": "Total payments are overstated",
+    "correct": false,
+    "why": "The total over a quarter is similar; the timing is wrong."
+   },
+   {
+    "id": "d",
+    "text": "Receipts are wrong",
+    "correct": false,
+    "why": "Receipts aren't affected."
+   }
+  ],
+  "explanation": "Apply payment terms."
+ },
+ {
+  "id": "2.5-q-08",
+  "type": "mcq",
+  "objective": "Direct method",
+  "difficulty": 2,
+  "prompt": "What should the opening balance of a 13-week forecast equal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The actual bank balance (all accounts, including material M-Pesa and petty-cash floats) on the start date",
+    "correct": true,
+    "why": "Right. Start from the bank."
+   },
+   {
+    "id": "b",
+    "text": "Last year's closing budget cash",
+    "correct": false,
+    "why": "Budgets aren't bank balances."
+   },
+   {
+    "id": "c",
+    "text": "Zero",
+    "correct": false,
+    "why": "The forecast must start from reality."
+   },
+   {
+    "id": "d",
+    "text": "The minimum buffer",
+    "correct": false,
+    "why": "The buffer is a target, not a balance."
+   }
+  ],
+  "explanation": "Start from the bank."
+ },
+ {
+  "id": "2.5-q-09",
+  "type": "mcq",
+  "objective": "Direct method",
+  "difficulty": 3,
+  "prompt": "Why judge the forecast against a minimum buffer rather than zero?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Forecasts are uncertain and some payments can't wait; the buffer protects against surprises",
+    "correct": true,
+    "why": "Right. Plan against a floor."
+   },
+   {
+    "id": "b",
+    "text": "Banks require exactly KES 2m",
+    "correct": false,
+    "why": "The buffer is the organisation's policy (or a covenant)."
+   },
+   {
+    "id": "c",
+    "text": "Zero is impossible",
+    "correct": false,
+    "why": "It's possible, and dangerous."
+   },
+   {
+    "id": "d",
+    "text": "It makes the chart look better",
+    "correct": false,
+    "why": "Not the reason."
+   }
+  ],
+  "explanation": "Plan against a floor."
+ },
+ {
+  "id": "2.5-q-10",
+  "type": "mcq",
+  "objective": "Building the forecast",
+  "difficulty": 1,
+  "prompt": "How is closing cash calculated each week?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Opening cash + receipts − payments",
+    "correct": true,
+    "why": "Right. Next week's opening is this week's closing."
+   },
+   {
+    "id": "b",
+    "text": "Receipts − payments only",
+    "correct": false,
+    "why": "That's net flow, not the balance."
+   },
+   {
+    "id": "c",
+    "text": "Opening cash × growth",
+    "correct": false,
+    "why": "Cash isn't a growth rate."
+   },
+   {
+    "id": "d",
+    "text": "Last week's net flow + this week's net flow",
+    "correct": false,
+    "why": "That ignores the opening balance."
+   }
+  ],
+  "explanation": "A cash corkscrew."
+ },
+ {
+  "id": "2.5-q-11",
+  "type": "numeric",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "Week 1: opening KES 10,500,000; fees KES 900,000 in; gas KES 150,000 and rent KES 250,000 out; no food payment (the December holiday). What's closing cash?",
+  "answer": {
+   "value": 11000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "week1Close"
+  },
+  "explanation": "10,500,000 + 900,000 − 150,000 − 250,000 = 11,000,000."
+ },
+ {
+  "id": "2.5-q-12",
+  "type": "numeric",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "A normal school week: fees KES 900,000 in; food KES 1,300,000 and gas KES 150,000 out. What's the net weekly outflow?",
+  "answer": {
+   "value": 550000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "weeklyBurnSchool"
+  },
+  "explanation": "1,300,000 + 150,000 − 900,000 = 550,000."
+ },
+ {
+  "id": "2.5-q-13",
+  "type": "numeric",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "Week 4 is a normal school week plus payday (salaries KES 2,400,000). What's the net cash flow? (Minus sign.)",
+  "answer": {
+   "value": -2950000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "week4Net"
+  },
+  "explanation": "−550,000 − 2,400,000 = −2,950,000."
+ },
+ {
+  "id": "2.5-q-14",
+  "type": "numeric",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "After week 7 closes at KES 3,250,000, week 8 is a school week with payday. What's week 8's closing cash?",
+  "answer": {
+   "value": 300000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "minCash"
+  },
+  "explanation": "3,250,000 − 550,000 − 2,400,000 = 300,000."
+ },
+ {
+  "id": "2.5-q-15",
+  "type": "numeric",
+  "objective": "Building the forecast",
+  "difficulty": 1,
+  "prompt": "The buffer is KES 2,000,000 and the low point is KES 300,000. How far below the buffer is it?",
+  "answer": {
+   "value": 1700000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "gapToBuffer"
+  },
+  "explanation": "2,000,000 − 300,000 = 1,700,000."
+ },
+ {
+  "id": "2.5-q-16",
+  "type": "mcq",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "Which Excel formula finds the week of the lowest closing cash (closing cash in B16:N16, weeks in B1:N1)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "=INDEX(B1:N1, MATCH(MIN(B16:N16), B16:N16, 0))",
+    "correct": true,
+    "why": "Right. MIN finds the value; MATCH finds its position; INDEX returns the week label."
+   },
+   {
+    "id": "b",
+    "text": "=MIN(B1:N1)",
+    "correct": false,
+    "why": "That's the smallest week label, not the low-point week."
+   },
+   {
+    "id": "c",
+    "text": "=MAX(B16:N16)",
+    "correct": false,
+    "why": "That's the highest balance."
+   },
+   {
+    "id": "d",
+    "text": "=AVERAGE(B16:N16)",
+    "correct": false,
+    "why": "That's the average balance."
+   }
+  ],
+  "explanation": "MIN + MATCH + INDEX."
+ },
+ {
+  "id": "2.5-q-17",
+  "type": "mcq",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "Why mark payments as committed or discretionary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In a gap, only discretionary payments can be moved or cut",
+    "correct": true,
+    "why": "Right. It shows the room for manoeuvre."
+   },
+   {
+    "id": "b",
+    "text": "Committed payments are always smaller",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "c",
+    "text": "Auditors require it",
+    "correct": false,
+    "why": "It's a management tool."
+   },
+   {
+    "id": "d",
+    "text": "To hide discretionary spend",
+    "correct": false,
+    "why": "The opposite."
+   }
+  ],
+  "explanation": "Know your levers before you need them."
+ },
+ {
+  "id": "2.5-q-18",
+  "type": "spot-error",
+  "objective": "Building the forecast",
+  "difficulty": 3,
+  "prompt": "Salaries are paid on the 28th of each month. The forecast puts January's payday in week 5 (31 Jan–6 Feb). What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "28 January falls in week 4 (24–30 January), so payday is a week late in the forecast",
+    "correct": true,
+    "why": "Right. Check paydays against the calendar."
+   },
+   {
+    "id": "b",
+    "text": "Salaries should be spread evenly",
+    "correct": false,
+    "why": "Salaries are paid on one day."
+   },
+   {
+    "id": "c",
+    "text": "Nothing; a week doesn't matter",
+    "correct": false,
+    "why": "A week can move the low point and its timing."
+   },
+   {
+    "id": "d",
+    "text": "Salaries should be in week 1",
+    "correct": false,
+    "why": "Payday is at month-end."
+   }
+  ],
+  "explanation": "Calendar accuracy matters in a weekly model."
+ },
+ {
+  "id": "2.5-q-19",
+  "type": "mcq",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "Why keep the forecast in shillings until the summary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Early rounding causes small mismatches with bank balances; round only for presentation",
+    "correct": true,
+    "why": "Right. Calculate precisely; present rounded."
+   },
+   {
+    "id": "b",
+    "text": "Excel can't handle thousands",
+    "correct": false,
+    "why": "It can; the reason is reconciliation, not capability."
+   },
+   {
+    "id": "c",
+    "text": "Shillings are more accurate for donors",
+    "correct": false,
+    "why": "Precision isn't the point; reconciliation is."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't matter",
+    "correct": false,
+    "why": "Small differences add up and confuse reconciliation."
+   }
+  ],
+  "explanation": "Calculate precisely; present rounded."
+ },
+ {
+  "id": "2.5-q-20",
+  "type": "mcq",
+  "objective": "Lumpy inflows",
+  "difficulty": 1,
+  "prompt": "What is a funding gap?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A period when forecast cash falls below the minimum buffer, even if the year is fully funded",
+    "correct": true,
+    "why": "Right. Timing, not total."
+   },
+   {
+    "id": "b",
+    "text": "The difference between budget and actual revenue",
+    "correct": false,
+    "why": "That's a variance."
+   },
+   {
+    "id": "c",
+    "text": "A donor that stops funding",
+    "correct": false,
+    "why": "That's a funding loss."
+   },
+   {
+    "id": "d",
+    "text": "The gap between assets and liabilities",
+    "correct": false,
+    "why": "That's equity."
+   }
+  ],
+  "explanation": "Timing, not total."
+ },
+ {
+  "id": "2.5-q-21",
+  "type": "numeric",
+  "objective": "Lumpy inflows",
+  "difficulty": 2,
+  "prompt": "If Donor A's KES 12m arrived on time in week 5, the low point would be at the end of week 4 (just before it arrives). What would it be?",
+  "answer": {
+   "value": 6950000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "minOnTime"
+  },
+  "explanation": "Week 4 closes at 6,950,000 in either case; with the tranche in week 5, cash never falls lower."
+ },
+ {
+  "id": "2.5-q-22",
+  "type": "numeric",
+  "objective": "Lumpy inflows",
+  "difficulty": 2,
+  "prompt": "How much headroom at the worst point does the four-week delay cost (on-time low point KES 6,950,000 vs late low point KES 300,000)?",
+  "answer": {
+   "value": 6650000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "delayCost"
+  },
+  "explanation": "6,950,000 − 300,000 = 6,650,000."
+ },
+ {
+  "id": "2.5-q-23",
+  "type": "numeric",
+  "objective": "Lumpy inflows",
+  "difficulty": 2,
+  "prompt": "If the KES 1.8m boiler is paid in week 10 instead of week 6, what is the new low point (previously KES 300,000 in week 8)?",
+  "answer": {
+   "value": 2100000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "minDefer"
+  },
+  "explanation": "300,000 + 1,800,000 = 2,100,000, just above the buffer."
+ },
+ {
+  "id": "2.5-q-24",
+  "type": "mcq",
+  "objective": "Lumpy inflows",
+  "difficulty": 2,
+  "prompt": "Which is a timing lever?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Deferring the boiler purchase from week 6 to week 10",
+    "correct": true,
+    "why": "Right. Same spend, later week."
+   },
+   {
+    "id": "b",
+    "text": "Cutting food portions",
+    "correct": false,
+    "why": "That's a spending cut affecting the programme."
+   },
+   {
+    "id": "c",
+    "text": "Arranging an overdraft",
+    "correct": false,
+    "why": "That's a funding lever."
+   },
+   {
+    "id": "d",
+    "text": "Raising parent fees",
+    "correct": false,
+    "why": "That changes the amount, not the timing, and takes time."
+   }
+  ],
+  "explanation": "Timing, spending, funding."
+ },
+ {
+  "id": "2.5-q-25",
+  "type": "mcq",
+  "objective": "Lumpy inflows",
+  "difficulty": 2,
+  "prompt": "Why arrange an overdraft facility before the gap appears?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Facilities take weeks to arrange; using one already in place takes a phone call",
+    "correct": true,
+    "why": "Right. Prepare before you need it."
+   },
+   {
+    "id": "b",
+    "text": "Overdrafts are cheaper when arranged early",
+    "correct": false,
+    "why": "Possibly, but the key is availability."
+   },
+   {
+    "id": "c",
+    "text": "Because banks only lend in January",
+    "correct": false,
+    "why": "Banks lend all year; the issue is lead time."
+   },
+   {
+    "id": "d",
+    "text": "It isn't necessary if the donor promises to pay",
+    "correct": false,
+    "why": "Promises slip; that's how this gap arose."
+   }
+  ],
+  "explanation": "Prepare before you need it."
+ },
+ {
+  "id": "2.5-q-26",
+  "type": "mcq",
+  "objective": "Lumpy inflows",
+  "difficulty": 2,
+  "prompt": "The bank balance includes KES 4m of restricted donor funds for a nutrition study. What does that mean for the forecast?",
+  "options": [
+   {
+    "id": "a",
+    "text": "That cash can only be spent on the study, so it can't cover general payroll; forecast it separately",
+    "correct": true,
+    "why": "Right. Restricted vs unrestricted."
+   },
+   {
+    "id": "b",
+    "text": "It can be used for anything in an emergency",
+    "correct": false,
+    "why": "Using restricted funds for other purposes can breach the grant."
+   },
+   {
+    "id": "c",
+    "text": "It should be excluded from the bank reconciliation",
+    "correct": false,
+    "why": "It's still in the bank; it's just restricted."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't matter",
+    "correct": false,
+    "why": "It changes the cash actually available."
+   }
+  ],
+  "explanation": "Restricted vs unrestricted."
+ },
+ {
+  "id": "2.5-q-27",
+  "type": "spot-error",
+  "objective": "Lumpy inflows",
+  "difficulty": 3,
+  "prompt": "A forecast assumes every donor tranche arrives on the grant-agreement date, although two of the last three were late. What should change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use realistic dates based on donor contact and history, and run a downside case with late tranches",
+    "correct": true,
+    "why": "Right. Lumpy receipts are where forecasts fail."
+   },
+   {
+    "id": "b",
+    "text": "Assume all tranches are three months late",
+    "correct": false,
+    "why": "Too pessimistic without evidence."
+   },
+   {
+    "id": "c",
+    "text": "Remove donor income from the forecast",
+    "correct": false,
+    "why": "That misrepresents the position."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; the agreement is legally binding",
+    "correct": false,
+    "why": "Binding doesn't mean on time."
+   }
+  ],
+  "explanation": "Forecast what will happen, not what was promised."
+ },
+ {
+  "id": "2.5-q-28",
+  "type": "mcq",
+  "objective": "Lumpy inflows",
+  "difficulty": 3,
+  "prompt": "When should Chakula Bora's Finance Director decide on the levers for a week-8 gap?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By around week 5, while there's still time to act on each lever",
+    "correct": true,
+    "why": "Right. The forecast's value is notice."
+   },
+   {
+    "id": "b",
+    "text": "In week 8",
+    "correct": false,
+    "why": "Too late to arrange funding or move payments."
+   },
+   {
+    "id": "c",
+    "text": "After week 9, once the donor has paid",
+    "correct": false,
+    "why": "The gap would already have happened."
+   },
+   {
+    "id": "d",
+    "text": "At year end",
+    "correct": false,
+    "why": "Far too late."
+   }
+  ],
+  "explanation": "Decide early."
+ },
+ {
+  "id": "2.5-q-29",
+  "type": "mcq",
+  "objective": "Accuracy and rolling",
+  "difficulty": 1,
+  "prompt": "What are the steps of the weekly routine?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Record actuals, compare, explain misses, fix drivers, roll forward a week",
+    "correct": true,
+    "why": "Right. Compare, learn, roll."
+   },
+   {
+    "id": "b",
+    "text": "Rebuild the forecast from scratch",
+    "correct": false,
+    "why": "Too slow, and loses the learning."
+   },
+   {
+    "id": "c",
+    "text": "Copy last week's forecast unchanged",
+    "correct": false,
+    "why": "Nothing improves."
+   },
+   {
+    "id": "d",
+    "text": "Only update the final week",
+    "correct": false,
+    "why": "All remaining weeks need re-forecasting."
+   }
+  ],
+  "explanation": "Compare, learn, roll."
+ },
+ {
+  "id": "2.5-q-30",
+  "type": "numeric",
+  "objective": "Accuracy and rolling",
+  "difficulty": 2,
+  "prompt": "Forecast net flow for weeks 1–4 was −3,550,000; actual was −3,660,000. What's the cumulative error as a % of the forecast? (1 decimal place, minus sign if actual is worse.)",
+  "answer": {
+   "value": -3.1,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "cumErrPct"
+  },
+  "explanation": "(−3,660,000 − (−3,550,000)) ÷ 3,550,000 = −110,000 ÷ 3,550,000 = −3.1%."
+ },
+ {
+  "id": "2.5-q-31",
+  "type": "mcq",
+  "objective": "Accuracy and rolling",
+  "difficulty": 2,
+  "prompt": "Is a cumulative error of −3.1% over four weeks within the plan's proof-of-mastery target?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Yes: the target is within 10% over four weeks",
+    "correct": true,
+    "why": "Right. Within 10% over 4 weeks."
+   },
+   {
+    "id": "b",
+    "text": "No: any error fails",
+    "correct": false,
+    "why": "The target allows some error."
+   },
+   {
+    "id": "c",
+    "text": "Only if it's positive",
+    "correct": false,
+    "why": "Direction doesn't matter for the 10% test."
+   },
+   {
+    "id": "d",
+    "text": "It can't be judged without a year of data",
+    "correct": false,
+    "why": "The target is four weeks."
+   }
+  ],
+  "explanation": "Within 10% over 4 weeks."
+ },
+ {
+  "id": "2.5-q-32",
+  "type": "mcq",
+  "objective": "Accuracy and rolling",
+  "difficulty": 2,
+  "prompt": "A supplier was paid in week 2 instead of week 3. What kind of error is that, and what should you fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A timing error; update that supplier's payment-timing driver",
+    "correct": true,
+    "why": "Right. Fix the cause, not just the number."
+   },
+   {
+    "id": "b",
+    "text": "An amount error; cut the supplier's budget",
+    "correct": false,
+    "why": "The amount was right."
+   },
+   {
+    "id": "c",
+    "text": "A bias; increase every payment",
+    "correct": false,
+    "why": "One miss isn't a bias."
+   },
+   {
+    "id": "d",
+    "text": "No fix needed",
+    "correct": false,
+    "why": "The same miss will repeat."
+   }
+  ],
+  "explanation": "Separate timing from amount."
+ },
+ {
+  "id": "2.5-q-33",
+  "type": "mcq",
+  "objective": "Accuracy and rolling",
+  "difficulty": 2,
+  "prompt": "Why do timing errors matter less over a full quarter than amount errors?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Timing errors tend to cancel out over a few weeks; amount errors don't",
+    "correct": true,
+    "why": "Right. But timing still matters for the low point."
+   },
+   {
+    "id": "b",
+    "text": "Timing errors are always smaller",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "c",
+    "text": "Amount errors are always favourable",
+    "correct": false,
+    "why": "They can go either way and still accumulate."
+   },
+   {
+    "id": "d",
+    "text": "They matter equally over a quarter",
+    "correct": false,
+    "why": "Timing usually cancels over time; amounts accumulate."
+   }
+  ],
+  "explanation": "Both matter, differently."
+ },
+ {
+  "id": "2.5-q-34",
+  "type": "spot-error",
+  "objective": "Accuracy and rolling",
+  "difficulty": 2,
+  "prompt": "Every week for two months, actual receipts came in 8–12% below forecast. What does that pattern show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bias: the receipts forecast is consistently optimistic and needs a lower driver",
+    "correct": true,
+    "why": "Right. Patterns across weeks reveal fixable bias."
+   },
+   {
+    "id": "b",
+    "text": "Bad luck",
+    "correct": false,
+    "why": "A consistent direction isn't luck."
+   },
+   {
+    "id": "c",
+    "text": "A one-off timing problem",
+    "correct": false,
+    "why": "It's recurring."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; within 15% is fine",
+    "correct": false,
+    "why": "The consistency is the problem."
+   }
+  ],
+  "explanation": "Look for patterns, not just sizes."
+ },
+ {
+  "id": "2.5-q-35",
+  "type": "mcq",
+  "objective": "Accuracy and rolling",
+  "difficulty": 2,
+  "prompt": "After comparing week 1, what does \"rolling\" the forecast mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Drop the finished week, add a new week 13, and re-forecast the remaining weeks",
+    "correct": true,
+    "why": "Right. Always 13 weeks ahead."
+   },
+   {
+    "id": "b",
+    "text": "Extend the forecast to 26 weeks",
+    "correct": false,
+    "why": "The horizon stays at 13."
+   },
+   {
+    "id": "c",
+    "text": "Delete the forecast and start again",
+    "correct": false,
+    "why": "Rolling keeps the model and updates it."
+   },
+   {
+    "id": "d",
+    "text": "Average the last four weeks",
+    "correct": false,
+    "why": "That isn't a roll."
+   }
+  ],
+  "explanation": "Always look a quarter ahead."
+ },
+ {
+  "id": "2.5-q-36",
+  "type": "mcq",
+  "objective": "Accuracy and rolling",
+  "difficulty": 3,
+  "prompt": "What belongs in the weekly one-page cash pack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Closing cash vs buffer chart, the low point and its week, last week's forecast vs actual, key changes and decisions needed",
+    "correct": true,
+    "why": "Right. One page, same day, every week."
+   },
+   {
+    "id": "b",
+    "text": "Every transaction from the bank statement",
+    "correct": false,
+    "why": "Too much detail."
+   },
+   {
+    "id": "c",
+    "text": "Only the week 13 balance",
+    "correct": false,
+    "why": "Hides the low point."
+   },
+   {
+    "id": "d",
+    "text": "The annual budget",
+    "correct": false,
+    "why": "Not the purpose."
+   }
+  ],
+  "explanation": "One page, same day, every week."
+ },
+ {
+  "id": "2.5-q-37",
+  "type": "numeric",
+  "objective": "Accuracy and rolling",
+  "difficulty": 1,
+  "prompt": "The weekly misses were +40,000, −120,000, +30,000 and −60,000. What's the largest absolute weekly error?",
+  "answer": {
+   "value": 120000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "maxWeekErr"
+  },
+  "explanation": "The largest size, ignoring sign: 120,000 (week 2)."
+ },
+ {
+  "id": "2.5-q-38",
+  "type": "case",
+  "objective": "Lumpy inflows",
+  "difficulty": 3,
+  "prompt": "Write the three-line recommendation to Chakula Bora's Finance Director about the week-8 gap (low point KES 0.3m vs KES 2m buffer; Donor A's KES 12m moved from week 5 to week 9; deferring the KES 1.8m boiler lifts the low point to KES 2.1m).",
+  "modelAnswer": "Our 13-week forecast shows cash falling to KES 0.3m in week 8 (payday), KES 1.7m below our KES 2m buffer, because Donor A's KES 12m tranche has moved from week 5 to week 9. I recommend deferring the KES 1.8m boiler purchase to week 10, which lifts the low point to KES 2.1m, and asking Donor A to release KES 3m in week 5 as a cushion. As a backstop, we should arrange a KES 2m overdraft facility now; decisions are needed by week 5.",
+  "rubric": [
+   "States the low point, its week, the buffer and the cause",
+   "Quantifies the main lever and its effect",
+   "Includes a second lever or a funding backstop",
+   "Sets a decision deadline",
+   "Three lines, plain language"
+  ],
+  "explanation": "Early, quantified, decided."
+ },
+ {
+  "id": "2.5-q-39",
+  "type": "excel",
+  "objective": "Building the forecast",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, complete the 13-week forecast so All checks is TRUE, and show the low-point week.",
+  "modelAnswer": "Net cash flow B15 =SUM(B3:B5)-SUM(B7:B12), copied across. Closing B16 =B14+B15. Opening C14 =B16, copied across. Headroom B18 =B16-B17. Low point =MIN(B16:N16) = 300,000; week =INDEX(B1:N1,MATCH(MIN(B16:N16),B16:N16,0)) = Wk 8. Week 13 closing 10,650,000.",
+  "rubric": [
+   "Corkscrew from week to week",
+   "Headroom against the buffer",
+   "All checks TRUE",
+   "Low-point week found with MATCH"
+  ],
+  "explanation": "This is the treasury tool you'll keep using at work."
+ },
+ {
+  "id": "2.5-q-40",
+  "type": "numeric",
+  "objective": "Building the forecast",
+  "difficulty": 1,
+  "prompt": "Closing cash is above KES 2m in every week except week 8 (KES 0.3m). How many weeks are below the buffer?",
+  "answer": {
+   "value": 1,
+   "tolerance": 0,
+   "unit": "weeks",
+   "calc": "weeksBelowBuffer"
+  },
+  "explanation": "Just one, but it's a payday week."
+ }
+]

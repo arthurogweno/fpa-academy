@@ -1,0 +1,25 @@
+Three-statement model? :: An integrated forecast of income statement, balance sheet and cash flow from one set of drivers.
+Balancing item? :: Cash, from the cash flow statement. Never a plug.
+Build order? :: Inputs → IS → schedules → BS (ex cash) → CF → cash to BS → checks.
+Why interest on the opening balance? :: It avoids a circular reference.
+Revenue driver options? :: Growth rate (quick) or volume × price (defensible).
+Variable vs fixed cost modelling? :: Variable as % of revenue; fixed as amounts.
+Operating leverage? :: Margins rise with volume because some costs are fixed.
+Tax in a loss year? :: MAX(0, PBT) × rate unless losses can be used.
+PP&E corkscrew? :: Opening + capex − depreciation = closing.
+Depreciation triangle? :: Depreciation tracked by capex vintage.
+Working capital in a model? :: Receivables = revenue × DSO ÷ 365; stock and payables on COGS × days ÷ 365.
+Every schedule's two outputs? :: Closing balance → BS; movement → CF.
+Debt balance going negative? :: Repayment = MIN(scheduled amount, opening balance).
+Retained earnings roll-forward? :: Opening + net income − dividends = closing.
+Mlo Bora 2028 net income? :: KES 1,071,000 (below 2027 because of depreciation and rent).
+Mlo Bora 2028 cash from operations? :: KES 1,714,945.
+Mlo Bora 2028 closing cash? :: KES 4,584,445.
+Mlo Bora 2032 cash? :: KES 9,712,157; loan fully repaid.
+Debugging an imbalance? :: First broken year; recognise the difference; half/double = sign; check roll-forwards and RE.
+Plug? :: A forced number that hides an error. Never use one.
+Handling circularity? :: Avoid (opening balances, prior-year dividends) or iterate with a circuit breaker and document.
+Four integrity checks? :: BS balances; CF cash = BS cash; RE rolls forward; no negative balances.
+Scenario switch? :: Base/low/high on Inputs with a selector feeding one live value.
+Restating? :: Rearranging reported statements into your model's layout.
+Proof of mastery for 2.4? :: Balances every period, with integrity checks, built in 6 hours or less.

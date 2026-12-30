@@ -136,7 +136,10 @@ async function loadModule(mod: Module, dir: string) {
   const lessonFiles = readdirSync(join(dir, "lessons")).filter((f) => f.endsWith(".md")).sort();
   mod.lessons = lessonFiles.map((f, i) => {
     const where = `${mod.id}/${f}`;
-    const { data, content } = matter(fill(readFileSync(join(dir, "lessons", f), "utf8"), calcs, where));
+    // Quote unquoted front-matter values that contain ": " (YAML would otherwise fail silently).
+    const raw = fill(readFileSync(join(dir, "lessons", f), "utf8"), calcs, where)
+      .replace(/^(title|caption): (?!["'])(.*: .*)$/gm, (_m, k: string, v: string) => `${k}: ${JSON.stringify(v)}`);
+    const { data, content } = matter(raw);
     const parts: Record<string, string> = {};
     for (const chunk of content.split(/^## /m).slice(1)) {
       const nl = chunk.indexOf("\n");

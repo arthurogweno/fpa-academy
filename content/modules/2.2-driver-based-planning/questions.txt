@@ -1,0 +1,270 @@
+## mcq | Drivers | 1
+Which is the best example of a driver for food cost?
++ Meals served × grams per meal × price per kg :: Right. Each part is measurable and causes the cost.
+- Last year's food cost plus 10% :: That's an incremental line item, not a driver.
+- Head-office rent :: It doesn't cause food cost.
+- The number of board meetings :: No causal link to food.
+= Drivers cause the result and can be measured.
+
+## mcq | Drivers | 1
+Which property is NOT required of a good driver?
++ It must be a financial account in the ledger :: Right. Drivers are usually operational, not accounting entries.
+- It causes the cost or revenue :: Causality is essential.
+- Someone already measures it :: Otherwise the model can't be updated.
+- Managers can see or influence it :: That's what makes it useful.
+= Causal, measurable, visible, few.
+
+## numeric | Drivers | 1 | riceCost | 11.25 | 0.001 | KES
+A meal uses 75 g of rice at KES 150 per kg. What's the rice cost per meal?
+= 0.075 × 150 = 11.25.
+
+## numeric | Drivers | 2 | ingredientsPerMeal | 23.09 | 0.001 | KES
+Rice 75 g at KES 150/kg, beans 40 g at KES 170/kg, oil 8 ml at KES 330/litre, vegetables 30 g at KES 80/kg. What's the ingredient cost per meal?
+= 11.25 + 6.80 + 2.64 + 2.40 = 23.09.
+
+## numeric | Drivers | 2 | costPerMeal | 29.34 | 0.01 | KES
+Variable cost is KES 24.89 a meal (ingredients plus gas) on 88,000 meals, and fixed costs are KES 392,000. What's the total cost per meal? (2 decimal places.)
+= (88,000 × 24.89 + 392,000) ÷ 88,000 = 2,582,320 ÷ 88,000 = 29.34.
+
+## numeric | Drivers | 2 | surplus | 145680 | 0 | KES
+Income is KES 31 a meal on 88,000 meals and total cost is KES 2,582,320. What's the monthly surplus?
+= 2,728,000 − 2,582,320 = 145,680.
+
+## mcq | Drivers | 2
+How should cooks be modelled when one cook is needed per 400 meals a day?
++ As a step cost: ROUNDUP(meals per day ÷ 400) cooks × pay :: Right. Cooks come in whole people.
+- As a variable cost per meal :: That would model fractions of a cook.
+- As a fixed cost that never changes :: It does change when meals cross a threshold.
+- As a percentage of revenue :: No causal link.
+= Model each cost the way it really behaves.
+
+## mcq | Drivers | 2
+Which is a leading indicator for next term's food cost?
++ Supplier price quotes and KNBS food inflation :: Right. They signal costs before they hit.
+- Last term's actual food cost :: That's a lagging result.
+- The audit fee :: Unrelated.
+- The number of board members :: Unrelated.
+= Leading indicators let forecasts move early.
+
+## spot-error | Drivers | 2
+A driver model has 180 drivers for one kitchen, including separate drivers for each spice. What's the problem?
++ Too many drivers: the model is slow to update and hard to understand, and most add little :: Right. A handful of drivers usually explains most of the result.
+- Not enough drivers :: The opposite.
+- Spices should be fixed costs :: Possibly, but the core problem is complexity.
+- Nothing; more drivers means more accuracy :: Detail doesn't equal accuracy.
+= Few, material drivers.
+
+## mcq | Drivers | 3
+Why separate volume drivers from rate drivers?
++ So variances can later be split into volume (more meals) and rate (dearer food) effects :: Right. It sets up module 2.3.
+- Because Excel requires it :: It doesn't.
+- To make the model longer :: Length isn't the goal.
+- Because rates never change :: They do; that's why we track them.
+= Volume × rate is the most useful structure in FP&A.
+
+## mcq | Driver trees | 1
+How should a driver tree be drawn and built?
++ Drawn from the top down, built in the spreadsheet from the leaves up :: Right. Think from the result; build from the causes.
+- Drawn and built from the bottom up :: Start with the result leaders care about.
+- Built from the top down with typed totals :: Typed totals are line items, not drivers.
+- It doesn't matter :: The direction matters for clarity and for formulas.
+= Top-down thinking, bottom-up building.
+
+## mcq | Driver trees | 2
+What does MECE mean for a driver tree?
++ Branches don't overlap and together cover everything :: Right. No double counting, nothing missing.
+- Every branch has the same value :: Not required.
+- The tree has exactly four levels :: No fixed number.
+- Every leaf is a cost :: Leaves can be volumes, rates or prices.
+= Test it: the leaves must rebuild the top number exactly.
+
+## numeric | Driver trees | 2 | contributionPerMeal | 6.11 | 0.001 | KES
+Income per meal is KES 31 and variable cost per meal is KES 24.89. What's the contribution per meal?
+= 31 − 24.89 = 6.11.
+
+## numeric | Driver trees | 3 | breakevenMeals | 64157 | 1 | meals
+Fixed costs are KES 392,000 a month and contribution is KES 6.11 a meal. How many meals a month does the kitchen need to break even? (Nearest whole meal.)
+= 392,000 ÷ 6.11 = 64,157 meals.
+
+## numeric | Driver trees | 2 | janCashSurplus | 2336000 | 0 | KES
+In January, income of KES 2,728,000 is received and fixed costs of KES 392,000 are paid; food and gas are paid in February. By how much does cash rise in January?
+= 2,728,000 − 392,000 = 2,336,000.
+
+## numeric | Driver trees | 3 | changedSurplus | 55620 | 1 | KES
+Change three inputs: meals 4,600 a day, rice KES 165/kg, cook pay KES 23,000. Variable cost becomes KES 26.015 a meal on 92,000 meals; fixed costs become KES 403,000. Income is KES 31 a meal. What's the new monthly surplus?
+= Income 2,852,000 − variable 2,393,380 − fixed 403,000 = 55,620.
+
+## mcq | Driver trees | 2
+Why build the P&L and cash forecast from the same drivers?
++ So they always agree on volumes and prices, and differ only in timing :: Right. One set of drivers, two views.
+- Because cash equals profit :: It doesn't; timing differs.
+- To save disk space :: Not the reason.
+- Because auditors require it :: It's good practice, not an audit requirement.
+= Timing drivers turn P&L lines into cash lines.
+
+## spot-error | Driver trees | 2
+A model's January cash forecast shows food paid in January, but suppliers are paid after 30 days. What's wrong?
++ The timing driver is missing; January's food should be a February payment :: Right. The cash forecast is just the P&L relabelled.
+- Food should be excluded from cash :: It's a real payment, just later.
+- Cash should equal surplus :: Cash and profit differ because of timing.
+- Nothing :: January's cash is overstated as an outflow.
+= Add payment terms as drivers.
+
+## mcq | Driver trees | 2
+Which split is NOT a good driver-tree split?
++ Cost = a complex formula with nested IFs and lookups linking two levels :: Right. If simple maths can't link levels, a driver is missing.
+- Surplus = income − cost :: Simple subtraction.
+- Income = meals × income per meal :: Simple multiplication.
+- Meals = meals per day × days :: Simple multiplication.
+= Use +, −, × and ÷ only.
+
+## mcq | Driver trees | 3
+What's the quickest check that a driver tree is built correctly?
++ Rebuild the top number from the leaves and check it matches exactly :: Right. Build it as a check cell.
+- Ask a manager if it looks right :: Useful, but not a check.
+- Compare with last year's total :: That's reasonableness, not integrity.
+- Count the leaves :: The count says nothing about correctness.
+= Integrity check: leaves → top.
+
+## mcq | Sensitivity | 1
+What is a tornado chart?
++ Sensitivity bars sorted from the largest effect to the smallest :: Right. The shape looks like a tornado.
+- A chart of weather risks :: The name comes from the chart's funnel shape, not the weather.
+- A waterfall chart :: A waterfall bridges from one value to another.
+- A pie chart of costs :: Pie charts show shares, not sensitivities.
+= It shows which drivers matter most.
+
+## numeric | Sensitivity | 2 | sensRice | -99000 | 0 | KES
+Rice costs KES 11.25 a meal on 88,000 meals. If the rice price rises 10%, by how much does monthly surplus change? (Use a minus sign.)
+= −0.10 × 11.25 × 88,000 = −99,000.
+
+## numeric | Sensitivity | 2 | sensSubsidy | -140800 | 0 | KES
+The donor subsidy is KES 16 a meal on 88,000 meals. If it falls 10%, by how much does monthly surplus change? (Use a minus sign.)
+= −1.6 × 88,000 = −140,800.
+
+## numeric | Sensitivity | 2 | sensMeals | 53768 | 1 | KES
+Contribution is KES 6.11 a meal. If meals rise 10% from 88,000, by how much does surplus rise (fixed costs unchanged)?
+= 8,800 × 6.11 = 53,768.
+
+## mcq | Sensitivity | 2
+Which two drivers matter most for Kayole's surplus?
++ The donor subsidy and the rice price :: Right. A 10% move in either costs KES 99,000–141,000 a month.
+- Vegetables and oil :: Each is worth about KES 21,000–23,000.
+- Overheads and cook pay :: Together about KES 39,000.
+- School days and gas :: Not the largest effects.
+= Focus forecasting effort and contracts on the top bars.
+
+## mcq | Sensitivity | 3
+Why can equal-percentage sensitivities mislead?
++ Drivers have different realistic ranges: rice can swing far more than headcount :: Right. Use realistic ranges once you've done a first pass.
+- Percentages can't be applied to prices :: They can; the issue is that likely ranges differ.
+- Sensitivities always overstate risk :: Not necessarily.
+- Tornado charts need equal percentages :: They can use any ranges.
+= Likelihood matters as well as impact.
+
+## mcq | Sensitivity | 2
+A 10% subsidy cut reduces Kayole's surplus by about 97%. What does that tell you?
++ The surplus is highly elastic to subsidy because the margin is thin :: Right. Small driver changes cause large result changes.
+- The subsidy is too high :: Elasticity says nothing about the right level.
+- The model is wrong :: Thin margins naturally produce high elasticities.
+- Subsidy doesn't matter :: The opposite.
+= Thin margins → high sensitivity.
+
+## spot-error | Sensitivity | 2
+An analyst presents one-way sensitivities as "our forecast range for next year". What's wrong?
++ One-way sensitivities are what-ifs for one driver at a time, not a forecast range; drivers move together in reality :: Right. Use scenarios for ranges (module 3.5).
+- Sensitivities should use 50% changes :: The size isn't the issue.
+- Forecast ranges are never useful :: They are, when built properly.
+- Nothing :: It misrepresents what the analysis shows.
+= Sensitivities choose drivers; scenarios combine them.
+
+## mcq | Sensitivity | 2
+What should FP&A do with a sensitivity result showing rice price as a top driver?
++ Consider a fixed-price contract, track rice prices monthly, and spend more time forecasting it :: Right. Turn analysis into action.
+- Remove rice from the menu :: An operational decision beyond the analysis.
+- Ignore it, since prices can't be controlled :: Contracts and monitoring reduce the risk.
+- Report it once and move on :: Top drivers belong on the monthly dashboard.
+= Analysis → contracts, KPIs and forecast effort.
+
+## mcq | Rolling forecasts | 1
+What is a rolling forecast?
++ A forecast that always looks a fixed period ahead, adding a period each update :: Right. The horizon never shrinks.
+- The budget re-issued every month :: The budget is a fixed commitment.
+- A forecast that only covers the current month :: Too short to support decisions.
+- A forecast of rolling stock :: "Rolling" refers to the moving time window, not vehicles.
+= Always twelve months (or four quarters) ahead.
+
+## numeric | Rolling forecasts | 1 | staticVisibilityOct | 3 | 0 | months
+A January–December budget is viewed on 1 October. How many months ahead does it cover?
+= October, November and December: 3 months.
+
+## mcq | Rolling forecasts | 2
+At each quarterly roll, what are the three steps?
++ Lock the finished quarter as actual, re-forecast the remaining quarters, add a new quarter at the end :: Right. That keeps the horizon at four quarters.
+- Rebuild the whole budget from scratch :: That's too slow and defeats the purpose.
+- Change the targets to match actuals :: That mixes forecasting with target-setting.
+- Delete the oldest forecast quarter without adding one :: The horizon would shrink.
+= Lock, re-forecast, extend.
+
+## mcq | Rolling forecasts | 2
+Why should a rolling forecast use less detail than the budget?
++ Detail creates work, not accuracy; drivers at kitchen and major-line level are enough :: Right. It keeps updates to days.
+- Detail is forbidden in forecasts :: There's no rule; it's about effort.
+- Forecasts are less important :: They support decisions; that's why speed matters.
+- Budgets don't need detail either :: Budgets often need line detail for grant reporting.
+= Fit the detail to the decision.
+
+## mcq | Rolling forecasts | 2
+What's the risk of using the rolling forecast as a performance target?
++ People bias it towards what they want to be judged on, so it stops being a best estimate :: Right. Keep forecasting separate from target-setting.
+- Targets would become too easy :: Possible, but the core problem is bias.
+- It would be updated too often :: Frequency isn't the issue.
+- No risk :: Practitioners warn against mixing the two.
+= Budget = yardstick; forecast = best estimate.
+
+## mcq | Rolling forecasts | 2
+Which is a common success factor for rolling forecasts?
++ Driver-based models that can be updated quickly :: Right. Without drivers, each roll is a rebuild.
+- Monthly re-approval by the board :: Too heavy; boards approve budgets, not every forecast.
+- Forecasting every GL account :: Too much detail.
+- Keeping the forecast secret :: It must be used in decisions.
+= Drivers, light detail, alignment with decisions.
+
+## spot-error | Rolling forecasts | 3
+A team updates its rolling forecast every quarter but never compares past forecasts with actuals. What's missing?
++ Forecast accuracy tracking, so the team can learn which drivers it misjudges :: Right. Module 2.6 covers error measures.
+- A longer horizon :: The horizon isn't the problem.
+- More detail :: Detail won't improve accuracy without feedback.
+- A new budget :: The budget is separate.
+= Measure forecast error, then improve.
+
+## mcq | Rolling forecasts | 3
+Why are rolling forecasts especially useful for NGOs?
++ Grants start and end mid-year, so a 12-month view shows funding gaps early enough to act :: Right. Early sight of a gap gives time to fundraise or adjust.
+- NGOs don't need budgets :: They do, often per grant.
+- Donors require rolling forecasts :: Some may, but the value is seeing gaps early.
+- NGO costs never change :: They change with enrolment and prices.
+= See the gap 9–12 months ahead.
+
+## numeric | Rolling forecasts | 1 | rollingUpdatesYear | 4 | 0 | updates
+A rolling forecast is updated quarterly. How many updates a year?
+= 4.
+
+## case | Sensitivity | 3
+Your manager asks: "If the donor cuts the subsidy by 10% next term, what happens to Kayole and what should we do?" Answer in 4–6 sentences using the driver model.
+> A 10% subsidy cut (KES 16 to 14.40 a meal) reduces Kayole's monthly surplus by about KES 141,000, from KES 146,000 to about KES 5,000, so the kitchen would roughly break even. The subsidy is the most sensitive driver in the model, ahead of the rice price (KES 99,000 for a 10% rise). To protect the surplus we could lock a fixed-price rice contract, review portion sizes with the nutrition lead, or seek top-up funding for the gap of about KES 1.4m a year across a full school year. I'd also check whether the cut applies to all kitchens, because the cluster effect is three times larger. I recommend we confirm the donor's intention now and bring options to next month's review.
+* Quantifies the effect with the model
+* Compares with other drivers (ranking)
+* Offers concrete levers
+* Considers the wider (cluster or annual) impact
+* Recommends a next step with timing
+= Driver models turn "what if" questions into minutes, not days.
+
+## excel | Driver trees | 2
+In the starter workbook, build the Model sheet from Drivers so All checks is TRUE, then run the three-input test.
+> Meals =Drivers!C8*Drivers!C9 (88,000). Ingredient cost per meal =SUMPRODUCT(Drivers!B2:B5/1000,Drivers!C2:C5) (23.09). Variable per meal =B3+Drivers!C10 (24.89). Variable cost =B2*B4. Fixed =Drivers!C11*Drivers!C12+Drivers!C13 (392,000). Total =B5+B6. Cost per meal =B7/B2 (29.34). Income =B2*(Drivers!C14+Drivers!C15). Surplus =B9-B7 (145,680). Cash in January =B9-B6. Test: meals 4,600, rice 165, pay 23,000 → surplus 55,620.
+* All lines linked to Drivers; SUMPRODUCT used
+* All checks TRUE
+* Cash line uses the payment timing
+* Three-input test runs cleanly
+= This is the module's proof of mastery.

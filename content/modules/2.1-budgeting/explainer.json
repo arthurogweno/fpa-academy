@@ -1,0 +1,16 @@
+{
+  "id": "2.1-explainer",
+  "moduleId": "2.1",
+  "title": "When the target and the build don't meet",
+  "duration": 84,
+  "illustration": "td-bu-meet",
+  "steps": [
+    { "at": 0, "caption": "Every budget is a meeting between two numbers.", "narration": "Every budget is a meeting between two numbers: what leadership needs, and what the work will cost.", "state": { "step": 0 } },
+    { "at": 9, "caption": "Top-down: KES 28 a meal.", "narration": "From the top, leadership says the funding allows twenty-eight shillings a meal.", "state": { "step": 1 } },
+    { "at": 18, "caption": "Bottom-up: KES 30.72 a meal.", "narration": "From the bottom, the kitchens' plans add up to thirty shillings seventy-two a meal.", "state": { "step": 2 } },
+    { "at": 28, "caption": "Gap: KES 6.25 million a year.", "narration": "The gap is two shillings seventy-two a meal. Over two point three million meals, that's six and a quarter million shillings.", "state": { "step": 3 } },
+    { "at": 41, "caption": "Lever 1: one cook per 450 meals.", "narration": "F P and A looks for levers. One cook per four hundred and fifty meals, instead of four hundred, saves thirty-five cents a meal.", "state": { "step": 4 } },
+    { "at": 54, "caption": "Lever 2: bulk food contract. KES 29.77.", "narration": "A bulk food contract that holds inflation to five percent brings it to twenty-nine seventy-seven.", "state": { "step": 5 } },
+    { "at": 66, "caption": "The rest is a leadership decision.", "narration": "It's still short. Now leadership must choose: more funding, a menu change, or a new target. F P and A doesn't hide the gap. It prices the choices.", "state": { "step": 6 } }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2.6-explainer",
+  "moduleId": "2.6",
+  "title": "Back-testing: let the data choose the method",
+  "duration": 86,
+  "illustration": "backtest-steps",
+  "steps": [
+    { "at": 0, "caption": "Pretend it's 30 June 2027.", "narration": "Here's the fairest test of a forecast. Pretend it's the thirtieth of June twenty twenty-seven, and forecast the next six months using only what you knew then.", "state": { "step": 0 } },
+    { "at": 12, "caption": "Naive: MAPE 126%.", "narration": "Method one, naive. Next month equals this month. It forecasts June's level for August and December, which are holidays. Average error: one hundred and twenty-six percent.", "state": { "step": 1 } },
+    { "at": 26, "caption": "Seasonal naive: MAPE 10.9%.", "narration": "Method two, seasonal naive. Next July equals last July. It knows about the holidays, but it ignores growth, so it's too low every month.", "state": { "step": 2 } },
+    { "at": 40, "caption": "Seasonal × growth: MAPE 2.2%.", "narration": "Method three. Last year's month, plus the growth we've seen this year. It captures both the pattern and the trend.", "state": { "step": 3 } },
+    { "at": 52, "caption": "Method 3 wins, with almost no bias.", "narration": "Now compare with what actually happened. Method three wins: about two percent average error, and almost no bias.", "state": { "step": 4 } },
+    { "at": 64, "caption": "Simple and right beats fancy and wrong.", "narration": "The lesson: a simple method that matches the data's patterns beats a sophisticated one that doesn't. Always back-test before you trust a forecast, and report the error alongside it.", "state": { "step": 5 } }
+  ]
+}

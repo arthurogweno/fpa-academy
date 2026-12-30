@@ -1,0 +1,122 @@
+{
+  "model-architecture": {
+    "kind": "steps", "width": 540, "height": 290,
+    "nodes": [
+      { "id": "inp", "label": "Inputs & opening BS", "x": 6, "y": 10, "w": 160, "h": 50 },
+      { "id": "is", "label": "Income statement", "x": 190, "y": 10, "w": 160, "h": 50 },
+      { "id": "sch", "label": "Schedules", "x": 374, "y": 10, "w": 160, "h": 50 },
+      { "id": "bs", "label": "Balance sheet", "x": 374, "y": 120, "w": 160, "h": 50 },
+      { "id": "cf", "label": "Cash flow", "x": 190, "y": 120, "w": 160, "h": 50 },
+      { "id": "cash", "label": "Closing cash", "x": 6, "y": 120, "w": 160, "h": 50 },
+      { "id": "chk", "label": "Checks: BS balances", "x": 190, "y": 225, "w": 160, "h": 50 }
+    ],
+    "edges": [
+      { "from": "inp", "to": "is" }, { "from": "is", "to": "sch" }, { "from": "sch", "to": "bs" },
+      { "from": "bs", "to": "cf", "label": "changes" }, { "from": "is", "to": "cf", "label": "NI, dep." },
+      { "from": "cf", "to": "cash" }, { "from": "cash", "to": "chk" }, { "from": "bs", "to": "chk" }
+    ],
+    "steps": [
+      { "caption": "A three-statement model is a machine with one direction of flow and one test at the end: does it balance?", "active": ["inp", "is", "sch", "bs", "cf", "cash", "chk"] },
+      { "caption": "Inputs: growth, margins, days, capex, tax, debt terms, and the opening balance sheet (Mlo Bora at 31 Dec 2027).", "active": ["inp"] },
+      { "caption": "Income statement from drivers: revenue growth, cost percentages, depreciation and interest from the schedules.", "active": ["inp", "is"] },
+      { "caption": "Schedules (corkscrews): PP&E, working capital, debt, equity. Each closing balance = opening + in − out.", "active": ["is", "sch"] },
+      { "caption": "Balance sheet: every line except cash comes from a schedule.", "active": ["sch", "bs"] },
+      { "caption": "Cash flow: net income, add back depreciation, then the change in every balance-sheet line, plus capex and financing.", "active": ["is", "bs", "cf"] },
+      { "caption": "Closing cash = opening cash + net cash flow. It goes back onto the balance sheet.", "active": ["cf", "cash", "bs"] },
+      { "caption": "If assets = liabilities + equity in every year, the machine works. If not, a link is broken.", "active": ["cash", "bs", "chk"], "values": { "chk": "0 every year" } }
+    ]
+  },
+  "is-drivers": {
+    "kind": "calc",
+    "formula": "2028 income statement from drivers: revenue = 2027 revenue × (1 + growth); costs as % of revenue; rent, depreciation and interest from their schedules.",
+    "inputs": [
+      { "id": "g", "label": "Revenue growth 2028", "min": 0, "max": 0.5, "step": 0.01, "value": 0.25, "unit": "%" },
+      { "id": "cg", "label": "Cost of goods sold, % of revenue", "min": 0.45, "max": 0.65, "step": 0.005, "value": 0.55, "unit": "%" },
+      { "id": "sp", "label": "Salaries, % of revenue", "min": 0.12, "max": 0.28, "step": 0.005, "value": 0.2, "unit": "%" }
+    ],
+    "formulas": [
+      { "id": "rev", "expr": "12000000 * (1 + g)" },
+      { "id": "ebitda", "expr": "rev * (1 - cg - sp - 0.03) - 630000" },
+      { "id": "ebit", "expr": "ebitda - 900000" },
+      { "id": "pbt", "expr": "ebit - 240000" },
+      { "id": "ni", "expr": "pbt * 0.7" },
+      { "id": "margin", "expr": "ebitda / rev" },
+      { "id": "costs", "expr": "0 - (rev - ebitda)" },
+      { "id": "below", "expr": "0 - (ebitda - ni)" }
+    ],
+    "outputs": [
+      { "id": "rev", "label": "Revenue 2028", "format": "kes" },
+      { "id": "ebitda", "label": "EBITDA", "format": "kes", "good": "pos" },
+      { "id": "margin", "label": "EBITDA margin", "format": "pct" },
+      { "id": "ni", "label": "Net income", "format": "kes", "good": "pos" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Revenue", "id": "rev" }, { "label": "Op. costs", "id": "costs" }, { "label": "Dep, int, tax", "id": "below" } ], "total": "Net income" }
+  },
+  "ppe-corkscrew": {
+    "kind": "calc",
+    "formula": "Closing PP&E = opening + capex − depreciation. Depreciation = old assets' charge + this year's capex ÷ life.",
+    "inputs": [
+      { "id": "capex", "label": "Capex in 2028", "min": 0, "max": 5000000, "step": 100000, "value": 1500000, "unit": "KES" },
+      { "id": "life", "label": "Useful life of new equipment", "min": 2, "max": 10, "step": 1, "value": 5, "unit": "years" }
+    ],
+    "formulas": [
+      { "id": "openv", "expr": "2400000" },
+      { "id": "dep", "expr": "600000 + capex / life" },
+      { "id": "negdep", "expr": "0 - dep" },
+      { "id": "closev", "expr": "openv + capex - dep" }
+    ],
+    "outputs": [
+      { "id": "openv", "label": "Opening PP&E (1 Jan 2028)", "format": "kes" },
+      { "id": "dep", "label": "Depreciation 2028", "format": "kes" },
+      { "id": "closev", "label": "Closing PP&E (31 Dec 2028)", "format": "kes" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Opening", "id": "openv" }, { "label": "Capex", "id": "capex" }, { "label": "Depreciation", "id": "negdep" } ], "total": "Closing" }
+  },
+  "cash-close": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "ni", "label": "Net income", "x": 6, "y": 14, "w": 120, "h": 52 },
+      { "id": "dep", "label": "+ Depreciation", "x": 140, "y": 14, "w": 120, "h": 52 },
+      { "id": "wc", "label": "− Working capital", "x": 274, "y": 14, "w": 130, "h": 52 },
+      { "id": "cfo", "label": "Cash from ops", "x": 414, "y": 14, "w": 120, "h": 52 },
+      { "id": "capex", "label": "− Capex", "x": 414, "y": 100, "w": 120, "h": 52 },
+      { "id": "fin", "label": "− Loan & dividend", "x": 274, "y": 100, "w": 130, "h": 52 },
+      { "id": "net", "label": "Net cash flow", "x": 140, "y": 100, "w": 120, "h": 52 },
+      { "id": "close", "label": "Closing cash", "x": 6, "y": 100, "w": 120, "h": 52 },
+      { "id": "bal", "label": "Balance sheet balances", "x": 140, "y": 190, "w": 260, "h": 52 }
+    ],
+    "edges": [
+      { "from": "ni", "to": "dep" }, { "from": "dep", "to": "wc" }, { "from": "wc", "to": "cfo" }, { "from": "cfo", "to": "capex" },
+      { "from": "capex", "to": "fin" }, { "from": "fin", "to": "net" }, { "from": "net", "to": "close" }, { "from": "close", "to": "bal" }
+    ],
+    "steps": [
+      { "caption": "Mlo Bora, 2028. Every balance-sheet line except cash is built. Now cash closes the model.", "active": ["ni", "dep", "wc", "cfo", "capex", "fin", "net", "close"] },
+      { "caption": "Start with net income: KES 1,071,000.", "active": ["ni"], "values": { "ni": "1,071,000" } },
+      { "caption": "Add back depreciation (no cash): +900,000.", "active": ["ni", "dep"], "values": { "dep": "+900,000" } },
+      { "caption": "Working capital: receivables, stock, prepaid up; payables and accruals up; tax payable down. Net −256,055.", "active": ["dep", "wc"], "values": { "wc": "−256,055" } },
+      { "caption": "Cash from operations: 1,714,945.", "active": ["wc", "cfo"], "values": { "cfo": "1,714,945" } },
+      { "caption": "Capex −1,500,000; loan repayment −400,000 and dividend −290,500.", "active": ["cfo", "capex", "fin"], "values": { "capex": "−1,500,000", "fin": "−690,500" } },
+      { "caption": "Net cash flow −475,555. Closing cash = 5,060,000 − 475,555 = 4,584,445.", "active": ["fin", "net", "close"], "values": { "net": "−475,555", "close": "4,584,445" } },
+      { "caption": "Put that cash on the balance sheet: assets 10,246,021 = liabilities 3,303,521 + equity 6,942,500. It balances.", "active": ["close", "bal"], "values": { "bal": "difference 0" } }
+    ]
+  },
+  "integrity": {
+    "kind": "steps", "width": 520, "height": 260,
+    "nodes": [
+      { "id": "bal", "label": "BS balances (every year)", "x": 10, "y": 14, "w": 240, "h": 50 },
+      { "id": "cash", "label": "CF cash = BS cash", "x": 270, "y": 14, "w": 240, "h": 50 },
+      { "id": "re", "label": "RE roll-forward ties", "x": 10, "y": 100, "w": 240, "h": 50 },
+      { "id": "neg", "label": "No negative cash/stock", "x": 270, "y": 100, "w": 240, "h": 50 },
+      { "id": "master", "label": "Master check: OK", "x": 140, "y": 196, "w": 240, "h": 52 }
+    ],
+    "edges": [ { "from": "bal", "to": "master" }, { "from": "cash", "to": "master" }, { "from": "re", "to": "master" }, { "from": "neg", "to": "master" } ],
+    "steps": [
+      { "caption": "Integrity checks prove the model works in every period, not just the first.", "active": ["bal", "cash", "re", "neg"] },
+      { "caption": "1. Assets − liabilities − equity = 0, in every year (allow a tiny tolerance for rounding).", "active": ["bal"], "values": { "bal": "5 × 0" } },
+      { "caption": "2. Closing cash on the cash flow equals cash on the balance sheet.", "active": ["cash"] },
+      { "caption": "3. Retained earnings: opening + net income − dividends = closing.", "active": ["re"] },
+      { "caption": "4. Reasonableness flags: no negative cash, stock or loan balance; margins within sensible ranges.", "active": ["neg"] },
+      { "caption": "Roll them into one master check on the front sheet. This module's proof of mastery: it balances in every period, with integrity checks, built in 6 hours or less.", "active": ["bal", "cash", "re", "neg", "master"] }
+    ]
+  }
+}

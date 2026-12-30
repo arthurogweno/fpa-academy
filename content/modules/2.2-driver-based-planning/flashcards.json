@@ -1,0 +1,127 @@
+[
+ {
+  "id": "2.2-c-01",
+  "front": "Driver?",
+  "back": "An operational quantity or rate that causes a financial result."
+ },
+ {
+  "id": "2.2-c-02",
+  "front": "Four qualities of a good driver?",
+  "back": "Causal, measurable, visible/controllable, few."
+ },
+ {
+  "id": "2.2-c-03",
+  "front": "Volume vs rate driver?",
+  "back": "Volume = how much activity; rate = price or usage per unit."
+ },
+ {
+  "id": "2.2-c-04",
+  "front": "Step cost?",
+  "back": "Fixed until activity crosses a threshold, then jumps (e.g. cooks)."
+ },
+ {
+  "id": "2.2-c-05",
+  "front": "Leading indicator?",
+  "back": "A driver that signals future results early (quotes, enrolment, KNBS inflation)."
+ },
+ {
+  "id": "2.2-c-06",
+  "front": "Kayole ingredient cost per meal?",
+  "back": "KES 23.09 (rice 11.25, beans 6.80, oil 2.64, veg 2.40)."
+ },
+ {
+  "id": "2.2-c-07",
+  "front": "Kayole variable cost per meal?",
+  "back": "KES 24.89 including gas."
+ },
+ {
+  "id": "2.2-c-08",
+  "front": "Kayole monthly surplus?",
+  "back": "KES 145,680 on 88,000 meals."
+ },
+ {
+  "id": "2.2-c-09",
+  "front": "Driver tree?",
+  "back": "A headline number broken into causes down to measurable leaves."
+ },
+ {
+  "id": "2.2-c-10",
+  "front": "Draw vs build a driver tree?",
+  "back": "Draw top-down; build bottom-up."
+ },
+ {
+  "id": "2.2-c-11",
+  "front": "MECE?",
+  "back": "Mutually exclusive, collectively exhaustive."
+ },
+ {
+  "id": "2.2-c-12",
+  "front": "Allowed operations between tree levels?",
+  "back": "+, −, ×, ÷. Anything more means a missing driver."
+ },
+ {
+  "id": "2.2-c-13",
+  "front": "Contribution per meal?",
+  "back": "Income per meal − variable cost per meal (KES 6.11)."
+ },
+ {
+  "id": "2.2-c-14",
+  "front": "Break-even volume?",
+  "back": "Fixed costs ÷ contribution per unit (≈64,157 meals)."
+ },
+ {
+  "id": "2.2-c-15",
+  "front": "Timing driver?",
+  "back": "The rule for when a P&L item becomes cash (e.g. suppliers paid in 30 days)."
+ },
+ {
+  "id": "2.2-c-16",
+  "front": "Sensitivity analysis?",
+  "back": "Move one input; measure the effect on the result."
+ },
+ {
+  "id": "2.2-c-17",
+  "front": "Tornado chart?",
+  "back": "Sensitivity bars sorted largest to smallest."
+ },
+ {
+  "id": "2.2-c-18",
+  "front": "Elasticity?",
+  "back": "% change in result ÷ % change in driver."
+ },
+ {
+  "id": "2.2-c-19",
+  "front": "Kayole's top two drivers?",
+  "back": "Donor subsidy and rice price."
+ },
+ {
+  "id": "2.2-c-20",
+  "front": "Sensitivity vs scenario?",
+  "back": "Sensitivity = one driver at a time; scenario = several together."
+ },
+ {
+  "id": "2.2-c-21",
+  "front": "Rolling forecast?",
+  "back": "Always looks a fixed period ahead; adds a period each update."
+ },
+ {
+  "id": "2.2-c-22",
+  "front": "Three steps of a roll?",
+  "back": "Lock actuals, re-forecast, add a period."
+ },
+ {
+  "id": "2.2-c-23",
+  "front": "Budget vs rolling forecast?",
+  "back": "Budget = commitment/yardstick; rolling forecast = best estimate."
+ },
+ {
+  "id": "2.2-c-24",
+  "front": "Rolling forecast success factors?",
+  "back": "Mindset, driver-based models, alignment with decisions, systems/process."
+ },
+ {
+  "id": "2.2-c-25",
+  "front": "Proof of mastery for 2.2?",
+  "back": "Change three inputs; P&L and cash update with nothing breaking."
+ }
+]
