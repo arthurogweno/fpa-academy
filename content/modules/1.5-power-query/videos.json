@@ -1,0 +1,18 @@
+{
+  "1": [
+    { "url": "https://learn.microsoft.com/en-us/training/paths/prepare-data-power-bi", "title": "Microsoft Learn: Prepare data for analysis with Power BI", "channel": "Microsoft Learn", "start": 0, "end": 0, "why": "The plan's primary resource: free, self-paced modules on getting and cleaning data with Power Query. Everything transfers to Excel.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" },
+    { "url": "https://learn.microsoft.com/en-us/power-query/applied-steps", "title": "Applied Steps (Power Query documentation)", "channel": "Microsoft Learn", "start": 0, "end": 0, "why": "Short official page on the Applied Steps list: viewing, renaming, reordering and deleting steps.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "2": [
+    { "youtubeId": "758a4e1ADpU", "title": "Power Query UnPivot to Convert Cross Tabulated Table into Proper Data Set. 365 MECS Class 14", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "Mike Girvin's full class on unpivoting cross-tabs, with downloadable files.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "url": "https://learn.microsoft.com/en-us/power-query/best-practices", "title": "Best practices when working with Power Query", "channel": "Microsoft Learn", "start": 0, "end": 0, "why": "Official advice on profiling data, choosing types and keeping queries robust.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "youtubeId": "LSDQGWdgNJs", "title": "Excel Power Query #09: Merge Multiple Worksheets in Workbook To New Table using Append Feature", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "Append in action, step by step. Older Excel version on screen; the buttons are the same idea today.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "RsZfXMRsWP0", "title": "Combine tables in Excel: Power Query, VSTACK, XLOOKUP, from folder", "channel": "YouTube (Excel tutor)", "start": 0, "end": 0, "why": "Compares appending and merging in Power Query with the formula equivalents (VSTACK, XLOOKUP): good for linking this module to 1.1.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "youtubeId": "pMQK1Zcc9jw", "title": "Excel Power Query #04: Import Multiple CSV Files In 1 Step & Retrieve New Files Automatically", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "The folder pattern: new files picked up automatically on refresh.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "_csX8sCzJd0", "title": "ExcelIsFun EMT 1357: Power Query function to clean and unpivot many files from a folder", "channel": "ExcelIsFun", "start": 0, "end": 0, "why": "A Power Query function that repeats the same clean-and-unpivot on every file in a folder: the pipeline pattern in full.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ]
+}

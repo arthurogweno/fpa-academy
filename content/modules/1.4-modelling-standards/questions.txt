@@ -1,0 +1,290 @@
+## mcq | Model structure | 1
+What are the four core parts of a well-structured model?
++ Inputs, calculations, outputs and checks :: Right. Each has its own place, and information flows from inputs to outputs.
+- Revenue, costs, profit and cash :: Those are what a model calculates, not how it's structured.
+- Data, charts, pivots and macros :: These are tools, not structural parts.
+- Draft, review, issue and archive :: That's the version life cycle (lesson 4), not the model's structure.
+= Separate places for separate jobs, flowing one way.
+
+## mcq | Model structure | 1
+Where should the price per meal (KES 25) appear in a FAST-style model?
++ Once, on the inputs sheet, labelled with its unit and source, and linked everywhere it's used :: Correct. Change it once and the whole model updates.
+- Typed into each revenue formula :: That hides the assumption and makes changes error-prone.
+- On the output page, so readers can see it :: Outputs can display it, but by linking, not as the place it's entered.
+- In a comment on the revenue row :: Comments aren't used by formulas.
+= An input appears once and is referenced everywhere else.
+
+## mcq | Model structure | 2
+Why should information in a model flow in one direction (inputs → calculations → outputs)?
++ It makes the logic easy to follow and avoids circular references and backward links :: Right. A reviewer can trace any number from left to right.
+- Excel can't calculate formulas that point backwards :: Excel can; it's just harder for people to follow.
+- It makes the file smaller :: File size isn't the reason.
+- It's required by IFRS :: IFRS covers financial statements, not spreadsheet design.
+= Readability and control, not technical necessity.
+
+## spot-error | Model structure | 2
+A model has January to December in columns C to N on the Revenue sheet, but in columns D to O on the Costs sheet. What's the risk?
++ Formulas linking the sheets can easily pick up the wrong month; FAST models use one consistent timeline on every sheet :: Right. A formula subtracting Costs!D5 from Revenue!D5 would mix February costs with January revenue.
+- None, as long as headers are labelled :: Labels help people, but formulas reference columns, not headers.
+- The file will calculate more slowly :: Speed isn't the issue; accuracy is.
+- Excel will show an error :: Excel won't notice; it will happily calculate the wrong months.
+= Same column, same period, every sheet.
+
+## numeric | Model structure | 1 | mealsJan | 84000 | 0 | meals
+The Kayole kitchen serves 4,200 meals per school day and January has 20 school days. How many meals in January?
+= 20 × 4,200 = 84,000.
+
+## numeric | Model structure | 2 | surplusJan | 70000 | 0 | KES
+January: 84,000 meals at a price of KES 25 and food cost of KES 20 per meal, with KES 350,000 of overheads. What is January's surplus in KES?
+= Contribution 84,000 × 5 = 420,000. Less overheads 350,000 = 70,000.
+
+## numeric | Model structure | 2 | surplusApr | -224000 | 0 | KES
+April has only 6 school days. With the same inputs, what is April's surplus in KES? (Use a minus sign for a deficit.)
+= 6 × 4,200 × 5 = 126,000 contribution, less 350,000 overheads = −224,000. Overheads don't stop in the holidays.
+
+## numeric | Model structure | 2 | breakevenMealsMonth | 70000 | 0 | meals
+How many meals a month does the kitchen need to cover KES 350,000 of overheads at KES 5 of contribution per meal?
+= 350,000 ÷ 5 = 70,000 meals: about 16.7 school days at 4,200 a day.
+
+## mcq | Model structure | 2
+What does the "A" in FAST stand for, and what does it mean in practice?
++ Appropriate: match the model's size and complexity to the decision it supports :: Right. A two-hour estimate doesn't need a five-year model's scaffolding.
+- Accurate: every number must be audited :: Accuracy matters, but the A is about appropriateness.
+- Automated: use macros wherever possible :: FAST is cautious about macros; they reduce transparency.
+- Annual: models should be annual :: Time periods depend on the decision.
+= FAST: Flexible, Appropriate, Structured, Transparent.
+
+## mcq | Formulas and rows | 1
+What is a hard-code?
++ A typed number where a formula or link should be :: Right. It's invisible on screen and goes stale when assumptions change.
+- A formula that's too long :: Long formulas are a separate problem.
+- A password-protected sheet :: That's protection, not a hard-code.
+- A named range :: Names are references, not typed numbers.
+= Hard-codes are the most common serious modelling error.
+
+## spot-error | Formulas and rows | 2
+Kayole's Meals row has `=20*4200`, `=20*4000`, `=22*4200`, `=6*4200`, `=21*4200`, `=22*4200` for January to June. What's wrong?
++ February uses 4,000 instead of the 4,200 input, and every month has typed numbers instead of links :: Right. The February cell is inconsistent and all cells are hard-coded.
+- April should be 20 days :: April is mostly holiday; 6 days is the input.
+- Nothing; the totals look reasonable :: Reasonable-looking totals are exactly how these errors survive.
+- The row should be in shillings :: Meals are a count; revenue comes on the next row.
+= Link every month to the inputs with one formula: =days × meals per day.
+
+## numeric | Formulas and rows | 2 | errFebContribution | 20000 | 0 | KES
+February meals were typed as 20 × 4,000 instead of 20 × 4,200. Contribution is KES 5 per meal. By how much does this understate surplus, in KES?
+= 20 × 200 = 4,000 meals × KES 5 = 20,000.
+
+## numeric | Formulas and rows | 2 | totalRowShortBy | 112000 | 0 | KES
+The total surplus formula is `=SUM(C6:G6)` but the months run C to H. June's surplus is 22 days × 4,200 × KES 5 − 350,000. How much does the total miss, in KES?
+= June: 462,000 − 350,000 = 112,000, which the short range drops.
+
+## mcq | Formulas and rows | 1
+Which Excel shortcut selects the cells in a row whose formulas differ from the rest?
++ Ctrl+\ (row differences) :: Right. Select the row first; Excel highlights the odd ones out.
+- Ctrl+[ :: That traces precedents (jumps to the cells a formula uses).
+- Ctrl+Shift+L :: That toggles filters.
+- F4 :: That cycles $ locks while editing a reference.
+= Also available as Go To Special → Row differences.
+
+## mcq | Formulas and rows | 2
+A formula runs to 400 characters with five nested IFs. What does FAST-style practice suggest?
++ Break it into helper rows that each do one step and can be checked :: Right. Short, readable formulas are easier to review and less error-prone.
+- Convert it to a macro :: Macros are less transparent than formulas.
+- Leave it; long formulas are more efficient :: Efficiency rarely matters next to reviewability.
+- Hide the column :: Hiding logic makes review harder.
+= If a colleague can't read it aloud, split it.
+
+## mcq | Formulas and rows | 2
+Which is the best way to handle April being a holiday month in a monthly kitchen model?
++ A school-days input row (or a holiday flag row) used by the same formula in every month :: Right. The difference lives in an input, so the formula stays consistent.
+- A special formula in April only :: That breaks row consistency and is easy to miss.
+- Typing April's numbers by hand :: Hard-codes are invisible and go stale.
+- Deleting April's column :: That breaks the timeline.
+= Push exceptions into inputs, not formulas.
+
+## mcq | Formulas and rows | 3
+What is a corkscrew in a model?
++ Opening balance + inflows − outflows = closing balance, with each period's opening linked to the prior closing :: Right. It's how balances (cash, debt, stock) are built reliably.
+- A circular reference used for interest :: Circularity is a separate issue.
+- A chart showing cumulative values :: That's a visual, not a calculation structure.
+- A nested IF statement :: That's a formula pattern, not a balance structure.
+= Flows build balances. You'll use corkscrews in every three-statement model.
+
+## spot-error | Formulas and rows | 2
+A reviewer finds `=C3*25` for revenue and `=C3*Inputs!$C$3` in the next column. Both give the same answer today. Why is the first one a problem?
++ The 25 is a hard-code: if the price input changes, January won't update and the row becomes inconsistent :: Right. Same answer today, wrong answer after the next change.
+- It should use 25% :: The price is KES 25, not a percentage.
+- Absolute references aren't allowed :: Locking the input cell with $ is correct practice.
+- There's no problem if the answers match :: Matching today doesn't protect tomorrow.
+= Link, don't type.
+
+## mcq | Formulas and rows | 2
+How should costs be signed in a model?
++ Choose one convention (e.g. costs positive, subtracted in totals), label it, and use it everywhere :: Right. Consistency and labelling matter more than which convention you pick.
+- Always negative :: That's one valid convention, but not required.
+- Positive in some sheets and negative in others, as convenient :: That's how sign errors are born.
+- It doesn't matter :: Mixed signs cause double-negatives and wrong totals.
+= State your sign convention on the cover page.
+
+## mcq | Checks | 1
+Which is an integrity check?
++ Total surplus minus the sum of monthly surpluses equals zero :: Right. It tests the model's own numbers agree.
+- Revenue for January equals revenue in Sage :: That's a reconciliation check against an outside source.
+- Margin above 60% triggers a warning :: That's a reasonableness flag.
+- The file name follows the naming rule :: That's version control.
+= Integrity, reconciliation, reasonableness: three types of check.
+
+## mcq | Checks | 2
+Why use `=ABS(A1-B1)<0.5` rather than `=A1=B1` in a check?
++ Tiny floating-point and rounding differences can make an exact comparison fail even when the model is right :: Right. A tolerance stops false alarms, which people learn to ignore.
+- ABS is faster :: Speed isn't the reason.
+- = doesn't work on numbers :: It does; it's just too strict for decimals.
+- To allow errors up to KES 1,000 :: The tolerance should be tiny, not material.
+= False alarms train people to ignore checks.
+
+## mcq | Checks | 2
+Where should the master check appear?
++ On every output page and the first screen of the file, ideally highlighted green or red :: Right. The reader should see it before reading any number.
+- At the bottom of the last calculation sheet :: Nobody looks there.
+- Only in the change log :: The log records history, not current status.
+- In a hidden sheet :: Hidden checks don't protect anyone.
+= Make errors announce themselves.
+
+## numeric | Checks | 2 | checkGap | 312000 | 0 | KES
+The messy Kayole model shows a six-month surplus of −81,000; the correct figure is 231,000. What gap, in KES, should the checks explain?
+= 231,000 − (−81,000) = 312,000: 20,000 (Feb) + 180,000 (May) + 112,000 (June dropped).
+
+## numeric | Checks | 1 | errMayOverhead | 180000 | 0 | KES
+May overheads were typed as 530,000 instead of 350,000. By how much is surplus understated, in KES?
+= 530,000 − 350,000 = 180,000.
+
+## mcq | Checks | 2
+Which check would catch the transposed May overheads (530,000 instead of 350,000) most directly?
++ A flag when any month's overheads differ from the input (or from the average by more than 20%) :: Right. It's a reasonableness flag aimed at exactly this kind of typo.
+- Total = sum of months :: The total would still equal the (wrong) sum of months.
+- Balance sheet balances :: This model has no balance sheet.
+- File named correctly :: Naming doesn't test numbers.
+= Integrity checks catch structural errors; reasonableness flags catch odd values.
+
+## spot-error | Checks | 3
+A model's check cell reads `=SUM(C6:H6)-SUM(C6:H6)`. It always shows 0. What's wrong?
++ It compares a range with itself, so it can never fail; it should compare the total cell (I6) with the sum of months :: Right. A check that can't fail is worse than none: it gives false comfort.
+- It should use AVERAGE :: The comparison logic is the problem, not the function.
+- Zero means the model is correct :: Here zero means nothing at all.
+- It needs a tolerance :: A tolerance doesn't help a check that compares a thing with itself.
+= Test every check by breaking the model on purpose and seeing it fail.
+
+## mcq | Checks | 2
+What does data validation do?
++ Limits what can be entered in an input cell, e.g. a dropdown of kitchen names or a 0–10,000 range :: Right. It prevents errors at entry rather than catching them later.
+- Checks totals add up :: That's a check formula.
+- Protects the sheet with a password :: That's sheet protection.
+- Validates the model against Sage :: That's a reconciliation.
+= Prevention beats detection.
+
+## mcq | Checks | 3
+Before sending a budget model, what does a stress test involve?
++ Changing a key input by a large amount to see if outputs move in the expected direction and size :: Right. It exposes broken links and hard-codes that ignore inputs.
+- Running the model on a slow computer :: That tests hardware, not logic.
+- Asking the recipient if the numbers look right :: That's their review, not your test.
+- Deleting all checks to see what happens :: That removes protection.
+= If doubling meals doesn't double food cost, something's broken.
+
+## mcq | Documentation | 1
+Which file name follows a good naming rule?
++ Kayole_Budget_2027H1_v0.3_AO.xlsx :: Right. Entity, model, period, version and owner, in a fixed order.
+- Budget FINAL final2.xlsx :: "Final" versions multiply; nobody knows which is real.
+- Copy of budget (3).xlsx :: Tells you nothing about the content or version.
+- kayole.xlsx :: No period, version or owner.
+= A naming rule makes the current version obvious.
+
+## mcq | Documentation | 1
+What belongs on a model's cover page?
++ Purpose, owner, status, version, how to use it, key assumptions and limitations, and the master check :: Right. Everything a new user needs in one screen.
+- The full change history :: That's the change log's job.
+- All the inputs :: Inputs have their own sheet.
+- The auditor's opinion :: Models don't have audit opinions.
+= The cover page answers "what is this and can I trust it?"
+
+## mcq | Documentation | 2
+What should a change-log entry include?
++ Date, version, who, what changed, why, and the effect on the headline output :: Right. The effect is what makes "why did the number move?" a ten-second question.
+- Only the date and version :: Without what and why, the log can't explain movements.
+- A copy of the old file :: Archive old versions separately; the log explains them.
+- The reviewer's signature only :: Review status matters, but so does the content of the change.
+= Log changes as you make them, not from memory later.
+
+## mcq | Documentation | 2
+Excel on SharePoint keeps a version history automatically. Why do you still need a change log?
++ Version history shows what changed, not why, or what the effect on the output was :: Right. Explanations live in the log.
+- Version history is often deleted :: It may be kept for a long time; the issue is meaning.
+- Auditors don't accept version history :: Not the main reason.
+- You don't; version history is enough :: It can't tell a reviewer why the surplus moved.
+= Tools record edits; people record reasons.
+
+## mcq | Documentation | 2
+Why lock calculation and output sheets?
++ To stop users accidentally overwriting formulas; they should change only inputs :: Right. It's about preventing accidents, not security.
+- To stop anyone from seeing the formulas :: Transparency is a FAST principle; protection shouldn't hide logic.
+- Because Excel protection is unbreakable :: It's easily removed; it isn't real security.
+- To make the file faster :: Protection doesn't affect speed.
+= Make the safe path the easy path.
+
+## mcq | Documentation | 2
+Why does peer review catch errors that self-review misses?
++ The reviewer doesn't know what you meant to do, so they read what the model actually does :: Right. Authors see their intentions; reviewers see the formulas.
+- Reviewers are always more senior :: Seniority helps, but fresh eyes are the key.
+- It's required by law :: Not for internal models.
+- Reviewers use better software :: The tools are the same.
+= Plan review time into every deadline.
+
+## spot-error | Documentation | 2
+Your colleague emails "budget_final.xlsx" to five people, who each make edits and email it back. What's the main control failure?
++ No single source of truth: versions multiply and changes get lost or overwritten :: Right. Keep one file in a shared location with a naming rule and a change log.
+- The file name should be in capitals :: Capitals don't solve version chaos.
+- Five reviewers is too many :: The number isn't the issue; the process is.
+- Email attachments are too small :: Size isn't the problem.
+= One file, one location, one log.
+
+## mcq | Documentation | 3
+Your Financial Controller asks why the surplus rose by KES 312,000 between v0.1 and v1.0. With a good change log, how long should it take to answer?
++ Seconds: the log lists each fix with its effect (20,000 + 180,000 + 112,000) :: Right. That's the whole point of logging effects.
+- About an hour of comparing files :: That's what happens without a log.
+- It can't be answered without rebuilding the model :: A log makes rebuilding unnecessary.
+- A day, after asking the original author :: Logs remove the dependency on one person's memory.
+= Documentation turns detective work into a lookup.
+
+## numeric | Model structure | 3 | priceUp1Surplus | 697200 | 0 | KES
+In a properly built model you raise the price per meal from KES 25 to KES 26. Six-month meals total 466,200 and six months of overheads are KES 2,100,000. What's the new six-month surplus in KES?
+= Contribution per meal rises to 6: 466,200 × 6 = 2,797,200 − 2,100,000 = 697,200.
+
+## case | Checks | 3
+Your manager wants the Kayole budget in 30 minutes and you've just found that February meals were typed in. Describe in 4–6 sentences what you do and what you tell her.
+> I fix the February cell by linking it to the input, then use Ctrl+\ and Show Formulas on every row to look for other typed-in values, and add a "total = sum of months" check, which reveals the short total range; a quick flag on overheads exposes the May typo. I rerun the master check until it's OK. I tell her the corrected six-month surplus is KES 231,000, not the −81,000 in the received file, and list the three fixes with their effect (+20,000, +180,000, +112,000). I log the changes in the change log and save as v1.0. I suggest adding the checks permanently so the next version can't hide the same errors.
+* Fixes the error by linking, not by typing a new number
+* Looks for similar errors systematically rather than stopping at the first
+* Adds checks and gets the master check OK
+* Communicates the corrected number and the reason clearly
+* Logs the change and proposes a lasting control
+= Fixing the number is half the job; explaining it and preventing it again is the other half.
+
+## excel | Formulas and rows | 2
+In the starter workbook, rebuild the six-month budget on Your rebuild so that All checks is TRUE.
+> Row 2 school days linked from Inputs!C8:H8. Row 3 meals =C2*Inputs!$C$2 copied across. Row 4 revenue =C3*Inputs!$C$3. Row 5 food =C3*Inputs!$C$4. Row 6 contribution =C4-C5. Row 7 overheads =Inputs!$C$5. Row 8 surplus =C6-C7. Column I totals with SUM(C:H). Six-month surplus 231,000.
+* Every calculation linked to Inputs; no typed numbers
+* One formula per row, copied across
+* Units column filled
+* All checks TRUE with surplus 231,000
+= This is your template for every budget you'll build.
+
+## numeric | Model structure | 2 | breakevenDaysMonth | 16.67 | 0.01 | days
+At 4,200 meals a day and KES 5 of contribution per meal, how many school days a month does the kitchen need to cover KES 350,000 of overheads? (2 decimal places.)
+= 350,000 ÷ 5 = 70,000 meals ÷ 4,200 = 16.67 days. Any month with fewer school days runs a deficit.
+
+## mcq | Documentation | 2
+A model you inherit has no cover page, no log and three files named "budget_final". What should you do first?
++ Establish which file is current (dates, contents, asking the owner), archive the rest, then add a cover page and start a change log :: Right. Fix the single source of truth before improving anything else.
+- Start rebuilding from scratch :: Premature; first find out what's actually current and used.
+- Pick the largest file :: Size says nothing about which version is correct.
+- Edit all three so they match :: That multiplies the problem.
+= Control first, then improvement.

@@ -1,0 +1,1096 @@
+[
+ {
+  "id": "1.2-q-01",
+  "type": "mcq",
+  "objective": "Three statements",
+  "difficulty": 1,
+  "prompt": "Which statement answers the question \"Why did our cash balance change this year?\"",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cash flow statement",
+    "correct": true,
+    "why": "Right. It explains the change in cash, split into operating, investing and financing."
+   },
+   {
+    "id": "b",
+    "text": "The income statement",
+    "correct": false,
+    "why": "It shows profit, which includes non-cash items and timing differences, so it can't explain cash."
+   },
+   {
+    "id": "c",
+    "text": "The balance sheet",
+    "correct": false,
+    "why": "It shows cash at one date. Comparing two balance sheets tells you *that* cash changed, not why."
+   },
+   {
+    "id": "d",
+    "text": "The statement of changes in equity",
+    "correct": false,
+    "why": "It explains changes in equity (profit, dividends, new shares), not cash."
+   }
+  ],
+  "explanation": "The cash flow statement is the bridge between opening and closing cash."
+ },
+ {
+  "id": "1.2-q-02",
+  "type": "mcq",
+  "objective": "Three statements",
+  "difficulty": 1,
+  "prompt": "Net income from the income statement flows into which two places?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first line of the cash flow statement (indirect method) and retained earnings in equity",
+    "correct": true,
+    "why": "Correct. These are the two links that make the statements tie together."
+   },
+   {
+    "id": "b",
+    "text": "Revenue on the cash flow statement and cash on the balance sheet",
+    "correct": false,
+    "why": "Net income isn't revenue, and it reaches cash only after adjustments for non-cash items and working capital."
+   },
+   {
+    "id": "c",
+    "text": "Receivables and payables",
+    "correct": false,
+    "why": "Those are working-capital balances. Net income doesn't feed them directly."
+   },
+   {
+    "id": "d",
+    "text": "Only retained earnings",
+    "correct": false,
+    "why": "Half right. Under the indirect method it's also where the cash flow statement starts."
+   }
+  ],
+  "explanation": "Thread one: net income → cash flow and retained earnings. Thread two: closing cash → balance sheet cash."
+ },
+ {
+  "id": "1.2-q-03",
+  "type": "mcq",
+  "objective": "Three statements",
+  "difficulty": 1,
+  "prompt": "Mlo Bora borrows KES 2,000,000 from the bank. What happens on the day it's drawn?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cash (asset) and bank loan (liability) both rise by 2,000,000; nothing on the income statement",
+    "correct": true,
+    "why": "Right. Borrowing isn't income. It's a financing cash inflow with a matching liability."
+   },
+   {
+    "id": "b",
+    "text": "Revenue rises by 2,000,000",
+    "correct": false,
+    "why": "Borrowed money must be repaid, so it can't be revenue."
+   },
+   {
+    "id": "c",
+    "text": "Equity rises by 2,000,000",
+    "correct": false,
+    "why": "Equity comes from owners. A lender has a claim as a creditor, so it's a liability."
+   },
+   {
+    "id": "d",
+    "text": "Cash rises and expenses fall",
+    "correct": false,
+    "why": "Borrowing doesn't touch expenses. Interest on the loan will, later."
+   }
+  ],
+  "explanation": "Every transaction keeps Assets = Liabilities + Equity in balance. Here both sides rise by the same amount."
+ },
+ {
+  "id": "1.2-q-04",
+  "type": "numeric",
+  "objective": "Three statements",
+  "difficulty": 2,
+  "prompt": "Mlo Bora's profit before tax is {{kes:pbt}} and the tax rate is 30%. What is net income in KES?",
+  "answer": {
+   "value": 1162000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "netIncome"
+  },
+  "explanation": "Tax = 1,660,000 × 30% = 498,000. Net income = 1,660,000 − 498,000 = 1,162,000."
+ },
+ {
+  "id": "1.2-q-05",
+  "type": "numeric",
+  "objective": "Three statements",
+  "difficulty": 2,
+  "prompt": "Mlo Bora bought {{kes:purchases}} of ingredients in its first year and counted {{kes:closingStock}} still in the store on 31 December (no opening stock). What is cost of goods sold in KES?",
+  "answer": {
+   "value": 6600000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "cogs"
+  },
+  "explanation": "Cost of goods sold = opening stock + purchases − closing stock = 0 + 7,000,000 − 400,000 = 6,600,000."
+ },
+ {
+  "id": "1.2-q-06",
+  "type": "numeric",
+  "objective": "Three statements",
+  "difficulty": 2,
+  "prompt": "Revenue is {{kes:revenue}} and cost of goods sold is {{kes:cogs}}. What is the gross margin, in %?",
+  "answer": {
+   "value": 45,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "grossMarginPct"
+  },
+  "explanation": "Gross profit 5,400,000 ÷ revenue 12,000,000 = 45%."
+ },
+ {
+  "id": "1.2-q-07",
+  "type": "numeric",
+  "objective": "Three statements",
+  "difficulty": 3,
+  "prompt": "At 31 December Mlo Bora has cash {{kes:closingCash}}, receivables {{kes:receivables}}, inventory {{kes:closingStock}}, prepaid rent {{kes:prepaid}} and equipment at net book value {{kes:ppeNet}}. What are total assets in KES?",
+  "answer": {
+   "value": 9660000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "totalAssets"
+  },
+  "explanation": "5,060,000 + 1,500,000 + 400,000 + 300,000 + 2,400,000 = 9,660,000, which equals liabilities 3,498,000 plus equity 6,162,000."
+ },
+ {
+  "id": "1.2-q-08",
+  "type": "spot-error",
+  "objective": "Three statements",
+  "difficulty": 2,
+  "prompt": "A junior's summary of Mlo Bora's year reads: \"Net income was KES 1,162,000, so the business generated KES 1,162,000 of cash and our bank balance rose by that amount.\" What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Profit isn't cash: operating cash was 1,060,000 and capex, the loan and the share issue also moved cash, so cash rose 5,060,000",
+    "correct": true,
+    "why": "Right. Cash moved for many reasons besides profit, and even operating cash differed from net income because of working capital."
+   },
+   {
+    "id": "b",
+    "text": "Net income should be 1,660,000",
+    "correct": false,
+    "why": "That's profit before tax. Net income after 30% tax is 1,162,000."
+   },
+   {
+    "id": "c",
+    "text": "Nothing; in the first year profit equals cash",
+    "correct": false,
+    "why": "Only if every sale were collected, every cost paid, and there were no capex or financing. None of that is true here."
+   },
+   {
+    "id": "d",
+    "text": "The bank balance should have fallen because of tax",
+    "correct": false,
+    "why": "Tax isn't paid yet at year end; it's a liability. And cash rose overall."
+   }
+  ],
+  "explanation": "Always separate profit from cash, and operating cash from investing and financing cash."
+ },
+ {
+  "id": "1.2-q-09",
+  "type": "mcq",
+  "objective": "Three statements",
+  "difficulty": 2,
+  "prompt": "The balance sheet of your model doesn't balance by exactly KES 300,000. Which is the most likely cause to check first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A transaction booked on only one side, such as prepaid rent recorded in the cash flow but not as an asset",
+    "correct": true,
+    "why": "Right. A one-sided entry is the usual cause, and the gap often equals one transaction's amount. Search for 300,000."
+   },
+   {
+    "id": "b",
+    "text": "The tax rate is wrong",
+    "correct": false,
+    "why": "A wrong tax rate changes net income and tax payable together, so the balance sheet still balances."
+   },
+   {
+    "id": "c",
+    "text": "The depreciation life is wrong",
+    "correct": false,
+    "why": "Wrong depreciation moves equipment and retained earnings equally, so it still balances."
+   },
+   {
+    "id": "d",
+    "text": "Revenue is too high",
+    "correct": false,
+    "why": "If revenue and receivables move together, the sheet still balances."
+   }
+  ],
+  "explanation": "An imbalance equal to one transaction usually means that transaction is missing one of its two sides."
+ },
+ {
+  "id": "1.2-q-10",
+  "type": "mcq",
+  "objective": "Accruals",
+  "difficulty": 1,
+  "prompt": "Staff work all of December and are paid on 5 January. Under accrual accounting, December's salary is recorded as:",
+  "options": [
+   {
+    "id": "a",
+    "text": "An expense in December and a liability (accrued salaries) at 31 December",
+    "correct": true,
+    "why": "Correct. The work happened in December, so the cost belongs there; you owe the money at year end."
+   },
+   {
+    "id": "b",
+    "text": "An expense in January, when it's paid",
+    "correct": false,
+    "why": "That's cash accounting. Accruals record the cost when the work is used."
+   },
+   {
+    "id": "c",
+    "text": "A prepayment (asset) at 31 December",
+    "correct": false,
+    "why": "A prepayment is cash paid *before* use. Here use came first."
+   },
+   {
+    "id": "d",
+    "text": "Nothing until the payment is made",
+    "correct": false,
+    "why": "Then December's profit would be overstated."
+   }
+  ],
+  "explanation": "Used before paid → accrued expense (liability)."
+ },
+ {
+  "id": "1.2-q-11",
+  "type": "numeric",
+  "objective": "Accruals",
+  "difficulty": 2,
+  "prompt": "Mlo Bora paid {{kes:rentPaid}} on 1 July 2027 for twelve months' rent. What is rent expense for the year to 31 December 2027 in KES?",
+  "answer": {
+   "value": 300000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "rentExpense"
+  },
+  "explanation": "600,000 ÷ 12 = 50,000 a month × 6 months used = 300,000."
+ },
+ {
+  "id": "1.2-q-12",
+  "type": "numeric",
+  "objective": "Accruals",
+  "difficulty": 2,
+  "prompt": "Same rent payment: what prepaid rent asset sits on the balance sheet at 31 December 2027, in KES?",
+  "answer": {
+   "value": 300000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "prepaid"
+  },
+  "explanation": "600,000 paid − 300,000 expensed = 300,000 still to be used (January to June 2028)."
+ },
+ {
+  "id": "1.2-q-13",
+  "type": "numeric",
+  "objective": "Accruals",
+  "difficulty": 2,
+  "prompt": "Mlo Bora paid salaries of {{kes:salariesPaid}} for January to November and owes {{kes:salariesAccrued}} for December. What is salary expense for 2027 in KES?",
+  "answer": {
+   "value": 2600000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "salaries"
+  },
+  "explanation": "Twelve months of work: 2,400,000 + 200,000 = 2,600,000."
+ },
+ {
+  "id": "1.2-q-14",
+  "type": "numeric",
+  "objective": "Accruals",
+  "difficulty": 1,
+  "prompt": "An insurance premium of KES 240,000 covering January to December is paid in January. What is the insurance expense for January to March (one quarter), in KES?",
+  "answer": {
+   "value": 60000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "insuranceExpenseQ1"
+  },
+  "explanation": "240,000 ÷ 12 × 3 = 60,000. The other 180,000 is still a prepayment at 31 March."
+ },
+ {
+  "id": "1.2-q-15",
+  "type": "mcq",
+  "objective": "Accruals",
+  "difficulty": 2,
+  "prompt": "A school pays Mlo Bora KES 900,000 in January for meals to be delivered from January to March. At 31 January, after one month's meals, how is it shown?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Revenue 300,000; deferred revenue (liability) 600,000",
+    "correct": true,
+    "why": "Right. You've earned one month. You still owe two months of meals."
+   },
+   {
+    "id": "b",
+    "text": "Revenue 900,000",
+    "correct": false,
+    "why": "You haven't delivered two-thirds of it yet, so it isn't earned."
+   },
+   {
+    "id": "c",
+    "text": "Revenue 0 until March",
+    "correct": false,
+    "why": "One month's meals were delivered, so one month is earned."
+   },
+   {
+    "id": "d",
+    "text": "Receivable 600,000",
+    "correct": false,
+    "why": "A receivable is money owed *to* you. Here the school has already paid."
+   }
+  ],
+  "explanation": "Cash before delivery → deferred revenue, released as you deliver."
+ },
+ {
+  "id": "1.2-q-16",
+  "type": "spot-error",
+  "objective": "Accruals",
+  "difficulty": 2,
+  "prompt": "An analyst writes: \"February costs fell 40% compared with January, a great efficiency gain.\" You learn January included the full-year KES 240,000 insurance premium. What's the real issue?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The premium should be spread over twelve months; the 'saving' is a timing error, not efficiency",
+    "correct": true,
+    "why": "Right. Expensing a prepayment at once distorts both months. Correct the accounting before celebrating."
+   },
+   {
+    "id": "b",
+    "text": "February must have been missing invoices",
+    "correct": false,
+    "why": "Possible in general, but here we already know January was overstated by the premium."
+   },
+   {
+    "id": "c",
+    "text": "Insurance should be capitalised as equipment",
+    "correct": false,
+    "why": "Insurance isn't a long-lived asset; it's a prepayment released monthly."
+   },
+   {
+    "id": "d",
+    "text": "There's no issue; costs did fall",
+    "correct": false,
+    "why": "Recorded costs fell, but only because January was wrong."
+   }
+  ],
+  "explanation": "Before explaining a variance, ask: is this real, or timing?"
+ },
+ {
+  "id": "1.2-q-17",
+  "type": "mcq",
+  "objective": "Accruals",
+  "difficulty": 2,
+  "prompt": "In January, the December electricity accrual of KES 50,000 is reversed and the actual December bill of KES 62,000 is booked. What does January show for December's electricity?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An extra 12,000 cost: the gap between the estimate and the actual",
+    "correct": true,
+    "why": "Right. Reversing the 50,000 and booking 62,000 leaves 12,000 extra in January."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; it all belongs to December",
+    "correct": false,
+    "why": "The December books are closed, so the estimate error lands in January."
+   },
+   {
+    "id": "c",
+    "text": "62,000 of extra cost",
+    "correct": false,
+    "why": "The 50,000 reversal offsets most of it."
+   },
+   {
+    "id": "d",
+    "text": "A 50,000 saving",
+    "correct": false,
+    "why": "Only if you forgot to book the actual bill, which would be a different error."
+   }
+  ],
+  "explanation": "Accrual estimate errors surface in the following month. Explain them as such."
+ },
+ {
+  "id": "1.2-q-18",
+  "type": "mcq",
+  "objective": "Accruals",
+  "difficulty": 3,
+  "prompt": "In the indirect cash flow statement, an increase in prepayments during the year is:",
+  "options": [
+   {
+    "id": "a",
+    "text": "Subtracted, because cash went out but the cost isn't yet an expense",
+    "correct": true,
+    "why": "Correct. Cash left the business before the expense hit net income."
+   },
+   {
+    "id": "b",
+    "text": "Added, because it's an asset",
+    "correct": false,
+    "why": "Increases in assets use cash, so they're subtracted."
+   },
+   {
+    "id": "c",
+    "text": "Ignored, because it's non-cash",
+    "correct": false,
+    "why": "The prepayment was paid in cash, so it matters."
+   },
+   {
+    "id": "d",
+    "text": "Shown in investing cash flow",
+    "correct": false,
+    "why": "Prepayments are operating items, not long-term investments."
+   }
+  ],
+  "explanation": "Assets up → cash down. Liabilities up → cash up."
+ },
+ {
+  "id": "1.2-q-19",
+  "type": "mcq",
+  "objective": "Working capital",
+  "difficulty": 1,
+  "prompt": "Which formula gives days sales outstanding (DSO)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Receivables ÷ revenue × 365",
+    "correct": true,
+    "why": "Right. It shows how many days of sales are still unpaid."
+   },
+   {
+    "id": "b",
+    "text": "Receivables ÷ cost of goods sold × 365",
+    "correct": false,
+    "why": "Receivables are at selling price, so divide by revenue."
+   },
+   {
+    "id": "c",
+    "text": "Revenue ÷ receivables",
+    "correct": false,
+    "why": "That's receivables turnover (times per year), not days."
+   },
+   {
+    "id": "d",
+    "text": "Payables ÷ revenue × 365",
+    "correct": false,
+    "why": "That mixes up suppliers and customers."
+   }
+  ],
+  "explanation": "DSO uses revenue; DIO and DPO use cost of goods sold."
+ },
+ {
+  "id": "1.2-q-20",
+  "type": "numeric",
+  "objective": "Working capital",
+  "difficulty": 2,
+  "prompt": "Receivables {{kes:receivables}}, annual revenue {{kes:revenue}}. What is DSO in days? (1 decimal place.)",
+  "answer": {
+   "value": 45.625,
+   "tolerance": 0.1,
+   "unit": "days",
+   "calc": "dso"
+  },
+  "explanation": "1,500,000 ÷ 12,000,000 × 365 = 45.6 days."
+ },
+ {
+  "id": "1.2-q-21",
+  "type": "numeric",
+  "objective": "Working capital",
+  "difficulty": 2,
+  "prompt": "Inventory {{kes:closingStock}}, cost of goods sold {{kes:cogs}}. What is DIO in days? (1 decimal place.)",
+  "answer": {
+   "value": 22.12,
+   "tolerance": 0.1,
+   "unit": "days",
+   "calc": "dio"
+  },
+  "explanation": "400,000 ÷ 6,600,000 × 365 = 22.1 days."
+ },
+ {
+  "id": "1.2-q-22",
+  "type": "numeric",
+  "objective": "Working capital",
+  "difficulty": 3,
+  "prompt": "Using DSO 45.6, DIO 22.1 and payables of {{kes:payables}} against cost of goods sold of {{kes:cogs}}, what is the cash conversion cycle in days? (1 decimal place.)",
+  "answer": {
+   "value": 23.5,
+   "tolerance": 0.1,
+   "unit": "days",
+   "calc": "ccc"
+  },
+  "explanation": "DPO = 800,000 ÷ 6,600,000 × 365 = 44.2. CCC = 45.6 + 22.1 − 44.2 = 23.5 days."
+ },
+ {
+  "id": "1.2-q-23",
+  "type": "numeric",
+  "objective": "Working capital",
+  "difficulty": 2,
+  "prompt": "Operating working capital = receivables + inventory + prepayments − payables − accruals. With receivables {{kes:receivables}}, inventory {{kes:closingStock}}, prepaid rent {{kes:prepaid}}, payables {{kes:payables}} and accrued salaries {{kes:salariesAccrued}}, what is it in KES?",
+  "answer": {
+   "value": 1200000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "nwc"
+  },
+  "explanation": "1,500,000 + 400,000 + 300,000 − 800,000 − 200,000 = 1,200,000."
+ },
+ {
+  "id": "1.2-q-24",
+  "type": "numeric",
+  "objective": "Working capital",
+  "difficulty": 3,
+  "prompt": "If Mlo Bora cut DSO to 30 days on revenue of {{kes:revenue}}, how much cash would be released from receivables of {{kes:receivables}}? (Nearest shilling.)",
+  "answer": {
+   "value": 513699,
+   "tolerance": 5,
+   "unit": "KES",
+   "calc": "dso30Release"
+  },
+  "explanation": "New receivables = 12,000,000 × 30 ÷ 365 = 986,301. Released = 1,500,000 − 986,301 = 513,699."
+ },
+ {
+  "id": "1.2-q-25",
+  "type": "numeric",
+  "objective": "Working capital",
+  "difficulty": 2,
+  "prompt": "A supermarket collects from shoppers in 3 days, holds stock for 25 days and pays suppliers in 60 days. What is its cash conversion cycle in days?",
+  "answer": {
+   "value": -32,
+   "tolerance": 0,
+   "unit": "days",
+   "calc": "dukaCcc"
+  },
+  "explanation": "3 + 25 − 60 = −32 days. A negative cycle means suppliers fund the business, so growth releases cash."
+ },
+ {
+  "id": "1.2-q-26",
+  "type": "mcq",
+  "objective": "Working capital",
+  "difficulty": 2,
+  "prompt": "A business is profitable and growing 30% a year but keeps running short of cash. What's the most likely explanation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Growth is tying up more cash in receivables and inventory before customers pay",
+    "correct": true,
+    "why": "Right. Working capital grows with sales and must be funded first."
+   },
+   {
+    "id": "b",
+    "text": "It's paying too much tax",
+    "correct": false,
+    "why": "Tax rises with profit, but it rarely exceeds profit, so it can't explain the shortage on its own."
+   },
+   {
+    "id": "c",
+    "text": "Depreciation is too high",
+    "correct": false,
+    "why": "Depreciation isn't cash, so it can't drain the bank."
+   },
+   {
+    "id": "d",
+    "text": "Revenue is recognised too late",
+    "correct": false,
+    "why": "Late recognition would lower profit, not cash."
+   }
+  ],
+  "explanation": "Growth plus a long cash conversion cycle = cash hunger, even when profitable."
+ },
+ {
+  "id": "1.2-q-27",
+  "type": "mcq",
+  "objective": "Working capital",
+  "difficulty": 2,
+  "prompt": "Which change shortens the cash conversion cycle?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Negotiating 60-day supplier terms instead of 30",
+    "correct": true,
+    "why": "Correct. Higher DPO is subtracted, so the cycle shortens."
+   },
+   {
+    "id": "b",
+    "text": "Holding two weeks more stock as a buffer",
+    "correct": false,
+    "why": "Higher DIO lengthens the cycle."
+   },
+   {
+    "id": "c",
+    "text": "Giving schools 60 days to pay instead of 30",
+    "correct": false,
+    "why": "Higher DSO lengthens it."
+   },
+   {
+    "id": "d",
+    "text": "Buying a new delivery van",
+    "correct": false,
+    "why": "That's capex, not working capital."
+   }
+  ],
+  "explanation": "CCC = DSO + DIO − DPO. Shorten it by collecting faster, holding less stock or paying later."
+ },
+ {
+  "id": "1.2-q-28",
+  "type": "spot-error",
+  "objective": "Working capital",
+  "difficulty": 3,
+  "prompt": "A model computes DIO as inventory ÷ revenue × 365 and reports 12.2 days for Mlo Bora. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Inventory is at cost, so DIO should divide by cost of goods sold, giving 22.1 days",
+    "correct": true,
+    "why": "Right. Dividing by revenue mixes cost and selling prices and understates the days."
+   },
+   {
+    "id": "b",
+    "text": "It should divide by receivables",
+    "correct": false,
+    "why": "Receivables have nothing to do with how long stock sits."
+   },
+   {
+    "id": "c",
+    "text": "It should multiply by 12, not 365",
+    "correct": false,
+    "why": "Multiplying by 12 gives months, and the units would no longer be days."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; DIO always uses revenue",
+    "correct": false,
+    "why": "Standard practice uses cost of goods sold because inventory is held at cost."
+   }
+  ],
+  "explanation": "Match the bases: selling price with revenue, cost with cost of goods sold."
+ },
+ {
+  "id": "1.2-q-29",
+  "type": "mcq",
+  "objective": "Working capital",
+  "difficulty": 3,
+  "prompt": "Mlo Bora wants to offer schools a 2% discount for paying within 10 days. What should FP&A compare to decide?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cost of the discount against the value of the cash released (e.g. the interest saved on the loan)",
+    "correct": true,
+    "why": "Right. That's the trade-off: margin given up versus the cost of financing receivables."
+   },
+   {
+    "id": "b",
+    "text": "Only whether DSO falls",
+    "correct": false,
+    "why": "It will fall, but the question is whether it's worth the margin."
+   },
+   {
+    "id": "c",
+    "text": "The gross margin before and after",
+    "correct": false,
+    "why": "Necessary but not enough; it ignores the benefit of the cash."
+   },
+   {
+    "id": "d",
+    "text": "Whether competitors offer discounts",
+    "correct": false,
+    "why": "Useful context, but not the economic test."
+   }
+  ],
+  "explanation": "Every working-capital lever has a price. Quantify both sides."
+ },
+ {
+  "id": "1.2-q-30",
+  "type": "mcq",
+  "objective": "Depreciation and capex",
+  "difficulty": 1,
+  "prompt": "Mlo Bora buys equipment for KES 3,000,000 cash. Where does this appear in the year it's bought?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Investing cash outflow of 3,000,000 and an asset on the balance sheet",
+    "correct": true,
+    "why": "Correct. Capex is investing cash flow; the cost is spread through depreciation."
+   },
+   {
+    "id": "b",
+    "text": "An expense of 3,000,000 on the income statement",
+    "correct": false,
+    "why": "Long-lived assets are capitalised, not expensed at once."
+   },
+   {
+    "id": "c",
+    "text": "Operating cash outflow of 3,000,000",
+    "correct": false,
+    "why": "Capex is investing, not operating."
+   },
+   {
+    "id": "d",
+    "text": "Nothing until it's depreciated",
+    "correct": false,
+    "why": "The cash leaves on the day you pay; that's recorded immediately."
+   }
+  ],
+  "explanation": "Capex: cash out today; expense spread over the life."
+ },
+ {
+  "id": "1.2-q-31",
+  "type": "numeric",
+  "objective": "Depreciation and capex",
+  "difficulty": 1,
+  "prompt": "Equipment costs {{kes:capex}}, has a five-year useful life and no residual value. What is straight-line depreciation per year in KES?",
+  "answer": {
+   "value": 600000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "depreciation"
+  },
+  "explanation": "3,000,000 ÷ 5 = 600,000."
+ },
+ {
+  "id": "1.2-q-32",
+  "type": "numeric",
+  "objective": "Depreciation and capex",
+  "difficulty": 1,
+  "prompt": "What is the equipment's net book value after one year?",
+  "answer": {
+   "value": 2400000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "ppeNet"
+  },
+  "explanation": "Cost 3,000,000 − accumulated depreciation 600,000 = 2,400,000."
+ },
+ {
+  "id": "1.2-q-33",
+  "type": "numeric",
+  "objective": "Depreciation and capex",
+  "difficulty": 3,
+  "prompt": "Depreciation rises by KES 100. The tax rate is 30% and tax is paid in cash. By how much does cash from operations change, in KES? (Enter a positive number for an increase.)",
+  "answer": {
+   "value": 30,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "dep100Cfo"
+  },
+  "explanation": "Net income falls 70; add back 100 of depreciation; operating cash rises by 30, the tax saved."
+ },
+ {
+  "id": "1.2-q-34",
+  "type": "mcq",
+  "objective": "Depreciation and capex",
+  "difficulty": 3,
+  "prompt": "After that KES 100 depreciation increase, how does the balance sheet stay balanced?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Equipment −100 and cash +30 (assets −70); retained earnings −70",
+    "correct": true,
+    "why": "Right. Both sides fall by 70."
+   },
+   {
+    "id": "b",
+    "text": "Equipment −100; retained earnings −100",
+    "correct": false,
+    "why": "Ignores tax: net income falls by only 70, and cash rises by 30."
+   },
+   {
+    "id": "c",
+    "text": "Cash −100; retained earnings −100",
+    "correct": false,
+    "why": "Depreciation doesn't use cash; cash actually rises through lower tax."
+   },
+   {
+    "id": "d",
+    "text": "Nothing changes on the balance sheet",
+    "correct": false,
+    "why": "Equipment's carrying value changes, so the balance sheet must too."
+   }
+  ],
+  "explanation": "The full answer covers all three statements and ends with \"and it balances\"."
+ },
+ {
+  "id": "1.2-q-35",
+  "type": "numeric",
+  "objective": "Depreciation and capex",
+  "difficulty": 2,
+  "prompt": "Cash from operations is {{kes:cfo}} and capex is {{kes:capex}}. What is free cash flow in KES? (Use a minus sign if negative.)",
+  "answer": {
+   "value": -1940000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "freeCashFlow"
+  },
+  "explanation": "1,060,000 − 3,000,000 = −1,940,000. Negative free cash flow is normal in a year with big investment."
+ },
+ {
+  "id": "1.2-q-36",
+  "type": "spot-error",
+  "objective": "Depreciation and capex",
+  "difficulty": 2,
+  "prompt": "A pitch deck says: \"Our EBITDA is KES 2.5m, so we generate KES 2.5m of cash a year.\" What's wrong with the claim?",
+  "options": [
+   {
+    "id": "a",
+    "text": "EBITDA ignores working capital, capex, interest and tax; this business's free cash flow was −1.94m",
+    "correct": true,
+    "why": "Right. EBITDA is a profit measure before several real cash costs."
+   },
+   {
+    "id": "b",
+    "text": "EBITDA should include depreciation",
+    "correct": false,
+    "why": "By definition it excludes depreciation; that isn't the error."
+   },
+   {
+    "id": "c",
+    "text": "EBITDA is always lower than cash flow",
+    "correct": false,
+    "why": "Often the opposite, once capex and working capital are counted."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; EBITDA equals cash",
+    "correct": false,
+    "why": "Only in a business with no capex, no working-capital change, no interest and no tax."
+   }
+  ],
+  "explanation": "Use EBITDA for comparing operating profit; use free cash flow for cash."
+ },
+ {
+  "id": "1.2-q-37",
+  "type": "mcq",
+  "objective": "Depreciation and capex",
+  "difficulty": 2,
+  "prompt": "A company extends its equipment's useful life from 5 to 8 years. With no other change, what happens this year?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Depreciation falls, profit rises, and cash is unchanged (apart from any tax effect)",
+    "correct": true,
+    "why": "Correct. It's an accounting estimate; cash only changes through tax."
+   },
+   {
+    "id": "b",
+    "text": "Cash rises by the depreciation saved",
+    "correct": false,
+    "why": "Depreciation isn't cash, so saving it doesn't create cash."
+   },
+   {
+    "id": "c",
+    "text": "Capex falls",
+    "correct": false,
+    "why": "Capex was spent when the asset was bought; the life estimate doesn't change it."
+   },
+   {
+    "id": "d",
+    "text": "Profit falls",
+    "correct": false,
+    "why": "Lower depreciation raises profit."
+   }
+  ],
+  "explanation": "Ask why management changed the estimate, and check cash tells the same story."
+ },
+ {
+  "id": "1.2-q-38",
+  "type": "mcq",
+  "objective": "Depreciation and capex",
+  "difficulty": 2,
+  "prompt": "Which of these is maintenance capex rather than growth capex for Mlo Bora?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Replacing a worn-out boiler in an existing kitchen",
+    "correct": true,
+    "why": "Right. It keeps current capacity running."
+   },
+   {
+    "id": "b",
+    "text": "Building a kitchen to serve 20 new schools",
+    "correct": false,
+    "why": "That adds capacity: growth capex."
+   },
+   {
+    "id": "c",
+    "text": "Buying a second delivery van to enter Kiambu",
+    "correct": false,
+    "why": "New market, new capacity: growth."
+   },
+   {
+    "id": "d",
+    "text": "Paying the first year's rent on a new site",
+    "correct": false,
+    "why": "Rent is an operating cost, not capex."
+   }
+  ],
+  "explanation": "Only maintenance capex is unavoidable; growth capex is a choice to be justified with NPV (module 1.3)."
+ },
+ {
+  "id": "1.2-q-39",
+  "type": "mcq",
+  "objective": "Annual reports",
+  "difficulty": 1,
+  "prompt": "Why do analysts often read the auditor's report before the CEO's letter?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It tells you whether the numbers can be relied on, and which areas were hardest to audit",
+    "correct": true,
+    "why": "Right. Evidence first, story second."
+   },
+   {
+    "id": "b",
+    "text": "It summarises the strategy",
+    "correct": false,
+    "why": "That's the front half of the report, written by management."
+   },
+   {
+    "id": "c",
+    "text": "It's legally required to be read first",
+    "correct": false,
+    "why": "There's no such rule; it's a reading habit."
+   },
+   {
+    "id": "d",
+    "text": "It gives next year's guidance",
+    "correct": false,
+    "why": "Guidance comes from management, not the auditor."
+   }
+  ],
+  "explanation": "Look for an unmodified opinion, key audit matters and any going-concern wording."
+ },
+ {
+  "id": "1.2-q-40",
+  "type": "numeric",
+  "objective": "Annual reports",
+  "difficulty": 2,
+  "prompt": "Safaricom's FY26 M-PESA revenue was KShs 182.7 billion and Safaricom Kenya service revenue was KShs 400.8 billion. What share of Kenya service revenue came from M-PESA, in %? (1 decimal place.)",
+  "answer": {
+   "value": 45.6,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "scomMpesaSharePct"
+  },
+  "explanation": "182.7 ÷ 400.8 = 45.6%, matching the company's reported figure."
+ },
+ {
+  "id": "1.2-q-41",
+  "type": "numeric",
+  "objective": "Annual reports",
+  "difficulty": 2,
+  "prompt": "Safaricom's M-PESA revenue rose from KShs 161.13 billion (FY25) to 182.7 billion (FY26). What was the growth, in %? (1 decimal place.)",
+  "answer": {
+   "value": 13.39,
+   "tolerance": 0.06,
+   "unit": "%",
+   "calc": "scomMpesaGrowthPct"
+  },
+  "explanation": "182.7 ÷ 161.13 − 1 = 13.4%, in line with the 13.4% the company reports."
+ },
+ {
+  "id": "1.2-q-42",
+  "type": "mcq",
+  "objective": "Annual reports",
+  "difficulty": 2,
+  "prompt": "Where in an annual report do you find out which business line drives a group's profit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The segment note",
+    "correct": true,
+    "why": "Correct. IFRS 8 requires results by the segments management uses to run the business."
+   },
+   {
+    "id": "b",
+    "text": "The auditor's report",
+    "correct": false,
+    "why": "It gives an opinion on the statements, not a breakdown by business."
+   },
+   {
+    "id": "c",
+    "text": "The statement of changes in equity",
+    "correct": false,
+    "why": "That reconciles equity movements, not business lines."
+   },
+   {
+    "id": "d",
+    "text": "The chair's statement",
+    "correct": false,
+    "why": "It may mention segments, but selectively; the note has the full numbers."
+   }
+  ],
+  "explanation": "Segment notes stop a strong business from hiding a weak one (or the reverse)."
+ },
+ {
+  "id": "1.2-q-43",
+  "type": "spot-error",
+  "objective": "Annual reports",
+  "difficulty": 2,
+  "prompt": "A colleague's slide says \"Safaricom revenue grew 5% to KShs 414.1bn\" while another source says 11.1%. What's the most likely cause, and what should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Different bases (for example group vs Kenya, or reported vs constant currency, or a typo in a news report); go to Safaricom's own results document and state the basis",
+    "correct": true,
+    "why": "Right. Secondary sources often mix bases. Primary source plus a stated basis ends the argument."
+   },
+   {
+    "id": "b",
+    "text": "Average the two figures",
+    "correct": false,
+    "why": "Averaging two possibly wrong numbers gives a number nobody reported."
+   },
+   {
+    "id": "c",
+    "text": "Use the lower one to be conservative",
+    "correct": false,
+    "why": "Being \"conservative\" with a fact is still being wrong."
+   },
+   {
+    "id": "d",
+    "text": "Use whichever is more recent",
+    "correct": false,
+    "why": "Both may describe the same period; recency doesn't settle it."
+   }
+  ],
+  "explanation": "Facts in FP&A need a source and a basis, every time."
+ },
+ {
+  "id": "1.2-q-44",
+  "type": "case",
+  "objective": "Annual reports",
+  "difficulty": 3,
+  "prompt": "Your Financial Controller asks: \"Mlo Bora made KES 1.16 million profit in its first year. Why did it need a KES 2 million loan?\" Answer in 4–6 sentences for a non-finance board member.",
+  "modelAnswer": "Profit isn't cash. Mlo Bora made KES 1.16m of profit, but schools still owed it KES 1.5m and KES 0.4m was sitting in the store as stock, so operating cash came to only KES 1.06m. On top of that, it spent KES 3m on kitchen equipment on day one, which shows up as an asset, not as a cost in the profit figure. Without the owners' KES 5m and the KES 2m loan, it couldn't have bought the equipment and run the kitchen while waiting to be paid. Free cash flow was −KES 1.94m, which is normal for a first year of heavy investment. Collecting from schools faster (for example cutting DSO to 30 days) would free about KES 0.5m.",
+  "rubric": [
+   "Separates profit from cash clearly",
+   "Mentions working capital (receivables and stock)",
+   "Mentions the equipment purchase as investing cash",
+   "Uses the free cash flow figure or equivalent",
+   "Suggests one practical lever, in plain language"
+  ],
+  "explanation": "This is the conversation FP&A has with boards all the time: profit, cash and why they differ."
+ },
+ {
+  "id": "1.2-q-45",
+  "type": "excel",
+  "objective": "Three statements",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, build Mlo Bora's three statements on the Statements sheet using formulas, so that every check turns TRUE.",
+  "modelAnswer": "Income statement: revenue 12,000,000; COGS =7,000,000−400,000; salaries =2,400,000+200,000; rent =600,000/12*6; depreciation =3,000,000/5; interest =2,000,000*12%; tax =PBT*30%; net income 1,162,000. Balance sheet: cash 5,060,000, receivables 1,500,000, inventory 400,000, prepaid 300,000, equipment 2,400,000 (total 9,660,000); payables 800,000, accrued 200,000, tax 498,000, loan 2,000,000; shares 5,000,000, retained earnings 1,162,000. Cash flow: CFO 1,060,000, CFI −3,000,000, CFF 7,000,000, net 5,060,000.",
+  "rubric": [
+   "All lines built with formulas referencing the Transactions sheet",
+   "Net income 1,162,000",
+   "Balance sheet balances at 9,660,000",
+   "Cash from operations 1,060,000 and net change ties to cash",
+   "All checks TRUE"
+  ],
+  "explanation": "Building the three statements from raw transactions is the foundation of every model in Phase 3."
+ }
+]

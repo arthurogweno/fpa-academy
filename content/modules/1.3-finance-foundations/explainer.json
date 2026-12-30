@@ -1,0 +1,18 @@
+{
+  "id": "1.3-explainer",
+  "moduleId": "1.3",
+  "title": "Why KES 18 million of cash is worth KES 3.3 million of value",
+  "duration": 92,
+  "illustration": "npv-discount",
+  "steps": [
+    { "at": 0, "caption": "Pay KES 26m today; receive cash for five years.", "narration": "Mlo Bora can build a new kitchen. It pays twenty-six million shillings today and gets cash back for five years.", "state": { "step": 0 } },
+    { "at": 11, "caption": "Adding them gives +18m. That's wrong.", "narration": "If you just add the numbers up, you get plus eighteen million. But that treats a shilling in year five like a shilling today.", "state": { "step": 1 } },
+    { "at": 22, "caption": "Discount each year at the cost of capital, 13.66%.", "narration": "Investors could earn thirteen point six six percent elsewhere at the same risk. So every future shilling is discounted at that rate.", "state": { "step": 2 } },
+    { "at": 33, "caption": "Year 1: 6.0m becomes 5.28m.", "narration": "Year one: six million divided by one point one three six six is five point two eight million.", "state": { "step": 3 } },
+    { "at": 42, "caption": "Year 2: 8.0m becomes 6.19m.", "narration": "Year two is discounted twice: eight million becomes six point one nine.", "state": { "step": 4 } },
+    { "at": 50, "caption": "Year 3: 9.0m becomes 6.13m.", "narration": "Year three: nine million becomes six point one three.", "state": { "step": 5 } },
+    { "at": 58, "caption": "Years 4 and 5 shrink further.", "narration": "The further away the cash, the more it shrinks. Years four and five are worth five point three nine and six point three three million today.", "state": { "step": 6 } },
+    { "at": 69, "caption": "NPV = +3.32m.", "narration": "Add the present values and subtract the twenty-six million. The net present value is plus three point three two million. The kitchen creates value.", "state": { "step": 7 } },
+    { "at": 81, "caption": "IRR 18.3% beats 13.66%.", "narration": "The internal rate of return is the rate that makes N P V zero: eighteen point three percent. It beats the hurdle, so both measures say build.", "state": { "step": 8 } }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "model-flow": {
+    "kind": "steps", "width": 520, "height": 270,
+    "nodes": [
+      { "id": "inp", "label": "Inputs", "x": 10, "y": 30, "w": 150, "h": 60 },
+      { "id": "calc", "label": "Calculations", "x": 185, "y": 30, "w": 150, "h": 60 },
+      { "id": "out", "label": "Outputs", "x": 360, "y": 30, "w": 150, "h": 60 },
+      { "id": "chk", "label": "Checks", "x": 185, "y": 170, "w": 150, "h": 60 },
+      { "id": "cover", "label": "Cover & guide", "x": 10, "y": 170, "w": 150, "h": 60 },
+      { "id": "log", "label": "Change log", "x": 360, "y": 170, "w": 150, "h": 60 }
+    ],
+    "edges": [
+      { "from": "inp", "to": "calc", "label": "feed" },
+      { "from": "calc", "to": "out", "label": "feed" },
+      { "from": "calc", "to": "chk" },
+      { "from": "chk", "to": "out", "label": "flag" }
+    ],
+    "steps": [
+      { "caption": "A well-built model has separate places for each job, and information flows one way: left to right, top to bottom.", "active": ["inp", "calc", "out"] },
+      { "caption": "Inputs: every assumption once, labelled, with its unit and source. Nothing else lives here.", "active": ["inp"], "values": { "inp": "4,200 meals/day" } },
+      { "caption": "Calculations: formulas only, no typed numbers. Each row does one thing, the same way in every column.", "active": ["inp", "calc"], "values": { "calc": "meals × price" } },
+      { "caption": "Outputs: what the reader needs (summary, charts), built from calculations, never typed over.", "active": ["calc", "out"], "values": { "out": "Surplus 231,000" } },
+      { "caption": "Checks: totals that must agree, balances that must balance; rolled up to one master flag on the output.", "active": ["calc", "chk", "out"], "values": { "chk": "All OK = TRUE" } },
+      { "caption": "Around it: a cover page (purpose, owner, how to use) and a change log. Together they make the model safe to hand over.", "active": ["cover", "log"] }
+    ]
+  },
+  "row-consistency": {
+    "kind": "steps", "width": 540, "height": 210,
+    "nodes": [
+      { "id": "lab", "label": "Meals", "x": 4, "y": 20, "w": 80, "h": 50 },
+      { "id": "jan", "label": "Jan", "x": 92, "y": 20, "w": 70, "h": 50 },
+      { "id": "feb", "label": "Feb", "x": 166, "y": 20, "w": 70, "h": 50 },
+      { "id": "mar", "label": "Mar", "x": 240, "y": 20, "w": 70, "h": 50 },
+      { "id": "apr", "label": "Apr", "x": 314, "y": 20, "w": 70, "h": 50 },
+      { "id": "may", "label": "May", "x": 388, "y": 20, "w": 70, "h": 50 },
+      { "id": "jun", "label": "Jun", "x": 462, "y": 20, "w": 70, "h": 50 },
+      { "id": "inp", "label": "Input: 4,200 meals/day", "x": 150, "y": 140, "w": 240, "h": 50 }
+    ],
+    "edges": [
+      { "from": "inp", "to": "jan" }, { "from": "inp", "to": "mar" }, { "from": "inp", "to": "apr" }, { "from": "inp", "to": "may" }, { "from": "inp", "to": "jun" }
+    ],
+    "steps": [
+      { "caption": "The 'Meals' row as received. Every month should use the same formula: school days × meals per day.", "active": ["lab", "jan", "feb", "mar", "apr", "may", "jun"] },
+      { "caption": "Jan, Mar to Jun point at the input. Change the input and they all update.", "active": ["inp", "jan", "mar", "apr", "may", "jun"], "values": { "jan": "=C1*Inp", "mar": "=E1*Inp" } },
+      { "caption": "Feb is different: someone typed =20*4000. It looks fine on screen and silently ignores the input.", "active": ["feb"], "values": { "feb": "=20*4000" } },
+      { "caption": "Ctrl+\\ (row differences) or Go To Special → Row differences highlights it in a second. So does a quick FORMULATEXT scan.", "active": ["feb", "jan"], "values": { "feb": "different!" } },
+      { "caption": "The cost: 200 meals × 20 days × KES 5 contribution = KES 20,000 of surplus missing.", "active": ["feb"], "values": { "feb": "−20,000" } },
+      { "caption": "Fix: one formula, written once, copied across the whole row. That's FAST's 'consistent formulas' rule.", "active": ["inp", "jan", "feb", "mar", "apr", "may", "jun"], "values": { "feb": "=D1*Inp" } }
+    ]
+  },
+  "error-cost": {
+    "kind": "calc",
+    "formula": "Each planted error moves the six-month surplus. The check cell compares the total row with the sum of the months.",
+    "inputs": [
+      { "id": "febMeals", "label": "Feb meals per day (typed in the messy model)", "min": 3500, "max": 4500, "step": 50, "value": 4000 },
+      { "id": "mayOh", "label": "May overheads (typed)", "min": 300000, "max": 600000, "step": 10000, "value": 530000, "unit": "KES" },
+      { "id": "totalToMay", "label": "Total row stops at May? (1 = yes, 0 = no)", "min": 0, "max": 1, "step": 1, "value": 1 }
+    ],
+    "formulas": [
+      { "id": "truth", "expr": "231000" },
+      { "id": "febErr", "expr": "0 - (4200 - febMeals) * 20 * 5" },
+      { "id": "mayErr", "expr": "0 - (mayOh - 350000)" },
+      { "id": "junErr", "expr": "0 - totalToMay * 112000" },
+      { "id": "shown", "expr": "truth + febErr + mayErr + junErr" },
+      { "id": "gap", "expr": "truth - shown" }
+    ],
+    "outputs": [
+      { "id": "truth", "label": "Correct six-month surplus", "format": "kes" },
+      { "id": "shown", "label": "Surplus the messy model shows", "format": "kes", "good": "pos" },
+      { "id": "gap", "label": "Gap a check would catch", "format": "kes", "good": "neg" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Correct", "id": "truth" }, { "label": "Feb typo", "id": "febErr" }, { "label": "May typo", "id": "mayErr" }, { "label": "Short range", "id": "junErr" } ], "total": "Shown" }
+  },
+  "version-flow": {
+    "kind": "steps", "width": 520, "height": 260,
+    "nodes": [
+      { "id": "v1", "label": "v0.1 draft", "x": 10, "y": 20, "w": 140, "h": 50 },
+      { "id": "rev", "label": "Peer review", "x": 190, "y": 20, "w": 140, "h": 50 },
+      { "id": "v2", "label": "v1.0 issued", "x": 370, "y": 20, "w": 140, "h": 50 },
+      { "id": "log", "label": "Change log", "x": 190, "y": 110, "w": 140, "h": 50 },
+      { "id": "name", "label": "File name & folder", "x": 10, "y": 190, "w": 160, "h": 50 },
+      { "id": "lock", "label": "Protect outputs", "x": 190, "y": 190, "w": 140, "h": 50 },
+      { "id": "guide", "label": "Cover & guide", "x": 370, "y": 190, "w": 140, "h": 50 }
+    ],
+    "edges": [
+      { "from": "v1", "to": "rev" }, { "from": "rev", "to": "v2" }, { "from": "rev", "to": "log" }, { "from": "log", "to": "v2" }
+    ],
+    "steps": [
+      { "caption": "A model is a document others rely on. Treat versions like a controller treats journals: drafted, reviewed, approved, logged.", "active": ["v1", "rev", "v2"] },
+      { "caption": "Name files by a rule: Kayole_Budget_2027_v0.3_AO.xlsx. Never 'final_final2'. Keep one shared folder.", "active": ["name"] },
+      { "caption": "Before issuing, a peer reviews it: inputs and sources, consistent rows, checks all TRUE, outputs make sense.", "active": ["v1", "rev"] },
+      { "caption": "Every change goes in the log: date, version, who, what changed, why, and the effect on the key output.", "active": ["rev", "log"], "values": { "log": "v0.3: May OH fixed" } },
+      { "caption": "Issue v1.0 with a cover page: purpose, owner, how to use it, known limits.", "active": ["v2", "guide"] },
+      { "caption": "Protect output and calculation sheets so users change only inputs. Fewer accidents, faster reviews.", "active": ["lock", "v2"] }
+    ]
+  }
+}

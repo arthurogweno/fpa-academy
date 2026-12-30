@@ -146,7 +146,7 @@ test("Module 1.1 full journey balances and unlocks the next module", async () =>
   await shot(page, "10-module-balanced");
 
   await page.goto(base + "#/path");
-  const row12 = page.getByRole("button", { name: /Module 1\.2 Accounting for analysts, Coming in Stage 3/ });
+  const row12 = page.getByRole("button", { name: /Module 1\.2 Accounting for analysts, Up next/ });
   await row12.waitFor();
 
   await page.goto(base + "#/today");
@@ -195,6 +195,45 @@ test("Desktop layout uses the sidebar; locked modules explain themselves; unlock
   await page.getByText(/Unlocked by you on/).waitFor();
   await page.goto(base + "#/progress");
   await page.getByText("1.3: Covered in CPA Financial Management").waitFor();
+  await ctx.close();
+});
+
+test("Phase 1 modules 1.2–1.6: every lesson, illustration and explainer renders without errors", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await page.goto(base);
+  await page.getByRole("button", { name: "Get Started" }).click();
+  await page.locator(".sidebar").waitFor();
+  const phase1 = content.modules.filter((m) => m.phase === 1 && m.id !== "1.1");
+  for (const m of phase1) {
+    assert.equal(m.status, "ready", `${m.id} should be ready`);
+    for (const l of m.lessons) {
+      await page.goto(base + `#/lesson/${l.id}`);
+      await page.getByRole("heading", { name: l.title, exact: true }).waitFor();
+      const fig = page.locator('[data-layer="illus"] figure').first();
+      await fig.waitFor();
+      const label = await fig.getAttribute("aria-label");
+      if (label === "Interactive calculator") {
+        const slider = fig.locator('input[type="range"]').first();
+        await slider.focus();
+        await page.keyboard.press("ArrowRight");
+        assert.ok(!(await fig.innerText()).includes("NaN"), `${l.id}: calculator shows NaN`);
+      } else if (label === "Step-through diagram") {
+        await fig.getByRole("button", { name: /Next/ }).click();
+      }
+      if (l.id === "1.3-L2" || l.id === "1.2-L1") { await fig.scrollIntoViewIfNeeded(); await shot(page, `30-illus-${l.id}`); }
+    }
+    await page.goto(base + `#/explainer/${m.id}`);
+    await page.getByRole("button", { name: "Next step" }).click();
+    await page.getByRole("button", { name: "Next step" }).click();
+    if (m.id === "1.2") await shot(page, "31-explainer-1.2");
+    await page.goto(base + `#/module/${m.id}`);
+    await page.getByRole("heading", { name: m.title }).first().waitFor();
+  }
+  assert.deepEqual(errors, [], `console/page errors: ${errors.join(" | ")}`);
   await ctx.close();
 });
 

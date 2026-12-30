@@ -1,0 +1,258 @@
+## mcq | Time value of money | 1
+Why is KES 100,000 today worth more than KES 100,000 in one year?
++ Because today's money can earn a return (e.g. about 9% in a 364-day T-bill) in the meantime :: Right. The opportunity to earn a return is the price of waiting.
+- Because of inflation only :: Inflation is part of it, but even with zero inflation, money today can earn interest.
+- Because banks charge fees :: Fees aren't the reason; the opportunity cost is.
+- It isn't; they're worth the same :: They're the same number of shillings, but not the same value.
+= Time value of money: a return foregone is a cost.
+
+## numeric | Time value of money | 1 | fv1yr | 109000 | 1 | KES
+You invest KES 100,000 at 9% a year for one year. What do you have at the end, in KES?
+= 100,000 × 1.09 = 109,000.
+
+## numeric | Time value of money | 2 | fv5yr | 153862 | 2 | KES
+KES 100,000 grows at 9% a year, compounded annually, for five years. What's the future value, to the nearest shilling?
+= 100,000 × 1.09⁵ = 153,862.
+
+## numeric | Time value of money | 2 | pv3yr12 | 711780 | 2 | KES
+What is KES 1,000,000 received in three years worth today at a 12% discount rate? (Nearest shilling.)
+= 1,000,000 ÷ 1.12³ = 711,780.
+
+## numeric | Time value of money | 2 | loanPmt | 554819 | 2 | KES
+Mlo Bora borrows KES 2,000,000 at 12% a year, repaid in five equal annual payments. What is each payment in KES? (Nearest shilling; enter it as a positive number.)
+= =PMT(12%, 5, -2000000) = 554,819.
+
+## numeric | Time value of money | 2 | perpetuity | 7500000 | 0 | KES
+What is KES 900,000 a year forever worth today at 12%?
+= Perpetuity: 900,000 ÷ 0.12 = 7,500,000.
+
+## numeric | Time value of money | 3 | monthlyEffectivePct | 12.68 | 0.02 | %
+A lender charges 1% a month, compounded monthly. What is the effective annual rate, in %? (2 decimal places.)
+= (1.01)¹² − 1 = 12.68%. Quoting "12% a year" understates the true cost.
+
+## mcq | Time value of money | 1
+Using the rule of 72, roughly how long does money take to double at 9% a year?
++ About 8 years :: Right. 72 ÷ 9 = 8; the exact answer is 8.04 years.
+- About 4.5 years :: That would need about 16% a year.
+- About 11 years :: That's roughly the doubling time at 6.5%.
+- About 72 years :: The rule divides 72 by the rate; it isn't 72 years.
+= A quick sense-check you can use in any meeting.
+
+## spot-error | Time value of money | 2
+An analyst computes `=FV(9%, 5, 0, 100000)` and reports "KES 100,000 grows to −153,862 in five years." What went wrong?
++ Excel's sign convention: the money invested should be entered as −100000 so the future value comes out positive :: Right. Excel treats money paid out and received with opposite signs.
+- The rate should be 0.9 :: 9% and 0.09 are the same; 0.9 would be 90%.
+- FV can't be used for lump sums :: FV handles lump sums through its pv argument.
+- The answer is correct; future values are negative :: Growth of an investment you'll receive should be positive.
+= Money out is negative, money in is positive, in all of Excel's finance functions.
+
+## mcq | NPV and IRR | 1
+A project's NPV is positive at the company's cost of capital. What does that mean?
++ It earns more than investors require, so it adds value :: Correct. The NPV is the value added in today's shillings.
+- It has a payback under five years :: NPV doesn't measure payback.
+- It makes an accounting profit every year :: NPV is about cash and timing, not annual accounting profit.
+- Its IRR is negative :: A positive NPV at the cost of capital means IRR is above it.
+= Accept projects with NPV > 0.
+
+## numeric | NPV and IRR | 2 | smallNpv | 41.32 | 0.01 | KES
+A project costs KES 1,000 today and pays KES 600 at the end of each of the next two years. What is its NPV at 10%? (2 decimal places.)
+= −1,000 + 600 ÷ 1.1 + 600 ÷ 1.21 = −1,000 + 545.45 + 495.87 = 41.32.
+
+## numeric | NPV and IRR | 3 | smallIrrPct | 13.07 | 0.05 | %
+For the same project (−1,000, +600, +600), what is the IRR in %? (2 decimal places.)
+= The rate where NPV = 0: about 13.07%. Check: =IRR({-1000,600,600}).
+
+## numeric | NPV and IRR | 2 | npv | 3319919 | 5 | KES
+The Ruiru kitchen's cash flows are −26.0m (year 0), then 6.0m, 8.0m, 9.0m, 9.0m and 12.0m (years 1 to 5). What is the NPV at a WACC of 13.66%, to the nearest shilling?
+= =-26000000 + NPV(13.66%, 6000000, 8000000, 9000000, 9000000, 12000000) = 3,319,919.
+
+## numeric | NPV and IRR | 2 | irrPct | 18.3 | 0.05 | %
+What is the Ruiru kitchen's IRR, in %? (1 decimal place.)
+= =IRR(−26m, 6m, 8m, 9m, 9m, 12m) = 18.3%.
+
+## numeric | NPV and IRR | 2 | payback | 3.33 | 0.01 | years
+What is the Ruiru kitchen's simple payback period, in years? (2 decimal places; assume cash arrives evenly within each year.)
+= After 3 years cumulative cash is 23m of the 26m. 3m more of year 4's 9m: 3 + 3 ÷ 9 = 3.33 years.
+
+## spot-error | NPV and IRR | 2
+A model computes NPV as `=NPV(13.66%, B6:G6)`, where B6 is the year-0 outlay. What's wrong?
++ Excel's NPV() treats the first value as arriving at the end of year 1, so year 0 gets discounted; use =B6+NPV(13.66%, C6:G6) :: Right. It's one of the most common modelling errors.
+- NPV() needs the rate as 13.66, not 13.66% :: The rate is entered as a percentage or decimal; that's fine.
+- NPV() can't handle negative values :: It can; the issue is timing, not signs.
+- Nothing; that's the standard formula :: It discounts the outlay by a year, overstating NPV.
+= Year 0 goes outside NPV(). IRR() takes it inside.
+
+## mcq | NPV and IRR | 3
+Project A: NPV 2m, IRR 35%. Project B: NPV 9m, IRR 19%. The cost of capital is 14% and you can do only one. Which should you choose?
++ B, because it adds more value in shillings :: Right. When projects compete, choose the higher NPV. A's high IRR comes with a small scale.
+- A, because it has the higher IRR :: IRR ignores scale. 35% on a small project can be worth less than 19% on a big one.
+- Neither, because their IRRs differ :: Both beat 14%; the question is which adds more value.
+- Whichever pays back faster :: Payback ignores value after payback and the time value of money.
+= Use NPV to choose; quote IRR as support.
+
+## mcq | NPV and IRR | 3
+A mining project's cash flows are −100, +250, −160. Why might IRR mislead here?
++ The cash flows change sign twice, so there can be two IRRs (or none) :: Right. Multiple sign changes break IRR's uniqueness; use NPV.
+- IRR can't be computed for three periods :: It can; the issue is the sign changes.
+- The project is too small :: Size doesn't cause this problem.
+- IRR always works if the NPV is positive :: IRR can be ambiguous even when NPV is clear.
+= NPV doesn't have this problem.
+
+## mcq | NPV and IRR | 2
+Which item should be excluded from a project's cash flows?
++ A feasibility study paid last year :: Right. It's a sunk cost: spent whether or not the project goes ahead.
+- Working capital needed to start the kitchen :: Working capital is a real cash outflow (and later inflow).
+- Lost sales at an existing kitchen nearby :: Cannibalisation is a real incremental cost.
+- Rent you could earn on a building you'd use instead :: That's an opportunity cost; include it.
+= Only incremental cash flows count.
+
+## mcq | Risk and return | 1
+Under the CAPM, investors are rewarded for which risk?
++ Market (systematic) risk that can't be diversified away :: Right. Diversifiable risk can be removed for free, so it earns no premium.
+- All volatility of the share price :: Company-specific volatility can be diversified.
+- The risk of one contract being lost :: That's company-specific, diversifiable risk.
+- Currency risk only :: Currency risk may be part of market risk, but it isn't the definition.
+= Beta measures exposure to market risk.
+
+## numeric | Risk and return | 2 | kePct | 16.7 | 0.01 | %
+The risk-free rate is 9%, beta is 1.1 and the equity risk premium is 7%. What is the cost of equity under CAPM, in %?
+= 9% + 1.1 × 7% = 16.7%.
+
+## numeric | Risk and return | 2 | keBeta08Pct | 14.6 | 0.01 | %
+Same inputs but with a beta of 0.8. What is the cost of equity, in %?
+= 9% + 0.8 × 7% = 14.6%.
+
+## numeric | Risk and return | 2 | expReturnPct | 10 | 0.01 | %
+An investment returns +20% with probability 60% and −5% with probability 40%. What is the expected return, in %?
+= 0.6 × 20% + 0.4 × (−5%) = 12% − 2% = 10%.
+
+## numeric | Risk and return | 3 | sdReturnPct | 12.25 | 0.02 | %
+For the same investment, what is the standard deviation of returns, in %? (2 decimal places.)
+= Variance = 0.6 × (20 − 10)² + 0.4 × (−5 − 10)² = 60 + 90 = 150 (in %²). √150 = 12.25%.
+
+## mcq | Risk and return | 2
+A company has a beta of 1.4. What does that suggest?
++ Its returns tend to move about 1.4 times as much as the market's :: Right. It amplifies market swings, so investors require a higher return.
+- It's 40% less risky than the market :: That would be a beta of 0.6.
+- Its share price is 1.4 times the market index :: Beta measures sensitivity of returns, not price levels.
+- Its profit grows 40% a year :: Beta isn't a growth rate.
+= Higher beta → higher cost of equity.
+
+## spot-error | Risk and return | 2
+An analyst values a Kenyan company's shilling cash flows using the US 10-year Treasury yield as the risk-free rate. What's the problem?
++ The risk-free rate must be in the same currency as the cash flows; use a Kenya government shilling rate :: Right. Shilling cash flows need a shilling rate, which also captures shilling inflation.
+- The US rate is too high :: The issue is currency consistency, not the level.
+- Risk-free rates don't matter in CAPM :: The risk-free rate is the base of the whole calculation.
+- It should be the US 3-month bill instead :: Still the wrong currency.
+= Match the currency of the discount rate to the cash flows.
+
+## mcq | Risk and return | 3
+For a private company with no share price, where does a beta usually come from?
++ From comparable listed companies, adjusted for differences in debt :: Right. Analysts average betas of similar listed firms and re-lever them for the target's capital structure.
+- From the company's revenue growth :: Revenue growth isn't a measure of market risk.
+- It's always assumed to be 1 :: That's a shortcut, not a method; it ignores the business's actual risk.
+- From the bank's interest rate :: That's the cost of debt, not beta.
+= State the comparables and the adjustment in your memo.
+
+## mcq | WACC | 1
+Why is debt's cost multiplied by (1 − tax rate) in WACC?
++ Interest is tax-deductible, so the government effectively pays part of it :: Correct. That's the interest tax shield.
+- Because lenders give a tax discount :: Lenders charge the full rate; the saving comes through lower tax.
+- To convert it to a real rate :: Real rates remove inflation, not tax.
+- Because debt is riskier :: Debt is less risky than equity for investors.
+= The tax shield only helps if the company actually pays tax.
+
+## numeric | WACC | 1 | kdPostPct | 9.1 | 0.01 | %
+The bank charges 13% and the tax rate is 30%. What is the after-tax cost of debt, in %?
+= 13% × (1 − 0.3) = 9.1%.
+
+## numeric | WACC | 2 | waccPct | 13.66 | 0.01 | %
+Cost of equity 16.7%, after-tax cost of debt 9.1%, funding 60% equity and 40% debt. What is the WACC, in %?
+= 0.6 × 16.7% + 0.4 × 9.1% = 10.02% + 3.64% = 13.66%.
+
+## mcq | WACC | 2
+A company adds more debt. Why doesn't its WACC keep falling forever?
++ More debt makes both debt and equity riskier, so their costs rise, and distress costs grow :: Right. Past a point the rising costs outweigh the cheaper debt.
+- Tax rates rise with debt :: Tax rates don't depend on how much a company borrows.
+- Banks refuse to lend above 40% :: There's no fixed rule; it depends on the business.
+- WACC ignores debt :: Debt is half of WACC's formula.
+= Capital structure is a trade-off: tax shield versus financial risk.
+
+## mcq | WACC | 3
+A company with a 12% WACC is considering a risky expansion into a new country. What discount rate should it use?
++ A higher rate that reflects the project's own risk :: Right. The rate should match the risk of the cash flows, not the company average.
+- 12%, the company WACC :: That understates the risk and makes the project look better than it is.
+- The risk-free rate :: That ignores risk entirely.
+- The cost of debt, since it will borrow for it :: Financing doesn't set the project's risk.
+= Using one WACC for everything over-invests in risky projects.
+
+## spot-error | WACC | 2
+A loss-making company computes WACC with an after-tax cost of debt of 13% × (1 − 30%). What's wrong?
++ With no taxable profit there's no tax saving, so the pre-tax cost of debt (13%) should be used :: Right. The shield only exists when interest reduces tax actually paid.
+- The tax rate should be 25% :: The rate isn't the issue; the company pays no tax.
+- Debt shouldn't be in WACC :: Debt is part of the funding, so it belongs in WACC.
+- Nothing is wrong :: It understates the cost of debt.
+= The same logic applies to tax-exempt organisations such as most NGOs.
+
+## mcq | Capital budgeting | 2
+Mlo Bora deducts loan interest in the project's cash flows and then discounts at WACC. What's the problem?
++ Financing is counted twice: once in the cash flows and again in the discount rate :: Right. Project cash flows exclude financing; WACC prices it.
+- Interest should be added, not deducted :: Interest shouldn't be in project cash flows at all.
+- WACC should be replaced by the risk-free rate :: That ignores the risk of the project.
+- Nothing; interest is a real cost :: It is, but WACC already includes it.
+= Keep operating and financing separate.
+
+## mcq | Capital budgeting | 2
+How should working capital be treated in a five-year kitchen project?
++ An outflow when the kitchen starts, and an inflow when it ends and stock and receivables are run down :: Right. It's tied up during the project and released at the end.
+- Ignored, because it comes back :: It comes back later, so its time value matters.
+- Only as an outflow :: It's usually recovered at the end.
+- As an expense on the income statement :: Working capital is a balance sheet item, not an expense.
+= Working capital affects NPV through timing.
+
+## numeric | Capital budgeting | 3 | breakevenCfScale | 0.88 | 0.005 |
+The Ruiru kitchen's NPV is 3.32m. As a decimal of plan (e.g. 0.75), at what level of operating cash flows does NPV fall to zero, assuming capex, working capital and salvage don't change? (2 decimal places.)
+= Solve for the scale where PV of operating flows × scale + PV of salvage and WC − outlay = 0: about 0.88, i.e. a 12% shortfall.
+
+## mcq | Capital budgeting | 2
+Kenya's inflation was about 7.6% in November 2026 and your cash-flow forecast includes price increases. Which discount rate should you use?
++ A nominal rate (one that includes expected inflation) :: Right. Nominal cash flows need a nominal rate.
+- A real rate :: That would mismatch inflated cash flows with an inflation-free rate and overstate NPV.
+- Either; it makes no difference :: Mixing them can swing NPV a lot.
+- The inflation rate itself :: Inflation alone ignores the real return investors require and risk.
+= Nominal with nominal, real with real.
+
+## mcq | Capital budgeting | 3
+What is a post-audit?
++ Comparing a project's actual cash flows with the approved case after it's running :: Right. It improves future forecasts and keeps cases honest.
+- The external audit of the annual accounts :: That's a statutory audit of the financial statements.
+- A sensitivity test before approval :: That happens before the decision.
+- Checking the model's formulas :: That's model review, not post-audit.
+= Organisations that post-audit get better at forecasting.
+
+## spot-error | Capital budgeting | 3
+A capex paper allocates 10% of head-office rent to the new kitchen's cash flows. Head-office rent won't change whether or not the kitchen is built. What's wrong?
++ It's not incremental; costs that don't change with the decision should be excluded :: Right. Allocations can make good projects look bad.
+- It should be 20% :: The percentage isn't the issue; it shouldn't be there at all.
+- Rent should be capitalised :: Rent is an operating cost; the point is that it doesn't change.
+- Nothing; every project should carry overheads :: For pricing maybe, but not for an investment decision.
+= Only cash flows that change with the decision belong in the case.
+
+## case | Capital budgeting | 3
+Write the two-sentence recommendation for Mlo Bora's board on the Ruiru kitchen (NPV KES 3.32m at 13.66%, IRR 18.3%, payback 3.3 years, break-even at about 88% of planned cash flows). Then list the two numbers you'd most want to verify before the board meeting.
+> Build the Ruiru kitchen: at our 13.7% cost of capital it adds about KES 3.3m of value, earns 18.3% and pays back in just over three years. The key risk is volume: if cash flows come in 12% below plan the project only breaks even, so we should sign at least three school contracts before committing. Before the meeting I'd verify the meal volumes behind years 1 to 3 (contracts signed vs. assumed) and the capex quote (fixed price or estimate), because those two inputs move NPV the most.
+* Recommendation first, with NPV and hurdle rate
+* States the main risk with the break-even figure
+* Attaches a condition to the decision
+* Names two specific inputs to verify and why
+* Plain language a non-finance board can follow
+= Recommendation, risk, condition: the shape of every good capex memo.
+
+## excel | Capital budgeting | 2
+In the starter workbook, complete the cash flows, cost of equity, WACC and NPV on Your work so that all checks turn TRUE; then add IRR and a sensitivity table.
+> B2:G2 capex −25,000,000 in year 0; B3 −1,000,000 and G3 +1,000,000; operating cash flows C4:G4 from Inputs; G5 salvage 2,000,000; row 6 = SUM of rows 2 to 5. B7 =Inputs!B2+Inputs!B4*Inputs!B3 = 16.7%. B8 =Inputs!B7*B7+Inputs!B8*Inputs!B5*(1-Inputs!B6) = 13.66%. B9 =B6+NPV(B8,C6:G6) = 3,319,919. IRR =IRR(B6:G6) = 18.3%. Data table of NPV against a scale factor applied to operating cash flows.
+* All inputs referenced from the Inputs sheet
+* NPV with year 0 outside NPV()
+* All checks TRUE
+* IRR and sensitivity table present
+= This is the template for every capex case you'll build.

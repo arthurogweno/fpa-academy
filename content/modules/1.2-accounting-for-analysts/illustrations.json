@@ -1,0 +1,172 @@
+{
+  "three-statements": {
+    "kind": "steps", "width": 520, "height": 290,
+    "nodes": [
+      { "id": "is", "label": "Income statement", "x": 20, "y": 16, "w": 170, "h": 52 },
+      { "id": "ni", "label": "Net income", "x": 20, "y": 118, "w": 170, "h": 52 },
+      { "id": "re", "label": "Retained earnings", "x": 20, "y": 222, "w": 170, "h": 52 },
+      { "id": "cf", "label": "Cash flow statement", "x": 330, "y": 16, "w": 170, "h": 52 },
+      { "id": "cash", "label": "Closing cash", "x": 330, "y": 118, "w": 170, "h": 52 },
+      { "id": "bs", "label": "Balance sheet", "x": 330, "y": 222, "w": 170, "h": 52 }
+    ],
+    "edges": [
+      { "from": "is", "to": "ni", "label": "ends at" },
+      { "from": "ni", "to": "cf", "label": "first line" },
+      { "from": "cf", "to": "cash", "label": "ends at" },
+      { "from": "cash", "to": "bs", "label": "cash line" },
+      { "from": "ni", "to": "re", "label": "adds to" },
+      { "from": "re", "to": "bs", "label": "equity" }
+    ],
+    "steps": [
+      { "caption": "Three reports, one business. Mlo Bora Foods' first year: revenue KES 12,000,000.", "active": ["is", "cf", "bs"] },
+      { "caption": "The income statement takes revenue, subtracts every expense, and ends at net income.", "active": ["is", "ni"], "values": { "ni": "1,162,000" } },
+      { "caption": "Net income is the first line of the cash flow statement (the indirect method).", "active": ["ni", "cf"], "values": { "cf": "starts 1,162,000" } },
+      { "caption": "Adjust for non-cash items and working capital, add investing and financing, and you reach closing cash.", "active": ["cf", "cash"], "values": { "cash": "5,060,000" } },
+      { "caption": "Closing cash is exactly the cash line on the balance sheet.", "active": ["cash", "bs"], "values": { "cash": "5,060,000" } },
+      { "caption": "Net income not paid out as dividends adds to retained earnings.", "active": ["ni", "re"], "values": { "re": "+1,162,000" } },
+      { "caption": "Retained earnings sit in equity. Assets 9,660,000 = liabilities 3,498,000 + equity 6,162,000. It balances.", "active": ["re", "bs", "cash", "ni"], "values": { "bs": "9,660,000 = 9,660,000" } }
+    ]
+  },
+  "dep-ripple": {
+    "kind": "steps", "width": 540, "height": 330,
+    "nodes": [
+      { "id": "dep", "label": "Depreciation", "x": 190, "y": 8, "w": 160, "h": 50 },
+      { "id": "ebit", "label": "EBIT", "x": 10, "y": 96, "w": 150, "h": 50 },
+      { "id": "tax", "label": "Tax (30%)", "x": 195, "y": 96, "w": 150, "h": 50 },
+      { "id": "ni", "label": "Net income", "x": 380, "y": 96, "w": 150, "h": 50 },
+      { "id": "addback", "label": "Add back dep.", "x": 10, "y": 184, "w": 150, "h": 50 },
+      { "id": "cfo", "label": "Cash from ops", "x": 195, "y": 184, "w": 150, "h": 50 },
+      { "id": "ppe", "label": "Equipment (net)", "x": 10, "y": 272, "w": 150, "h": 50 },
+      { "id": "cashbs", "label": "Cash", "x": 195, "y": 272, "w": 150, "h": 50 },
+      { "id": "eq", "label": "Retained earnings", "x": 380, "y": 272, "w": 150, "h": 50 }
+    ],
+    "edges": [
+      { "from": "dep", "to": "ebit" },
+      { "from": "ebit", "to": "tax" },
+      { "from": "tax", "to": "ni" },
+      { "from": "ni", "to": "cfo" },
+      { "from": "addback", "to": "cfo" },
+      { "from": "cfo", "to": "cashbs" },
+      { "from": "ni", "to": "eq" },
+      { "from": "addback", "to": "ppe" }
+    ],
+    "steps": [
+      { "caption": "The accountant books KES 100 more depreciation. No cash moves today.", "active": ["dep"], "values": { "dep": "+100" } },
+      { "caption": "Income statement: EBIT falls by 100.", "active": ["dep", "ebit"], "values": { "dep": "+100", "ebit": "−100" } },
+      { "caption": "Lower profit means lower tax: 30% of 100 is 30.", "active": ["ebit", "tax"], "values": { "ebit": "−100", "tax": "−30" } },
+      { "caption": "Net income falls by 70: the 100, less the 30 of tax saved.", "active": ["tax", "ni"], "values": { "tax": "−30", "ni": "−70" } },
+      { "caption": "Cash flow statement: it starts from net income, so −70.", "active": ["ni", "cfo"], "values": { "ni": "−70", "cfo": "−70" } },
+      { "caption": "Depreciation used no cash, so add the 100 back. Cash from operations is +30.", "active": ["addback", "cfo"], "values": { "addback": "+100", "cfo": "+30" } },
+      { "caption": "Balance sheet: cash ends 30 higher. That's the tax you didn't pay.", "active": ["cfo", "cashbs"], "values": { "cfo": "+30", "cashbs": "+30" } },
+      { "caption": "Equipment is carried at 100 less.", "active": ["addback", "ppe"], "values": { "ppe": "−100" } },
+      { "caption": "Retained earnings fall by the 70 of lower net income.", "active": ["ni", "eq"], "values": { "ni": "−70", "eq": "−70" } },
+      { "caption": "Assets: −100 + 30 = −70. Equity: −70. The balance sheet still balances.", "active": ["ppe", "cashbs", "eq"], "values": { "ppe": "−100", "cashbs": "+30", "eq": "−70" } }
+    ]
+  },
+  "prepaid-rent": {
+    "kind": "calc",
+    "formula": "Expense this year = (payment ÷ months covered) × months used. The rest is a prepaid asset.",
+    "inputs": [
+      { "id": "pay", "label": "Cash paid", "min": 60000, "max": 2400000, "step": 60000, "value": 600000, "unit": "KES" },
+      { "id": "covered", "label": "Months the payment covers", "min": 1, "max": 24, "step": 1, "value": 12 },
+      { "id": "used", "label": "Months used by 31 Dec", "min": 0, "max": 24, "step": 1, "value": 6 }
+    ],
+    "formulas": [
+      { "id": "monthly", "expr": "pay / covered" },
+      { "id": "usedc", "expr": "min(used, covered)" },
+      { "id": "expense", "expr": "monthly * usedc" },
+      { "id": "prepaid", "expr": "pay - expense" },
+      { "id": "cashout", "expr": "0 - pay" }
+    ],
+    "outputs": [
+      { "id": "monthly", "label": "Cost per month", "format": "kes" },
+      { "id": "expense", "label": "Rent expense (income statement)", "format": "kes" },
+      { "id": "prepaid", "label": "Prepaid rent (balance sheet asset)", "format": "kes" },
+      { "id": "cashout", "label": "Cash flow this year", "format": "kes" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Expense", "id": "expense" }, { "label": "Prepaid", "id": "prepaid" }, { "label": "Cash", "id": "cashout" } ] }
+  },
+  "ccc": {
+    "kind": "calc",
+    "formula": "Cash conversion cycle = DSO + DIO − DPO. Each day of the cycle ties up cash.",
+    "inputs": [
+      { "id": "rev", "label": "Annual revenue", "min": 1000000, "max": 50000000, "step": 500000, "value": 12000000, "unit": "KES" },
+      { "id": "cogs", "label": "Annual cost of goods sold", "min": 500000, "max": 40000000, "step": 100000, "value": 6600000, "unit": "KES" },
+      { "id": "dso", "label": "Days sales outstanding (DSO)", "min": 0, "max": 120, "step": 1, "value": 46 },
+      { "id": "dio", "label": "Days inventory outstanding (DIO)", "min": 0, "max": 90, "step": 1, "value": 22 },
+      { "id": "dpo", "label": "Days payables outstanding (DPO)", "min": 0, "max": 120, "step": 1, "value": 44 }
+    ],
+    "formulas": [
+      { "id": "ccc", "expr": "dso + dio - dpo" },
+      { "id": "ar", "expr": "rev * dso / 365" },
+      { "id": "inv", "expr": "cogs * dio / 365" },
+      { "id": "apneg", "expr": "0 - cogs * dpo / 365" },
+      { "id": "nwc", "expr": "ar + inv + apneg" }
+    ],
+    "outputs": [
+      { "id": "ccc", "label": "Cash conversion cycle", "format": "days", "good": "neg" },
+      { "id": "ar", "label": "Receivables", "format": "kes" },
+      { "id": "inv", "label": "Inventory", "format": "kes" },
+      { "id": "apneg", "label": "Payables (funding from suppliers)", "format": "kes" },
+      { "id": "nwc", "label": "Cash tied up in working capital", "format": "kes", "good": "neg" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Receivables", "id": "ar" }, { "label": "Inventory", "id": "inv" }, { "label": "Payables", "id": "apneg" } ], "total": "Working capital" }
+  },
+  "capex-dep": {
+    "kind": "calc",
+    "formula": "Capex is cash out today; depreciation spreads the cost over the asset's life. Profit and cash tell different stories.",
+    "inputs": [
+      { "id": "capex", "label": "Equipment bought (cash, year 1)", "min": 500000, "max": 10000000, "step": 250000, "value": 3000000, "unit": "KES" },
+      { "id": "life", "label": "Useful life", "min": 1, "max": 15, "step": 1, "value": 5, "unit": "years" },
+      { "id": "ebitda", "label": "EBITDA", "min": 0, "max": 8000000, "step": 100000, "value": 2500000, "unit": "KES" },
+      { "id": "t", "label": "Tax rate", "min": 0, "max": 0.4, "step": 0.01, "value": 0.3, "unit": "%" }
+    ],
+    "formulas": [
+      { "id": "dep", "expr": "capex / life" },
+      { "id": "ebit", "expr": "ebitda - dep" },
+      { "id": "taxc", "expr": "max(0, ebit) * t" },
+      { "id": "ni", "expr": "ebit - taxc" },
+      { "id": "cfo", "expr": "ni + dep" },
+      { "id": "fcf", "expr": "cfo - capex" },
+      { "id": "negdep", "expr": "0 - dep" },
+      { "id": "negtax", "expr": "0 - taxc" }
+    ],
+    "outputs": [
+      { "id": "dep", "label": "Depreciation each year", "format": "kes" },
+      { "id": "ni", "label": "Net income (no interest)", "format": "kes", "good": "pos" },
+      { "id": "cfo", "label": "Cash from operations (no WC change)", "format": "kes", "good": "pos" },
+      { "id": "fcf", "label": "Free cash flow, year 1", "format": "kes", "good": "pos" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "EBITDA", "id": "ebitda" }, { "label": "Depreciation", "id": "negdep" }, { "label": "Tax", "id": "negtax" } ], "total": "Net income" }
+  },
+  "annual-report-map": {
+    "kind": "steps", "width": 520, "height": 300,
+    "nodes": [
+      { "id": "chair", "label": "Chair & CEO letters", "x": 10, "y": 10, "w": 160, "h": 48 },
+      { "id": "kpis", "label": "Highlights & KPIs", "x": 180, "y": 10, "w": 160, "h": 48 },
+      { "id": "mdna", "label": "CFO review", "x": 350, "y": 10, "w": 160, "h": 48 },
+      { "id": "audit", "label": "Auditor's report", "x": 10, "y": 126, "w": 160, "h": 48 },
+      { "id": "stmts", "label": "Primary statements", "x": 180, "y": 126, "w": 160, "h": 48 },
+      { "id": "seg", "label": "Segment note", "x": 350, "y": 126, "w": 160, "h": 48 },
+      { "id": "pol", "label": "Accounting policies", "x": 10, "y": 242, "w": 160, "h": 48 },
+      { "id": "notes", "label": "Other notes", "x": 180, "y": 242, "w": 160, "h": 48 },
+      { "id": "risk", "label": "Risks & outlook", "x": 350, "y": 242, "w": 160, "h": 48 }
+    ],
+    "edges": [
+      { "from": "audit", "to": "stmts" },
+      { "from": "stmts", "to": "seg" },
+      { "from": "stmts", "to": "notes" },
+      { "from": "pol", "to": "notes" },
+      { "from": "mdna", "to": "seg" }
+    ],
+    "steps": [
+      { "caption": "An annual report has a story part (front) and a numbers part (back). Analysts read them in a different order from the page order.", "active": ["chair", "kpis", "mdna", "audit", "stmts", "seg", "pol", "notes", "risk"] },
+      { "caption": "1. Auditor's report first: is the opinion 'unmodified'? Any key audit matters or emphasis of matter?", "active": ["audit"] },
+      { "caption": "2. The primary statements: income statement, balance sheet, cash flow, changes in equity. Get the big numbers and the trend.", "active": ["audit", "stmts"] },
+      { "caption": "3. The segment note: where the money is really made. For Safaricom, M-PESA is 45.6% of Kenya service revenue.", "active": ["stmts", "seg"] },
+      { "caption": "4. Policies and notes: revenue recognition, leases, provisions, related parties. The judgement calls live here.", "active": ["pol", "notes", "stmts"] },
+      { "caption": "5. Only now read the CFO review and highlights, and test every claim against the numbers you already know.", "active": ["mdna", "kpis", "seg"] },
+      { "caption": "6. Finish with risks and outlook: what could break the story, and what guidance management has given.", "active": ["risk", "chair"] }
+    ]
+  }
+}

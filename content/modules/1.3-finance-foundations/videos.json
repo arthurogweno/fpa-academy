@@ -1,0 +1,20 @@
+{
+  "1": [
+    { "youtubeId": "U03Md5enU-0", "title": "Ses 2: Present Value Relations I", "channel": "MIT OpenCourseWare", "start": 0, "end": 0, "why": "Andrew Lo's MIT 15.401 lecture on present value: the plan's primary resource for this module. Rigorous but clear.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "4F1J5Q3DiaI", "title": "Ses 3: Present Value Relations II", "channel": "MIT OpenCourseWare", "start": 0, "end": 0, "why": "Continues with annuities, perpetuities and compounding frequency.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "2": [
+    { "youtubeId": "0FeHGmeqcX0", "title": "Session 11: Hurdle Rates Closure and First Steps on Investment Returns", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "Damodaran's corporate finance class moving from hurdle rates to measuring project returns, including NPV and IRR.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "youtubeId": "JE80wLNIhjE", "title": "Ses 17: The CAPM and APT III & Capital Budgeting I", "channel": "MIT OpenCourseWare", "start": 0, "end": 0, "why": "MIT 15.401 on the CAPM and its use, leading straight into capital budgeting.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "youtubeId": "G6-W2ICTgPo", "title": "Session 13: Estimating Hurdle Rates- Financing Weights & Cost of Capital", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "How to choose the weights and combine costs of equity and debt into a cost of capital.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "P5astftpNI8", "title": "Hurdle rates: Damodaran data update (start of 2021)", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "Why a hurdle rate is an opportunity cost, and how business, geography and currency change it.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "5": [
+    { "youtubeId": "JE80wLNIhjE", "title": "Ses 17: The CAPM and APT III & Capital Budgeting I", "channel": "MIT OpenCourseWare", "start": 0, "end": 0, "why": "The capital budgeting half of this lecture covers incremental cash flows and what to include.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/", "title": "MIT OCW 15.401 Finance Theory I (course page, exams with solutions)", "channel": "MIT OpenCourseWare", "start": 0, "end": 0, "why": "The midterm with solutions for this module's proof of mastery (70% or more, timed).", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ]
+}

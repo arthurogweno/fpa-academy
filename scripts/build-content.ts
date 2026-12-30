@@ -71,7 +71,7 @@ phases.forEach((ph) => {
     modules.push({
       id: m[1], phase: ph.n, order: order++, title: m[2].trim(), objective: (m[3] ?? m[2]).trim(),
       hours: Number(r[2]), resource: inline(r[1]), exerciseSummary: strip(r[3]), proof: strip(r[4]), cpaLink: strip(r[5]),
-      status: "outline", lessons: [], questions: [], flashcards: [], outline: [], examSize: 25, passMark: 0.8,
+      status: "outline", lessons: [], questions: [], flashcards: [], outline: [], examSize: 25, passMark: 0.8, illustrations: {},
     });
   }
 });
@@ -101,16 +101,20 @@ const cases = listItems(ms, "**Case studies").map(strip);
 
 // ---------- module content ----------
 type Calcs = Record<string, () => number>;
-const fmt = (kind: string, v: number) => {
+const fmt = (kind: string, v: number): string => {
+  // Negative numbers use a true minus sign and put it before "KES".
+  if (v < 0) return "−" + fmt(kind, -v);
   if (kind === "kes") return `KES ${v.toLocaleString("en-KE", { maximumFractionDigits: 0 })}`;
   if (kind === "kes2") return `KES ${v.toLocaleString("en-KE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   if (kind === "pct") return `${(v * 100).toFixed(1)}%`;
+  if (kind === "pct2") return `${(v * 100).toFixed(2)}%`;
   if (kind === "dec") return v.toLocaleString("en-KE", { maximumFractionDigits: 4 });
+  if (kind === "dec1") return v.toLocaleString("en-KE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   if (kind === "int") return v.toLocaleString("en-KE", { maximumFractionDigits: 0 });
   return v.toLocaleString("en-KE", { maximumFractionDigits: 2 });
 };
 function fill(text: string, calcs: Calcs, where: string): string {
-  return text.replace(/\{\{(kes2|kes|pct|int|num|dec):([a-zA-Z0-9_]+)\}\}/g, (_, kind, name) => {
+  return text.replace(/\{\{(kes2|kes|pct2|pct|int|num|dec1|dec):([a-zA-Z0-9_]+)\}\}/g, (_, kind, name) => {
     if (!calcs[name]) throw new Error(`${where}: unknown calc "${name}"`);
     return fmt(kind, calcs[name]());
   });
@@ -127,6 +131,8 @@ async function loadModule(mod: Module, dir: string) {
   const meta = JSON.parse(readFileSync(join(dir, "module.json"), "utf8"));
   const videos: Record<string, Video[]> = JSON.parse(readFileSync(join(dir, "videos.json"), "utf8"));
   mod.outline = meta.outline; mod.examSize = meta.examSize ?? 25; mod.passMark = meta.passMark ?? 0.8;
+  const illPath = join(dir, "illustrations.json");
+  mod.illustrations = existsSync(illPath) ? JSON.parse(readFileSync(illPath, "utf8")) : {};
   const lessonFiles = readdirSync(join(dir, "lessons")).filter((f) => f.endsWith(".md")).sort();
   mod.lessons = lessonFiles.map((f, i) => {
     const where = `${mod.id}/${f}`;

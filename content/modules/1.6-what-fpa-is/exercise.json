@@ -1,0 +1,13 @@
+{
+  "title": "Diagnose your organisation's planning cycle",
+  "brief": "Download the starter workbook.\n\n1. On **Planning calendar**, map how your organisation plans: when each process happens, who owns it, what it uses and which decisions it informs.\n2. On **Maturity self-assessment**, score your finance function on the six FP&A Trends dimensions (1 = Basic, 5 = Leading), with one line of evidence each, a target one level up where it matters, and one next step for every gap. **All checks** turns TRUE when it's complete.\n3. Write a one-page diagnosis: where the organisation is now, the binding constraint, and the next step up, with an owner and a date. Keep it factual and share it only as your organisation allows.\n\n*Proof of mastery for this module (from your plan): a one-page diagnosis of where F4E is now and the next step up.*",
+  "rubric": [
+    "Planning calendar complete: timing, owner, inputs and decisions for each process",
+    "Six dimensions scored with evidence, not opinion",
+    "Binding constraint named and justified",
+    "Next step for every gap, with an owner and a date",
+    "\"All checks\" TRUE",
+    "One-page diagnosis written in plain language, leading with the conclusion",
+    "Diagnosis reviewed by one colleague (or an AI reviewer) and revised"
+  ]
+}

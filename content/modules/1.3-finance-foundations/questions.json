@@ -1,0 +1,998 @@
+[
+ {
+  "id": "1.3-q-01",
+  "type": "mcq",
+  "objective": "Time value of money",
+  "difficulty": 1,
+  "prompt": "Why is KES 100,000 today worth more than KES 100,000 in one year?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Because today's money can earn a return (e.g. about 9% in a 364-day T-bill) in the meantime",
+    "correct": true,
+    "why": "Right. The opportunity to earn a return is the price of waiting."
+   },
+   {
+    "id": "b",
+    "text": "Because of inflation only",
+    "correct": false,
+    "why": "Inflation is part of it, but even with zero inflation, money today can earn interest."
+   },
+   {
+    "id": "c",
+    "text": "Because banks charge fees",
+    "correct": false,
+    "why": "Fees aren't the reason; the opportunity cost is."
+   },
+   {
+    "id": "d",
+    "text": "It isn't; they're worth the same",
+    "correct": false,
+    "why": "They're the same number of shillings, but not the same value."
+   }
+  ],
+  "explanation": "Time value of money: a return foregone is a cost."
+ },
+ {
+  "id": "1.3-q-02",
+  "type": "numeric",
+  "objective": "Time value of money",
+  "difficulty": 1,
+  "prompt": "You invest KES 100,000 at 9% a year for one year. What do you have at the end, in KES?",
+  "answer": {
+   "value": 109000,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "fv1yr"
+  },
+  "explanation": "100,000 × 1.09 = 109,000."
+ },
+ {
+  "id": "1.3-q-03",
+  "type": "numeric",
+  "objective": "Time value of money",
+  "difficulty": 2,
+  "prompt": "KES 100,000 grows at 9% a year, compounded annually, for five years. What's the future value, to the nearest shilling?",
+  "answer": {
+   "value": 153862,
+   "tolerance": 2,
+   "unit": "KES",
+   "calc": "fv5yr"
+  },
+  "explanation": "100,000 × 1.09⁵ = 153,862."
+ },
+ {
+  "id": "1.3-q-04",
+  "type": "numeric",
+  "objective": "Time value of money",
+  "difficulty": 2,
+  "prompt": "What is KES 1,000,000 received in three years worth today at a 12% discount rate? (Nearest shilling.)",
+  "answer": {
+   "value": 711780,
+   "tolerance": 2,
+   "unit": "KES",
+   "calc": "pv3yr12"
+  },
+  "explanation": "1,000,000 ÷ 1.12³ = 711,780."
+ },
+ {
+  "id": "1.3-q-05",
+  "type": "numeric",
+  "objective": "Time value of money",
+  "difficulty": 2,
+  "prompt": "Mlo Bora borrows KES 2,000,000 at 12% a year, repaid in five equal annual payments. What is each payment in KES? (Nearest shilling; enter it as a positive number.)",
+  "answer": {
+   "value": 554819,
+   "tolerance": 2,
+   "unit": "KES",
+   "calc": "loanPmt"
+  },
+  "explanation": "=PMT(12%, 5, -2000000) = 554,819."
+ },
+ {
+  "id": "1.3-q-06",
+  "type": "numeric",
+  "objective": "Time value of money",
+  "difficulty": 2,
+  "prompt": "What is KES 900,000 a year forever worth today at 12%?",
+  "answer": {
+   "value": 7500000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "perpetuity"
+  },
+  "explanation": "Perpetuity: 900,000 ÷ 0.12 = 7,500,000."
+ },
+ {
+  "id": "1.3-q-07",
+  "type": "numeric",
+  "objective": "Time value of money",
+  "difficulty": 3,
+  "prompt": "A lender charges 1% a month, compounded monthly. What is the effective annual rate, in %? (2 decimal places.)",
+  "answer": {
+   "value": 12.68,
+   "tolerance": 0.02,
+   "unit": "%",
+   "calc": "monthlyEffectivePct"
+  },
+  "explanation": "(1.01)¹² − 1 = 12.68%. Quoting \"12% a year\" understates the true cost."
+ },
+ {
+  "id": "1.3-q-08",
+  "type": "mcq",
+  "objective": "Time value of money",
+  "difficulty": 1,
+  "prompt": "Using the rule of 72, roughly how long does money take to double at 9% a year?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 8 years",
+    "correct": true,
+    "why": "Right. 72 ÷ 9 = 8; the exact answer is 8.04 years."
+   },
+   {
+    "id": "b",
+    "text": "About 4.5 years",
+    "correct": false,
+    "why": "That would need about 16% a year."
+   },
+   {
+    "id": "c",
+    "text": "About 11 years",
+    "correct": false,
+    "why": "That's roughly the doubling time at 6.5%."
+   },
+   {
+    "id": "d",
+    "text": "About 72 years",
+    "correct": false,
+    "why": "The rule divides 72 by the rate; it isn't 72 years."
+   }
+  ],
+  "explanation": "A quick sense-check you can use in any meeting."
+ },
+ {
+  "id": "1.3-q-09",
+  "type": "spot-error",
+  "objective": "Time value of money",
+  "difficulty": 2,
+  "prompt": "An analyst computes `=FV(9%, 5, 0, 100000)` and reports \"KES 100,000 grows to −153,862 in five years.\" What went wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Excel's sign convention: the money invested should be entered as −100000 so the future value comes out positive",
+    "correct": true,
+    "why": "Right. Excel treats money paid out and received with opposite signs."
+   },
+   {
+    "id": "b",
+    "text": "The rate should be 0.9",
+    "correct": false,
+    "why": "9% and 0.09 are the same; 0.9 would be 90%."
+   },
+   {
+    "id": "c",
+    "text": "FV can't be used for lump sums",
+    "correct": false,
+    "why": "FV handles lump sums through its pv argument."
+   },
+   {
+    "id": "d",
+    "text": "The answer is correct; future values are negative",
+    "correct": false,
+    "why": "Growth of an investment you'll receive should be positive."
+   }
+  ],
+  "explanation": "Money out is negative, money in is positive, in all of Excel's finance functions."
+ },
+ {
+  "id": "1.3-q-10",
+  "type": "mcq",
+  "objective": "NPV and IRR",
+  "difficulty": 1,
+  "prompt": "A project's NPV is positive at the company's cost of capital. What does that mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It earns more than investors require, so it adds value",
+    "correct": true,
+    "why": "Correct. The NPV is the value added in today's shillings."
+   },
+   {
+    "id": "b",
+    "text": "It has a payback under five years",
+    "correct": false,
+    "why": "NPV doesn't measure payback."
+   },
+   {
+    "id": "c",
+    "text": "It makes an accounting profit every year",
+    "correct": false,
+    "why": "NPV is about cash and timing, not annual accounting profit."
+   },
+   {
+    "id": "d",
+    "text": "Its IRR is negative",
+    "correct": false,
+    "why": "A positive NPV at the cost of capital means IRR is above it."
+   }
+  ],
+  "explanation": "Accept projects with NPV > 0."
+ },
+ {
+  "id": "1.3-q-11",
+  "type": "numeric",
+  "objective": "NPV and IRR",
+  "difficulty": 2,
+  "prompt": "A project costs KES 1,000 today and pays KES 600 at the end of each of the next two years. What is its NPV at 10%? (2 decimal places.)",
+  "answer": {
+   "value": 41.32,
+   "tolerance": 0.01,
+   "unit": "KES",
+   "calc": "smallNpv"
+  },
+  "explanation": "−1,000 + 600 ÷ 1.1 + 600 ÷ 1.21 = −1,000 + 545.45 + 495.87 = 41.32."
+ },
+ {
+  "id": "1.3-q-12",
+  "type": "numeric",
+  "objective": "NPV and IRR",
+  "difficulty": 3,
+  "prompt": "For the same project (−1,000, +600, +600), what is the IRR in %? (2 decimal places.)",
+  "answer": {
+   "value": 13.07,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "smallIrrPct"
+  },
+  "explanation": "The rate where NPV = 0: about 13.07%. Check: =IRR({-1000,600,600})."
+ },
+ {
+  "id": "1.3-q-13",
+  "type": "numeric",
+  "objective": "NPV and IRR",
+  "difficulty": 2,
+  "prompt": "The Ruiru kitchen's cash flows are −26.0m (year 0), then 6.0m, 8.0m, 9.0m, 9.0m and 12.0m (years 1 to 5). What is the NPV at a WACC of 13.66%, to the nearest shilling?",
+  "answer": {
+   "value": 3319919,
+   "tolerance": 5,
+   "unit": "KES",
+   "calc": "npv"
+  },
+  "explanation": "=-26000000 + NPV(13.66%, 6000000, 8000000, 9000000, 9000000, 12000000) = 3,319,919."
+ },
+ {
+  "id": "1.3-q-14",
+  "type": "numeric",
+  "objective": "NPV and IRR",
+  "difficulty": 2,
+  "prompt": "What is the Ruiru kitchen's IRR, in %? (1 decimal place.)",
+  "answer": {
+   "value": 18.3,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "irrPct"
+  },
+  "explanation": "=IRR(−26m, 6m, 8m, 9m, 9m, 12m) = 18.3%."
+ },
+ {
+  "id": "1.3-q-15",
+  "type": "numeric",
+  "objective": "NPV and IRR",
+  "difficulty": 2,
+  "prompt": "What is the Ruiru kitchen's simple payback period, in years? (2 decimal places; assume cash arrives evenly within each year.)",
+  "answer": {
+   "value": 3.33,
+   "tolerance": 0.01,
+   "unit": "years",
+   "calc": "payback"
+  },
+  "explanation": "After 3 years cumulative cash is 23m of the 26m. 3m more of year 4's 9m: 3 + 3 ÷ 9 = 3.33 years."
+ },
+ {
+  "id": "1.3-q-16",
+  "type": "spot-error",
+  "objective": "NPV and IRR",
+  "difficulty": 2,
+  "prompt": "A model computes NPV as `=NPV(13.66%, B6:G6)`, where B6 is the year-0 outlay. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Excel's NPV() treats the first value as arriving at the end of year 1, so year 0 gets discounted; use =B6+NPV(13.66%, C6:G6)",
+    "correct": true,
+    "why": "Right. It's one of the most common modelling errors."
+   },
+   {
+    "id": "b",
+    "text": "NPV() needs the rate as 13.66, not 13.66%",
+    "correct": false,
+    "why": "The rate is entered as a percentage or decimal; that's fine."
+   },
+   {
+    "id": "c",
+    "text": "NPV() can't handle negative values",
+    "correct": false,
+    "why": "It can; the issue is timing, not signs."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; that's the standard formula",
+    "correct": false,
+    "why": "It discounts the outlay by a year, overstating NPV."
+   }
+  ],
+  "explanation": "Year 0 goes outside NPV(). IRR() takes it inside."
+ },
+ {
+  "id": "1.3-q-17",
+  "type": "mcq",
+  "objective": "NPV and IRR",
+  "difficulty": 3,
+  "prompt": "Project A: NPV 2m, IRR 35%. Project B: NPV 9m, IRR 19%. The cost of capital is 14% and you can do only one. Which should you choose?",
+  "options": [
+   {
+    "id": "a",
+    "text": "B, because it adds more value in shillings",
+    "correct": true,
+    "why": "Right. When projects compete, choose the higher NPV. A's high IRR comes with a small scale."
+   },
+   {
+    "id": "b",
+    "text": "A, because it has the higher IRR",
+    "correct": false,
+    "why": "IRR ignores scale. 35% on a small project can be worth less than 19% on a big one."
+   },
+   {
+    "id": "c",
+    "text": "Neither, because their IRRs differ",
+    "correct": false,
+    "why": "Both beat 14%; the question is which adds more value."
+   },
+   {
+    "id": "d",
+    "text": "Whichever pays back faster",
+    "correct": false,
+    "why": "Payback ignores value after payback and the time value of money."
+   }
+  ],
+  "explanation": "Use NPV to choose; quote IRR as support."
+ },
+ {
+  "id": "1.3-q-18",
+  "type": "mcq",
+  "objective": "NPV and IRR",
+  "difficulty": 3,
+  "prompt": "A mining project's cash flows are −100, +250, −160. Why might IRR mislead here?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The cash flows change sign twice, so there can be two IRRs (or none)",
+    "correct": true,
+    "why": "Right. Multiple sign changes break IRR's uniqueness; use NPV."
+   },
+   {
+    "id": "b",
+    "text": "IRR can't be computed for three periods",
+    "correct": false,
+    "why": "It can; the issue is the sign changes."
+   },
+   {
+    "id": "c",
+    "text": "The project is too small",
+    "correct": false,
+    "why": "Size doesn't cause this problem."
+   },
+   {
+    "id": "d",
+    "text": "IRR always works if the NPV is positive",
+    "correct": false,
+    "why": "IRR can be ambiguous even when NPV is clear."
+   }
+  ],
+  "explanation": "NPV doesn't have this problem."
+ },
+ {
+  "id": "1.3-q-19",
+  "type": "mcq",
+  "objective": "NPV and IRR",
+  "difficulty": 2,
+  "prompt": "Which item should be excluded from a project's cash flows?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A feasibility study paid last year",
+    "correct": true,
+    "why": "Right. It's a sunk cost: spent whether or not the project goes ahead."
+   },
+   {
+    "id": "b",
+    "text": "Working capital needed to start the kitchen",
+    "correct": false,
+    "why": "Working capital is a real cash outflow (and later inflow)."
+   },
+   {
+    "id": "c",
+    "text": "Lost sales at an existing kitchen nearby",
+    "correct": false,
+    "why": "Cannibalisation is a real incremental cost."
+   },
+   {
+    "id": "d",
+    "text": "Rent you could earn on a building you'd use instead",
+    "correct": false,
+    "why": "That's an opportunity cost; include it."
+   }
+  ],
+  "explanation": "Only incremental cash flows count."
+ },
+ {
+  "id": "1.3-q-20",
+  "type": "mcq",
+  "objective": "Risk and return",
+  "difficulty": 1,
+  "prompt": "Under the CAPM, investors are rewarded for which risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Market (systematic) risk that can't be diversified away",
+    "correct": true,
+    "why": "Right. Diversifiable risk can be removed for free, so it earns no premium."
+   },
+   {
+    "id": "b",
+    "text": "All volatility of the share price",
+    "correct": false,
+    "why": "Company-specific volatility can be diversified."
+   },
+   {
+    "id": "c",
+    "text": "The risk of one contract being lost",
+    "correct": false,
+    "why": "That's company-specific, diversifiable risk."
+   },
+   {
+    "id": "d",
+    "text": "Currency risk only",
+    "correct": false,
+    "why": "Currency risk may be part of market risk, but it isn't the definition."
+   }
+  ],
+  "explanation": "Beta measures exposure to market risk."
+ },
+ {
+  "id": "1.3-q-21",
+  "type": "numeric",
+  "objective": "Risk and return",
+  "difficulty": 2,
+  "prompt": "The risk-free rate is 9%, beta is 1.1 and the equity risk premium is 7%. What is the cost of equity under CAPM, in %?",
+  "answer": {
+   "value": 16.7,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "kePct"
+  },
+  "explanation": "9% + 1.1 × 7% = 16.7%."
+ },
+ {
+  "id": "1.3-q-22",
+  "type": "numeric",
+  "objective": "Risk and return",
+  "difficulty": 2,
+  "prompt": "Same inputs but with a beta of 0.8. What is the cost of equity, in %?",
+  "answer": {
+   "value": 14.6,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "keBeta08Pct"
+  },
+  "explanation": "9% + 0.8 × 7% = 14.6%."
+ },
+ {
+  "id": "1.3-q-23",
+  "type": "numeric",
+  "objective": "Risk and return",
+  "difficulty": 2,
+  "prompt": "An investment returns +20% with probability 60% and −5% with probability 40%. What is the expected return, in %?",
+  "answer": {
+   "value": 10,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "expReturnPct"
+  },
+  "explanation": "0.6 × 20% + 0.4 × (−5%) = 12% − 2% = 10%."
+ },
+ {
+  "id": "1.3-q-24",
+  "type": "numeric",
+  "objective": "Risk and return",
+  "difficulty": 3,
+  "prompt": "For the same investment, what is the standard deviation of returns, in %? (2 decimal places.)",
+  "answer": {
+   "value": 12.25,
+   "tolerance": 0.02,
+   "unit": "%",
+   "calc": "sdReturnPct"
+  },
+  "explanation": "Variance = 0.6 × (20 − 10)² + 0.4 × (−5 − 10)² = 60 + 90 = 150 (in %²). √150 = 12.25%."
+ },
+ {
+  "id": "1.3-q-25",
+  "type": "mcq",
+  "objective": "Risk and return",
+  "difficulty": 2,
+  "prompt": "A company has a beta of 1.4. What does that suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Its returns tend to move about 1.4 times as much as the market's",
+    "correct": true,
+    "why": "Right. It amplifies market swings, so investors require a higher return."
+   },
+   {
+    "id": "b",
+    "text": "It's 40% less risky than the market",
+    "correct": false,
+    "why": "That would be a beta of 0.6."
+   },
+   {
+    "id": "c",
+    "text": "Its share price is 1.4 times the market index",
+    "correct": false,
+    "why": "Beta measures sensitivity of returns, not price levels."
+   },
+   {
+    "id": "d",
+    "text": "Its profit grows 40% a year",
+    "correct": false,
+    "why": "Beta isn't a growth rate."
+   }
+  ],
+  "explanation": "Higher beta → higher cost of equity."
+ },
+ {
+  "id": "1.3-q-26",
+  "type": "spot-error",
+  "objective": "Risk and return",
+  "difficulty": 2,
+  "prompt": "An analyst values a Kenyan company's shilling cash flows using the US 10-year Treasury yield as the risk-free rate. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The risk-free rate must be in the same currency as the cash flows; use a Kenya government shilling rate",
+    "correct": true,
+    "why": "Right. Shilling cash flows need a shilling rate, which also captures shilling inflation."
+   },
+   {
+    "id": "b",
+    "text": "The US rate is too high",
+    "correct": false,
+    "why": "The issue is currency consistency, not the level."
+   },
+   {
+    "id": "c",
+    "text": "Risk-free rates don't matter in CAPM",
+    "correct": false,
+    "why": "The risk-free rate is the base of the whole calculation."
+   },
+   {
+    "id": "d",
+    "text": "It should be the US 3-month bill instead",
+    "correct": false,
+    "why": "Still the wrong currency."
+   }
+  ],
+  "explanation": "Match the currency of the discount rate to the cash flows."
+ },
+ {
+  "id": "1.3-q-27",
+  "type": "mcq",
+  "objective": "Risk and return",
+  "difficulty": 3,
+  "prompt": "For a private company with no share price, where does a beta usually come from?",
+  "options": [
+   {
+    "id": "a",
+    "text": "From comparable listed companies, adjusted for differences in debt",
+    "correct": true,
+    "why": "Right. Analysts average betas of similar listed firms and re-lever them for the target's capital structure."
+   },
+   {
+    "id": "b",
+    "text": "From the company's revenue growth",
+    "correct": false,
+    "why": "Revenue growth isn't a measure of market risk."
+   },
+   {
+    "id": "c",
+    "text": "It's always assumed to be 1",
+    "correct": false,
+    "why": "That's a shortcut, not a method; it ignores the business's actual risk."
+   },
+   {
+    "id": "d",
+    "text": "From the bank's interest rate",
+    "correct": false,
+    "why": "That's the cost of debt, not beta."
+   }
+  ],
+  "explanation": "State the comparables and the adjustment in your memo."
+ },
+ {
+  "id": "1.3-q-28",
+  "type": "mcq",
+  "objective": "WACC",
+  "difficulty": 1,
+  "prompt": "Why is debt's cost multiplied by (1 − tax rate) in WACC?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Interest is tax-deductible, so the government effectively pays part of it",
+    "correct": true,
+    "why": "Correct. That's the interest tax shield."
+   },
+   {
+    "id": "b",
+    "text": "Because lenders give a tax discount",
+    "correct": false,
+    "why": "Lenders charge the full rate; the saving comes through lower tax."
+   },
+   {
+    "id": "c",
+    "text": "To convert it to a real rate",
+    "correct": false,
+    "why": "Real rates remove inflation, not tax."
+   },
+   {
+    "id": "d",
+    "text": "Because debt is riskier",
+    "correct": false,
+    "why": "Debt is less risky than equity for investors."
+   }
+  ],
+  "explanation": "The tax shield only helps if the company actually pays tax."
+ },
+ {
+  "id": "1.3-q-29",
+  "type": "numeric",
+  "objective": "WACC",
+  "difficulty": 1,
+  "prompt": "The bank charges 13% and the tax rate is 30%. What is the after-tax cost of debt, in %?",
+  "answer": {
+   "value": 9.1,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "kdPostPct"
+  },
+  "explanation": "13% × (1 − 0.3) = 9.1%."
+ },
+ {
+  "id": "1.3-q-30",
+  "type": "numeric",
+  "objective": "WACC",
+  "difficulty": 2,
+  "prompt": "Cost of equity 16.7%, after-tax cost of debt 9.1%, funding 60% equity and 40% debt. What is the WACC, in %?",
+  "answer": {
+   "value": 13.66,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "waccPct"
+  },
+  "explanation": "0.6 × 16.7% + 0.4 × 9.1% = 10.02% + 3.64% = 13.66%."
+ },
+ {
+  "id": "1.3-q-31",
+  "type": "mcq",
+  "objective": "WACC",
+  "difficulty": 2,
+  "prompt": "A company adds more debt. Why doesn't its WACC keep falling forever?",
+  "options": [
+   {
+    "id": "a",
+    "text": "More debt makes both debt and equity riskier, so their costs rise, and distress costs grow",
+    "correct": true,
+    "why": "Right. Past a point the rising costs outweigh the cheaper debt."
+   },
+   {
+    "id": "b",
+    "text": "Tax rates rise with debt",
+    "correct": false,
+    "why": "Tax rates don't depend on how much a company borrows."
+   },
+   {
+    "id": "c",
+    "text": "Banks refuse to lend above 40%",
+    "correct": false,
+    "why": "There's no fixed rule; it depends on the business."
+   },
+   {
+    "id": "d",
+    "text": "WACC ignores debt",
+    "correct": false,
+    "why": "Debt is half of WACC's formula."
+   }
+  ],
+  "explanation": "Capital structure is a trade-off: tax shield versus financial risk."
+ },
+ {
+  "id": "1.3-q-32",
+  "type": "mcq",
+  "objective": "WACC",
+  "difficulty": 3,
+  "prompt": "A company with a 12% WACC is considering a risky expansion into a new country. What discount rate should it use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A higher rate that reflects the project's own risk",
+    "correct": true,
+    "why": "Right. The rate should match the risk of the cash flows, not the company average."
+   },
+   {
+    "id": "b",
+    "text": "12%, the company WACC",
+    "correct": false,
+    "why": "That understates the risk and makes the project look better than it is."
+   },
+   {
+    "id": "c",
+    "text": "The risk-free rate",
+    "correct": false,
+    "why": "That ignores risk entirely."
+   },
+   {
+    "id": "d",
+    "text": "The cost of debt, since it will borrow for it",
+    "correct": false,
+    "why": "Financing doesn't set the project's risk."
+   }
+  ],
+  "explanation": "Using one WACC for everything over-invests in risky projects."
+ },
+ {
+  "id": "1.3-q-33",
+  "type": "spot-error",
+  "objective": "WACC",
+  "difficulty": 2,
+  "prompt": "A loss-making company computes WACC with an after-tax cost of debt of 13% × (1 − 30%). What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "With no taxable profit there's no tax saving, so the pre-tax cost of debt (13%) should be used",
+    "correct": true,
+    "why": "Right. The shield only exists when interest reduces tax actually paid."
+   },
+   {
+    "id": "b",
+    "text": "The tax rate should be 25%",
+    "correct": false,
+    "why": "The rate isn't the issue; the company pays no tax."
+   },
+   {
+    "id": "c",
+    "text": "Debt shouldn't be in WACC",
+    "correct": false,
+    "why": "Debt is part of the funding, so it belongs in WACC."
+   },
+   {
+    "id": "d",
+    "text": "Nothing is wrong",
+    "correct": false,
+    "why": "It understates the cost of debt."
+   }
+  ],
+  "explanation": "The same logic applies to tax-exempt organisations such as most NGOs."
+ },
+ {
+  "id": "1.3-q-34",
+  "type": "mcq",
+  "objective": "Capital budgeting",
+  "difficulty": 2,
+  "prompt": "Mlo Bora deducts loan interest in the project's cash flows and then discounts at WACC. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Financing is counted twice: once in the cash flows and again in the discount rate",
+    "correct": true,
+    "why": "Right. Project cash flows exclude financing; WACC prices it."
+   },
+   {
+    "id": "b",
+    "text": "Interest should be added, not deducted",
+    "correct": false,
+    "why": "Interest shouldn't be in project cash flows at all."
+   },
+   {
+    "id": "c",
+    "text": "WACC should be replaced by the risk-free rate",
+    "correct": false,
+    "why": "That ignores the risk of the project."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; interest is a real cost",
+    "correct": false,
+    "why": "It is, but WACC already includes it."
+   }
+  ],
+  "explanation": "Keep operating and financing separate."
+ },
+ {
+  "id": "1.3-q-35",
+  "type": "mcq",
+  "objective": "Capital budgeting",
+  "difficulty": 2,
+  "prompt": "How should working capital be treated in a five-year kitchen project?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An outflow when the kitchen starts, and an inflow when it ends and stock and receivables are run down",
+    "correct": true,
+    "why": "Right. It's tied up during the project and released at the end."
+   },
+   {
+    "id": "b",
+    "text": "Ignored, because it comes back",
+    "correct": false,
+    "why": "It comes back later, so its time value matters."
+   },
+   {
+    "id": "c",
+    "text": "Only as an outflow",
+    "correct": false,
+    "why": "It's usually recovered at the end."
+   },
+   {
+    "id": "d",
+    "text": "As an expense on the income statement",
+    "correct": false,
+    "why": "Working capital is a balance sheet item, not an expense."
+   }
+  ],
+  "explanation": "Working capital affects NPV through timing."
+ },
+ {
+  "id": "1.3-q-36",
+  "type": "numeric",
+  "objective": "Capital budgeting",
+  "difficulty": 3,
+  "prompt": "The Ruiru kitchen's NPV is 3.32m. As a decimal of plan (e.g. 0.75), at what level of operating cash flows does NPV fall to zero, assuming capex, working capital and salvage don't change? (2 decimal places.)",
+  "answer": {
+   "value": 0.88,
+   "tolerance": 0.005,
+   "calc": "breakevenCfScale"
+  },
+  "explanation": "Solve for the scale where PV of operating flows × scale + PV of salvage and WC − outlay = 0: about 0.88, i.e. a 12% shortfall."
+ },
+ {
+  "id": "1.3-q-37",
+  "type": "mcq",
+  "objective": "Capital budgeting",
+  "difficulty": 2,
+  "prompt": "Kenya's inflation was about 7.6% in November 2026 and your cash-flow forecast includes price increases. Which discount rate should you use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A nominal rate (one that includes expected inflation)",
+    "correct": true,
+    "why": "Right. Nominal cash flows need a nominal rate."
+   },
+   {
+    "id": "b",
+    "text": "A real rate",
+    "correct": false,
+    "why": "That would mismatch inflated cash flows with an inflation-free rate and overstate NPV."
+   },
+   {
+    "id": "c",
+    "text": "Either; it makes no difference",
+    "correct": false,
+    "why": "Mixing them can swing NPV a lot."
+   },
+   {
+    "id": "d",
+    "text": "The inflation rate itself",
+    "correct": false,
+    "why": "Inflation alone ignores the real return investors require and risk."
+   }
+  ],
+  "explanation": "Nominal with nominal, real with real."
+ },
+ {
+  "id": "1.3-q-38",
+  "type": "mcq",
+  "objective": "Capital budgeting",
+  "difficulty": 3,
+  "prompt": "What is a post-audit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Comparing a project's actual cash flows with the approved case after it's running",
+    "correct": true,
+    "why": "Right. It improves future forecasts and keeps cases honest."
+   },
+   {
+    "id": "b",
+    "text": "The external audit of the annual accounts",
+    "correct": false,
+    "why": "That's a statutory audit of the financial statements."
+   },
+   {
+    "id": "c",
+    "text": "A sensitivity test before approval",
+    "correct": false,
+    "why": "That happens before the decision."
+   },
+   {
+    "id": "d",
+    "text": "Checking the model's formulas",
+    "correct": false,
+    "why": "That's model review, not post-audit."
+   }
+  ],
+  "explanation": "Organisations that post-audit get better at forecasting."
+ },
+ {
+  "id": "1.3-q-39",
+  "type": "spot-error",
+  "objective": "Capital budgeting",
+  "difficulty": 3,
+  "prompt": "A capex paper allocates 10% of head-office rent to the new kitchen's cash flows. Head-office rent won't change whether or not the kitchen is built. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's not incremental; costs that don't change with the decision should be excluded",
+    "correct": true,
+    "why": "Right. Allocations can make good projects look bad."
+   },
+   {
+    "id": "b",
+    "text": "It should be 20%",
+    "correct": false,
+    "why": "The percentage isn't the issue; it shouldn't be there at all."
+   },
+   {
+    "id": "c",
+    "text": "Rent should be capitalised",
+    "correct": false,
+    "why": "Rent is an operating cost; the point is that it doesn't change."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; every project should carry overheads",
+    "correct": false,
+    "why": "For pricing maybe, but not for an investment decision."
+   }
+  ],
+  "explanation": "Only cash flows that change with the decision belong in the case."
+ },
+ {
+  "id": "1.3-q-40",
+  "type": "case",
+  "objective": "Capital budgeting",
+  "difficulty": 3,
+  "prompt": "Write the two-sentence recommendation for Mlo Bora's board on the Ruiru kitchen (NPV KES 3.32m at 13.66%, IRR 18.3%, payback 3.3 years, break-even at about 88% of planned cash flows). Then list the two numbers you'd most want to verify before the board meeting.",
+  "modelAnswer": "Build the Ruiru kitchen: at our 13.7% cost of capital it adds about KES 3.3m of value, earns 18.3% and pays back in just over three years. The key risk is volume: if cash flows come in 12% below plan the project only breaks even, so we should sign at least three school contracts before committing. Before the meeting I'd verify the meal volumes behind years 1 to 3 (contracts signed vs. assumed) and the capex quote (fixed price or estimate), because those two inputs move NPV the most.",
+  "rubric": [
+   "Recommendation first, with NPV and hurdle rate",
+   "States the main risk with the break-even figure",
+   "Attaches a condition to the decision",
+   "Names two specific inputs to verify and why",
+   "Plain language a non-finance board can follow"
+  ],
+  "explanation": "Recommendation, risk, condition: the shape of every good capex memo."
+ },
+ {
+  "id": "1.3-q-41",
+  "type": "excel",
+  "objective": "Capital budgeting",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, complete the cash flows, cost of equity, WACC and NPV on Your work so that all checks turn TRUE; then add IRR and a sensitivity table.",
+  "modelAnswer": "B2:G2 capex −25,000,000 in year 0; B3 −1,000,000 and G3 +1,000,000; operating cash flows C4:G4 from Inputs; G5 salvage 2,000,000; row 6 = SUM of rows 2 to 5. B7 =Inputs!B2+Inputs!B4*Inputs!B3 = 16.7%. B8 =Inputs!B7*B7+Inputs!B8*Inputs!B5*(1-Inputs!B6) = 13.66%. B9 =B6+NPV(B8,C6:G6) = 3,319,919. IRR =IRR(B6:G6) = 18.3%. Data table of NPV against a scale factor applied to operating cash flows.",
+  "rubric": [
+   "All inputs referenced from the Inputs sheet",
+   "NPV with year 0 outside NPV()",
+   "All checks TRUE",
+   "IRR and sensitivity table present"
+  ],
+  "explanation": "This is the template for every capex case you'll build."
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "title": "Refactor the Kayole budget to FAST rules",
+  "brief": "Download the starter workbook. The **Messy model** sheet is a six-month kitchen budget as received: it shows a six-month surplus of {{kes:messyTotalSurplus}}. It contains three planted errors.\n\n1. Find the three errors (use Ctrl+\\, Show Formulas and a total check). Write each one and its cost in your journal.\n2. On **Your rebuild**, rebuild the budget FAST-style: every assumption linked from **Inputs**, one formula per row copied across, units in column B, and a check block. **All checks** turns TRUE when the six-month surplus is right.\n3. Add a **Cover** sheet and a **Change log**, and name the file by the rule in lesson 4.\n\nThen refactor one sheet you actually use at work the same way.\n\n*Proof of mastery for this module (from your plan): a peer or an AI reviewer finds no hard-codes, mixed formulas or unlabelled inputs.*",
+  "rubric": [
+    "All three planted errors found and costed (KES 20,000, 180,000 and 112,000)",
+    "Rebuild uses only links to Inputs: no typed numbers in calculations",
+    "One consistent formula per row, units column filled",
+    "\"All checks\" TRUE with a six-month surplus of {{kes:totalSurplus}}",
+    "Cover sheet and change log added; file named by the rule",
+    "One real work sheet refactored to the same rules",
+    "Reviewed by a peer or AI reviewer: no hard-codes, mixed formulas or unlabelled inputs"
+  ]
+}

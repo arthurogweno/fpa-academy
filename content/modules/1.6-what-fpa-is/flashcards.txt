@@ -1,0 +1,25 @@
+FP&A in one line? :: Planning, forecasting and explaining performance so leaders can decide what to do next.
+Accounting vs FP&A? :: Accounting records what happened, to standards; FP&A plans and explains, for decisions.
+The planning loop? :: Strategy → plan & budget → actuals & close → variance & insight → reforecast → decisions.
+Budget? :: The plan for a period in numbers, usually approved once a year.
+Reforecast? :: An updated view of the rest of the year using what's known now.
+Rolling forecast? :: Always looks a fixed period ahead (e.g. 12 months), updated regularly.
+Volume variance (cost)? :: (Actual units − budget units) × budget cost per unit.
+Price variance (cost)? :: (Actual cost per unit − budget cost per unit) × actual units.
+Kitchen example split? :: 76,440 over = 42,000 volume (more meals) + 34,440 price (beans).
+Is every overspend bad? :: No. More meals cost more food; that can be success.
+FP&A Trends Maturity Model: dimensions? :: Leadership, skills, business partnering, data, process, technology.
+FP&A Trends Maturity Model: levels? :: Five, from Basic to Leading.
+When was it introduced? :: At the London FP&A Board in 2016; updated since.
+How to score maturity? :: With today's evidence, not plans.
+What target to set? :: One level up in the dimensions that matter most.
+Binding constraint? :: The weakest dimension that holds the others back.
+Basic stage of business partnering? :: Data provider: reports with little interaction.
+"So what"? :: What the numbers mean for the reader.
+"Now what"? :: The action the analysis points to.
+Partnering loop? :: Question → data → insight → recommendation → action → follow-up.
+Partner or cheerleader? :: Partner. Independence is what gives your advice value.
+FP&A career ladder? :: Analyst → Senior Analyst → Manager → Head of FP&A / FD → CFO.
+Side doors from FP&A? :: Finance BI/data, strategy & corporate development, controllership, treasury, IR.
+CPA(K)? :: Kenya's professional accounting qualification, awarded by KASNEB.
+Strongest CV evidence? :: Specific, quantified, provable work, e.g. "pipeline saves 17 hours a year".

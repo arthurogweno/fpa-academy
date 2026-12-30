@@ -1,0 +1,17 @@
+{
+  "id": "1.6-explainer",
+  "moduleId": "1.6",
+  "title": "The planning loop: from budget to decision",
+  "duration": 88,
+  "illustration": "fpa-cycle",
+  "steps": [
+    { "at": 0, "caption": "FP&A runs a loop: plan, measure, explain, look ahead, decide.", "narration": "Every FP&A team runs the same loop. Plan, measure, explain, look ahead, decide, and plan again.", "state": { "step": 0 } },
+    { "at": 10, "caption": "Strategy sets the direction.", "narration": "It starts with strategy. For example, serve twenty more schools in Kiambu by twenty twenty-eight.", "state": { "step": 1 } },
+    { "at": 20, "caption": "The budget turns it into numbers.", "narration": "The budget turns that into numbers. One kitchen plans one point six eight million shillings of food for January.", "state": { "step": 2 } },
+    { "at": 31, "caption": "Actuals arrive after the close.", "narration": "After month end, accounting closes the books. Actual food cost: one point seven six million.", "state": { "step": 3 } },
+    { "at": 41, "caption": "Variance: 42,000 volume, 34,440 price.", "narration": "F P and A explains the gap. Forty-two thousand is volume: more children fed. Thirty-four thousand is price: beans cost more. Only one of those is a problem.", "state": { "step": 4 } },
+    { "at": 55, "caption": "Reforecast the rest of the year.", "narration": "Then it updates the forecast for the rest of the year, using what we now know.", "state": { "step": 5 } },
+    { "at": 64, "caption": "Decisions: this is where value is created.", "narration": "And it helps leaders decide. Renegotiate the bean contract? Approve the extra classes? This is where F P and A creates value.", "state": { "step": 6 } },
+    { "at": 77, "caption": "Decisions feed strategy. The loop continues.", "narration": "Decisions feed back into strategy, and the loop starts again. Mature teams don't run a different loop. They run it faster, and better.", "state": { "step": 7 } }
+  ]
+}

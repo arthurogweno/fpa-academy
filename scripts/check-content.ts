@@ -8,6 +8,7 @@
  */
 import { buildContent } from "./build-content.ts";
 import { autoMarkable } from "../src/lib/exam.ts";
+import { evaluateAll } from "../src/lib/expr.ts";
 
 const { content, calcsByModule } = await buildContent();
 const errors: string[] = [];
@@ -50,18 +51,38 @@ for (const mod of content.modules.filter((m) => m.status === "ready")) {
 
   for (const l of mod.lessons) {
     const lp = `${l.id} (${l.title})`;
+    if (!l.title || !l.minutes) err(`${lp}: front matter missing title or minutes (quote values that contain ": ")`);
     for (const k of ["oneSentence", "simply", "deepDive", "worked", "mistakes", "interviews", "doIt"] as const)
       if (!l[k] || l[k].length < 40) err(`${lp}: layer ${k} is empty or too short`);
-    if (!ILLUSTRATIONS.has(l.illustration.id)) err(`${lp}: unknown illustration "${l.illustration.id}"`);
+    if (!ILLUSTRATIONS.has(l.illustration.id) && !mod.illustrations[l.illustration.id]) err(`${lp}: unknown illustration "${l.illustration.id}"`);
     if (!l.illustration.caption) err(`${lp}: illustration has no caption`);
     if (l.keyTerms.length < 3) err(`${lp}: needs ≥ 3 key terms`);
     if (l.videos.length < 1 || l.videos.length > 3) err(`${lp}: needs 1–3 videos (has ${l.videos.length})`);
     for (const v of l.videos) {
-      if (!/^[\w-]{11}$/.test(v.youtubeId)) err(`${lp}: bad YouTube id ${v.youtubeId}`);
+      if (v.youtubeId ? !/^[\w-]{11}$/.test(v.youtubeId) : !/^https:\/\//.test(v.url ?? "")) err(`${lp}: video needs a YouTube id or an https url`);
       if (!v.verifiedAt || !v.why) err(`${lp}: video ${v.youtubeId} lacks verifiedAt or why`);
       if (v.end && v.end <= v.start) err(`${lp}: video ${v.youtubeId} end ≤ start`);
     }
     if (/\{\{/.test(JSON.stringify(l))) err(`${lp}: unresolved placeholder`);
+  }
+  for (const [id, sp] of Object.entries(mod.illustrations)) {
+    if (sp.kind === "calc") {
+      try {
+        const out = evaluateAll(sp.formulas, Object.fromEntries(sp.inputs.map((i) => [i.id, i.value])));
+        for (const o of sp.outputs) if (!Number.isFinite(out[o.id])) err(`${p}/${id}: output ${o.id} is not a finite number at default inputs`);
+        for (const c of sp.chart?.items ?? []) if (!Number.isFinite(out[c.id])) err(`${p}/${id}: chart item ${c.id} not computed`);
+        for (const i of sp.inputs) if (i.value < i.min || i.value > i.max) err(`${p}/${id}: input ${i.id} default outside range`);
+      } catch (e) { err(`${p}/${id}: ${(e as Error).message}`); }
+    } else {
+      const ids = new Set(sp.nodes.map((n) => n.id));
+      for (const e of sp.edges) if (!ids.has(e.from) || !ids.has(e.to)) err(`${p}/${id}: edge ${e.from}→${e.to} has an unknown node`);
+      for (const st of sp.steps) for (const a of st.active) if (!ids.has(a)) err(`${p}/${id}: step names unknown node ${a}`);
+    }
+  }
+  if (mod.explainer && mod.explainer.illustration !== "lookup-flow") {
+    const sp = mod.illustrations[mod.explainer.illustration];
+    if (!sp || sp.kind !== "steps") err(`${p}: explainer illustration must be a steps diagram`);
+    else for (const st of mod.explainer.steps) { const k = Number((st.state as { step?: number }).step); if (!(k >= 0 && k < sp.steps.length)) err(`${p}: explainer step state out of range`); }
   }
   if (mod.flashcards.length < 15) err(`${p}: only ${mod.flashcards.length} flashcards`);
   if (!mod.explainer || mod.explainer.steps.length < 5) err(`${p}: explainer missing or too short`);

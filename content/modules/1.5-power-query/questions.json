@@ -1,0 +1,1159 @@
+[
+ {
+  "id": "1.5-q-01",
+  "type": "mcq",
+  "objective": "Get data",
+  "difficulty": 1,
+  "prompt": "What does Power Query's Applied Steps list record?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every transformation, in order, so it can be replayed on new data at refresh",
+    "correct": true,
+    "why": "Right. It's the recipe that makes cleaning repeatable."
+   },
+   {
+    "id": "b",
+    "text": "Every change you make to the source file",
+    "correct": false,
+    "why": "Power Query never changes the source; it builds a cleaned copy."
+   },
+   {
+    "id": "c",
+    "text": "Your Excel formula history",
+    "correct": false,
+    "why": "Worksheet formulas aren't recorded there."
+   },
+   {
+    "id": "d",
+    "text": "The undo history for the workbook",
+    "correct": false,
+    "why": "It's a list of query steps, not workbook undo."
+   }
+  ],
+  "explanation": "Click any step to see the data at that point."
+ },
+ {
+  "id": "1.5-q-02",
+  "type": "mcq",
+  "objective": "Get data",
+  "difficulty": 1,
+  "prompt": "You refresh a query next month. What happens to the original export file?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nothing; Power Query reads it and rebuilds the cleaned output",
+    "correct": true,
+    "why": "Right. The source is untouched, so the same steps can run on any month."
+   },
+   {
+    "id": "b",
+    "text": "It's overwritten with the cleaned data",
+    "correct": false,
+    "why": "Power Query doesn't write back to sources."
+   },
+   {
+    "id": "c",
+    "text": "It's deleted",
+    "correct": false,
+    "why": "Power Query never deletes or edits its sources."
+   },
+   {
+    "id": "d",
+    "text": "Its blank rows are removed in place",
+    "correct": false,
+    "why": "Cleaning happens in the query's output only."
+   }
+  ],
+  "explanation": "Leaving the source untouched is what makes refresh safe."
+ },
+ {
+  "id": "1.5-q-03",
+  "type": "numeric",
+  "objective": "Get data",
+  "difficulty": 1,
+  "prompt": "January's export has 10 data rows, one of which is completely blank. After filtering out blank rows, how many rows remain?",
+  "answer": {
+   "value": 9,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "janCleanRows"
+  },
+  "explanation": "10 − 1 = 9."
+ },
+ {
+  "id": "1.5-q-04",
+  "type": "numeric",
+  "objective": "Get data",
+  "difficulty": 2,
+  "prompt": "January's 9 clean rows include 7 payments and 2 \"Transaction cost\" rows of KES 56 and KES 34. Total paid out is KES 87,190. What is the total of payments only, in KES?",
+  "answer": {
+   "value": 87100,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "janPaidTotal"
+  },
+  "explanation": "87,190 − (56 + 34) = 87,100."
+ },
+ {
+  "id": "1.5-q-05",
+  "type": "mcq",
+  "objective": "Get data",
+  "difficulty": 2,
+  "prompt": "Power Query typed the Completion Time column as a date automatically, and 04/01/2027 now shows as 1 April. What should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Change the type using locale English (Kenya) so day/month is read correctly",
+    "correct": true,
+    "why": "Right. The automatic step used the wrong regional format."
+   },
+   {
+    "id": "b",
+    "text": "Retype the dates by hand",
+    "correct": false,
+    "why": "Manual fixes won't repeat at the next refresh."
+   },
+   {
+    "id": "c",
+    "text": "Leave it; it only affects early dates",
+    "correct": false,
+    "why": "It affects every date where the day is 12 or less: wrong months for a big share of rows."
+   },
+   {
+    "id": "d",
+    "text": "Delete the column",
+    "correct": false,
+    "why": "You need the dates."
+   }
+  ],
+  "explanation": "Check every automatic \"Changed Type\" step."
+ },
+ {
+  "id": "1.5-q-06",
+  "type": "mcq",
+  "objective": "Get data",
+  "difficulty": 2,
+  "prompt": "Where can you see the M code for all of a query's steps?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Home → Advanced Editor",
+    "correct": true,
+    "why": "Correct. It shows the whole recipe as M code."
+   },
+   {
+    "id": "b",
+    "text": "File → Options",
+    "correct": false,
+    "why": "That's for Excel settings."
+   },
+   {
+    "id": "c",
+    "text": "The Name Manager",
+    "correct": false,
+    "why": "That's for named ranges."
+   },
+   {
+    "id": "d",
+    "text": "Data → Edit Links",
+    "correct": false,
+    "why": "That's for workbook links."
+   }
+  ],
+  "explanation": "You rarely write M from scratch, but reading it helps you debug."
+ },
+ {
+  "id": "1.5-q-07",
+  "type": "mcq",
+  "objective": "Get data",
+  "difficulty": 2,
+  "prompt": "Which load option is best for a staging query that only feeds other queries?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Connection only",
+    "correct": true,
+    "why": "Right. It's available to other queries without cluttering a worksheet."
+   },
+   {
+    "id": "b",
+    "text": "Table on a new sheet",
+    "correct": false,
+    "why": "That adds an unnecessary sheet of intermediate data."
+   },
+   {
+    "id": "c",
+    "text": "PivotTable report",
+    "correct": false,
+    "why": "Pivots are for outputs, not staging."
+   },
+   {
+    "id": "d",
+    "text": "Copy and paste values",
+    "correct": false,
+    "why": "That breaks the refresh chain."
+   }
+  ],
+  "explanation": "Load only the outputs people use."
+ },
+ {
+  "id": "1.5-q-08",
+  "type": "spot-error",
+  "objective": "Get data",
+  "difficulty": 2,
+  "prompt": "A colleague's query has a step \"Removed Top Rows: 3\" to drop the report header. Next month the export has four header lines. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removing rows by position breaks when the layout shifts; filter by a rule (e.g. remove rows where Receipt No. is blank or equals the header text)",
+    "correct": true,
+    "why": "Right. Rules survive layout changes; positions don't."
+   },
+   {
+    "id": "b",
+    "text": "It should remove 4 rows",
+    "correct": false,
+    "why": "Then it would break the month it changes back."
+   },
+   {
+    "id": "c",
+    "text": "Headers should be removed in the source file",
+    "correct": false,
+    "why": "Manual edits to the source defeat automation."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; the query will adjust",
+    "correct": false,
+    "why": "Power Query repeats exactly what you recorded."
+   }
+  ],
+  "explanation": "Ask of every step: will this still be right next month?"
+ },
+ {
+  "id": "1.5-q-09",
+  "type": "mcq",
+  "objective": "Get data",
+  "difficulty": 3,
+  "prompt": "After cleaning, how should you prove nothing was lost?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reconcile the cleaned total (and row count) to the source export's total",
+    "correct": true,
+    "why": "Right. A check that cleaned paid-out equals raw paid-out catches dropped rows."
+   },
+   {
+    "id": "b",
+    "text": "Look at the first ten rows",
+    "correct": false,
+    "why": "Errors usually hide further down."
+   },
+   {
+    "id": "c",
+    "text": "Trust Power Query; it doesn't lose data",
+    "correct": false,
+    "why": "Your filters can drop rows you didn't mean to."
+   },
+   {
+    "id": "d",
+    "text": "Compare with last month's total",
+    "correct": false,
+    "why": "Months differ; that's a reasonableness check, not a reconciliation."
+   }
+  ],
+  "explanation": "Total in = total out (plus explained removals)."
+ },
+ {
+  "id": "1.5-q-10",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 1,
+  "prompt": "Why does SUMIFS for \"KAY\" miss a row whose code is \" KAY\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The leading space makes it a different text value",
+    "correct": true,
+    "why": "Right. Trim before matching."
+   },
+   {
+    "id": "b",
+    "text": "SUMIFS ignores the first row",
+    "correct": false,
+    "why": "It doesn't; the space is the issue."
+   },
+   {
+    "id": "c",
+    "text": "KAY must be lower-case",
+    "correct": false,
+    "why": "SUMIFS isn't case-sensitive; spaces are the problem."
+   },
+   {
+    "id": "d",
+    "text": "The amount is too large",
+    "correct": false,
+    "why": "Size doesn't matter to matching."
+   }
+  ],
+  "explanation": "Trim and upper-case every key column."
+ },
+ {
+  "id": "1.5-q-11",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "The raw Kitchen column across two months contains these spellings: \" KAY\", \"KAY\", \"KIB \", \"KIB\", \"kib\", \"rui\", \" RUI\", \"RUI\", \"MUK\", \"MUK \". After Trim and Uppercase, how many distinct codes remain?",
+  "answer": {
+   "value": 4,
+   "tolerance": 0,
+   "unit": "codes",
+   "calc": "distinctCodesClean"
+  },
+  "explanation": "KAY, KIB, RUI, MUK: 4."
+ },
+ {
+  "id": "1.5-q-12",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "A budget cross-tab has 4 kitchens down and 3 months across. After Unpivot Other Columns (keeping Kitchen), how many rows are there?",
+  "answer": {
+   "value": 12,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "unpivotRows"
+  },
+  "explanation": "4 × 3 = 12 rows of Kitchen, Month, Budget."
+ },
+ {
+  "id": "1.5-q-13",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Why choose \"Unpivot Other Columns\" rather than selecting the month columns and choosing \"Unpivot Columns\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "New month columns added later are unpivoted automatically",
+    "correct": true,
+    "why": "Right. The step names the column to keep, not the ones to unpivot."
+   },
+   {
+    "id": "b",
+    "text": "It's faster to run",
+    "correct": false,
+    "why": "Speed isn't the difference."
+   },
+   {
+    "id": "c",
+    "text": "It keeps the original layout",
+    "correct": false,
+    "why": "Both unpivot the data."
+   },
+   {
+    "id": "d",
+    "text": "Unpivot Columns is deprecated",
+    "correct": false,
+    "why": "Both exist; the difference is robustness."
+   }
+  ],
+  "explanation": "Write steps that expect next month's file to be a bit different."
+ },
+ {
+  "id": "1.5-q-14",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "An amount column contains \" 18,450.00 \" as text. What's the right order of steps?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Trim, then change type to Decimal Number (with the right locale)",
+    "correct": true,
+    "why": "Right. Clean the text first, then convert."
+   },
+   {
+    "id": "b",
+    "text": "Change type first, then trim",
+    "correct": false,
+    "why": "Conversion fails on the spaces, giving errors."
+   },
+   {
+    "id": "c",
+    "text": "Multiply by 1 in Excel afterwards",
+    "correct": false,
+    "why": "That's a worksheet workaround, not a repeatable step."
+   },
+   {
+    "id": "d",
+    "text": "Delete the commas by hand",
+    "correct": false,
+    "why": "Manual fixes don't repeat."
+   }
+  ],
+  "explanation": "Clean text, then type."
+ },
+ {
+  "id": "1.5-q-15",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "A report lists the kitchen name only on the first row of each block, with blanks below. Which transformation fixes it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fill Down",
+    "correct": true,
+    "why": "Correct. It copies each value into the blank cells beneath it."
+   },
+   {
+    "id": "b",
+    "text": "Unpivot",
+    "correct": false,
+    "why": "That reshapes columns into rows; it doesn't fill blanks."
+   },
+   {
+    "id": "c",
+    "text": "Remove Duplicates",
+    "correct": false,
+    "why": "That removes rows; it doesn't fill blanks."
+   },
+   {
+    "id": "d",
+    "text": "Merge",
+    "correct": false,
+    "why": "Merge joins tables; it won't fill blanks."
+   }
+  ],
+  "explanation": "Common in exports formatted for printing."
+ },
+ {
+  "id": "1.5-q-16",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 3,
+  "prompt": "Column profiling shows the Kitchen column has 10 distinct values but you have 4 kitchens. What does that tell you?",
+  "options": [
+   {
+    "id": "a",
+    "text": "There are spelling, spacing or case variations to clean before the data can be trusted",
+    "correct": true,
+    "why": "Right. Profiling turns invisible problems into a number."
+   },
+   {
+    "id": "b",
+    "text": "There are 6 new kitchens",
+    "correct": false,
+    "why": "Possible, but far more likely it's inconsistent text."
+   },
+   {
+    "id": "c",
+    "text": "The column type is wrong",
+    "correct": false,
+    "why": "Type doesn't create extra distinct values."
+   },
+   {
+    "id": "d",
+    "text": "Profiling only samples 1,000 rows",
+    "correct": false,
+    "why": "By default it does profile the top 1,000 rows, but that doesn't explain extra values."
+   }
+  ],
+  "explanation": "Profile first, clean second."
+ },
+ {
+  "id": "1.5-q-17",
+  "type": "spot-error",
+  "objective": "Cleaning",
+  "difficulty": 3,
+  "prompt": "A query unpivots the budget with \"Unpivot Columns\" on Jan, Feb and Mar. In April, a new \"Apr\" column appears and April's budget is missing from the report. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The step named the specific columns to unpivot, so the new Apr column was ignored; use Unpivot Other Columns on Kitchen",
+    "correct": true,
+    "why": "Right. Name what to keep, not what to change."
+   },
+   {
+    "id": "b",
+    "text": "April data was in the wrong format",
+    "correct": false,
+    "why": "The format is fine; the step never touched it."
+   },
+   {
+    "id": "c",
+    "text": "Power Query can only unpivot three columns",
+    "correct": false,
+    "why": "There's no such limit."
+   },
+   {
+    "id": "d",
+    "text": "The refresh failed",
+    "correct": false,
+    "why": "It succeeded, doing exactly what it was told."
+   }
+  ],
+  "explanation": "Robust steps anticipate new columns and rows."
+ },
+ {
+  "id": "1.5-q-18",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Should you fix data errors in the source export before loading it into Power Query?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No; fix them as query steps so they're repeated automatically every month",
+    "correct": true,
+    "why": "Right. Manual fixes must be redone by hand each month."
+   },
+   {
+    "id": "b",
+    "text": "Yes, it's faster",
+    "correct": false,
+    "why": "It's faster once and slower forever."
+   },
+   {
+    "id": "c",
+    "text": "Yes, Power Query can't fix text",
+    "correct": false,
+    "why": "It can: Trim, Replace Values, Split and more."
+   },
+   {
+    "id": "d",
+    "text": "Only if the file is small",
+    "correct": false,
+    "why": "Size doesn't change the principle."
+   }
+  ],
+  "explanation": "Every fix belongs in the recipe."
+ },
+ {
+  "id": "1.5-q-19",
+  "type": "mcq",
+  "objective": "Append and merge",
+  "difficulty": 1,
+  "prompt": "What does Append do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stacks tables with the same columns into one longer table",
+    "correct": true,
+    "why": "Right. More rows."
+   },
+   {
+    "id": "b",
+    "text": "Adds columns from a lookup table",
+    "correct": false,
+    "why": "That's Merge."
+   },
+   {
+    "id": "c",
+    "text": "Removes duplicate rows",
+    "correct": false,
+    "why": "That's Remove Duplicates."
+   },
+   {
+    "id": "d",
+    "text": "Summarises by group",
+    "correct": false,
+    "why": "That's Group By."
+   }
+  ],
+  "explanation": "Append = more rows; Merge = more columns."
+ },
+ {
+  "id": "1.5-q-20",
+  "type": "numeric",
+  "objective": "Append and merge",
+  "difficulty": 1,
+  "prompt": "January cleans to 9 rows and February to 8 rows. How many rows after appending them?",
+  "answer": {
+   "value": 17,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "appendedRows"
+  },
+  "explanation": "9 + 8 = 17."
+ },
+ {
+  "id": "1.5-q-21",
+  "type": "numeric",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "After appending, the 14 payment rows (fees excluded) are January KES 87,100 and February KES 76,800. What's the total paid, in KES?",
+  "answer": {
+   "value": 163900,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "paidTotal"
+  },
+  "explanation": "87,100 + 76,800 = 163,900."
+ },
+ {
+  "id": "1.5-q-22",
+  "type": "numeric",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "After merging with the Kitchens table: Kayole 55,150, Mukuru 48,100, Kibera 23,000 (all Nairobi) and Ruiru 37,650 (Kiambu). What's the Nairobi total, in KES?",
+  "answer": {
+   "value": 126250,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "nairobiTotal"
+  },
+  "explanation": "55,150 + 48,100 + 23,000 = 126,250."
+ },
+ {
+  "id": "1.5-q-23",
+  "type": "mcq",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "You append January and February, and get an extra column full of nulls. What's the likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A header differs slightly (e.g. \"Paid Out\" vs \"Paid out\"), so Append treats them as two columns",
+    "correct": true,
+    "why": "Right. Append matches columns by exact name."
+   },
+   {
+    "id": "b",
+    "text": "February has more rows",
+    "correct": false,
+    "why": "Row counts don't create columns."
+   },
+   {
+    "id": "c",
+    "text": "Append always adds a null column",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "d",
+    "text": "The data types differ",
+    "correct": false,
+    "why": "Types don't create new columns; names do."
+   }
+  ],
+  "explanation": "Standardise headers before appending."
+ },
+ {
+  "id": "1.5-q-24",
+  "type": "mcq",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "Which join finds payments whose kitchen code is missing from the master Kitchens table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Left anti join (payments first)",
+    "correct": true,
+    "why": "Right. It returns rows in the first table with no match in the second."
+   },
+   {
+    "id": "b",
+    "text": "Inner join",
+    "correct": false,
+    "why": "That returns only matches, hiding the problem rows."
+   },
+   {
+    "id": "c",
+    "text": "Left outer join",
+    "correct": false,
+    "why": "It keeps the unmatched rows but mixes them with everything else (as nulls)."
+   },
+   {
+    "id": "d",
+    "text": "Full outer join",
+    "correct": false,
+    "why": "It returns everything; you'd still have to filter."
+   }
+  ],
+  "explanation": "Anti joins are reconciliation tools."
+ },
+ {
+  "id": "1.5-q-25",
+  "type": "spot-error",
+  "objective": "Append and merge",
+  "difficulty": 3,
+  "prompt": "After a left outer merge with the Kitchens table, total payments jump from 163,900 to 219,050. What most likely happened?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Kitchens table has a duplicate key (KAY listed twice), so every Kayole payment was duplicated",
+    "correct": true,
+    "why": "Right. 219,050 − 163,900 = 55,150, exactly Kayole's total."
+   },
+   {
+    "id": "b",
+    "text": "The merge added fees back in",
+    "correct": false,
+    "why": "Fees aren't in the Kitchens table."
+   },
+   {
+    "id": "c",
+    "text": "Power Query converted amounts wrongly",
+    "correct": false,
+    "why": "Type errors produce errors or nulls, not neat duplicates."
+   },
+   {
+    "id": "d",
+    "text": "A left outer join always increases totals",
+    "correct": false,
+    "why": "With a unique key, totals stay the same."
+   }
+  ],
+  "explanation": "Check row counts and totals before and after every merge."
+ },
+ {
+  "id": "1.5-q-26",
+  "type": "mcq",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "A merge on kitchen code returns nulls for some rows even though the codes look identical. What should you check first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "That both key columns are trimmed, the same case and the same data type",
+    "correct": true,
+    "why": "Right. Invisible spaces, case and text-vs-number are the usual culprits."
+   },
+   {
+    "id": "b",
+    "text": "Whether the file is too large",
+    "correct": false,
+    "why": "Size doesn't cause selective mismatches."
+   },
+   {
+    "id": "c",
+    "text": "Whether you used Append instead",
+    "correct": false,
+    "why": "Append doesn't match keys."
+   },
+   {
+    "id": "d",
+    "text": "Whether Excel needs updating",
+    "correct": false,
+    "why": "The data is the problem, not the software."
+   }
+  ],
+  "explanation": "\"094\" as text doesn't match 94 as a number."
+ },
+ {
+  "id": "1.5-q-27",
+  "type": "mcq",
+  "objective": "Append and merge",
+  "difficulty": 3,
+  "prompt": "What's the easiest way to append twelve monthly exports that share the same layout?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Get Data → From Folder → Combine & Transform, with the files in one folder",
+    "correct": true,
+    "why": "Right. One set of steps applies to every file, and new files are picked up on refresh."
+   },
+   {
+    "id": "b",
+    "text": "Twelve separate queries and an Append with all twelve",
+    "correct": false,
+    "why": "Works, but each new month needs editing."
+   },
+   {
+    "id": "c",
+    "text": "Copy-paste the files into one sheet",
+    "correct": false,
+    "why": "Manual and error-prone."
+   },
+   {
+    "id": "d",
+    "text": "VLOOKUP across the files",
+    "correct": false,
+    "why": "VLOOKUP doesn't append."
+   }
+  ],
+  "explanation": "The folder pattern is the heart of a refreshable pipeline."
+ },
+ {
+  "id": "1.5-q-28",
+  "type": "mcq",
+  "objective": "Append and merge",
+  "difficulty": 1,
+  "prompt": "How is Merge related to XLOOKUP?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Both bring a value from a lookup table by matching a key; Merge does it once in the query for the whole table",
+    "correct": true,
+    "why": "Right. Same idea, applied at the data-preparation stage."
+   },
+   {
+    "id": "b",
+    "text": "They're unrelated",
+    "correct": false,
+    "why": "They solve the same problem."
+   },
+   {
+    "id": "c",
+    "text": "XLOOKUP appends rows",
+    "correct": false,
+    "why": "XLOOKUP returns matching values; it doesn't stack tables."
+   },
+   {
+    "id": "d",
+    "text": "Merge only works with numbers",
+    "correct": false,
+    "why": "Text keys are the most common."
+   }
+  ],
+  "explanation": "Lookups in the query keep worksheets light."
+ },
+ {
+  "id": "1.5-q-29",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 1,
+  "prompt": "Why use a parameter for the folder path?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So the query can point to a new location by changing one value, without editing M code",
+    "correct": true,
+    "why": "Right. Moving to SharePoint or a colleague's laptop becomes a one-cell change."
+   },
+   {
+    "id": "b",
+    "text": "Parameters make queries faster",
+    "correct": false,
+    "why": "Speed isn't the purpose."
+   },
+   {
+    "id": "c",
+    "text": "Folder paths can't be typed into queries",
+    "correct": false,
+    "why": "They can; parameters just make it safer."
+   },
+   {
+    "id": "d",
+    "text": "It encrypts the path",
+    "correct": false,
+    "why": "Parameters aren't security."
+   }
+  ],
+  "explanation": "Put anything that changes into a parameter."
+ },
+ {
+  "id": "1.5-q-30",
+  "type": "numeric",
+  "objective": "Refreshable pipelines",
+  "difficulty": 2,
+  "prompt": "Cleaning the export by hand takes 90 minutes; with the pipeline it takes 5. You do it 12 times a year. How many hours a year does the pipeline save?",
+  "answer": {
+   "value": 17,
+   "tolerance": 0,
+   "unit": "hours",
+   "calc": "hoursSavedYear"
+  },
+  "explanation": "(90 − 5) × 12 ÷ 60 = 17 hours."
+ },
+ {
+  "id": "1.5-q-31",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 2,
+  "prompt": "Which naming and layering is most maintainable?",
+  "options": [
+   {
+    "id": "a",
+    "text": "stg_Lotus_Raw (connection only) → fct_Payments → chk_UnmatchedCodes",
+    "correct": true,
+    "why": "Right. Each query does one job and names say what they are."
+   },
+   {
+    "id": "b",
+    "text": "Query1, Query2, Query3",
+    "correct": false,
+    "why": "Nobody can tell what they do."
+   },
+   {
+    "id": "c",
+    "text": "One query that does everything",
+    "correct": false,
+    "why": "Hard to debug and to reuse."
+   },
+   {
+    "id": "d",
+    "text": "A query per kitchen",
+    "correct": false,
+    "why": "Splitting by kitchen multiplies work; filter later instead."
+   }
+  ],
+  "explanation": "Stage, name and group your queries."
+ },
+ {
+  "id": "1.5-q-32",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 2,
+  "prompt": "A new column \"Agent ID\" appears in next month's export. How do you stop it breaking later steps?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use Choose Columns to keep only the columns you need",
+    "correct": true,
+    "why": "Right. Keeping named columns ignores new ones."
+   },
+   {
+    "id": "b",
+    "text": "Remove Columns, listing the unwanted ones",
+    "correct": false,
+    "why": "That doesn't help with columns you haven't seen yet."
+   },
+   {
+    "id": "c",
+    "text": "Delete it from the source each month",
+    "correct": false,
+    "why": "Manual, and easy to forget."
+   },
+   {
+    "id": "d",
+    "text": "Nothing can be done",
+    "correct": false,
+    "why": "Designing steps defensively handles it."
+   }
+  ],
+  "explanation": "Keep what you need, rather than removing what you don't."
+ },
+ {
+  "id": "1.5-q-33",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 2,
+  "prompt": "What should a checks query show after each refresh?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Row counts, totals versus source, unmatched codes and any errors, so you know at a glance it worked",
+    "correct": true,
+    "why": "Right. Silent failures are the danger of automation."
+   },
+   {
+    "id": "b",
+    "text": "Only the final report",
+    "correct": false,
+    "why": "That hides problems."
+   },
+   {
+    "id": "c",
+    "text": "The M code",
+    "correct": false,
+    "why": "Code doesn't tell you if this month's data is right."
+   },
+   {
+    "id": "d",
+    "text": "Last month's numbers",
+    "correct": false,
+    "why": "Useful context, but not a check of this refresh."
+   }
+  ],
+  "explanation": "Automation without checks just makes errors faster."
+ },
+ {
+  "id": "1.5-q-34",
+  "type": "spot-error",
+  "objective": "Refreshable pipelines",
+  "difficulty": 2,
+  "prompt": "A pipeline works on your laptop but fails on your manager's with \"DataSource.NotFound\". What's the likely fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Source step has a hard-coded path to your folder; use a parameter (or a shared location) for the path",
+    "correct": true,
+    "why": "Right. The query is looking for C:\\Users\\you\\... on her machine."
+   },
+   {
+    "id": "b",
+    "text": "Her Excel is too old",
+    "correct": false,
+    "why": "Possible in rare cases, but the error names the data source."
+   },
+   {
+    "id": "c",
+    "text": "The data has errors",
+    "correct": false,
+    "why": "Data errors don't cause a missing source."
+   },
+   {
+    "id": "d",
+    "text": "Power Query only works for the person who built it",
+    "correct": false,
+    "why": "Anyone can refresh it with access to the source."
+   }
+  ],
+  "explanation": "Parameterise paths; document how to refresh."
+ },
+ {
+  "id": "1.5-q-35",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 3,
+  "prompt": "Power Query in Excel refreshes when someone opens the file and clicks Refresh. What would you use for a refresh every morning at 6 am without anyone present?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A scheduled refresh in a server tool such as Power BI Service",
+    "correct": true,
+    "why": "Right. Desktop Excel isn't a scheduler."
+   },
+   {
+    "id": "b",
+    "text": "Excel's \"Refresh every 60 minutes\" while the file is closed",
+    "correct": false,
+    "why": "That only runs while the workbook is open."
+   },
+   {
+    "id": "c",
+    "text": "A macro that runs at 6 am on its own",
+    "correct": false,
+    "why": "Macros need Excel running and a trigger."
+   },
+   {
+    "id": "d",
+    "text": "It's not possible",
+    "correct": false,
+    "why": "It is, with the right tool."
+   }
+  ],
+  "explanation": "Know the limits of the tool you're using."
+ },
+ {
+  "id": "1.5-q-36",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 2,
+  "prompt": "What should the cover sheet of a pipeline workbook say?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Where to put new files, what to click to refresh, and which checks must be green",
+    "correct": true,
+    "why": "Right. Someone else should be able to run it while you're on leave."
+   },
+   {
+    "id": "b",
+    "text": "The full M code",
+    "correct": false,
+    "why": "That's in the Advanced Editor."
+   },
+   {
+    "id": "c",
+    "text": "Nothing; the queries are self-explanatory",
+    "correct": false,
+    "why": "They're not, to a non-builder."
+   },
+   {
+    "id": "d",
+    "text": "Only your phone number",
+    "correct": false,
+    "why": "People need instructions, not just a contact."
+   }
+  ],
+  "explanation": "Documentation is part of automation (module 1.4)."
+ },
+ {
+  "id": "1.5-q-37",
+  "type": "case",
+  "objective": "Refreshable pipelines",
+  "difficulty": 3,
+  "prompt": "Your Financial Controller asks whether it's worth spending a day automating the monthly petty-cash cleaning. Make the case in 4–6 sentences, with numbers.",
+  "modelAnswer": "Today the cleaning takes about 90 minutes a month by hand and depends on one person doing the same steps perfectly. A Power Query pipeline would cut that to about 5 minutes: drop the file in a folder, refresh, check the totals. That saves 17 hours a year on this one report, so a day's build (about 8 hours) pays back in about six months, well within the first year, and the same pattern can be reused for the other kitchens' exports. It also reduces errors: the steps are identical every month, and built-in checks (totals versus the export, unmatched kitchen codes) flag problems before the numbers are used. I'd document how to refresh it so anyone in the team can run it.",
+  "rubric": [
+   "Quantifies current and future time",
+   "Computes payback on the build effort",
+   "Mentions accuracy and control, not just speed",
+   "Mentions reuse across reports or kitchens",
+   "Mentions documentation or handover"
+  ],
+  "explanation": "Business cases for automation are judged on time, risk and reuse."
+ },
+ {
+  "id": "1.5-q-38",
+  "type": "excel",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, build the pipeline (clean, append, merge, unpivot, anti-join) and fill in the Checks sheet so All checks is TRUE.",
+  "modelAnswer": "Two queries from the Jan and Feb sheets: promote headers, filter blank receipts, trim and upper-case Kitchen, type Paid Out as number (locale en-KE for dates), add IsFee. Append (17 rows). Filter IsFee = false: 14 payments, total 163,900; fees 146. Merge with Kitchens on Code (left outer), expand Kitchen and County. Unpivot the budget on Kitchen: 12 rows. Left anti merge Payments → Kitchens returns 0 rows.",
+  "rubric": [
+   "Steps are rules, not manual edits",
+   "14 payments, 163,900 paid, 146 fees",
+   "4 distinct codes, 12 unpivoted budget rows",
+   "All checks TRUE"
+  ],
+  "explanation": "This is the pipeline you'll reuse for your real Lotus exports."
+ },
+ {
+  "id": "1.5-q-39",
+  "type": "numeric",
+  "objective": "Append and merge",
+  "difficulty": 2,
+  "prompt": "January has transaction costs of KES 56 and KES 34; February has one of KES 56. What are total fees for the two months, in KES?",
+  "answer": {
+   "value": 146,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "feesTotal"
+  },
+  "explanation": "56 + 34 + 56 = 146. Report fees separately from payments so both can be tracked."
+ },
+ {
+  "id": "1.5-q-40",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Before cleaning, the Kitchen column holds \" KAY\", \"KAY\", \"KIB \", \"KIB\", \"kib\", \"rui\", \" RUI\", \"RUI\", \"MUK\" and \"MUK \". How many distinct values would a raw PivotTable show?",
+  "answer": {
+   "value": 10,
+   "tolerance": 0,
+   "unit": "spellings",
+   "calc": "distinctCodesRaw"
+  },
+  "explanation": "10, each treated as a different kitchen. That's why reports built on raw exports don't reconcile."
+ },
+ {
+  "id": "1.5-q-41",
+  "type": "mcq",
+  "objective": "Refreshable pipelines",
+  "difficulty": 3,
+  "prompt": "Your pipeline's checks show \"unmatched codes: 1\" after refreshing March. What should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Look at the anti-join output, then either fix the code at source or add the new kitchen to the master table, and refresh again",
+    "correct": true,
+    "why": "Right. The check did its job; now resolve the cause."
+   },
+   {
+    "id": "b",
+    "text": "Ignore it; one row doesn't matter",
+    "correct": false,
+    "why": "That row's spend will be missing from every kitchen report."
+   },
+   {
+    "id": "c",
+    "text": "Delete the row in the query",
+    "correct": false,
+    "why": "Deleting hides spend instead of explaining it."
+   },
+   {
+    "id": "d",
+    "text": "Turn the check off",
+    "correct": false,
+    "why": "Then the next problem goes unnoticed too."
+   }
+  ],
+  "explanation": "Checks are only useful if someone acts on them."
+ }
+]

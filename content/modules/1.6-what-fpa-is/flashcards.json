@@ -1,0 +1,127 @@
+[
+ {
+  "id": "1.6-c-01",
+  "front": "FP&A in one line?",
+  "back": "Planning, forecasting and explaining performance so leaders can decide what to do next."
+ },
+ {
+  "id": "1.6-c-02",
+  "front": "Accounting vs FP&A?",
+  "back": "Accounting records what happened, to standards; FP&A plans and explains, for decisions."
+ },
+ {
+  "id": "1.6-c-03",
+  "front": "The planning loop?",
+  "back": "Strategy → plan & budget → actuals & close → variance & insight → reforecast → decisions."
+ },
+ {
+  "id": "1.6-c-04",
+  "front": "Budget?",
+  "back": "The plan for a period in numbers, usually approved once a year."
+ },
+ {
+  "id": "1.6-c-05",
+  "front": "Reforecast?",
+  "back": "An updated view of the rest of the year using what's known now."
+ },
+ {
+  "id": "1.6-c-06",
+  "front": "Rolling forecast?",
+  "back": "Always looks a fixed period ahead (e.g. 12 months), updated regularly."
+ },
+ {
+  "id": "1.6-c-07",
+  "front": "Volume variance (cost)?",
+  "back": "(Actual units − budget units) × budget cost per unit."
+ },
+ {
+  "id": "1.6-c-08",
+  "front": "Price variance (cost)?",
+  "back": "(Actual cost per unit − budget cost per unit) × actual units."
+ },
+ {
+  "id": "1.6-c-09",
+  "front": "Kitchen example split?",
+  "back": "76,440 over = 42,000 volume (more meals) + 34,440 price (beans)."
+ },
+ {
+  "id": "1.6-c-10",
+  "front": "Is every overspend bad?",
+  "back": "No. More meals cost more food; that can be success."
+ },
+ {
+  "id": "1.6-c-11",
+  "front": "FP&A Trends Maturity Model: dimensions?",
+  "back": "Leadership, skills, business partnering, data, process, technology."
+ },
+ {
+  "id": "1.6-c-12",
+  "front": "FP&A Trends Maturity Model: levels?",
+  "back": "Five, from Basic to Leading."
+ },
+ {
+  "id": "1.6-c-13",
+  "front": "When was it introduced?",
+  "back": "At the London FP&A Board in 2016; updated since."
+ },
+ {
+  "id": "1.6-c-14",
+  "front": "How to score maturity?",
+  "back": "With today's evidence, not plans."
+ },
+ {
+  "id": "1.6-c-15",
+  "front": "What target to set?",
+  "back": "One level up in the dimensions that matter most."
+ },
+ {
+  "id": "1.6-c-16",
+  "front": "Binding constraint?",
+  "back": "The weakest dimension that holds the others back."
+ },
+ {
+  "id": "1.6-c-17",
+  "front": "Basic stage of business partnering?",
+  "back": "Data provider: reports with little interaction."
+ },
+ {
+  "id": "1.6-c-18",
+  "front": "\"So what\"?",
+  "back": "What the numbers mean for the reader."
+ },
+ {
+  "id": "1.6-c-19",
+  "front": "\"Now what\"?",
+  "back": "The action the analysis points to."
+ },
+ {
+  "id": "1.6-c-20",
+  "front": "Partnering loop?",
+  "back": "Question → data → insight → recommendation → action → follow-up."
+ },
+ {
+  "id": "1.6-c-21",
+  "front": "Partner or cheerleader?",
+  "back": "Partner. Independence is what gives your advice value."
+ },
+ {
+  "id": "1.6-c-22",
+  "front": "FP&A career ladder?",
+  "back": "Analyst → Senior Analyst → Manager → Head of FP&A / FD → CFO."
+ },
+ {
+  "id": "1.6-c-23",
+  "front": "Side doors from FP&A?",
+  "back": "Finance BI/data, strategy & corporate development, controllership, treasury, IR."
+ },
+ {
+  "id": "1.6-c-24",
+  "front": "CPA(K)?",
+  "back": "Kenya's professional accounting qualification, awarded by KASNEB."
+ },
+ {
+  "id": "1.6-c-25",
+  "front": "Strongest CV evidence?",
+  "back": "Specific, quantified, provable work, e.g. \"pipeline saves 17 hours a year\"."
+ }
+]

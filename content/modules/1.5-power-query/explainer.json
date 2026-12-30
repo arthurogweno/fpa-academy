@@ -1,0 +1,18 @@
+{
+  "id": "1.5-explainer",
+  "moduleId": "1.5",
+  "title": "From messy export to clean table, once and for all",
+  "duration": 98,
+  "illustration": "pq-pipeline",
+  "steps": [
+    { "at": 0, "caption": "Power Query records every step and replays it.", "narration": "Every month you clean the same export the same way. Power Query records those steps once and replays them on every new file.", "state": { "step": 0 } },
+    { "at": 11, "caption": "Source: January's export, 10 rows of text.", "narration": "Start by connecting to January's export. Ten rows, everything stored as text, and one blank line.", "state": { "step": 1 } },
+    { "at": 21, "caption": "Promote headers.", "narration": "Promote the first row to headers, so the columns have names.", "state": { "step": 2 } },
+    { "at": 29, "caption": "Change types, with the Kenya locale.", "narration": "Change the types on purpose. Amounts become numbers. Dates are read with the Kenya locale, so the fourth of January stays the fourth of January.", "state": { "step": 3 } },
+    { "at": 42, "caption": "Filter out the blank row: 9 rows.", "narration": "Filter out blank rows by a rule, not by position. Nine rows remain.", "state": { "step": 4 } },
+    { "at": 51, "caption": "Trim and upper-case the kitchen codes.", "narration": "Trim and upper-case the kitchen codes. Space K A Y, and lower-case R U I, become clean codes that lookups can match.", "state": { "step": 5 } },
+    { "at": 63, "caption": "Flag fee rows: 7 payments, 2 fees.", "narration": "Add a column that flags transaction costs, so fees are reported separately. Seven payments, two fees.", "state": { "step": 6 } },
+    { "at": 74, "caption": "Load, and next month just refresh.", "narration": "Load the result to a table. Next month, drop in the new file and press refresh. Every step runs again in seconds.", "state": { "step": 7 } },
+    { "at": 86, "caption": "Each step is a line of M code.", "narration": "Behind the scenes, each step is a line of M code in the advanced editor. Learn to read it, and you can fix any query.", "state": { "step": 8 } }
+  ]
+}

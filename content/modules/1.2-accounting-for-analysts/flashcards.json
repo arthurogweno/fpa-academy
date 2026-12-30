@@ -1,0 +1,127 @@
+[
+ {
+  "id": "1.2-c-01",
+  "front": "The two threads that tie the three statements together?",
+  "back": "Net income → cash flow (first line) and retained earnings; closing cash → balance sheet cash."
+ },
+ {
+  "id": "1.2-c-02",
+  "front": "The accounting equation?",
+  "back": "Assets = Liabilities + Equity. Every transaction keeps it true."
+ },
+ {
+  "id": "1.2-c-03",
+  "front": "Flow vs balance?",
+  "back": "Flows happen over a period (income, cash flow); balances are at a date (balance sheet). Closing = opening + in − out."
+ },
+ {
+  "id": "1.2-c-04",
+  "front": "Indirect method: increase in receivables?",
+  "back": "Subtract it. Cash is stuck with customers."
+ },
+ {
+  "id": "1.2-c-05",
+  "front": "Indirect method: increase in payables?",
+  "back": "Add it. You've kept cash you still owe."
+ },
+ {
+  "id": "1.2-c-06",
+  "front": "Prepayment?",
+  "back": "Cash paid before the cost is used. An asset until used."
+ },
+ {
+  "id": "1.2-c-07",
+  "front": "Accrued expense?",
+  "back": "A cost already used but not yet paid. A liability."
+ },
+ {
+  "id": "1.2-c-08",
+  "front": "Deferred revenue?",
+  "back": "Cash received before you deliver. A liability until delivered."
+ },
+ {
+  "id": "1.2-c-09",
+  "front": "Accrual vs provision?",
+  "back": "Accrual: known cost not yet invoiced or paid. Provision: estimate of an uncertain obligation."
+ },
+ {
+  "id": "1.2-c-10",
+  "front": "DSO formula?",
+  "back": "Receivables ÷ revenue × 365."
+ },
+ {
+  "id": "1.2-c-11",
+  "front": "DIO formula?",
+  "back": "Inventory ÷ cost of goods sold × 365."
+ },
+ {
+  "id": "1.2-c-12",
+  "front": "DPO formula?",
+  "back": "Payables ÷ cost of goods sold × 365."
+ },
+ {
+  "id": "1.2-c-13",
+  "front": "Cash conversion cycle?",
+  "back": "DSO + DIO − DPO. Days your own cash is locked up."
+ },
+ {
+  "id": "1.2-c-14",
+  "front": "Why can a profitable, fast-growing firm run out of cash?",
+  "back": "Growth ties up cash in receivables and stock before customers pay."
+ },
+ {
+  "id": "1.2-c-15",
+  "front": "Straight-line depreciation?",
+  "back": "(Cost − residual value) ÷ useful life."
+ },
+ {
+  "id": "1.2-c-16",
+  "front": "KES 100 more depreciation, 30% tax: net income?",
+  "back": "−70."
+ },
+ {
+  "id": "1.2-c-17",
+  "front": "KES 100 more depreciation, 30% tax: cash from operations?",
+  "back": "+30 (the tax saved)."
+ },
+ {
+  "id": "1.2-c-18",
+  "front": "KES 100 more depreciation: balance sheet?",
+  "back": "Equipment −100, cash +30, retained earnings −70. Balances."
+ },
+ {
+  "id": "1.2-c-19",
+  "front": "Free cash flow?",
+  "back": "Cash from operations − capex."
+ },
+ {
+  "id": "1.2-c-20",
+  "front": "Why isn't EBITDA cash?",
+  "back": "It ignores working capital, capex, interest and tax."
+ },
+ {
+  "id": "1.2-c-21",
+  "front": "Maintenance vs growth capex?",
+  "back": "Maintenance keeps current capacity running; growth adds capacity."
+ },
+ {
+  "id": "1.2-c-22",
+  "front": "Read an annual report in what order?",
+  "back": "Auditor's report → primary statements → segment note → policies and notes → CFO review → risks and outlook."
+ },
+ {
+  "id": "1.2-c-23",
+  "front": "What's in a segment note?",
+  "back": "Results by the business units management uses to run the company (IFRS 8)."
+ },
+ {
+  "id": "1.2-c-24",
+  "front": "Key audit matters?",
+  "back": "The areas the auditor judged most significant, often revenue, provisions, impairment or IT."
+ },
+ {
+  "id": "1.2-c-25",
+  "front": "Safaricom FY26: M-PESA share of Kenya service revenue?",
+  "back": "About 45.6% (KShs 182.7bn of 400.8bn)."
+ }
+]

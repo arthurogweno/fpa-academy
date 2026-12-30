@@ -1,0 +1,13 @@
+{
+  "title": "Mlo Bora Foods: build all three statements from ten transactions",
+  "brief": "Download the starter workbook. The **Transactions** sheet lists Mlo Bora Foods' first year: ten events from the owners' investment to year-end tax.\n\nOn the **Statements** sheet, fill in column B for the income statement, balance sheet and cash flow statement. Use formulas that point at the Transactions sheet and at your own lines, not typed numbers. The **Checks** block turns TRUE when net income is right, the balance sheet balances and the cash flow ties to cash.\n\nThen add the working-capital block (DSO, DIO, DPO, CCC) and the KES 100 depreciation test from lesson 4.\n\n*Proof of mastery for this module (from your plan): explain without notes how a KES 100 depreciation change moves all three statements. Record yourself doing it in under a minute.*",
+  "rubric": [
+    "Income statement reaches net income of {{kes:netIncome}} with formulas",
+    "Balance sheet balances at {{kes:totalAssets}}",
+    "Cash flow statement (indirect) gives cash from operations of {{kes:cfo}} and ties to closing cash",
+    "\"All checks\" shows TRUE",
+    "Working-capital block: DSO, DIO, DPO and a CCC of about 23.5 days",
+    "KES 100 depreciation test done: net income −70, operating cash +30, still balances",
+    "Recorded the depreciation walk-through from memory in under a minute"
+  ]
+}

@@ -1,0 +1,1158 @@
+[
+ {
+  "id": "1.6-q-01",
+  "type": "mcq",
+  "objective": "Role and cycle",
+  "difficulty": 1,
+  "prompt": "What's the main difference between accounting and FP&A?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Accounting records and reports what happened; FP&A plans, forecasts and explains performance to support decisions",
+    "correct": true,
+    "why": "Right. Accounting looks back to standards; FP&A looks forward for decisions."
+   },
+   {
+    "id": "b",
+    "text": "Accounting uses Excel and FP&A uses ERP systems",
+    "correct": false,
+    "why": "Both use both; tools don't define the roles."
+   },
+   {
+    "id": "c",
+    "text": "FP&A only works on the annual budget",
+    "correct": false,
+    "why": "Budgeting is one part; forecasting, analysis and decision support are the rest."
+   },
+   {
+    "id": "d",
+    "text": "There's no difference in practice",
+    "correct": false,
+    "why": "Small teams may combine them, but the purposes differ."
+   }
+  ],
+  "explanation": "FP&A answers \"so what, and what now?\""
+ },
+ {
+  "id": "1.6-q-02",
+  "type": "mcq",
+  "objective": "Role and cycle",
+  "difficulty": 1,
+  "prompt": "Which comes straight after month-end actuals in the planning loop?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Variance analysis: explaining actual versus plan",
+    "correct": true,
+    "why": "Right. Then the reforecast and decisions follow."
+   },
+   {
+    "id": "b",
+    "text": "Setting next year's strategy",
+    "correct": false,
+    "why": "Strategy is reviewed periodically, not every month."
+   },
+   {
+    "id": "c",
+    "text": "Approving the budget",
+    "correct": false,
+    "why": "The budget was set before the year began."
+   },
+   {
+    "id": "d",
+    "text": "Closing the books",
+    "correct": false,
+    "why": "The close produces the actuals; it comes before."
+   }
+  ],
+  "explanation": "Plan → actuals → variance → reforecast → decisions."
+ },
+ {
+  "id": "1.6-q-03",
+  "type": "numeric",
+  "objective": "Role and cycle",
+  "difficulty": 1,
+  "prompt": "A kitchen budgets 84,000 meals at KES 20 of food per meal. What's the food budget in KES?",
+  "answer": {
+   "value": 1680000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "budgetFood"
+  },
+  "explanation": "84,000 × 20 = 1,680,000."
+ },
+ {
+  "id": "1.6-q-04",
+  "type": "numeric",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "Actual: 86,100 meals at KES 20.40 per meal. By how much did actual food cost exceed the budget of KES 1,680,000?",
+  "answer": {
+   "value": 76440,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "totalVar"
+  },
+  "explanation": "86,100 × 20.40 = 1,756,440. Overspend 76,440."
+ },
+ {
+  "id": "1.6-q-05",
+  "type": "numeric",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "How much of that overspend is due to volume (more meals than planned, at the budgeted cost per meal)?",
+  "answer": {
+   "value": 42000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "volVar"
+  },
+  "explanation": "(86,100 − 84,000) × 20 = 42,000."
+ },
+ {
+  "id": "1.6-q-06",
+  "type": "numeric",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "How much is due to price (the higher cost per meal, on actual meals)?",
+  "answer": {
+   "value": 34440,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "priceVar"
+  },
+  "explanation": "(20.40 − 20.00) × 86,100 = 34,440. Volume 42,000 + price 34,440 = 76,440."
+ },
+ {
+  "id": "1.6-q-07",
+  "type": "mcq",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "In that kitchen example, which part of the overspend should management focus on?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The price variance, because a higher cost per meal needs action (e.g. the bean contract)",
+    "correct": true,
+    "why": "Right. The volume variance reflects more children fed, which may be good news."
+   },
+   {
+    "id": "b",
+    "text": "The volume variance, because it's larger",
+    "correct": false,
+    "why": "Size alone doesn't decide; the volume overspend came from serving more meals."
+   },
+   {
+    "id": "c",
+    "text": "Neither; 4.5% is within tolerance",
+    "correct": false,
+    "why": "The total may be small, but the price trend still needs managing."
+   },
+   {
+    "id": "d",
+    "text": "Both equally",
+    "correct": false,
+    "why": "They have different causes and different responses."
+   }
+  ],
+  "explanation": "Not every overspend is bad. Explain before judging."
+ },
+ {
+  "id": "1.6-q-08",
+  "type": "mcq",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "What is a rolling forecast?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A forecast that always looks a fixed period ahead (e.g. the next 12 months), updated regularly",
+    "correct": true,
+    "why": "Right. It doesn't stop at the year-end."
+   },
+   {
+    "id": "b",
+    "text": "The annual budget, copied each month",
+    "correct": false,
+    "why": "That's a static budget."
+   },
+   {
+    "id": "c",
+    "text": "A forecast of rolling stock (vehicles)",
+    "correct": false,
+    "why": "Wordplay; it's about time horizon."
+   },
+   {
+    "id": "d",
+    "text": "A forecast that rolls actuals into the budget",
+    "correct": false,
+    "why": "That's an actual-plus-forecast view, but the key feature is the fixed look-ahead."
+   }
+  ],
+  "explanation": "Module 2.2 covers rolling forecasts in depth."
+ },
+ {
+  "id": "1.6-q-09",
+  "type": "spot-error",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "An analyst's monthly report contains 12 pages of variance tables and no commentary. What's the main weakness?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It gives no \"so what\" or \"now what\"; readers must find the meaning and the action themselves",
+    "correct": true,
+    "why": "Right. FP&A's value is the explanation and the recommendation."
+   },
+   {
+    "id": "b",
+    "text": "It should have more tables",
+    "correct": false,
+    "why": "More tables make the problem worse."
+   },
+   {
+    "id": "c",
+    "text": "Variance tables should be in a PivotTable",
+    "correct": false,
+    "why": "Format isn't the issue."
+   },
+   {
+    "id": "d",
+    "text": "It should be emailed earlier",
+    "correct": false,
+    "why": "Timeliness matters, but the content is the gap."
+   }
+  ],
+  "explanation": "Lead with the insight; tables are the evidence."
+ },
+ {
+  "id": "1.6-q-10",
+  "type": "mcq",
+  "objective": "Role and cycle",
+  "difficulty": 3,
+  "prompt": "How is FP&A in a school-feeding NGO typically different from FP&A in a listed company?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Budgets follow grant periods, donors are key report readers, restricted funds are tracked, and unit costs (e.g. cost per meal) are central",
+    "correct": true,
+    "why": "Right. The skills are the same; the stakeholders and constraints differ."
+   },
+   {
+    "id": "b",
+    "text": "NGOs don't need forecasts",
+    "correct": false,
+    "why": "Cash planning matters even more when funding is lumpy."
+   },
+   {
+    "id": "c",
+    "text": "NGO FP&A doesn't use variance analysis",
+    "correct": false,
+    "why": "Donors and boards expect budget-versus-actual reporting."
+   },
+   {
+    "id": "d",
+    "text": "There's no difference at all",
+    "correct": false,
+    "why": "Restricted funding and donor reporting make real differences."
+   }
+  ],
+  "explanation": "Adapt the tools to the organisation's stakeholders."
+ },
+ {
+  "id": "1.6-q-11",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 1,
+  "prompt": "How many dimensions and levels does the FP&A Trends Maturity Model use?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Six dimensions across five levels, from Basic to Leading",
+    "correct": true,
+    "why": "Right, per FP&A Trends' own published notes."
+   },
+   {
+    "id": "b",
+    "text": "Four dimensions across three levels",
+    "correct": false,
+    "why": "That's not this model."
+   },
+   {
+    "id": "c",
+    "text": "Ten dimensions across ten levels",
+    "correct": false,
+    "why": "Too many; the model keeps it to six and five."
+   },
+   {
+    "id": "d",
+    "text": "One overall score from 1 to 100",
+    "correct": false,
+    "why": "It scores each dimension separately."
+   }
+  ],
+  "explanation": "Leadership, skills, business partnering, data, process, technology."
+ },
+ {
+  "id": "1.6-q-12",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 1,
+  "prompt": "Which is NOT one of the FP&A Trends Maturity Model's six dimensions?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tax compliance",
+    "correct": true,
+    "why": "Right. Tax is a finance function, but not one of the model's dimensions."
+   },
+   {
+    "id": "b",
+    "text": "Data",
+    "correct": false,
+    "why": "Data is one of the six."
+   },
+   {
+    "id": "c",
+    "text": "Business partnering",
+    "correct": false,
+    "why": "Business partnering is one of the six."
+   },
+   {
+    "id": "d",
+    "text": "Technology",
+    "correct": false,
+    "why": "Technology is one of the six."
+   }
+  ],
+  "explanation": "The six: leadership, skills, business partnering, data, process, technology."
+ },
+ {
+  "id": "1.6-q-13",
+  "type": "numeric",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "A team scores leadership 2, skills 3, business partnering 2, data 2, process 3, technology 2. What is its average maturity score? (2 decimal places.)",
+  "answer": {
+   "value": 2.33,
+   "tolerance": 0.01,
+   "calc": "maturityAvg"
+  },
+  "explanation": "(2 + 3 + 2 + 2 + 3 + 2) ÷ 6 = 14 ÷ 6 = 2.33."
+ },
+ {
+  "id": "1.6-q-14",
+  "type": "numeric",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "With a target of 3 in every dimension, how many points in total must the team close?",
+  "answer": {
+   "value": 4,
+   "tolerance": 0,
+   "unit": "points",
+   "calc": "maturityGapPoints"
+  },
+  "explanation": "Leadership 1 + partnering 1 + data 1 + technology 1 = 4 points (skills and process are already at 3)."
+ },
+ {
+  "id": "1.6-q-15",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "What's the best target to set after a maturity self-assessment?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One level up in the few dimensions that matter most this year",
+    "correct": true,
+    "why": "Right. Teams move up one level at a time."
+   },
+   {
+    "id": "b",
+    "text": "\"Leading\" in all six dimensions",
+    "correct": false,
+    "why": "Unrealistic; it spreads effort thin."
+   },
+   {
+    "id": "c",
+    "text": "Whatever competitors have",
+    "correct": false,
+    "why": "Useful context, but your constraints come first."
+   },
+   {
+    "id": "d",
+    "text": "No target; the score is enough",
+    "correct": false,
+    "why": "A score without a target doesn't change anything."
+   }
+  ],
+  "explanation": "Next rung, not the top of the ladder."
+ },
+ {
+  "id": "1.6-q-16",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "Why look for the \"binding constraint\" in a maturity assessment?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The weakest dimension often holds the others back, so fixing it unlocks progress elsewhere",
+    "correct": true,
+    "why": "Right. Great partnering is impossible without reliable data."
+   },
+   {
+    "id": "b",
+    "text": "Because it's the cheapest to fix",
+    "correct": false,
+    "why": "Cost varies; importance is the point."
+   },
+   {
+    "id": "c",
+    "text": "Because the model requires it",
+    "correct": false,
+    "why": "It's a practical habit, not a rule of the model."
+   },
+   {
+    "id": "d",
+    "text": "To find who's to blame",
+    "correct": false,
+    "why": "It's about systems, not blame."
+   }
+  ],
+  "explanation": "Fix the constraint, then re-score."
+ },
+ {
+  "id": "1.6-q-17",
+  "type": "spot-error",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "A finance team scores itself \"4 – Advanced\" on data because \"we're planning to buy a BI tool next year.\" What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It scores a plan, not today's evidence; scores should reflect current reality",
+    "correct": true,
+    "why": "Right. Aspirations go in the target column."
+   },
+   {
+    "id": "b",
+    "text": "BI tools score 5, not 4",
+    "correct": false,
+    "why": "Tools don't determine the score."
+   },
+   {
+    "id": "c",
+    "text": "Data isn't one of the dimensions",
+    "correct": false,
+    "why": "It is one of the six."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; future plans count",
+    "correct": false,
+    "why": "Scoring plans makes the assessment useless for finding gaps."
+   }
+  ],
+  "explanation": "Score with evidence; target with ambition."
+ },
+ {
+  "id": "1.6-q-18",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 3,
+  "prompt": "A team's data takes 15 days to close and comes from three exports that don't reconcile. Which move would most likely lift several dimensions at once?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Automate and reconcile the exports (e.g. a Power Query pipeline) and agree one cost-per-meal definition",
+    "correct": true,
+    "why": "Right. Faster, trusted data improves process and partnering too."
+   },
+   {
+    "id": "b",
+    "text": "Buy a planning tool immediately",
+    "correct": false,
+    "why": "A tool on top of unreliable data just automates the confusion."
+   },
+   {
+    "id": "c",
+    "text": "Hire a partnering specialist",
+    "correct": false,
+    "why": "They'd spend their time arguing about whose numbers are right."
+   },
+   {
+    "id": "d",
+    "text": "Add more pages to the monthly report",
+    "correct": false,
+    "why": "More output doesn't fix the input."
+   }
+  ],
+  "explanation": "Fix data foundations first."
+ },
+ {
+  "id": "1.6-q-19",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "What's the main value of a maturity model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A shared, structured conversation about where the team is and what to do next",
+    "correct": true,
+    "why": "Right. The discussion and next steps matter more than the number."
+   },
+   {
+    "id": "b",
+    "text": "A precise scientific measurement",
+    "correct": false,
+    "why": "Scores are judgements; two people can differ."
+   },
+   {
+    "id": "c",
+    "text": "A certificate for the finance team",
+    "correct": false,
+    "why": "It isn't an accreditation."
+   },
+   {
+    "id": "d",
+    "text": "A ranking against named competitors",
+    "correct": false,
+    "why": "It's a benchmark framework, not a league table."
+   }
+  ],
+  "explanation": "Use it to agree priorities."
+ },
+ {
+  "id": "1.6-q-20",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 1,
+  "prompt": "What does the \"so what\" of an analysis mean?",
+  "options": [
+   {
+    "id": "a",
+    "text": "What the numbers mean for the person reading them",
+    "correct": true,
+    "why": "Right. It turns data into insight."
+   },
+   {
+    "id": "b",
+    "text": "The data source",
+    "correct": false,
+    "why": "That's where the numbers came from."
+   },
+   {
+    "id": "c",
+    "text": "The appendix of the report",
+    "correct": false,
+    "why": "Appendices hold detail, not meaning."
+   },
+   {
+    "id": "d",
+    "text": "The variance column",
+    "correct": false,
+    "why": "That's a number, not its meaning."
+   }
+  ],
+  "explanation": "Then add the \"now what\": the action."
+ },
+ {
+  "id": "1.6-q-21",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 1,
+  "prompt": "Which describes the basic \"data provider\" stage of business partnering?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finance supplies data and reports with limited interaction with business partners",
+    "correct": true,
+    "why": "Right. That's how FP&A Trends describes the basic stage."
+   },
+   {
+    "id": "b",
+    "text": "Finance co-owns decisions with operations",
+    "correct": false,
+    "why": "That's an advanced stage."
+   },
+   {
+    "id": "c",
+    "text": "Finance challenges investment cases",
+    "correct": false,
+    "why": "That's a sign of a more mature partnership."
+   },
+   {
+    "id": "d",
+    "text": "Finance sits on the leadership team",
+    "correct": false,
+    "why": "That's leadership maturity."
+   }
+  ],
+  "explanation": "Moving up means more influence on decisions."
+ },
+ {
+  "id": "1.6-q-22",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 2,
+  "prompt": "A kitchen manager asks for \"cost per meal by month\". What should a business partner do first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ask what decision or concern is behind the request",
+    "correct": true,
+    "why": "Right. Knowing the decision shapes what analysis is useful."
+   },
+   {
+    "id": "b",
+    "text": "Send the report immediately",
+    "correct": false,
+    "why": "Fast, but it may answer the wrong question."
+   },
+   {
+    "id": "c",
+    "text": "Refuse until a formal request is made",
+    "correct": false,
+    "why": "That damages the relationship."
+   },
+   {
+    "id": "d",
+    "text": "Build a dashboard of every metric",
+    "correct": false,
+    "why": "Over-delivers noise rather than an answer."
+   }
+  ],
+  "explanation": "Start from the question behind the question."
+ },
+ {
+  "id": "1.6-q-23",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 2,
+  "prompt": "Put these in the right order: action, insight, data, question, recommendation, follow-up.",
+  "options": [
+   {
+    "id": "a",
+    "text": "Question → data → insight → recommendation → action → follow-up",
+    "correct": true,
+    "why": "Right. That's the partnering loop."
+   },
+   {
+    "id": "b",
+    "text": "Data → question → action → insight → follow-up → recommendation",
+    "correct": false,
+    "why": "Starting with data risks answering nothing in particular."
+   },
+   {
+    "id": "c",
+    "text": "Insight → data → question → follow-up → action → recommendation",
+    "correct": false,
+    "why": "Insight needs data first."
+   },
+   {
+    "id": "d",
+    "text": "Recommendation → action → question → data → insight → follow-up",
+    "correct": false,
+    "why": "Recommending before analysing is guessing."
+   }
+  ],
+  "explanation": "Lead with the question; finish with follow-up."
+ },
+ {
+  "id": "1.6-q-24",
+  "type": "spot-error",
+  "objective": "Partnering",
+  "difficulty": 2,
+  "prompt": "A finance partner always agrees with the operations director to keep the relationship smooth, even when the numbers don't support a project. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Partners must stay independent; credibility depends on saying when the numbers don't support something",
+    "correct": true,
+    "why": "Right. A yes-person adds no value to a decision."
+   },
+   {
+    "id": "b",
+    "text": "The partner should agree more enthusiastically",
+    "correct": false,
+    "why": "Enthusiasm doesn't fix the lack of challenge."
+   },
+   {
+    "id": "c",
+    "text": "The partner should escalate everything to the CFO",
+    "correct": false,
+    "why": "Escalation is sometimes right, but the issue is honest challenge."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; relationships come first",
+    "correct": false,
+    "why": "Relationships built on agreement collapse when a bad project fails."
+   }
+  ],
+  "explanation": "Partner, not cheerleader."
+ },
+ {
+  "id": "1.6-q-25",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 2,
+  "prompt": "Why are automation and good models partnering skills?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They free time from data preparation for analysis and conversations",
+    "correct": true,
+    "why": "Right. Partnering needs time, and routine work eats it."
+   },
+   {
+    "id": "b",
+    "text": "Managers like automated reports more",
+    "correct": false,
+    "why": "Possibly, but the key is time for insight."
+   },
+   {
+    "id": "c",
+    "text": "They replace the need to talk to managers",
+    "correct": false,
+    "why": "Automation supports conversations, it doesn't replace them."
+   },
+   {
+    "id": "d",
+    "text": "They're required by IFRS",
+    "correct": false,
+    "why": "Standards don't cover this."
+   }
+  ],
+  "explanation": "Automate the routine; spend the time on insight."
+ },
+ {
+  "id": "1.6-q-26",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 3,
+  "prompt": "Kibera's beans cost 18% more per kg than at other kitchens because of small local purchases. Which recommendation is most complete?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Join the central contract (saving about KES 30,000 a month), with a week's stock buffer for the new delivery days; agree an owner and a start date",
+    "correct": true,
+    "why": "Right. Benefit, risk, mitigation, owner and date."
+   },
+   {
+    "id": "b",
+    "text": "\"Beans are expensive at Kibera\"",
+    "correct": false,
+    "why": "That's an insight, not a recommendation."
+   },
+   {
+    "id": "c",
+    "text": "\"Stop buying beans\"",
+    "correct": false,
+    "why": "Not feasible for a meal programme."
+   },
+   {
+    "id": "d",
+    "text": "\"Ask procurement to look into it\"",
+    "correct": false,
+    "why": "No owner, no date, no quantified benefit."
+   }
+  ],
+  "explanation": "Recommendations need a number, a risk and an owner."
+ },
+ {
+  "id": "1.6-q-27",
+  "type": "mcq",
+  "objective": "Partnering",
+  "difficulty": 2,
+  "prompt": "Why follow up a month after an agreed action?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To check it happened and worked, and to build trust by closing the loop",
+    "correct": true,
+    "why": "Right. Follow-up is where credibility comes from."
+   },
+   {
+    "id": "b",
+    "text": "To find someone to blame if it didn't",
+    "correct": false,
+    "why": "Follow-up is about learning, not blame."
+   },
+   {
+    "id": "c",
+    "text": "Because auditors require it",
+    "correct": false,
+    "why": "Not the reason here."
+   },
+   {
+    "id": "d",
+    "text": "It isn't necessary once agreed",
+    "correct": false,
+    "why": "Many agreed actions never happen without follow-up."
+   }
+  ],
+  "explanation": "Close the loop."
+ },
+ {
+  "id": "1.6-q-28",
+  "type": "mcq",
+  "objective": "Careers",
+  "difficulty": 1,
+  "prompt": "Which statement best describes how FP&A roles change as you progress?",
+  "options": [
+   {
+    "id": "a",
+    "text": "From accuracy and speed, to ownership, to leading and influencing, to setting direction",
+    "correct": true,
+    "why": "Right. Each level adds a different kind of skill."
+   },
+   {
+    "id": "b",
+    "text": "From Excel to more advanced Excel",
+    "correct": false,
+    "why": "Technical skill stays important but stops being the differentiator."
+   },
+   {
+    "id": "c",
+    "text": "From working alone to never using models",
+    "correct": false,
+    "why": "Leaders still rely on models; they just build fewer."
+   },
+   {
+    "id": "d",
+    "text": "There's no change; only the title changes",
+    "correct": false,
+    "why": "Scope and expectations change a lot."
+   }
+  ],
+  "explanation": "Build the base, then add ownership and influence."
+ },
+ {
+  "id": "1.6-q-29",
+  "type": "mcq",
+  "objective": "Careers",
+  "difficulty": 1,
+  "prompt": "What is CPA(K)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Kenya's professional accounting qualification, awarded by KASNEB",
+    "correct": true,
+    "why": "Right. It's widely recognised by Kenyan employers."
+   },
+   {
+    "id": "b",
+    "text": "An FP&A-only certificate from the US",
+    "correct": false,
+    "why": "That describes certificates like the AFP's FPAC."
+   },
+   {
+    "id": "c",
+    "text": "An investment analyst charter",
+    "correct": false,
+    "why": "That's closer to the CFA."
+   },
+   {
+    "id": "d",
+    "text": "A Power BI certification",
+    "correct": false,
+    "why": "That's a Microsoft certification."
+   }
+  ],
+  "explanation": "You're already on this track; this programme complements it."
+ },
+ {
+  "id": "1.6-q-30",
+  "type": "numeric",
+  "objective": "Careers",
+  "difficulty": 2,
+  "prompt": "An analyst's 40-hour week: 14 hours data gathering, 12 hours recurring reports, 10 hours analysis, 4 hours with managers. What percentage of the week goes to analysis and partnering?",
+  "answer": {
+   "value": 35,
+   "tolerance": 0,
+   "unit": "%",
+   "calc": "valueAddPct"
+  },
+  "explanation": "(10 + 4) ÷ 40 = 35%."
+ },
+ {
+  "id": "1.6-q-31",
+  "type": "numeric",
+  "objective": "Careers",
+  "difficulty": 2,
+  "prompt": "Automation frees 10 hours, which move to analysis and partnering. What percentage of the 40-hour week goes to analysis and partnering now?",
+  "answer": {
+   "value": 60,
+   "tolerance": 0,
+   "unit": "%",
+   "calc": "valueAddPctAfter"
+  },
+  "explanation": "(10 + 4 + 10) ÷ 40 = 60%."
+ },
+ {
+  "id": "1.6-q-32",
+  "type": "mcq",
+  "objective": "Careers",
+  "difficulty": 2,
+  "prompt": "Which is the strongest evidence of skill on an FP&A CV?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Built a refreshable petty-cash pipeline that saves 17 hours a year\", with a link or screenshot",
+    "correct": true,
+    "why": "Right. Specific, quantified, provable work."
+   },
+   {
+    "id": "b",
+    "text": "\"Proficient in Power Query\"",
+    "correct": false,
+    "why": "A claim without evidence."
+   },
+   {
+    "id": "c",
+    "text": "\"Hard-working team player\"",
+    "correct": false,
+    "why": "True of most candidates and impossible to verify."
+   },
+   {
+    "id": "d",
+    "text": "\"Attended a Power Query webinar\"",
+    "correct": false,
+    "why": "Attendance isn't capability."
+   }
+  ],
+  "explanation": "Your Projects tab is your portfolio."
+ },
+ {
+  "id": "1.6-q-33",
+  "type": "mcq",
+  "objective": "Careers",
+  "difficulty": 2,
+  "prompt": "Which is a \"side door\" move that FP&A skills transfer well to?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Finance BI and data analytics",
+    "correct": true,
+    "why": "Right. Also strategy, controllership, treasury and investor relations."
+   },
+   {
+    "id": "b",
+    "text": "Only external audit",
+    "correct": false,
+    "why": "Audit is possible, but it isn't the only or most natural move."
+   },
+   {
+    "id": "c",
+    "text": "None; FP&A skills are very narrow",
+    "correct": false,
+    "why": "FP&A skills are among the most transferable in finance."
+   },
+   {
+    "id": "d",
+    "text": "Human resources administration",
+    "correct": false,
+    "why": "Possible but not a natural extension of FP&A skills."
+   }
+  ],
+  "explanation": "A sideways move can be a step up in skills."
+ },
+ {
+  "id": "1.6-q-34",
+  "type": "spot-error",
+  "objective": "Careers",
+  "difficulty": 2,
+  "prompt": "A candidate answers \"Where do you see yourself in five years?\" with \"In your job.\" What's the weakness?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's vague and may sound threatening; a strong answer is specific, credible and linked to current actions",
+    "correct": true,
+    "why": "Right. Ambition with a plan convinces."
+   },
+   {
+    "id": "b",
+    "text": "It's too modest",
+    "correct": false,
+    "why": "Modesty isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "It's too long",
+    "correct": false,
+    "why": "Length isn't the issue."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; confidence is always good",
+    "correct": false,
+    "why": "Confidence without substance doesn't help."
+   }
+  ],
+  "explanation": "Specific role, specific skills, linked to what you're doing now."
+ },
+ {
+  "id": "1.6-q-35",
+  "type": "mcq",
+  "objective": "Careers",
+  "difficulty": 3,
+  "prompt": "Three FP&A adverts all ask for \"three-statement modelling\", \"Power BI\" and \"stakeholder communication\". You're strong on the first, learning the second and haven't started the third. What's the best next step?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pick one concrete way to practise communication this month (e.g. present a variance story to your manager) and log it",
+    "correct": true,
+    "why": "Right. Turn one red skill amber, with evidence."
+   },
+   {
+    "id": "b",
+    "text": "Do another modelling course",
+    "correct": false,
+    "why": "That's already your strength."
+   },
+   {
+    "id": "c",
+    "text": "Wait until Phase 4",
+    "correct": false,
+    "why": "Communication matters from your first commentary."
+   },
+   {
+    "id": "d",
+    "text": "Ignore it; technical skills matter most",
+    "correct": false,
+    "why": "Employers explicitly list it."
+   }
+  ],
+  "explanation": "Use the traffic-light exercise to choose your next skill."
+ },
+ {
+  "id": "1.6-q-36",
+  "type": "case",
+  "objective": "Partnering",
+  "difficulty": 3,
+  "prompt": "Your manager asks why January food cost was KES 76,440 over budget at one kitchen. Write the 4–6 sentence commentary you'd send, using the price-volume split.",
+  "modelAnswer": "January food cost was KES 1,756,440, KES 76,440 (4.5%) above budget. Most of the gap, KES 42,000, is volume: we served 86,100 meals against 84,000 planned, because two schools added classes, so this is more children fed rather than overspending. The remaining KES 34,440 is price: cost per meal was KES 20.40 against KES 20.00, mainly because of higher bean prices. I recommend we raise the meal forecast for the rest of the term and ask procurement to review the bean contract before the February order. I'll report on both in next month's pack.",
+  "rubric": [
+   "Leads with the total variance and its size in %",
+   "Splits volume and price with numbers",
+   "Gives the cause of each part",
+   "Makes a recommendation with an action",
+   "Commits to follow-up"
+  ],
+  "explanation": "This is the variance commentary pattern you'll master in module 2.3."
+ },
+ {
+  "id": "1.6-q-37",
+  "type": "excel",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, complete the Maturity self-assessment for your own finance function so All checks is TRUE.",
+  "modelAnswer": "Six scores between 1 and 5 with one line of evidence each (e.g. Data 2: \"kitchen costs come from three exports that don't reconcile; close takes 15 days\"), targets one level up where it matters, and a next step for every gap (e.g. \"Automate the petty-cash export with Power Query by March: owner Arthur\"). Average computed by formula.",
+  "rubric": [
+   "Every dimension scored 1–5 with evidence",
+   "Targets realistic (mostly one level up)",
+   "A next step for every gap, with owner and date",
+   "All checks TRUE"
+  ],
+  "explanation": "This feeds your one-page diagnosis."
+ },
+ {
+  "id": "1.6-q-38",
+  "type": "numeric",
+  "objective": "Role and cycle",
+  "difficulty": 2,
+  "prompt": "The food overspend is KES 76,440 against a budget of KES 1,680,000. What is it as a % of budget? (2 decimal places.)",
+  "answer": {
+   "value": 4.55,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "totalVarPct"
+  },
+  "explanation": "76,440 ÷ 1,680,000 = 4.55%."
+ },
+ {
+  "id": "1.6-q-39",
+  "type": "numeric",
+  "objective": "Role and cycle",
+  "difficulty": 1,
+  "prompt": "Cost per meal was KES 20.40 against a budget of KES 20.00. By what % was cost per meal above budget?",
+  "answer": {
+   "value": 2,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "costPerMealVarPct"
+  },
+  "explanation": "0.40 ÷ 20 = 2%."
+ },
+ {
+  "id": "1.6-q-40",
+  "type": "mcq",
+  "objective": "Maturity",
+  "difficulty": 2,
+  "prompt": "After a maturity self-assessment, what turns a gap into progress?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A specific project for each priority gap, with an owner, a date and a re-score next year",
+    "correct": true,
+    "why": "Right. Gaps without owners stay gaps."
+   },
+   {
+    "id": "b",
+    "text": "Sharing the scores widely",
+    "correct": false,
+    "why": "Visibility helps, but it doesn't close gaps."
+   },
+   {
+    "id": "c",
+    "text": "Buying new software for every gap",
+    "correct": false,
+    "why": "Many gaps are about data definitions, skills or process."
+   },
+   {
+    "id": "d",
+    "text": "Repeating the assessment every month",
+    "correct": false,
+    "why": "Too often; change takes time to show."
+   }
+  ],
+  "explanation": "Score, prioritise, assign, re-score."
+ },
+ {
+  "id": "1.6-q-41",
+  "type": "mcq",
+  "objective": "Careers",
+  "difficulty": 2,
+  "prompt": "Which is usually checked in a live FP&A interview test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Building or fixing a small model in Excel under time, with checks and clear structure",
+    "correct": true,
+    "why": "Right. Modelling tests are common at analyst and senior analyst level."
+   },
+   {
+    "id": "b",
+    "text": "Reciting IFRS paragraph numbers",
+    "correct": false,
+    "why": "Knowing the principles matters; memorising paragraph numbers rarely does."
+   },
+   {
+    "id": "c",
+    "text": "Typing speed",
+    "correct": false,
+    "why": "Speed in Excel matters, but typing tests aren't the norm."
+   },
+   {
+    "id": "d",
+    "text": "Personal investment returns",
+    "correct": false,
+    "why": "Not relevant to FP&A hiring."
+   }
+  ],
+  "explanation": "Phase 4 includes timed mock tests."
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "Time value of money",
+    "NPV and IRR",
+    "Risk, return and the CAPM",
+    "Cost of capital (WACC)",
+    "Capital budgeting: the new-kitchen decision"
+  ]
+}

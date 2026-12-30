@@ -1,0 +1,15 @@
+{
+  "id": "1.4-explainer",
+  "moduleId": "1.4",
+  "title": "How one typed number hides in a row",
+  "duration": 72,
+  "illustration": "row-consistency",
+  "steps": [
+    { "at": 0, "caption": "A row should use one formula in every month.", "narration": "Here's the meals row of a kitchen budget. Every month should use the same formula: school days times meals per day.", "state": { "step": 0 } },
+    { "at": 12, "caption": "Five months link to the input.", "narration": "January and March to June all point at the input cell. Change the input, and they all update.", "state": { "step": 1 } },
+    { "at": 24, "caption": "February was typed: =20*4000.", "narration": "But February was typed in by hand: twenty times four thousand. On screen it looks perfectly normal.", "state": { "step": 2 } },
+    { "at": 36, "caption": "Ctrl+\\ finds it in a second.", "narration": "Select the row and press control backslash. Excel highlights the one cell that's different.", "state": { "step": 3 } },
+    { "at": 47, "caption": "Cost: KES 20,000 of surplus.", "narration": "The damage: two hundred meals a day, for twenty days, at five shillings of contribution each. Twenty thousand shillings, gone without a trace.", "state": { "step": 4 } },
+    { "at": 60, "caption": "Fix: one formula across the row.", "narration": "The fix is the FAST rule: one formula, written once, copied across the whole row. Then checking one cell checks them all.", "state": { "step": 5 } }
+  ]
+}

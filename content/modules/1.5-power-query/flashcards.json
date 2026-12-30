@@ -1,0 +1,127 @@
+[
+ {
+  "id": "1.5-c-01",
+  "front": "What is Power Query?",
+  "back": "Excel's and Power BI's tool for importing and cleaning data with repeatable, recorded steps."
+ },
+ {
+  "id": "1.5-c-02",
+  "front": "Applied Steps?",
+  "back": "The ordered recipe of transformations, replayed on every refresh."
+ },
+ {
+  "id": "1.5-c-03",
+  "front": "Does refresh change the source file?",
+  "back": "No. Power Query reads it and rebuilds the output."
+ },
+ {
+  "id": "1.5-c-04",
+  "front": "Where is the M code?",
+  "back": "Home → Advanced Editor."
+ },
+ {
+  "id": "1.5-c-05",
+  "front": "Connection only?",
+  "back": "A query not loaded to a sheet, available to other queries. Use it for staging."
+ },
+ {
+  "id": "1.5-c-06",
+  "front": "Dates read as 1 April instead of 4 January?",
+  "back": "Change type using locale English (Kenya)."
+ },
+ {
+  "id": "1.5-c-07",
+  "front": "Order for text amounts like \" 18,450.00 \"?",
+  "back": "Trim first, then change type to number."
+ },
+ {
+  "id": "1.5-c-08",
+  "front": "Remove junk rows how?",
+  "back": "By rule (filter on a condition), never by position."
+ },
+ {
+  "id": "1.5-c-09",
+  "front": "Trim?",
+  "back": "Removes leading and trailing spaces."
+ },
+ {
+  "id": "1.5-c-10",
+  "front": "Fill Down?",
+  "back": "Copies a value into the blank cells below it."
+ },
+ {
+  "id": "1.5-c-11",
+  "front": "Unpivot Other Columns?",
+  "back": "Keeps the named columns and turns all others into rows, including future new ones."
+ },
+ {
+  "id": "1.5-c-12",
+  "front": "Column profiling?",
+  "back": "View → Column quality / distribution / profile: errors, empties, distinct values."
+ },
+ {
+  "id": "1.5-c-13",
+  "front": "Append?",
+  "back": "Stacks tables with the same columns: more rows."
+ },
+ {
+  "id": "1.5-c-14",
+  "front": "Merge?",
+  "back": "Joins tables on a key: more columns."
+ },
+ {
+  "id": "1.5-c-15",
+  "front": "Append matches columns by?",
+  "back": "Exact name."
+ },
+ {
+  "id": "1.5-c-16",
+  "front": "Left outer join?",
+  "back": "Keep every row of the first table; add matches from the second."
+ },
+ {
+  "id": "1.5-c-17",
+  "front": "Left anti join?",
+  "back": "Rows in the first table with no match in the second. A reconciliation tool."
+ },
+ {
+  "id": "1.5-c-18",
+  "front": "Totals jump after a merge?",
+  "back": "Duplicate keys in the lookup table."
+ },
+ {
+  "id": "1.5-c-19",
+  "front": "Merge returns nulls for matching-looking keys?",
+  "back": "Check trim, case and data type on both sides."
+ },
+ {
+  "id": "1.5-c-20",
+  "front": "From Folder?",
+  "back": "Combines every file in a folder with the same steps; new files picked up on refresh."
+ },
+ {
+  "id": "1.5-c-21",
+  "front": "Parameter?",
+  "back": "A named value (e.g. FolderPath) used in queries so they change without editing code."
+ },
+ {
+  "id": "1.5-c-22",
+  "front": "New column appears next month?",
+  "back": "Use Choose Columns (keep what you need) so it can't break later steps."
+ },
+ {
+  "id": "1.5-c-23",
+  "front": "Pipeline checks?",
+  "back": "Row counts, totals vs source, unmatched codes, errors."
+ },
+ {
+  "id": "1.5-c-24",
+  "front": "Hours saved (90 → 5 min, monthly)?",
+  "back": "17 hours a year."
+ },
+ {
+  "id": "1.5-c-25",
+  "front": "Scheduled refresh with nobody present?",
+  "back": "Needs a server tool such as Power BI Service, not desktop Excel."
+ }
+]

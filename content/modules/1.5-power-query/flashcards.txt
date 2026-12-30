@@ -1,0 +1,25 @@
+What is Power Query? :: Excel's and Power BI's tool for importing and cleaning data with repeatable, recorded steps.
+Applied Steps? :: The ordered recipe of transformations, replayed on every refresh.
+Does refresh change the source file? :: No. Power Query reads it and rebuilds the output.
+Where is the M code? :: Home → Advanced Editor.
+Connection only? :: A query not loaded to a sheet, available to other queries. Use it for staging.
+Dates read as 1 April instead of 4 January? :: Change type using locale English (Kenya).
+Order for text amounts like " 18,450.00 "? :: Trim first, then change type to number.
+Remove junk rows how? :: By rule (filter on a condition), never by position.
+Trim? :: Removes leading and trailing spaces.
+Fill Down? :: Copies a value into the blank cells below it.
+Unpivot Other Columns? :: Keeps the named columns and turns all others into rows, including future new ones.
+Column profiling? :: View → Column quality / distribution / profile: errors, empties, distinct values.
+Append? :: Stacks tables with the same columns: more rows.
+Merge? :: Joins tables on a key: more columns.
+Append matches columns by? :: Exact name.
+Left outer join? :: Keep every row of the first table; add matches from the second.
+Left anti join? :: Rows in the first table with no match in the second. A reconciliation tool.
+Totals jump after a merge? :: Duplicate keys in the lookup table.
+Merge returns nulls for matching-looking keys? :: Check trim, case and data type on both sides.
+From Folder? :: Combines every file in a folder with the same steps; new files picked up on refresh.
+Parameter? :: A named value (e.g. FolderPath) used in queries so they change without editing code.
+New column appears next month? :: Use Choose Columns (keep what you need) so it can't break later steps.
+Pipeline checks? :: Row counts, totals vs source, unmatched codes, errors.
+Hours saved (90 → 5 min, monthly)? :: 17 hours a year.
+Scheduled refresh with nobody present? :: Needs a server tool such as Power BI Service, not desktop Excel.

@@ -1,0 +1,25 @@
+Four parts of a model? :: Inputs, calculations, outputs, checks.
+FAST stands for? :: Flexible, Appropriate, Structured, Transparent.
+Where does an assumption live? :: Once, on the inputs sheet, with unit and source, linked everywhere.
+Direction of flow? :: One way: inputs → calculations → outputs, left to right, top to bottom.
+One timeline rule? :: The same column means the same period on every sheet.
+Hard-code? :: A typed number where a formula or link should be.
+Row consistency? :: One formula per row, copied across; checking one cell checks the row.
+Shortcut for row differences? :: Ctrl+\ (or Go To Special → Row differences).
+Shortcut to trace precedents? :: Ctrl+[
+How to handle a holiday month? :: Put the difference in an input row (school days), not in a special formula.
+Long formula? :: Split it into helper rows a colleague can read aloud.
+Corkscrew? :: Opening + inflows − outflows = closing; next opening = this closing.
+Three types of check? :: Integrity, reconciliation, reasonableness.
+Why a tolerance in checks? :: Rounding differences cause false alarms, and people learn to ignore checks.
+Master check? :: One cell summarising all checks, shown on every output page.
+Stress test? :: Change a key input a lot; outputs should move as expected.
+Data validation? :: Rules limiting what can be typed into an input cell.
+Kayole messy model: three planted errors? :: Feb meals typed 4,000 (−20,000); May overheads 530,000 (−180,000); total missing June (−112,000).
+Kayole correct six-month surplus? :: KES 231,000.
+File naming rule? :: Entity_Model_Period_vX.Y_Initials.xlsx. Never "final".
+Cover page contents? :: Purpose, owner, status, version, how to use, assumptions, limitations, master check.
+Change log entry? :: Date, version, who, what, why, effect on the headline output.
+Why lock calc and output sheets? :: To prevent accidental overwrites; users change inputs only.
+Why peer review? :: Reviewers see what the model does, not what you meant.
+ICAEW Financial Modelling Code? :: A free, short code of good modelling practice; read it once.

@@ -1,0 +1,152 @@
+{
+  "tvm": {
+    "kind": "calc",
+    "formula": "Future value = PV × (1 + r)ⁿ.  Present value = FV ÷ (1 + r)ⁿ.",
+    "inputs": [
+      { "id": "pv", "label": "Amount today", "min": 10000, "max": 1000000, "step": 10000, "value": 100000, "unit": "KES" },
+      { "id": "r", "label": "Interest rate a year", "min": 0, "max": 0.25, "step": 0.005, "value": 0.09, "unit": "%" },
+      { "id": "n", "label": "Years", "min": 1, "max": 30, "step": 1, "value": 5 }
+    ],
+    "formulas": [
+      { "id": "fv", "expr": "pv * (1 + r) ^ n" },
+      { "id": "growth", "expr": "fv - pv" },
+      { "id": "df", "expr": "1 / (1 + r) ^ n" },
+      { "id": "pvOfPv", "expr": "pv * df" },
+      { "id": "double", "expr": "if(r > 0, 72 / (r * 100), 0)" }
+    ],
+    "outputs": [
+      { "id": "fv", "label": "Future value", "format": "kes" },
+      { "id": "growth", "label": "Interest earned", "format": "kes" },
+      { "id": "df", "label": "Discount factor for that year", "format": "num" },
+      { "id": "pvOfPv", "label": "Today's value of the same amount received then", "format": "kes" },
+      { "id": "double", "label": "Rule of 72: years to double", "format": "years" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Today", "id": "pv" }, { "label": "Future value", "id": "fv" }, { "label": "Its PV", "id": "pvOfPv" } ] }
+  },
+  "npv-irr": {
+    "kind": "calc",
+    "formula": "NPV = −outlay + Σ CFₜ ÷ (1 + r)ᵗ.  IRR is the rate where NPV = 0.",
+    "inputs": [
+      { "id": "r", "label": "Discount rate (WACC)", "min": 0.04, "max": 0.3, "step": 0.0025, "value": 0.1366, "unit": "%" },
+      { "id": "scale", "label": "Operating cash flows, % of plan", "min": 0.6, "max": 1.3, "step": 0.01, "value": 1, "unit": "%" },
+      { "id": "capex", "label": "Kitchen capex", "min": 15000000, "max": 35000000, "step": 500000, "value": 25000000, "unit": "KES" }
+    ],
+    "formulas": [
+      { "id": "c0", "expr": "0 - capex - 1000000" },
+      { "id": "c1", "expr": "6000000 * scale" },
+      { "id": "c2", "expr": "8000000 * scale" },
+      { "id": "c3", "expr": "9000000 * scale" },
+      { "id": "c4", "expr": "9000000 * scale" },
+      { "id": "c5", "expr": "9000000 * scale + 3000000" },
+      { "id": "p1", "expr": "c1 / (1 + r)" },
+      { "id": "p2", "expr": "c2 / (1 + r) ^ 2" },
+      { "id": "p3", "expr": "c3 / (1 + r) ^ 3" },
+      { "id": "p4", "expr": "c4 / (1 + r) ^ 4" },
+      { "id": "p5", "expr": "c5 / (1 + r) ^ 5" },
+      { "id": "npv", "expr": "c0 + npv(r, c1, c2, c3, c4, c5)" },
+      { "id": "irr", "expr": "irr(c0, c1, c2, c3, c4, c5)" }
+    ],
+    "outputs": [
+      { "id": "npv", "label": "NPV", "format": "kes", "good": "pos" },
+      { "id": "irr", "label": "IRR", "format": "pct" },
+      { "id": "r", "label": "Hurdle (discount) rate", "format": "pct" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Outlay", "id": "c0" }, { "label": "PV yr 1", "id": "p1" }, { "label": "PV yr 2", "id": "p2" }, { "label": "PV yr 3", "id": "p3" }, { "label": "PV yr 4", "id": "p4" }, { "label": "PV yr 5", "id": "p5" } ], "total": "NPV" }
+  },
+  "capm": {
+    "kind": "calc",
+    "formula": "Cost of equity = risk-free rate + beta × equity risk premium",
+    "inputs": [
+      { "id": "rf", "label": "Risk-free rate (Kenya 364-day T-bill)", "min": 0.04, "max": 0.18, "step": 0.0025, "value": 0.09, "unit": "%" },
+      { "id": "b", "label": "Beta", "min": 0, "max": 2.5, "step": 0.05, "value": 1.1 },
+      { "id": "erp", "label": "Equity risk premium", "min": 0.03, "max": 0.12, "step": 0.0025, "value": 0.07, "unit": "%" }
+    ],
+    "formulas": [
+      { "id": "riskPart", "expr": "b * erp" },
+      { "id": "ke", "expr": "rf + riskPart" }
+    ],
+    "outputs": [
+      { "id": "riskPart", "label": "Reward for risk (beta × premium)", "format": "pct" },
+      { "id": "ke", "label": "Cost of equity", "format": "pct" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Risk-free", "id": "rf" }, { "label": "Risk reward", "id": "riskPart" } ], "total": "Cost of equity" }
+  },
+  "wacc": {
+    "kind": "calc",
+    "formula": "WACC = E/V × cost of equity + D/V × cost of debt × (1 − tax)",
+    "inputs": [
+      { "id": "we", "label": "Equity share of funding", "min": 0.2, "max": 1, "step": 0.05, "value": 0.6, "unit": "%" },
+      { "id": "ke", "label": "Cost of equity", "min": 0.08, "max": 0.3, "step": 0.0025, "value": 0.167, "unit": "%" },
+      { "id": "kd", "label": "Pre-tax cost of debt", "min": 0.05, "max": 0.25, "step": 0.0025, "value": 0.13, "unit": "%" },
+      { "id": "t", "label": "Tax rate", "min": 0, "max": 0.4, "step": 0.01, "value": 0.3, "unit": "%" }
+    ],
+    "formulas": [
+      { "id": "wd", "expr": "1 - we" },
+      { "id": "kdat", "expr": "kd * (1 - t)" },
+      { "id": "eq", "expr": "we * ke" },
+      { "id": "dt", "expr": "wd * kdat" },
+      { "id": "wacc", "expr": "eq + dt" }
+    ],
+    "outputs": [
+      { "id": "kdat", "label": "After-tax cost of debt", "format": "pct" },
+      { "id": "eq", "label": "Equity part", "format": "pct" },
+      { "id": "dt", "label": "Debt part", "format": "pct" },
+      { "id": "wacc", "label": "WACC", "format": "pct" }
+    ],
+    "chart": { "type": "waterfall", "items": [ { "label": "Equity", "id": "eq" }, { "label": "Debt", "id": "dt" } ], "total": "WACC" }
+  },
+  "npv-discount": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "y0", "label": "Year 0", "x": 8, "y": 20, "w": 80, "h": 52 },
+      { "id": "y1", "label": "Year 1", "x": 96, "y": 20, "w": 80, "h": 52 },
+      { "id": "y2", "label": "Year 2", "x": 184, "y": 20, "w": 80, "h": 52 },
+      { "id": "y3", "label": "Year 3", "x": 272, "y": 20, "w": 80, "h": 52 },
+      { "id": "y4", "label": "Year 4", "x": 360, "y": 20, "w": 80, "h": 52 },
+      { "id": "y5", "label": "Year 5", "x": 448, "y": 20, "w": 84, "h": 52 },
+      { "id": "rate", "label": "WACC 13.66%", "x": 200, "y": 104, "w": 140, "h": 44 },
+      { "id": "npv", "label": "NPV", "x": 170, "y": 186, "w": 200, "h": 56 }
+    ],
+    "edges": [
+      { "from": "y1", "to": "rate" }, { "from": "y2", "to": "rate" }, { "from": "y3", "to": "rate" }, { "from": "y4", "to": "rate" }, { "from": "y5", "to": "rate" },
+      { "from": "rate", "to": "npv" }, { "from": "y0", "to": "npv" }
+    ],
+    "steps": [
+      { "caption": "The new kitchen: pay KES 26m today (capex plus working capital), receive cash for five years.", "active": ["y0", "y1", "y2", "y3", "y4", "y5"], "values": { "y0": "−26.0m", "y1": "6.0m", "y2": "8.0m", "y3": "9.0m", "y4": "9.0m", "y5": "12.0m" } },
+      { "caption": "Adding them up gives +18m. But a shilling in year 5 is worth less than a shilling today.", "active": ["y0", "y1", "y2", "y3", "y4", "y5", "npv"], "values": { "npv": "+18.0m (wrong)" } },
+      { "caption": "So each year is discounted at the cost of capital, 13.66% a year.", "active": ["rate"] },
+      { "caption": "Year 1: 6.0m ÷ 1.1366 = 5.28m.", "active": ["y1", "rate"], "values": { "y1": "5.28m" } },
+      { "caption": "Year 2: 8.0m ÷ 1.1366² = 6.19m.", "active": ["y2", "rate"], "values": { "y1": "5.28m", "y2": "6.19m" } },
+      { "caption": "Year 3: 9.0m ÷ 1.1366³ = 6.13m.", "active": ["y3", "rate"], "values": { "y1": "5.28m", "y2": "6.19m", "y3": "6.13m" } },
+      { "caption": "Years 4 and 5 shrink more: 5.39m and 6.33m (year 5 includes salvage and working capital back).", "active": ["y4", "y5", "rate"], "values": { "y1": "5.28m", "y2": "6.19m", "y3": "6.13m", "y4": "5.39m", "y5": "6.33m" } },
+      { "caption": "Add the present values and subtract the 26m outlay: NPV = +3.32m. The kitchen creates value.", "active": ["y0", "y1", "y2", "y3", "y4", "y5", "npv"], "values": { "y0": "−26.0m", "y1": "5.28m", "y2": "6.19m", "y3": "6.13m", "y4": "5.39m", "y5": "6.33m", "npv": "+3.32m" } },
+      { "caption": "IRR is the rate that would make NPV exactly zero: 18.3%. It beats 13.66%, so the answers agree: build it.", "active": ["rate", "npv"], "values": { "rate": "IRR 18.3%", "npv": "0 at 18.3%" } }
+    ]
+  },
+  "capex-process": {
+    "kind": "steps", "width": 520, "height": 300,
+    "nodes": [
+      { "id": "idea", "label": "Idea & strategy fit", "x": 10, "y": 10, "w": 160, "h": 48 },
+      { "id": "cf", "label": "Incremental cash flows", "x": 180, "y": 10, "w": 160, "h": 48 },
+      { "id": "rate", "label": "Hurdle rate (WACC)", "x": 350, "y": 10, "w": 160, "h": 48 },
+      { "id": "npv", "label": "NPV, IRR, payback", "x": 180, "y": 110, "w": 160, "h": 48 },
+      { "id": "sens", "label": "Sensitivities", "x": 10, "y": 210, "w": 160, "h": 48 },
+      { "id": "risk", "label": "Risks & options", "x": 180, "y": 210, "w": 160, "h": 48 },
+      { "id": "dec", "label": "Decision & post-audit", "x": 350, "y": 210, "w": 160, "h": 48 }
+    ],
+    "edges": [
+      { "from": "idea", "to": "cf" }, { "from": "cf", "to": "npv" }, { "from": "rate", "to": "npv" },
+      { "from": "npv", "to": "sens" }, { "from": "npv", "to": "risk" }, { "from": "sens", "to": "dec" }, { "from": "risk", "to": "dec" }
+    ],
+    "steps": [
+      { "caption": "A capital budgeting case has seven parts. Boards care about all of them, not just the NPV.", "active": ["idea", "cf", "rate", "npv", "sens", "risk", "dec"] },
+      { "caption": "1. Why this project? Which strategy does it serve (more schools, lower cost per meal)?", "active": ["idea"] },
+      { "caption": "2. Incremental cash flows only: what changes if we build vs. if we don't. Include working capital and salvage; exclude sunk costs and financing.", "active": ["idea", "cf"] },
+      { "caption": "3. The hurdle rate: the return investors require for this risk, usually WACC.", "active": ["rate"] },
+      { "caption": "4. Discount: NPV +3.32m, IRR 18.3%, payback 3.3 years.", "active": ["cf", "rate", "npv"] },
+      { "caption": "5. Sensitivities: NPV stays positive until operating cash flows fall about 12% below plan.", "active": ["npv", "sens"] },
+      { "caption": "6. Risks and options: contract renewals, food inflation, the option to expand later.", "active": ["npv", "risk"] },
+      { "caption": "7. Decide, then post-audit: compare actual cash flows with the case after a year. That's how forecasting gets better.", "active": ["sens", "risk", "dec"] }
+    ]
+  }
+}

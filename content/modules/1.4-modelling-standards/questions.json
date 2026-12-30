@@ -1,0 +1,1159 @@
+[
+ {
+  "id": "1.4-q-01",
+  "type": "mcq",
+  "objective": "Model structure",
+  "difficulty": 1,
+  "prompt": "What are the four core parts of a well-structured model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Inputs, calculations, outputs and checks",
+    "correct": true,
+    "why": "Right. Each has its own place, and information flows from inputs to outputs."
+   },
+   {
+    "id": "b",
+    "text": "Revenue, costs, profit and cash",
+    "correct": false,
+    "why": "Those are what a model calculates, not how it's structured."
+   },
+   {
+    "id": "c",
+    "text": "Data, charts, pivots and macros",
+    "correct": false,
+    "why": "These are tools, not structural parts."
+   },
+   {
+    "id": "d",
+    "text": "Draft, review, issue and archive",
+    "correct": false,
+    "why": "That's the version life cycle (lesson 4), not the model's structure."
+   }
+  ],
+  "explanation": "Separate places for separate jobs, flowing one way."
+ },
+ {
+  "id": "1.4-q-02",
+  "type": "mcq",
+  "objective": "Model structure",
+  "difficulty": 1,
+  "prompt": "Where should the price per meal (KES 25) appear in a FAST-style model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Once, on the inputs sheet, labelled with its unit and source, and linked everywhere it's used",
+    "correct": true,
+    "why": "Correct. Change it once and the whole model updates."
+   },
+   {
+    "id": "b",
+    "text": "Typed into each revenue formula",
+    "correct": false,
+    "why": "That hides the assumption and makes changes error-prone."
+   },
+   {
+    "id": "c",
+    "text": "On the output page, so readers can see it",
+    "correct": false,
+    "why": "Outputs can display it, but by linking, not as the place it's entered."
+   },
+   {
+    "id": "d",
+    "text": "In a comment on the revenue row",
+    "correct": false,
+    "why": "Comments aren't used by formulas."
+   }
+  ],
+  "explanation": "An input appears once and is referenced everywhere else."
+ },
+ {
+  "id": "1.4-q-03",
+  "type": "mcq",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "Why should information in a model flow in one direction (inputs → calculations → outputs)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It makes the logic easy to follow and avoids circular references and backward links",
+    "correct": true,
+    "why": "Right. A reviewer can trace any number from left to right."
+   },
+   {
+    "id": "b",
+    "text": "Excel can't calculate formulas that point backwards",
+    "correct": false,
+    "why": "Excel can; it's just harder for people to follow."
+   },
+   {
+    "id": "c",
+    "text": "It makes the file smaller",
+    "correct": false,
+    "why": "File size isn't the reason."
+   },
+   {
+    "id": "d",
+    "text": "It's required by IFRS",
+    "correct": false,
+    "why": "IFRS covers financial statements, not spreadsheet design."
+   }
+  ],
+  "explanation": "Readability and control, not technical necessity."
+ },
+ {
+  "id": "1.4-q-04",
+  "type": "spot-error",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "A model has January to December in columns C to N on the Revenue sheet, but in columns D to O on the Costs sheet. What's the risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Formulas linking the sheets can easily pick up the wrong month; FAST models use one consistent timeline on every sheet",
+    "correct": true,
+    "why": "Right. A formula subtracting Costs!D5 from Revenue!D5 would mix February costs with January revenue."
+   },
+   {
+    "id": "b",
+    "text": "None, as long as headers are labelled",
+    "correct": false,
+    "why": "Labels help people, but formulas reference columns, not headers."
+   },
+   {
+    "id": "c",
+    "text": "The file will calculate more slowly",
+    "correct": false,
+    "why": "Speed isn't the issue; accuracy is."
+   },
+   {
+    "id": "d",
+    "text": "Excel will show an error",
+    "correct": false,
+    "why": "Excel won't notice; it will happily calculate the wrong months."
+   }
+  ],
+  "explanation": "Same column, same period, every sheet."
+ },
+ {
+  "id": "1.4-q-05",
+  "type": "numeric",
+  "objective": "Model structure",
+  "difficulty": 1,
+  "prompt": "The Kayole kitchen serves 4,200 meals per school day and January has 20 school days. How many meals in January?",
+  "answer": {
+   "value": 84000,
+   "tolerance": 0,
+   "unit": "meals",
+   "calc": "mealsJan"
+  },
+  "explanation": "20 × 4,200 = 84,000."
+ },
+ {
+  "id": "1.4-q-06",
+  "type": "numeric",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "January: 84,000 meals at a price of KES 25 and food cost of KES 20 per meal, with KES 350,000 of overheads. What is January's surplus in KES?",
+  "answer": {
+   "value": 70000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "surplusJan"
+  },
+  "explanation": "Contribution 84,000 × 5 = 420,000. Less overheads 350,000 = 70,000."
+ },
+ {
+  "id": "1.4-q-07",
+  "type": "numeric",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "April has only 6 school days. With the same inputs, what is April's surplus in KES? (Use a minus sign for a deficit.)",
+  "answer": {
+   "value": -224000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "surplusApr"
+  },
+  "explanation": "6 × 4,200 × 5 = 126,000 contribution, less 350,000 overheads = −224,000. Overheads don't stop in the holidays."
+ },
+ {
+  "id": "1.4-q-08",
+  "type": "numeric",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "How many meals a month does the kitchen need to cover KES 350,000 of overheads at KES 5 of contribution per meal?",
+  "answer": {
+   "value": 70000,
+   "tolerance": 0,
+   "unit": "meals",
+   "calc": "breakevenMealsMonth"
+  },
+  "explanation": "350,000 ÷ 5 = 70,000 meals: about 16.7 school days at 4,200 a day."
+ },
+ {
+  "id": "1.4-q-09",
+  "type": "mcq",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "What does the \"A\" in FAST stand for, and what does it mean in practice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Appropriate: match the model's size and complexity to the decision it supports",
+    "correct": true,
+    "why": "Right. A two-hour estimate doesn't need a five-year model's scaffolding."
+   },
+   {
+    "id": "b",
+    "text": "Accurate: every number must be audited",
+    "correct": false,
+    "why": "Accuracy matters, but the A is about appropriateness."
+   },
+   {
+    "id": "c",
+    "text": "Automated: use macros wherever possible",
+    "correct": false,
+    "why": "FAST is cautious about macros; they reduce transparency."
+   },
+   {
+    "id": "d",
+    "text": "Annual: models should be annual",
+    "correct": false,
+    "why": "Time periods depend on the decision."
+   }
+  ],
+  "explanation": "FAST: Flexible, Appropriate, Structured, Transparent."
+ },
+ {
+  "id": "1.4-q-10",
+  "type": "mcq",
+  "objective": "Formulas and rows",
+  "difficulty": 1,
+  "prompt": "What is a hard-code?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A typed number where a formula or link should be",
+    "correct": true,
+    "why": "Right. It's invisible on screen and goes stale when assumptions change."
+   },
+   {
+    "id": "b",
+    "text": "A formula that's too long",
+    "correct": false,
+    "why": "Long formulas are a separate problem."
+   },
+   {
+    "id": "c",
+    "text": "A password-protected sheet",
+    "correct": false,
+    "why": "That's protection, not a hard-code."
+   },
+   {
+    "id": "d",
+    "text": "A named range",
+    "correct": false,
+    "why": "Names are references, not typed numbers."
+   }
+  ],
+  "explanation": "Hard-codes are the most common serious modelling error."
+ },
+ {
+  "id": "1.4-q-11",
+  "type": "spot-error",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "Kayole's Meals row has `=20*4200`, `=20*4000`, `=22*4200`, `=6*4200`, `=21*4200`, `=22*4200` for January to June. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "February uses 4,000 instead of the 4,200 input, and every month has typed numbers instead of links",
+    "correct": true,
+    "why": "Right. The February cell is inconsistent and all cells are hard-coded."
+   },
+   {
+    "id": "b",
+    "text": "April should be 20 days",
+    "correct": false,
+    "why": "April is mostly holiday; 6 days is the input."
+   },
+   {
+    "id": "c",
+    "text": "Nothing; the totals look reasonable",
+    "correct": false,
+    "why": "Reasonable-looking totals are exactly how these errors survive."
+   },
+   {
+    "id": "d",
+    "text": "The row should be in shillings",
+    "correct": false,
+    "why": "Meals are a count; revenue comes on the next row."
+   }
+  ],
+  "explanation": "Link every month to the inputs with one formula: =days × meals per day."
+ },
+ {
+  "id": "1.4-q-12",
+  "type": "numeric",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "February meals were typed as 20 × 4,000 instead of 20 × 4,200. Contribution is KES 5 per meal. By how much does this understate surplus, in KES?",
+  "answer": {
+   "value": 20000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "errFebContribution"
+  },
+  "explanation": "20 × 200 = 4,000 meals × KES 5 = 20,000."
+ },
+ {
+  "id": "1.4-q-13",
+  "type": "numeric",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "The total surplus formula is `=SUM(C6:G6)` but the months run C to H. June's surplus is 22 days × 4,200 × KES 5 − 350,000. How much does the total miss, in KES?",
+  "answer": {
+   "value": 112000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "totalRowShortBy"
+  },
+  "explanation": "June: 462,000 − 350,000 = 112,000, which the short range drops."
+ },
+ {
+  "id": "1.4-q-14",
+  "type": "mcq",
+  "objective": "Formulas and rows",
+  "difficulty": 1,
+  "prompt": "Which Excel shortcut selects the cells in a row whose formulas differ from the rest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ctrl+\\ (row differences)",
+    "correct": true,
+    "why": "Right. Select the row first; Excel highlights the odd ones out."
+   },
+   {
+    "id": "b",
+    "text": "Ctrl+[",
+    "correct": false,
+    "why": "That traces precedents (jumps to the cells a formula uses)."
+   },
+   {
+    "id": "c",
+    "text": "Ctrl+Shift+L",
+    "correct": false,
+    "why": "That toggles filters."
+   },
+   {
+    "id": "d",
+    "text": "F4",
+    "correct": false,
+    "why": "That cycles $ locks while editing a reference."
+   }
+  ],
+  "explanation": "Also available as Go To Special → Row differences."
+ },
+ {
+  "id": "1.4-q-15",
+  "type": "mcq",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "A formula runs to 400 characters with five nested IFs. What does FAST-style practice suggest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Break it into helper rows that each do one step and can be checked",
+    "correct": true,
+    "why": "Right. Short, readable formulas are easier to review and less error-prone."
+   },
+   {
+    "id": "b",
+    "text": "Convert it to a macro",
+    "correct": false,
+    "why": "Macros are less transparent than formulas."
+   },
+   {
+    "id": "c",
+    "text": "Leave it; long formulas are more efficient",
+    "correct": false,
+    "why": "Efficiency rarely matters next to reviewability."
+   },
+   {
+    "id": "d",
+    "text": "Hide the column",
+    "correct": false,
+    "why": "Hiding logic makes review harder."
+   }
+  ],
+  "explanation": "If a colleague can't read it aloud, split it."
+ },
+ {
+  "id": "1.4-q-16",
+  "type": "mcq",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "Which is the best way to handle April being a holiday month in a monthly kitchen model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A school-days input row (or a holiday flag row) used by the same formula in every month",
+    "correct": true,
+    "why": "Right. The difference lives in an input, so the formula stays consistent."
+   },
+   {
+    "id": "b",
+    "text": "A special formula in April only",
+    "correct": false,
+    "why": "That breaks row consistency and is easy to miss."
+   },
+   {
+    "id": "c",
+    "text": "Typing April's numbers by hand",
+    "correct": false,
+    "why": "Hard-codes are invisible and go stale."
+   },
+   {
+    "id": "d",
+    "text": "Deleting April's column",
+    "correct": false,
+    "why": "That breaks the timeline."
+   }
+  ],
+  "explanation": "Push exceptions into inputs, not formulas."
+ },
+ {
+  "id": "1.4-q-17",
+  "type": "mcq",
+  "objective": "Formulas and rows",
+  "difficulty": 3,
+  "prompt": "What is a corkscrew in a model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Opening balance + inflows − outflows = closing balance, with each period's opening linked to the prior closing",
+    "correct": true,
+    "why": "Right. It's how balances (cash, debt, stock) are built reliably."
+   },
+   {
+    "id": "b",
+    "text": "A circular reference used for interest",
+    "correct": false,
+    "why": "Circularity is a separate issue."
+   },
+   {
+    "id": "c",
+    "text": "A chart showing cumulative values",
+    "correct": false,
+    "why": "That's a visual, not a calculation structure."
+   },
+   {
+    "id": "d",
+    "text": "A nested IF statement",
+    "correct": false,
+    "why": "That's a formula pattern, not a balance structure."
+   }
+  ],
+  "explanation": "Flows build balances. You'll use corkscrews in every three-statement model."
+ },
+ {
+  "id": "1.4-q-18",
+  "type": "spot-error",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "A reviewer finds `=C3*25` for revenue and `=C3*Inputs!$C$3` in the next column. Both give the same answer today. Why is the first one a problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The 25 is a hard-code: if the price input changes, January won't update and the row becomes inconsistent",
+    "correct": true,
+    "why": "Right. Same answer today, wrong answer after the next change."
+   },
+   {
+    "id": "b",
+    "text": "It should use 25%",
+    "correct": false,
+    "why": "The price is KES 25, not a percentage."
+   },
+   {
+    "id": "c",
+    "text": "Absolute references aren't allowed",
+    "correct": false,
+    "why": "Locking the input cell with $ is correct practice."
+   },
+   {
+    "id": "d",
+    "text": "There's no problem if the answers match",
+    "correct": false,
+    "why": "Matching today doesn't protect tomorrow."
+   }
+  ],
+  "explanation": "Link, don't type."
+ },
+ {
+  "id": "1.4-q-19",
+  "type": "mcq",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "How should costs be signed in a model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Choose one convention (e.g. costs positive, subtracted in totals), label it, and use it everywhere",
+    "correct": true,
+    "why": "Right. Consistency and labelling matter more than which convention you pick."
+   },
+   {
+    "id": "b",
+    "text": "Always negative",
+    "correct": false,
+    "why": "That's one valid convention, but not required."
+   },
+   {
+    "id": "c",
+    "text": "Positive in some sheets and negative in others, as convenient",
+    "correct": false,
+    "why": "That's how sign errors are born."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't matter",
+    "correct": false,
+    "why": "Mixed signs cause double-negatives and wrong totals."
+   }
+  ],
+  "explanation": "State your sign convention on the cover page."
+ },
+ {
+  "id": "1.4-q-20",
+  "type": "mcq",
+  "objective": "Checks",
+  "difficulty": 1,
+  "prompt": "Which is an integrity check?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Total surplus minus the sum of monthly surpluses equals zero",
+    "correct": true,
+    "why": "Right. It tests the model's own numbers agree."
+   },
+   {
+    "id": "b",
+    "text": "Revenue for January equals revenue in Sage",
+    "correct": false,
+    "why": "That's a reconciliation check against an outside source."
+   },
+   {
+    "id": "c",
+    "text": "Margin above 60% triggers a warning",
+    "correct": false,
+    "why": "That's a reasonableness flag."
+   },
+   {
+    "id": "d",
+    "text": "The file name follows the naming rule",
+    "correct": false,
+    "why": "That's version control."
+   }
+  ],
+  "explanation": "Integrity, reconciliation, reasonableness: three types of check."
+ },
+ {
+  "id": "1.4-q-21",
+  "type": "mcq",
+  "objective": "Checks",
+  "difficulty": 2,
+  "prompt": "Why use `=ABS(A1-B1)<0.5` rather than `=A1=B1` in a check?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tiny floating-point and rounding differences can make an exact comparison fail even when the model is right",
+    "correct": true,
+    "why": "Right. A tolerance stops false alarms, which people learn to ignore."
+   },
+   {
+    "id": "b",
+    "text": "ABS is faster",
+    "correct": false,
+    "why": "Speed isn't the reason."
+   },
+   {
+    "id": "c",
+    "text": "= doesn't work on numbers",
+    "correct": false,
+    "why": "It does; it's just too strict for decimals."
+   },
+   {
+    "id": "d",
+    "text": "To allow errors up to KES 1,000",
+    "correct": false,
+    "why": "The tolerance should be tiny, not material."
+   }
+  ],
+  "explanation": "False alarms train people to ignore checks."
+ },
+ {
+  "id": "1.4-q-22",
+  "type": "mcq",
+  "objective": "Checks",
+  "difficulty": 2,
+  "prompt": "Where should the master check appear?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On every output page and the first screen of the file, ideally highlighted green or red",
+    "correct": true,
+    "why": "Right. The reader should see it before reading any number."
+   },
+   {
+    "id": "b",
+    "text": "At the bottom of the last calculation sheet",
+    "correct": false,
+    "why": "Nobody looks there."
+   },
+   {
+    "id": "c",
+    "text": "Only in the change log",
+    "correct": false,
+    "why": "The log records history, not current status."
+   },
+   {
+    "id": "d",
+    "text": "In a hidden sheet",
+    "correct": false,
+    "why": "Hidden checks don't protect anyone."
+   }
+  ],
+  "explanation": "Make errors announce themselves."
+ },
+ {
+  "id": "1.4-q-23",
+  "type": "numeric",
+  "objective": "Checks",
+  "difficulty": 2,
+  "prompt": "The messy Kayole model shows a six-month surplus of −81,000; the correct figure is 231,000. What gap, in KES, should the checks explain?",
+  "answer": {
+   "value": 312000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "checkGap"
+  },
+  "explanation": "231,000 − (−81,000) = 312,000: 20,000 (Feb) + 180,000 (May) + 112,000 (June dropped)."
+ },
+ {
+  "id": "1.4-q-24",
+  "type": "numeric",
+  "objective": "Checks",
+  "difficulty": 1,
+  "prompt": "May overheads were typed as 530,000 instead of 350,000. By how much is surplus understated, in KES?",
+  "answer": {
+   "value": 180000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "errMayOverhead"
+  },
+  "explanation": "530,000 − 350,000 = 180,000."
+ },
+ {
+  "id": "1.4-q-25",
+  "type": "mcq",
+  "objective": "Checks",
+  "difficulty": 2,
+  "prompt": "Which check would catch the transposed May overheads (530,000 instead of 350,000) most directly?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A flag when any month's overheads differ from the input (or from the average by more than 20%)",
+    "correct": true,
+    "why": "Right. It's a reasonableness flag aimed at exactly this kind of typo."
+   },
+   {
+    "id": "b",
+    "text": "Total = sum of months",
+    "correct": false,
+    "why": "The total would still equal the (wrong) sum of months."
+   },
+   {
+    "id": "c",
+    "text": "Balance sheet balances",
+    "correct": false,
+    "why": "This model has no balance sheet."
+   },
+   {
+    "id": "d",
+    "text": "File named correctly",
+    "correct": false,
+    "why": "Naming doesn't test numbers."
+   }
+  ],
+  "explanation": "Integrity checks catch structural errors; reasonableness flags catch odd values."
+ },
+ {
+  "id": "1.4-q-26",
+  "type": "spot-error",
+  "objective": "Checks",
+  "difficulty": 3,
+  "prompt": "A model's check cell reads `=SUM(C6:H6)-SUM(C6:H6)`. It always shows 0. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It compares a range with itself, so it can never fail; it should compare the total cell (I6) with the sum of months",
+    "correct": true,
+    "why": "Right. A check that can't fail is worse than none: it gives false comfort."
+   },
+   {
+    "id": "b",
+    "text": "It should use AVERAGE",
+    "correct": false,
+    "why": "The comparison logic is the problem, not the function."
+   },
+   {
+    "id": "c",
+    "text": "Zero means the model is correct",
+    "correct": false,
+    "why": "Here zero means nothing at all."
+   },
+   {
+    "id": "d",
+    "text": "It needs a tolerance",
+    "correct": false,
+    "why": "A tolerance doesn't help a check that compares a thing with itself."
+   }
+  ],
+  "explanation": "Test every check by breaking the model on purpose and seeing it fail."
+ },
+ {
+  "id": "1.4-q-27",
+  "type": "mcq",
+  "objective": "Checks",
+  "difficulty": 2,
+  "prompt": "What does data validation do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Limits what can be entered in an input cell, e.g. a dropdown of kitchen names or a 0–10,000 range",
+    "correct": true,
+    "why": "Right. It prevents errors at entry rather than catching them later."
+   },
+   {
+    "id": "b",
+    "text": "Checks totals add up",
+    "correct": false,
+    "why": "That's a check formula."
+   },
+   {
+    "id": "c",
+    "text": "Protects the sheet with a password",
+    "correct": false,
+    "why": "That's sheet protection."
+   },
+   {
+    "id": "d",
+    "text": "Validates the model against Sage",
+    "correct": false,
+    "why": "That's a reconciliation."
+   }
+  ],
+  "explanation": "Prevention beats detection."
+ },
+ {
+  "id": "1.4-q-28",
+  "type": "mcq",
+  "objective": "Checks",
+  "difficulty": 3,
+  "prompt": "Before sending a budget model, what does a stress test involve?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Changing a key input by a large amount to see if outputs move in the expected direction and size",
+    "correct": true,
+    "why": "Right. It exposes broken links and hard-codes that ignore inputs."
+   },
+   {
+    "id": "b",
+    "text": "Running the model on a slow computer",
+    "correct": false,
+    "why": "That tests hardware, not logic."
+   },
+   {
+    "id": "c",
+    "text": "Asking the recipient if the numbers look right",
+    "correct": false,
+    "why": "That's their review, not your test."
+   },
+   {
+    "id": "d",
+    "text": "Deleting all checks to see what happens",
+    "correct": false,
+    "why": "That removes protection."
+   }
+  ],
+  "explanation": "If doubling meals doesn't double food cost, something's broken."
+ },
+ {
+  "id": "1.4-q-29",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 1,
+  "prompt": "Which file name follows a good naming rule?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Kayole_Budget_2027H1_v0.3_AO.xlsx",
+    "correct": true,
+    "why": "Right. Entity, model, period, version and owner, in a fixed order."
+   },
+   {
+    "id": "b",
+    "text": "Budget FINAL final2.xlsx",
+    "correct": false,
+    "why": "\"Final\" versions multiply; nobody knows which is real."
+   },
+   {
+    "id": "c",
+    "text": "Copy of budget (3).xlsx",
+    "correct": false,
+    "why": "Tells you nothing about the content or version."
+   },
+   {
+    "id": "d",
+    "text": "kayole.xlsx",
+    "correct": false,
+    "why": "No period, version or owner."
+   }
+  ],
+  "explanation": "A naming rule makes the current version obvious."
+ },
+ {
+  "id": "1.4-q-30",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 1,
+  "prompt": "What belongs on a model's cover page?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Purpose, owner, status, version, how to use it, key assumptions and limitations, and the master check",
+    "correct": true,
+    "why": "Right. Everything a new user needs in one screen."
+   },
+   {
+    "id": "b",
+    "text": "The full change history",
+    "correct": false,
+    "why": "That's the change log's job."
+   },
+   {
+    "id": "c",
+    "text": "All the inputs",
+    "correct": false,
+    "why": "Inputs have their own sheet."
+   },
+   {
+    "id": "d",
+    "text": "The auditor's opinion",
+    "correct": false,
+    "why": "Models don't have audit opinions."
+   }
+  ],
+  "explanation": "The cover page answers \"what is this and can I trust it?\""
+ },
+ {
+  "id": "1.4-q-31",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 2,
+  "prompt": "What should a change-log entry include?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Date, version, who, what changed, why, and the effect on the headline output",
+    "correct": true,
+    "why": "Right. The effect is what makes \"why did the number move?\" a ten-second question."
+   },
+   {
+    "id": "b",
+    "text": "Only the date and version",
+    "correct": false,
+    "why": "Without what and why, the log can't explain movements."
+   },
+   {
+    "id": "c",
+    "text": "A copy of the old file",
+    "correct": false,
+    "why": "Archive old versions separately; the log explains them."
+   },
+   {
+    "id": "d",
+    "text": "The reviewer's signature only",
+    "correct": false,
+    "why": "Review status matters, but so does the content of the change."
+   }
+  ],
+  "explanation": "Log changes as you make them, not from memory later."
+ },
+ {
+  "id": "1.4-q-32",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 2,
+  "prompt": "Excel on SharePoint keeps a version history automatically. Why do you still need a change log?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Version history shows what changed, not why, or what the effect on the output was",
+    "correct": true,
+    "why": "Right. Explanations live in the log."
+   },
+   {
+    "id": "b",
+    "text": "Version history is often deleted",
+    "correct": false,
+    "why": "It may be kept for a long time; the issue is meaning."
+   },
+   {
+    "id": "c",
+    "text": "Auditors don't accept version history",
+    "correct": false,
+    "why": "Not the main reason."
+   },
+   {
+    "id": "d",
+    "text": "You don't; version history is enough",
+    "correct": false,
+    "why": "It can't tell a reviewer why the surplus moved."
+   }
+  ],
+  "explanation": "Tools record edits; people record reasons."
+ },
+ {
+  "id": "1.4-q-33",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 2,
+  "prompt": "Why lock calculation and output sheets?",
+  "options": [
+   {
+    "id": "a",
+    "text": "To stop users accidentally overwriting formulas; they should change only inputs",
+    "correct": true,
+    "why": "Right. It's about preventing accidents, not security."
+   },
+   {
+    "id": "b",
+    "text": "To stop anyone from seeing the formulas",
+    "correct": false,
+    "why": "Transparency is a FAST principle; protection shouldn't hide logic."
+   },
+   {
+    "id": "c",
+    "text": "Because Excel protection is unbreakable",
+    "correct": false,
+    "why": "It's easily removed; it isn't real security."
+   },
+   {
+    "id": "d",
+    "text": "To make the file faster",
+    "correct": false,
+    "why": "Protection doesn't affect speed."
+   }
+  ],
+  "explanation": "Make the safe path the easy path."
+ },
+ {
+  "id": "1.4-q-34",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 2,
+  "prompt": "Why does peer review catch errors that self-review misses?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The reviewer doesn't know what you meant to do, so they read what the model actually does",
+    "correct": true,
+    "why": "Right. Authors see their intentions; reviewers see the formulas."
+   },
+   {
+    "id": "b",
+    "text": "Reviewers are always more senior",
+    "correct": false,
+    "why": "Seniority helps, but fresh eyes are the key."
+   },
+   {
+    "id": "c",
+    "text": "It's required by law",
+    "correct": false,
+    "why": "Not for internal models."
+   },
+   {
+    "id": "d",
+    "text": "Reviewers use better software",
+    "correct": false,
+    "why": "The tools are the same."
+   }
+  ],
+  "explanation": "Plan review time into every deadline."
+ },
+ {
+  "id": "1.4-q-35",
+  "type": "spot-error",
+  "objective": "Documentation",
+  "difficulty": 2,
+  "prompt": "Your colleague emails \"budget_final.xlsx\" to five people, who each make edits and email it back. What's the main control failure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No single source of truth: versions multiply and changes get lost or overwritten",
+    "correct": true,
+    "why": "Right. Keep one file in a shared location with a naming rule and a change log."
+   },
+   {
+    "id": "b",
+    "text": "The file name should be in capitals",
+    "correct": false,
+    "why": "Capitals don't solve version chaos."
+   },
+   {
+    "id": "c",
+    "text": "Five reviewers is too many",
+    "correct": false,
+    "why": "The number isn't the issue; the process is."
+   },
+   {
+    "id": "d",
+    "text": "Email attachments are too small",
+    "correct": false,
+    "why": "Size isn't the problem."
+   }
+  ],
+  "explanation": "One file, one location, one log."
+ },
+ {
+  "id": "1.4-q-36",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 3,
+  "prompt": "Your Financial Controller asks why the surplus rose by KES 312,000 between v0.1 and v1.0. With a good change log, how long should it take to answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Seconds: the log lists each fix with its effect (20,000 + 180,000 + 112,000)",
+    "correct": true,
+    "why": "Right. That's the whole point of logging effects."
+   },
+   {
+    "id": "b",
+    "text": "About an hour of comparing files",
+    "correct": false,
+    "why": "That's what happens without a log."
+   },
+   {
+    "id": "c",
+    "text": "It can't be answered without rebuilding the model",
+    "correct": false,
+    "why": "A log makes rebuilding unnecessary."
+   },
+   {
+    "id": "d",
+    "text": "A day, after asking the original author",
+    "correct": false,
+    "why": "Logs remove the dependency on one person's memory."
+   }
+  ],
+  "explanation": "Documentation turns detective work into a lookup."
+ },
+ {
+  "id": "1.4-q-37",
+  "type": "numeric",
+  "objective": "Model structure",
+  "difficulty": 3,
+  "prompt": "In a properly built model you raise the price per meal from KES 25 to KES 26. Six-month meals total 466,200 and six months of overheads are KES 2,100,000. What's the new six-month surplus in KES?",
+  "answer": {
+   "value": 697200,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "priceUp1Surplus"
+  },
+  "explanation": "Contribution per meal rises to 6: 466,200 × 6 = 2,797,200 − 2,100,000 = 697,200."
+ },
+ {
+  "id": "1.4-q-38",
+  "type": "case",
+  "objective": "Checks",
+  "difficulty": 3,
+  "prompt": "Your manager wants the Kayole budget in 30 minutes and you've just found that February meals were typed in. Describe in 4–6 sentences what you do and what you tell her.",
+  "modelAnswer": "I fix the February cell by linking it to the input, then use Ctrl+\\ and Show Formulas on every row to look for other typed-in values, and add a \"total = sum of months\" check, which reveals the short total range; a quick flag on overheads exposes the May typo. I rerun the master check until it's OK. I tell her the corrected six-month surplus is KES 231,000, not the −81,000 in the received file, and list the three fixes with their effect (+20,000, +180,000, +112,000). I log the changes in the change log and save as v1.0. I suggest adding the checks permanently so the next version can't hide the same errors.",
+  "rubric": [
+   "Fixes the error by linking, not by typing a new number",
+   "Looks for similar errors systematically rather than stopping at the first",
+   "Adds checks and gets the master check OK",
+   "Communicates the corrected number and the reason clearly",
+   "Logs the change and proposes a lasting control"
+  ],
+  "explanation": "Fixing the number is half the job; explaining it and preventing it again is the other half."
+ },
+ {
+  "id": "1.4-q-39",
+  "type": "excel",
+  "objective": "Formulas and rows",
+  "difficulty": 2,
+  "prompt": "In the starter workbook, rebuild the six-month budget on Your rebuild so that All checks is TRUE.",
+  "modelAnswer": "Row 2 school days linked from Inputs!C8:H8. Row 3 meals =C2*Inputs!$C$2 copied across. Row 4 revenue =C3*Inputs!$C$3. Row 5 food =C3*Inputs!$C$4. Row 6 contribution =C4-C5. Row 7 overheads =Inputs!$C$5. Row 8 surplus =C6-C7. Column I totals with SUM(C:H). Six-month surplus 231,000.",
+  "rubric": [
+   "Every calculation linked to Inputs; no typed numbers",
+   "One formula per row, copied across",
+   "Units column filled",
+   "All checks TRUE with surplus 231,000"
+  ],
+  "explanation": "This is your template for every budget you'll build."
+ },
+ {
+  "id": "1.4-q-40",
+  "type": "numeric",
+  "objective": "Model structure",
+  "difficulty": 2,
+  "prompt": "At 4,200 meals a day and KES 5 of contribution per meal, how many school days a month does the kitchen need to cover KES 350,000 of overheads? (2 decimal places.)",
+  "answer": {
+   "value": 16.67,
+   "tolerance": 0.01,
+   "unit": "days",
+   "calc": "breakevenDaysMonth"
+  },
+  "explanation": "350,000 ÷ 5 = 70,000 meals ÷ 4,200 = 16.67 days. Any month with fewer school days runs a deficit."
+ },
+ {
+  "id": "1.4-q-41",
+  "type": "mcq",
+  "objective": "Documentation",
+  "difficulty": 2,
+  "prompt": "A model you inherit has no cover page, no log and three files named \"budget_final\". What should you do first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Establish which file is current (dates, contents, asking the owner), archive the rest, then add a cover page and start a change log",
+    "correct": true,
+    "why": "Right. Fix the single source of truth before improving anything else."
+   },
+   {
+    "id": "b",
+    "text": "Start rebuilding from scratch",
+    "correct": false,
+    "why": "Premature; first find out what's actually current and used."
+   },
+   {
+    "id": "c",
+    "text": "Pick the largest file",
+    "correct": false,
+    "why": "Size says nothing about which version is correct."
+   },
+   {
+    "id": "d",
+    "text": "Edit all three so they match",
+    "correct": false,
+    "why": "That multiplies the problem."
+   }
+  ],
+  "explanation": "Control first, then improvement."
+ }
+]

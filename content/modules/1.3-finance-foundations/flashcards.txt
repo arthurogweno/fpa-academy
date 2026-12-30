@@ -1,0 +1,25 @@
+Future value formula? :: FV = PV × (1 + r)ⁿ
+Present value formula? :: PV = FV ÷ (1 + r)ⁿ
+Discount factor? :: 1 ÷ (1 + r)ⁿ: today's value of one shilling in year n.
+Rule of 72? :: Years to double ≈ 72 ÷ rate (%). At 9%: about 8 years.
+Perpetuity value? :: Payment ÷ r.
+Effective annual rate of 1% a month? :: 1.01¹² − 1 ≈ 12.68%.
+Excel sign convention? :: Money out is negative, money in is positive, in FV, PV, PMT, NPV and IRR.
+NPV rule? :: Accept if NPV > 0 at the cost of capital.
+Excel NPV() timing trap? :: It discounts the first value by a year. Use =Year0 + NPV(rate, Year1:YearN).
+IRR? :: The discount rate at which NPV = 0.
+Three IRR traps? :: Scale, timing, multiple sign changes (multiple IRRs).
+When projects compete, choose by? :: Highest NPV, not highest IRR.
+Payback period? :: Years until cumulative cash repays the outlay. Ignores time value and later cash.
+Sunk cost? :: Already spent whatever you decide. Exclude it.
+CAPM? :: Cost of equity = risk-free rate + beta × equity risk premium.
+Beta? :: How much a company's returns move with the market.
+Which risk earns a premium under CAPM? :: Market (non-diversifiable) risk only.
+Kenya risk-free rate proxy (Dec 2026)? :: 364-day T-bill ≈ 9.0% (8.9987%, CBK results dated 21 Dec 2026).
+WACC formula? :: E/V × kₑ + D/V × k_d × (1 − t)
+Why (1 − t) on debt? :: Interest is tax-deductible: the tax shield.
+Mlo Bora's WACC? :: 0.6 × 16.7% + 0.4 × 9.1% = 13.66%.
+Should financing flows be in project cash flows? :: No. The discount rate already prices financing.
+Nominal or real? :: Nominal cash flows with a nominal rate; real with real.
+Break-even analysis? :: The input value at which NPV = 0. Ruiru kitchen: about 88% of planned cash flows.
+Post-audit? :: Comparing actual results with the approved case, to improve future forecasts.

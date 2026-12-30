@@ -1,0 +1,13 @@
+{
+  "title": "Automate the monthly petty-cash export cleaning",
+  "brief": "Download the starter workbook. It contains two months of a petty-cash mobile-money export (**Jan export**, **Feb export**) with the usual problems: text amounts, stray spaces and mixed case in kitchen codes, a blank row and fee lines. It also has a **Kitchens** master table and a **Budget (cross-tab)**.\n\n1. Build a Power Query pipeline that cleans both months, appends them, flags fees, and merges kitchen names and counties.\n2. Unpivot the budget into Kitchen, Month, Budget.\n3. Add a left anti merge that lists any payment whose code isn't in the master list.\n4. Enter your results on the **Checks** sheet; **All checks** turns TRUE when the pipeline is right.\n5. Rebuild it with **From Folder** and a `FolderPath` parameter, add a third month, and refresh without editing.\n\nThen point it at your real monthly Lotus export.\n\n*Proof of mastery for this module (from your plan): the next month's file refreshes with one click, without editing.*",
+  "rubric": [
+    "Both months cleaned by rules (no manual edits to the source sheets)",
+    "Appended and merged: {{int:appendedPayments}} payments, {{kes:paidTotal}} paid, fees {{kes:feesTotal}}",
+    "Budget unpivoted to {{int:unpivotRows}} rows",
+    "Left anti merge returns zero unmatched codes",
+    "\"All checks\" TRUE",
+    "Folder source with a FolderPath parameter; third month refreshes with no editing",
+    "Applied to the real Lotus export, with time saved noted in your journal"
+  ]
+}

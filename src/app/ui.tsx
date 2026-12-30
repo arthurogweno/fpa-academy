@@ -229,8 +229,17 @@ export function Toast({ msg }: { msg: string | null }) {
 }
 
 // ---------- Video: facade first, so nothing loads from YouTube until tapped ----------
-export function VideoCard({ v }: { v: { youtubeId: string; title: string; channel: string; start: number; end: number; why: string } }) {
+export function VideoCard({ v }: { v: { youtubeId?: string; url?: string; title: string; channel: string; start: number; end: number; why: string } }) {
   const [on, setOn] = useState(false);
+  if (!v.youtubeId && v.url) return (
+    <div className="video">
+      <a className="video-facade" href={v.url} target="_blank" rel="noopener" style={{ textDecoration: "none", aspectRatio: "auto", minHeight: 96, padding: "16px 14px 44px" }} aria-label={`Open: ${v.title}`}>
+        <span className="vt">{v.title}</span>
+      </a>
+      <div className="meta"><div className="row row--between"><span className="t-footnote muted">{v.channel} · free</span><a className="t-footnote" href={v.url} target="_blank" rel="noopener">Open</a></div>
+        <p className="t-subhead" style={{ marginTop: 6 }}>{v.why}</p></div>
+    </div>
+  );
   const params = new URLSearchParams({ autoplay: "1", rel: "0", modestbranding: "1" });
   if (v.start) params.set("start", String(v.start));
   if (v.end) params.set("end", String(v.end));

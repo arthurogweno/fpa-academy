@@ -222,3 +222,19 @@ test("EAT dates, weeks and streaks", () => {
   assert.equal(monthEnd("2027-01-04", 18), "2028-06-30");
   assert.equal(fmtKES(67850), "KES 67,850");
 });
+
+// ---------- expression evaluator ----------
+import { evaluate, evaluateAll, npv as npvF, irr as irrF, pv as pvF, pmt as pmtF } from "../src/lib/expr.ts";
+test("expressions: precedence, functions and Excel-style finance", () => {
+  assert.equal(evaluate("2+3*4^2", {}), 50);
+  assert.equal(evaluate("-(a-b)/2", { a: 10, b: 4 }), -3);
+  assert.equal(evaluate("if(x>5, 1, 2)", { x: 6 }), 1);
+  assert.ok(Math.abs(npvF(0.1, 100, 100) - 173.5537) < 1e-3);
+  assert.ok(Math.abs(irrF(-1000, 300, 400, 500) - 0.0889633947) < 1e-6);
+  assert.ok(Math.abs(pvF(0.1, 3, -100) - 248.6852) < 1e-3);
+  assert.ok(Math.abs(pmtF(0.01, 12, 10000) - -888.4879) < 1e-3);
+  const out = evaluateAll([{ id: "rev", expr: "units*price" }, { id: "gp", expr: "rev*0.3" }], { units: 10, price: 50 });
+  assert.equal(out.gp, 150);
+  assert.throws(() => evaluate("foo(1)", {}));
+  assert.equal(evaluate("1.5e3 + 0.25", {}), 1500.25);
+});

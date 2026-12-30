@@ -1,0 +1,13 @@
+{
+  "title": "The Ruiru kitchen: cost of capital and NPV",
+  "brief": "Download the starter workbook. The **Inputs** sheet holds the market inputs (with sources) and the project's cash flows.\n\nOn **Your work**, build the year 0 to year 5 cash flows, then the cost of equity (CAPM), WACC and NPV. Every input must come from the Inputs sheet: no typed numbers in formulas. The **Checks** turn TRUE when you're right.\n\nThen add: IRR, payback, a one-way sensitivity of NPV to operating cash flows (80% to 120% of plan) and the break-even percentage. Finish with a two-sentence recommendation in your journal.\n\n*Proof of mastery for this module (from your plan): score 70% or more on the MIT 15.401 midterm with solutions, timed.*",
+  "rubric": [
+    "Cash flows for years 0 to 5 built from the Inputs sheet, including working capital and salvage",
+    "Cost of equity {{pct:ke}} and WACC {{pct2:wacc}} computed with formulas",
+    "NPV {{kes:npv}} using =B6+NPV(...) with year 0 outside NPV()",
+    "IRR about {{pct:irr}} and payback about {{dec1:payback}} years",
+    "Sensitivity table and break-even (about {{pct:breakevenCfScale}} of plan)",
+    "Two-sentence recommendation with a condition",
+    "MIT 15.401 midterm attempted under time, 70% or more"
+  ]
+}

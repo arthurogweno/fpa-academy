@@ -1,0 +1,97 @@
+{
+  "pq-pipeline": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "src", "label": "Source file", "x": 6, "y": 20, "w": 120, "h": 50 },
+      { "id": "hdr", "label": "Promote headers", "x": 140, "y": 20, "w": 125, "h": 50 },
+      { "id": "type", "label": "Change types", "x": 280, "y": 20, "w": 120, "h": 50 },
+      { "id": "filt", "label": "Filter rows", "x": 414, "y": 20, "w": 120, "h": 50 },
+      { "id": "clean", "label": "Trim & upper", "x": 414, "y": 110, "w": 120, "h": 50 },
+      { "id": "split", "label": "Flag fees", "x": 280, "y": 110, "w": 120, "h": 50 },
+      { "id": "load", "label": "Load to Table", "x": 140, "y": 110, "w": 125, "h": 50 },
+      { "id": "m", "label": "M code (Advanced Editor)", "x": 140, "y": 196, "w": 260, "h": 50 }
+    ],
+    "edges": [
+      { "from": "src", "to": "hdr" }, { "from": "hdr", "to": "type" }, { "from": "type", "to": "filt" },
+      { "from": "filt", "to": "clean" }, { "from": "clean", "to": "split" }, { "from": "split", "to": "load" },
+      { "from": "load", "to": "m" }
+    ],
+    "steps": [
+      { "caption": "Power Query records every cleaning step you take, in order, and replays them on next month's file.", "active": ["src", "hdr", "type", "filt", "clean", "split", "load"] },
+      { "caption": "Source: connect to the January export. 10 rows, all text, one blank.", "active": ["src"], "values": { "src": "10 rows" } },
+      { "caption": "Promote headers: the first row becomes column names.", "active": ["src", "hdr"] },
+      { "caption": "Change types: amounts become numbers, completion time becomes a date-time. Do it on purpose, not by accident.", "active": ["hdr", "type"], "values": { "type": "18,450 → 18450" } },
+      { "caption": "Filter rows: remove the blank row. 9 rows left.", "active": ["type", "filt"], "values": { "filt": "9 rows" } },
+      { "caption": "Trim and upper-case the kitchen code: ' KAY', 'rui' and 'KIB ' become KAY, RUI, KIB.", "active": ["filt", "clean"], "values": { "clean": "4 codes" } },
+      { "caption": "Add a column flagging 'Transaction cost' rows, so fees can be reported separately: 7 payments, 2 fees.", "active": ["clean", "split"], "values": { "split": "7 + 2" } },
+      { "caption": "Close & Load to a Table. Next month: drop in the new file, click Refresh, done.", "active": ["split", "load"], "values": { "load": "Refresh" } },
+      { "caption": "Behind the scenes every step is a line of M code. You'll rarely write it, but you should be able to read it.", "active": ["load", "m"] }
+    ]
+  },
+  "clean-steps": {
+    "kind": "steps", "width": 520, "height": 240,
+    "nodes": [
+      { "id": "raw", "label": "Raw value", "x": 10, "y": 10, "w": 150, "h": 40 },
+      { "id": "step", "label": "Step", "x": 185, "y": 10, "w": 150, "h": 40 },
+      { "id": "out", "label": "Clean value", "x": 360, "y": 10, "w": 150, "h": 40 },
+      { "id": "r1", "label": "\" KAY\"", "x": 10, "y": 80, "w": 150, "h": 60 },
+      { "id": "s1", "label": "Trim, Uppercase", "x": 185, "y": 80, "w": 150, "h": 60 },
+      { "id": "o1", "label": "KAY", "x": 360, "y": 80, "w": 150, "h": 60 },
+      { "id": "r2", "label": "\"18,450.00\"", "x": 10, "y": 166, "w": 150, "h": 60 },
+      { "id": "s2", "label": "Type: number", "x": 185, "y": 166, "w": 150, "h": 60 },
+      { "id": "o2", "label": "18450", "x": 360, "y": 166, "w": 150, "h": 60 }
+    ],
+    "edges": [ { "from": "r1", "to": "s1" }, { "from": "s1", "to": "o1" }, { "from": "r2", "to": "s2" }, { "from": "s2", "to": "o2" } ],
+    "steps": [
+      { "caption": "Exports look fine to the eye and fail in formulas. Each problem has a standard Power Query step.", "active": ["raw", "step", "out"] },
+      { "caption": "A code with a leading space: SUMIFS for \"KAY\" won't match \" KAY\".", "active": ["r1"], "values": { "r1": "≠ KAY" } },
+      { "caption": "Transform → Format → Trim, then Uppercase. 10 spellings become 4 codes.", "active": ["r1", "s1", "o1"], "values": { "o1": "= KAY" } },
+      { "caption": "An amount stored as text with a thousands comma: it can't be summed.", "active": ["r2"], "values": { "r2": "text" } },
+      { "caption": "Change type to Decimal Number (with the right locale). Now it adds up.", "active": ["r2", "s2", "o2"], "values": { "o2": "number" } },
+      { "caption": "The same idea for dates: '04/01/2027' is 4 January in Kenya, not 1 April. Use 'Using Locale' → English (Kenya) when changing the type.", "active": ["s2"], "values": { "s2": "Locale: en-KE" } }
+    ]
+  },
+  "append-merge": {
+    "kind": "steps", "width": 520, "height": 270,
+    "nodes": [
+      { "id": "jan", "label": "Jan payments", "x": 10, "y": 14, "w": 140, "h": 50 },
+      { "id": "feb", "label": "Feb payments", "x": 10, "y": 100, "w": 140, "h": 50 },
+      { "id": "app", "label": "Append", "x": 190, "y": 56, "w": 130, "h": 50 },
+      { "id": "kit", "label": "Kitchens table", "x": 10, "y": 200, "w": 140, "h": 50 },
+      { "id": "mrg", "label": "Merge on Code", "x": 190, "y": 170, "w": 130, "h": 50 },
+      { "id": "res", "label": "Payments + kitchen + county", "x": 350, "y": 110, "w": 165, "h": 60 }
+    ],
+    "edges": [
+      { "from": "jan", "to": "app" }, { "from": "feb", "to": "app" }, { "from": "app", "to": "mrg" }, { "from": "kit", "to": "mrg" }, { "from": "mrg", "to": "res" }
+    ],
+    "steps": [
+      { "caption": "Append stacks tables with the same columns (more rows). Merge joins tables on a shared key (more columns).", "active": ["app", "mrg"] },
+      { "caption": "January: 9 clean rows (7 payments, 2 fees).", "active": ["jan"], "values": { "jan": "9 rows" } },
+      { "caption": "February: 8 rows (7 payments, 1 fee).", "active": ["feb"], "values": { "feb": "8 rows" } },
+      { "caption": "Append: 17 rows, one table. Column names must match exactly, or you get extra columns full of nulls.", "active": ["jan", "feb", "app"], "values": { "app": "17 rows" } },
+      { "caption": "Merge with the Kitchens table on Code (a left outer join): every payment keeps its row and gains the kitchen name and county.", "active": ["app", "kit", "mrg"] },
+      { "caption": "Result: 14 payments worth KES 163,900; Nairobi 126,250 and Kiambu 37,650. Any row with a null kitchen means a code is missing from the lookup table.", "active": ["mrg", "res"], "values": { "res": "163,900" } }
+    ]
+  },
+  "refresh-time": {
+    "kind": "calc",
+    "formula": "Hours saved a year = (manual minutes − refresh minutes) × files a year ÷ 60",
+    "inputs": [
+      { "id": "manual", "label": "Minutes to clean one export by hand", "min": 10, "max": 240, "step": 5, "value": 90 },
+      { "id": "pq", "label": "Minutes with a Power Query refresh", "min": 1, "max": 30, "step": 1, "value": 5 },
+      { "id": "files", "label": "Exports cleaned a year", "min": 1, "max": 120, "step": 1, "value": 12 },
+      { "id": "build", "label": "Hours to build the query once", "min": 1, "max": 20, "step": 0.5, "value": 4 }
+    ],
+    "formulas": [
+      { "id": "saved", "expr": "(manual - pq) * files / 60" },
+      { "id": "net1", "expr": "saved - build" },
+      { "id": "payback", "expr": "build / ((manual - pq) / 60)" }
+    ],
+    "outputs": [
+      { "id": "saved", "label": "Hours saved a year", "format": "num", "good": "pos" },
+      { "id": "net1", "label": "Net hours saved in year 1 (after building)", "format": "num", "good": "pos" },
+      { "id": "payback", "label": "Exports until the build pays back", "format": "num" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Saved / yr", "id": "saved" }, { "label": "Build cost", "id": "build" }, { "label": "Net yr 1", "id": "net1" } ] }
+  }
+}

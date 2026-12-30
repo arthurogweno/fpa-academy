@@ -1,10 +1,28 @@
 // ---------- Content (compiled from /content and docs/fpa-plan.md) ----------
 
 export type Video = {
-  youtubeId: string; title: string; channel: string;
+  /** A YouTube video (embedded in the PWA), or a link to a free webinar/course page (url). */
+  youtubeId?: string; url?: string; title: string; channel: string;
   start: number; end: number; why: string;
   verifiedAt: string; verifiedVia: "page-fetch" | "search-listing";
 };
+
+export type CalcSpec = {
+  kind: "calc";
+  formula?: string; // shown above the inputs, e.g. "NPV = Σ CFₜ ÷ (1 + r)ᵗ"
+  inputs: { id: string; label: string; min: number; max: number; step: number; value: number; unit?: string }[];
+  formulas: { id: string; expr: string }[];
+  outputs: { id: string; label: string; format: "kes" | "pct" | "num" | "int" | "x" | "years" | "days"; good?: "pos" | "neg" }[];
+  chart?: { type: "bars" | "waterfall"; items: { label: string; id: string }[]; total?: string };
+};
+export type StepsSpec = {
+  kind: "steps";
+  width: number; height: number;
+  nodes: { id: string; label: string; x: number; y: number; w?: number; h?: number }[];
+  edges: { from: string; to: string; label?: string }[];
+  steps: { caption: string; active: string[]; values?: Record<string, string> }[];
+};
+export type IllustrationSpec = CalcSpec | StepsSpec;
 
 export type KeyTerm = { term: string; def: string };
 
@@ -44,6 +62,7 @@ export type Module = {
   status: "ready" | "outline";
   lessons: Lesson[]; questions: Question[]; flashcards: Flashcard[];
   explainer?: Explainer; exercise?: Exercise; outline: string[];
+  illustrations: Record<string, IllustrationSpec>;
   examSize: number; passMark: number;
 };
 

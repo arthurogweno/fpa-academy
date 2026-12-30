@@ -1,0 +1,101 @@
+{
+  "fpa-cycle": {
+    "kind": "steps", "width": 520, "height": 300,
+    "nodes": [
+      { "id": "strat", "label": "Strategy", "x": 190, "y": 6, "w": 140, "h": 48 },
+      { "id": "plan", "label": "Plan & budget", "x": 370, "y": 70, "w": 140, "h": 48 },
+      { "id": "act", "label": "Actuals & close", "x": 370, "y": 186, "w": 140, "h": 48 },
+      { "id": "var", "label": "Variance & insight", "x": 190, "y": 246, "w": 140, "h": 48 },
+      { "id": "fc", "label": "Reforecast", "x": 10, "y": 186, "w": 140, "h": 48 },
+      { "id": "dec", "label": "Decisions", "x": 10, "y": 70, "w": 140, "h": 48 }
+    ],
+    "edges": [
+      { "from": "strat", "to": "plan" }, { "from": "plan", "to": "act" }, { "from": "act", "to": "var" },
+      { "from": "var", "to": "fc" }, { "from": "fc", "to": "dec" }, { "from": "dec", "to": "strat" }
+    ],
+    "steps": [
+      { "caption": "FP&A runs a loop: plan, measure, explain, look ahead, decide, and plan again.", "active": ["strat", "plan", "act", "var", "fc", "dec"] },
+      { "caption": "Strategy sets where the organisation is going: e.g. 'serve 20 more schools in Kiambu by 2028'.", "active": ["strat"] },
+      { "caption": "The plan and budget turn strategy into numbers: meals, costs, people, capex, cash, by month.", "active": ["strat", "plan"], "values": { "plan": "Food 1.68m" } },
+      { "caption": "Actuals arrive after the month-end close (accounting's job).", "active": ["plan", "act"], "values": { "act": "Food 1.76m" } },
+      { "caption": "Variance analysis explains the gap: 2,100 more meals (+42,000) and a 2% higher cost per meal (+34,440).", "active": ["act", "var"], "values": { "var": "+76,440" } },
+      { "caption": "The reforecast updates the rest of the year with what we now know, not what we hoped in the budget.", "active": ["var", "fc"] },
+      { "caption": "Decisions: renegotiate the bean contract? Approve the extra school? FP&A's value is here, in changing what people do.", "active": ["fc", "dec"] },
+      { "caption": "And decisions feed back into strategy. The loop never stops; mature FP&A teams just run it faster and better.", "active": ["dec", "strat"] }
+    ]
+  },
+  "maturity-score": {
+    "kind": "calc",
+    "formula": "Score each dimension from 1 (Basic) to 5 (Leading). The weakest dimension usually limits the rest.",
+    "inputs": [
+      { "id": "lead", "label": "Leadership", "min": 1, "max": 5, "step": 1, "value": 2 },
+      { "id": "skill", "label": "Skills", "min": 1, "max": 5, "step": 1, "value": 3 },
+      { "id": "bp", "label": "Business partnering", "min": 1, "max": 5, "step": 1, "value": 2 },
+      { "id": "data", "label": "Data", "min": 1, "max": 5, "step": 1, "value": 2 },
+      { "id": "proc", "label": "Process", "min": 1, "max": 5, "step": 1, "value": 3 },
+      { "id": "tech", "label": "Technology", "min": 1, "max": 5, "step": 1, "value": 2 },
+      { "id": "tgt", "label": "Target level for next year", "min": 1, "max": 5, "step": 1, "value": 3 }
+    ],
+    "formulas": [
+      { "id": "avg", "expr": "(lead + skill + bp + data + proc + tech) / 6" },
+      { "id": "low", "expr": "min(lead, skill, bp, data, proc, tech)" },
+      { "id": "gap", "expr": "max(0, tgt - lead) + max(0, tgt - skill) + max(0, tgt - bp) + max(0, tgt - data) + max(0, tgt - proc) + max(0, tgt - tech)" }
+    ],
+    "outputs": [
+      { "id": "avg", "label": "Average maturity", "format": "num" },
+      { "id": "low", "label": "Weakest dimension's score", "format": "int" },
+      { "id": "gap", "label": "Points to close to reach the target", "format": "int", "good": "neg" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Leadership", "id": "lead" }, { "label": "Skills", "id": "skill" }, { "label": "Partnering", "id": "bp" }, { "label": "Data", "id": "data" }, { "label": "Process", "id": "proc" }, { "label": "Technology", "id": "tech" } ] }
+  },
+  "so-what": {
+    "kind": "steps", "width": 520, "height": 270,
+    "nodes": [
+      { "id": "q", "label": "Business question", "x": 10, "y": 20, "w": 150, "h": 50 },
+      { "id": "d", "label": "Data", "x": 185, "y": 20, "w": 150, "h": 50 },
+      { "id": "i", "label": "Insight", "x": 360, "y": 20, "w": 150, "h": 50 },
+      { "id": "r", "label": "Recommendation", "x": 360, "y": 120, "w": 150, "h": 50 },
+      { "id": "a", "label": "Action & owner", "x": 185, "y": 120, "w": 150, "h": 50 },
+      { "id": "f", "label": "Follow-up", "x": 10, "y": 120, "w": 150, "h": 50 },
+      { "id": "rel", "label": "Trust & relationships", "x": 135, "y": 210, "w": 250, "h": 50 }
+    ],
+    "edges": [
+      { "from": "q", "to": "d" }, { "from": "d", "to": "i" }, { "from": "i", "to": "r" }, { "from": "r", "to": "a" }, { "from": "a", "to": "f" }, { "from": "f", "to": "rel" }
+    ],
+    "steps": [
+      { "caption": "A data provider stops at 'here's the report'. A business partner carries it through to action.", "active": ["q", "d", "i", "r", "a", "f"] },
+      { "caption": "Start from the manager's question, not the data: 'Why is Kibera's food cost per meal rising?'", "active": ["q"] },
+      { "caption": "Data: cost per meal by month, by ingredient, versus the other kitchens.", "active": ["q", "d"] },
+      { "caption": "Insight (the 'so what'): beans are 18% dearer at Kibera because it buys from a different supplier in small lots.", "active": ["d", "i"] },
+      { "caption": "Recommendation: move Kibera to the central bean contract; saving about KES 30,000 a month.", "active": ["i", "r"] },
+      { "caption": "Action: agreed with the kitchen manager and procurement, with an owner and a date.", "active": ["r", "a"] },
+      { "caption": "Follow-up next month: did the cost come down? Closing the loop is what builds trust.", "active": ["a", "f", "rel"] }
+    ]
+  },
+  "career-ladder": {
+    "kind": "steps", "width": 520, "height": 300,
+    "nodes": [
+      { "id": "an", "label": "FP&A Analyst", "x": 10, "y": 240, "w": 150, "h": 48 },
+      { "id": "sa", "label": "Senior Analyst", "x": 10, "y": 160, "w": 150, "h": 48 },
+      { "id": "mgr", "label": "FP&A Manager", "x": 10, "y": 80, "w": 150, "h": 48 },
+      { "id": "head", "label": "Head of FP&A / FD", "x": 185, "y": 40, "w": 150, "h": 48 },
+      { "id": "cfo", "label": "CFO", "x": 360, "y": 8, "w": 150, "h": 48 },
+      { "id": "bi", "label": "Finance BI / data", "x": 360, "y": 160, "w": 150, "h": 48 },
+      { "id": "strat", "label": "Strategy / corp. dev.", "x": 360, "y": 240, "w": 150, "h": 48 },
+      { "id": "ctrl", "label": "Controllership", "x": 185, "y": 160, "w": 150, "h": 48 }
+    ],
+    "edges": [
+      { "from": "an", "to": "sa" }, { "from": "sa", "to": "mgr" }, { "from": "mgr", "to": "head" }, { "from": "head", "to": "cfo" },
+      { "from": "sa", "to": "bi" }, { "from": "sa", "to": "strat" }, { "from": "sa", "to": "ctrl" }
+    ],
+    "steps": [
+      { "caption": "FP&A is a career ladder with useful side doors. Each step adds a different kind of skill.", "active": ["an", "sa", "mgr", "head", "cfo"] },
+      { "caption": "Analyst: accurate reports, clean models, fast Excel, reliable variance commentary.", "active": ["an"], "values": { "an": "Build & explain" } },
+      { "caption": "Senior Analyst: owns a forecast or a business unit; drives insight, not just numbers.", "active": ["an", "sa"], "values": { "sa": "Own & advise" } },
+      { "caption": "Manager: runs the budget cycle, leads people, partners with senior leaders.", "active": ["sa", "mgr"], "values": { "mgr": "Lead & partner" } },
+      { "caption": "Head of FP&A or Finance Director: sets the planning process and influences strategy.", "active": ["mgr", "head"] },
+      { "caption": "CFO: the whole finance function, investors, funders and the board. FP&A is one of the most common routes there.", "active": ["head", "cfo"] },
+      { "caption": "Side doors: finance BI and data, strategy and corporate development, or controllership. Each is a good move with FP&A skills.", "active": ["sa", "bi", "strat", "ctrl"] }
+    ]
+  }
+}

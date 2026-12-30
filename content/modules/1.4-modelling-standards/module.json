@@ -1,0 +1,10 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "Model structure that others can trust",
+    "FAST rules for formulas and rows",
+    "Checks and error-proofing",
+    "Documentation, review and version control"
+  ]
+}

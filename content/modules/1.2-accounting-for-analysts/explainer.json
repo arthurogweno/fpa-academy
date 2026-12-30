@@ -1,0 +1,19 @@
+{
+  "id": "1.2-explainer",
+  "moduleId": "1.2",
+  "title": "KES 100 of depreciation through all three statements",
+  "duration": 96,
+  "illustration": "dep-ripple",
+  "steps": [
+    { "at": 0, "caption": "The accountant books KES 100 more depreciation. No cash moves.", "narration": "The accountant books one hundred shillings more depreciation. No cash moves today. Let's follow it through all three statements.", "state": { "step": 0 } },
+    { "at": 10, "caption": "Income statement: EBIT falls by 100.", "narration": "Start with the income statement. Depreciation is an expense, so operating profit falls by one hundred.", "state": { "step": 1 } },
+    { "at": 20, "caption": "Tax falls by 30 at a 30% tax rate.", "narration": "Lower profit means lower tax. At thirty percent, tax falls by thirty.", "state": { "step": 2 } },
+    { "at": 30, "caption": "Net income falls by 70.", "narration": "So net income falls by seventy, not one hundred. The tax saving softens the blow.", "state": { "step": 3 } },
+    { "at": 40, "caption": "Cash flow starts from net income: −70.", "narration": "Now the cash flow statement. It starts from net income, so it begins seventy lower.", "state": { "step": 4 } },
+    { "at": 49, "caption": "Add back the 100 of depreciation: operating cash +30.", "narration": "But depreciation used no cash, so we add the hundred back. Cash from operations ends thirty higher.", "state": { "step": 5 } },
+    { "at": 60, "caption": "Cash on the balance sheet: +30.", "narration": "That thirty lands in the cash line of the balance sheet. It's the tax you didn't pay.", "state": { "step": 6 } },
+    { "at": 70, "caption": "Equipment: −100.", "narration": "The equipment is now carried at one hundred less.", "state": { "step": 7 } },
+    { "at": 78, "caption": "Retained earnings: −70.", "narration": "And retained earnings fall by the seventy of lower net income.", "state": { "step": 8 } },
+    { "at": 86, "caption": "Assets −70, equity −70. It balances.", "narration": "Assets: minus one hundred plus thirty, so minus seventy. Equity: minus seventy. It balances. Practise saying this until it takes you forty seconds.", "state": { "step": 9 } }
+  ]
+}

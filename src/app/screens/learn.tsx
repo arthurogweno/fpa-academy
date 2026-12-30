@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useApp, content, moduleById, lessonById } from "../state";
 import { Button, Ring, Toolbar, ListRow, MasteryChecks, Balances, Icon, go, VideoCard, AskClaude, Sheet, Empty } from "../ui";
 import { ILLUSTRATIONS, LookupFlow } from "../illustrations";
+import { GenericIllustration, StepsDiagram } from "../generic";
 import { checks, checksDone, isBalanced, phaseExamAvailable, phaseExamPassed, coolOffRemaining, MIN_PRACTICE, type ModuleStatus } from "../../lib/gating";
 import { buildXlsx } from "../../lib/xlsx";
 import { saveFile, CAN_PRINT, PREVIEW } from "../platform";
@@ -193,7 +194,8 @@ export function LessonView({ id }: { id: string }) {
   const p = data.moduleProgress[mod.id];
   const done = p?.lessonsDone.includes(lesson.id);
   const allSeen = LAYERS.every((l) => seen.has(l.key));
-  const Illus = ILLUSTRATIONS[lesson.illustration.id];
+  const Bespoke = ILLUSTRATIONS[lesson.illustration.id];
+  const spec = mod.illustrations?.[lesson.illustration.id];
   const nextL = mod.lessons.find((l) => l.n === lesson.n + 1);
   const L = (key: string, n: number, title: string, body: React.ReactNode) => (
     <section className="layer" id={`layer-${key}`} data-layer={key} ref={(el) => { refs.current[key] = el; }} aria-labelledby={`h-${key}`}>
@@ -221,11 +223,11 @@ export function LessonView({ id }: { id: string }) {
         </nav>
         {L("one", 1, "In one sentence", <div className="one-sentence prose" dangerouslySetInnerHTML={{ __html: lesson.oneSentence }} />)}
         {L("simply", 2, "Explain it simply", <div className="prose" dangerouslySetInnerHTML={{ __html: lesson.simply }} />)}
-        {L("illus", 3, "Illustration", Illus ? <Illus caption={lesson.illustration.caption} /> : null)}
+        {L("illus", 3, "Illustration", Bespoke ? <Bespoke caption={lesson.illustration.caption} /> : spec ? <GenericIllustration key={lesson.id} spec={spec} caption={lesson.illustration.caption} /> : null)}
         {L("deep", 4, "Deep dive", <div className="prose" dangerouslySetInnerHTML={{ __html: lesson.deepDive }} />)}
         {L("worked", 5, "Worked example (KES)", <div className="prose card" dangerouslySetInnerHTML={{ __html: lesson.worked }} />)}
         {L("mistakes", 6, "Common mistakes and interviews", <div className="stack"><div className="prose" dangerouslySetInnerHTML={{ __html: lesson.mistakes }} /><div className="card"><div className="eyebrow" style={{ marginBottom: 6 }}>HOW IT SHOWS UP IN INTERVIEWS</div><div className="prose" dangerouslySetInnerHTML={{ __html: lesson.interviews }} /></div></div>)}
-        {L("watch", 7, "Watch", <div className="stack">{lesson.videos.map((v) => <VideoCard key={v.youtubeId} v={v} />)}<p className="t-footnote muted">{PREVIEW ? "In this preview, videos open on YouTube. The installed app plays them in the lesson." : "Videos load from YouTube only when you tap play, and need internet."}</p></div>)}
+        {L("watch", 7, "Watch", <div className="stack">{lesson.videos.map((v) => <VideoCard key={v.youtubeId ?? v.url} v={v} />)}<p className="t-footnote muted">{PREVIEW ? "In this preview, videos open on YouTube. The installed app plays them in the lesson." : "Videos load from YouTube only when you tap play, and need internet."}</p></div>)}
         {L("doit", 8, "Do it", <div className="stack"><div className="prose" dangerouslySetInnerHTML={{ __html: lesson.doIt }} /><Button onClick={() => go(`doit/${mod.id}`)}><Icon.download /> Open Starter Workbook</Button></div>)}
         {L("terms", 9, "Key terms", <div className="stack">
           <div className="terms">{lesson.keyTerms.map((k) => <button key={k.term} className="term pressable" aria-expanded={term === k.term} onClick={() => setTerm(term === k.term ? null : k.term)}>{k.term}</button>)}</div>
@@ -292,7 +294,11 @@ export function ExplainerView({ id }: { id: string }) {
       <Toolbar title={ex.title} back={{ label: mod.id, to: `module/${mod.id}` }} />
       <div className="stack-lg" style={{ marginTop: 16, maxWidth: 720 }}>
         <div className="player">
-          <LookupFlow controlled={step?.state} />
+          {ex.illustration === "lookup-flow"
+            ? <LookupFlow controlled={step?.state} />
+            : mod.illustrations?.[ex.illustration]?.kind === "steps"
+              ? <StepsDiagram spec={mod.illustrations[ex.illustration] as import("../../lib/types").StepsSpec} step={Number((step?.state as { step?: number })?.step ?? stepIdx)} />
+              : null}
           <div className="caption-box" aria-live="polite">{step?.caption}</div>
           <div className="scrubber" ref={track} role="slider" aria-label="Explainer position" aria-valuemin={0} aria-valuemax={ex.duration} aria-valuenow={Math.round(t)}
             aria-valuetext={`${Math.round(t)} of ${ex.duration} seconds`} tabIndex={0}

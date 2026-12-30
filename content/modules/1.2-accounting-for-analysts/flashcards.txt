@@ -1,0 +1,25 @@
+The two threads that tie the three statements together? :: Net income → cash flow (first line) and retained earnings; closing cash → balance sheet cash.
+The accounting equation? :: Assets = Liabilities + Equity. Every transaction keeps it true.
+Flow vs balance? :: Flows happen over a period (income, cash flow); balances are at a date (balance sheet). Closing = opening + in − out.
+Indirect method: increase in receivables? :: Subtract it. Cash is stuck with customers.
+Indirect method: increase in payables? :: Add it. You've kept cash you still owe.
+Prepayment? :: Cash paid before the cost is used. An asset until used.
+Accrued expense? :: A cost already used but not yet paid. A liability.
+Deferred revenue? :: Cash received before you deliver. A liability until delivered.
+Accrual vs provision? :: Accrual: known cost not yet invoiced or paid. Provision: estimate of an uncertain obligation.
+DSO formula? :: Receivables ÷ revenue × 365.
+DIO formula? :: Inventory ÷ cost of goods sold × 365.
+DPO formula? :: Payables ÷ cost of goods sold × 365.
+Cash conversion cycle? :: DSO + DIO − DPO. Days your own cash is locked up.
+Why can a profitable, fast-growing firm run out of cash? :: Growth ties up cash in receivables and stock before customers pay.
+Straight-line depreciation? :: (Cost − residual value) ÷ useful life.
+KES 100 more depreciation, 30% tax: net income? :: −70.
+KES 100 more depreciation, 30% tax: cash from operations? :: +30 (the tax saved).
+KES 100 more depreciation: balance sheet? :: Equipment −100, cash +30, retained earnings −70. Balances.
+Free cash flow? :: Cash from operations − capex.
+Why isn't EBITDA cash? :: It ignores working capital, capex, interest and tax.
+Maintenance vs growth capex? :: Maintenance keeps current capacity running; growth adds capacity.
+Read an annual report in what order? :: Auditor's report → primary statements → segment note → policies and notes → CFO review → risks and outlook.
+What's in a segment note? :: Results by the business units management uses to run the company (IFRS 8).
+Key audit matters? :: The areas the auditor judged most significant, often revenue, provisions, impairment or IT.
+Safaricom FY26: M-PESA share of Kenya service revenue? :: About 45.6% (KShs 182.7bn of 400.8bn).

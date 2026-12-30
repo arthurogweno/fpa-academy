@@ -1,0 +1,127 @@
+[
+ {
+  "id": "1.4-c-01",
+  "front": "Four parts of a model?",
+  "back": "Inputs, calculations, outputs, checks."
+ },
+ {
+  "id": "1.4-c-02",
+  "front": "FAST stands for?",
+  "back": "Flexible, Appropriate, Structured, Transparent."
+ },
+ {
+  "id": "1.4-c-03",
+  "front": "Where does an assumption live?",
+  "back": "Once, on the inputs sheet, with unit and source, linked everywhere."
+ },
+ {
+  "id": "1.4-c-04",
+  "front": "Direction of flow?",
+  "back": "One way: inputs → calculations → outputs, left to right, top to bottom."
+ },
+ {
+  "id": "1.4-c-05",
+  "front": "One timeline rule?",
+  "back": "The same column means the same period on every sheet."
+ },
+ {
+  "id": "1.4-c-06",
+  "front": "Hard-code?",
+  "back": "A typed number where a formula or link should be."
+ },
+ {
+  "id": "1.4-c-07",
+  "front": "Row consistency?",
+  "back": "One formula per row, copied across; checking one cell checks the row."
+ },
+ {
+  "id": "1.4-c-08",
+  "front": "Shortcut for row differences?",
+  "back": "Ctrl+\\ (or Go To Special → Row differences)."
+ },
+ {
+  "id": "1.4-c-09",
+  "front": "Shortcut to trace precedents?",
+  "back": "Ctrl+["
+ },
+ {
+  "id": "1.4-c-10",
+  "front": "How to handle a holiday month?",
+  "back": "Put the difference in an input row (school days), not in a special formula."
+ },
+ {
+  "id": "1.4-c-11",
+  "front": "Long formula?",
+  "back": "Split it into helper rows a colleague can read aloud."
+ },
+ {
+  "id": "1.4-c-12",
+  "front": "Corkscrew?",
+  "back": "Opening + inflows − outflows = closing; next opening = this closing."
+ },
+ {
+  "id": "1.4-c-13",
+  "front": "Three types of check?",
+  "back": "Integrity, reconciliation, reasonableness."
+ },
+ {
+  "id": "1.4-c-14",
+  "front": "Why a tolerance in checks?",
+  "back": "Rounding differences cause false alarms, and people learn to ignore checks."
+ },
+ {
+  "id": "1.4-c-15",
+  "front": "Master check?",
+  "back": "One cell summarising all checks, shown on every output page."
+ },
+ {
+  "id": "1.4-c-16",
+  "front": "Stress test?",
+  "back": "Change a key input a lot; outputs should move as expected."
+ },
+ {
+  "id": "1.4-c-17",
+  "front": "Data validation?",
+  "back": "Rules limiting what can be typed into an input cell."
+ },
+ {
+  "id": "1.4-c-18",
+  "front": "Kayole messy model: three planted errors?",
+  "back": "Feb meals typed 4,000 (−20,000); May overheads 530,000 (−180,000); total missing June (−112,000)."
+ },
+ {
+  "id": "1.4-c-19",
+  "front": "Kayole correct six-month surplus?",
+  "back": "KES 231,000."
+ },
+ {
+  "id": "1.4-c-20",
+  "front": "File naming rule?",
+  "back": "Entity_Model_Period_vX.Y_Initials.xlsx. Never \"final\"."
+ },
+ {
+  "id": "1.4-c-21",
+  "front": "Cover page contents?",
+  "back": "Purpose, owner, status, version, how to use, assumptions, limitations, master check."
+ },
+ {
+  "id": "1.4-c-22",
+  "front": "Change log entry?",
+  "back": "Date, version, who, what, why, effect on the headline output."
+ },
+ {
+  "id": "1.4-c-23",
+  "front": "Why lock calc and output sheets?",
+  "back": "To prevent accidental overwrites; users change inputs only."
+ },
+ {
+  "id": "1.4-c-24",
+  "front": "Why peer review?",
+  "back": "Reviewers see what the model does, not what you meant."
+ },
+ {
+  "id": "1.4-c-25",
+  "front": "ICAEW Financial Modelling Code?",
+  "back": "A free, short code of good modelling practice; read it once."
+ }
+]

@@ -1,0 +1,290 @@
+## mcq | Role and cycle | 1
+What's the main difference between accounting and FP&A?
++ Accounting records and reports what happened; FP&A plans, forecasts and explains performance to support decisions :: Right. Accounting looks back to standards; FP&A looks forward for decisions.
+- Accounting uses Excel and FP&A uses ERP systems :: Both use both; tools don't define the roles.
+- FP&A only works on the annual budget :: Budgeting is one part; forecasting, analysis and decision support are the rest.
+- There's no difference in practice :: Small teams may combine them, but the purposes differ.
+= FP&A answers "so what, and what now?"
+
+## mcq | Role and cycle | 1
+Which comes straight after month-end actuals in the planning loop?
++ Variance analysis: explaining actual versus plan :: Right. Then the reforecast and decisions follow.
+- Setting next year's strategy :: Strategy is reviewed periodically, not every month.
+- Approving the budget :: The budget was set before the year began.
+- Closing the books :: The close produces the actuals; it comes before.
+= Plan → actuals → variance → reforecast → decisions.
+
+## numeric | Role and cycle | 1 | budgetFood | 1680000 | 0 | KES
+A kitchen budgets 84,000 meals at KES 20 of food per meal. What's the food budget in KES?
+= 84,000 × 20 = 1,680,000.
+
+## numeric | Role and cycle | 2 | totalVar | 76440 | 1 | KES
+Actual: 86,100 meals at KES 20.40 per meal. By how much did actual food cost exceed the budget of KES 1,680,000?
+= 86,100 × 20.40 = 1,756,440. Overspend 76,440.
+
+## numeric | Role and cycle | 2 | volVar | 42000 | 0 | KES
+How much of that overspend is due to volume (more meals than planned, at the budgeted cost per meal)?
+= (86,100 − 84,000) × 20 = 42,000.
+
+## numeric | Role and cycle | 2 | priceVar | 34440 | 1 | KES
+How much is due to price (the higher cost per meal, on actual meals)?
+= (20.40 − 20.00) × 86,100 = 34,440. Volume 42,000 + price 34,440 = 76,440.
+
+## mcq | Role and cycle | 2
+In that kitchen example, which part of the overspend should management focus on?
++ The price variance, because a higher cost per meal needs action (e.g. the bean contract) :: Right. The volume variance reflects more children fed, which may be good news.
+- The volume variance, because it's larger :: Size alone doesn't decide; the volume overspend came from serving more meals.
+- Neither; 4.5% is within tolerance :: The total may be small, but the price trend still needs managing.
+- Both equally :: They have different causes and different responses.
+= Not every overspend is bad. Explain before judging.
+
+## mcq | Role and cycle | 2
+What is a rolling forecast?
++ A forecast that always looks a fixed period ahead (e.g. the next 12 months), updated regularly :: Right. It doesn't stop at the year-end.
+- The annual budget, copied each month :: That's a static budget.
+- A forecast of rolling stock (vehicles) :: Wordplay; it's about time horizon.
+- A forecast that rolls actuals into the budget :: That's an actual-plus-forecast view, but the key feature is the fixed look-ahead.
+= Module 2.2 covers rolling forecasts in depth.
+
+## spot-error | Role and cycle | 2
+An analyst's monthly report contains 12 pages of variance tables and no commentary. What's the main weakness?
++ It gives no "so what" or "now what"; readers must find the meaning and the action themselves :: Right. FP&A's value is the explanation and the recommendation.
+- It should have more tables :: More tables make the problem worse.
+- Variance tables should be in a PivotTable :: Format isn't the issue.
+- It should be emailed earlier :: Timeliness matters, but the content is the gap.
+= Lead with the insight; tables are the evidence.
+
+## mcq | Role and cycle | 3
+How is FP&A in a school-feeding NGO typically different from FP&A in a listed company?
++ Budgets follow grant periods, donors are key report readers, restricted funds are tracked, and unit costs (e.g. cost per meal) are central :: Right. The skills are the same; the stakeholders and constraints differ.
+- NGOs don't need forecasts :: Cash planning matters even more when funding is lumpy.
+- NGO FP&A doesn't use variance analysis :: Donors and boards expect budget-versus-actual reporting.
+- There's no difference at all :: Restricted funding and donor reporting make real differences.
+= Adapt the tools to the organisation's stakeholders.
+
+## mcq | Maturity | 1
+How many dimensions and levels does the FP&A Trends Maturity Model use?
++ Six dimensions across five levels, from Basic to Leading :: Right, per FP&A Trends' own published notes.
+- Four dimensions across three levels :: That's not this model.
+- Ten dimensions across ten levels :: Too many; the model keeps it to six and five.
+- One overall score from 1 to 100 :: It scores each dimension separately.
+= Leadership, skills, business partnering, data, process, technology.
+
+## mcq | Maturity | 1
+Which is NOT one of the FP&A Trends Maturity Model's six dimensions?
++ Tax compliance :: Right. Tax is a finance function, but not one of the model's dimensions.
+- Data :: Data is one of the six.
+- Business partnering :: Business partnering is one of the six.
+- Technology :: Technology is one of the six.
+= The six: leadership, skills, business partnering, data, process, technology.
+
+## numeric | Maturity | 2 | maturityAvg | 2.33 | 0.01 |
+A team scores leadership 2, skills 3, business partnering 2, data 2, process 3, technology 2. What is its average maturity score? (2 decimal places.)
+= (2 + 3 + 2 + 2 + 3 + 2) ÷ 6 = 14 ÷ 6 = 2.33.
+
+## numeric | Maturity | 2 | maturityGapPoints | 4 | 0 | points
+With a target of 3 in every dimension, how many points in total must the team close?
+= Leadership 1 + partnering 1 + data 1 + technology 1 = 4 points (skills and process are already at 3).
+
+## mcq | Maturity | 2
+What's the best target to set after a maturity self-assessment?
++ One level up in the few dimensions that matter most this year :: Right. Teams move up one level at a time.
+- "Leading" in all six dimensions :: Unrealistic; it spreads effort thin.
+- Whatever competitors have :: Useful context, but your constraints come first.
+- No target; the score is enough :: A score without a target doesn't change anything.
+= Next rung, not the top of the ladder.
+
+## mcq | Maturity | 2
+Why look for the "binding constraint" in a maturity assessment?
++ The weakest dimension often holds the others back, so fixing it unlocks progress elsewhere :: Right. Great partnering is impossible without reliable data.
+- Because it's the cheapest to fix :: Cost varies; importance is the point.
+- Because the model requires it :: It's a practical habit, not a rule of the model.
+- To find who's to blame :: It's about systems, not blame.
+= Fix the constraint, then re-score.
+
+## spot-error | Maturity | 2
+A finance team scores itself "4 – Advanced" on data because "we're planning to buy a BI tool next year." What's wrong?
++ It scores a plan, not today's evidence; scores should reflect current reality :: Right. Aspirations go in the target column.
+- BI tools score 5, not 4 :: Tools don't determine the score.
+- Data isn't one of the dimensions :: It is one of the six.
+- Nothing; future plans count :: Scoring plans makes the assessment useless for finding gaps.
+= Score with evidence; target with ambition.
+
+## mcq | Maturity | 3
+A team's data takes 15 days to close and comes from three exports that don't reconcile. Which move would most likely lift several dimensions at once?
++ Automate and reconcile the exports (e.g. a Power Query pipeline) and agree one cost-per-meal definition :: Right. Faster, trusted data improves process and partnering too.
+- Buy a planning tool immediately :: A tool on top of unreliable data just automates the confusion.
+- Hire a partnering specialist :: They'd spend their time arguing about whose numbers are right.
+- Add more pages to the monthly report :: More output doesn't fix the input.
+= Fix data foundations first.
+
+## mcq | Maturity | 2
+What's the main value of a maturity model?
++ A shared, structured conversation about where the team is and what to do next :: Right. The discussion and next steps matter more than the number.
+- A precise scientific measurement :: Scores are judgements; two people can differ.
+- A certificate for the finance team :: It isn't an accreditation.
+- A ranking against named competitors :: It's a benchmark framework, not a league table.
+= Use it to agree priorities.
+
+## mcq | Partnering | 1
+What does the "so what" of an analysis mean?
++ What the numbers mean for the person reading them :: Right. It turns data into insight.
+- The data source :: That's where the numbers came from.
+- The appendix of the report :: Appendices hold detail, not meaning.
+- The variance column :: That's a number, not its meaning.
+= Then add the "now what": the action.
+
+## mcq | Partnering | 1
+Which describes the basic "data provider" stage of business partnering?
++ Finance supplies data and reports with limited interaction with business partners :: Right. That's how FP&A Trends describes the basic stage.
+- Finance co-owns decisions with operations :: That's an advanced stage.
+- Finance challenges investment cases :: That's a sign of a more mature partnership.
+- Finance sits on the leadership team :: That's leadership maturity.
+= Moving up means more influence on decisions.
+
+## mcq | Partnering | 2
+A kitchen manager asks for "cost per meal by month". What should a business partner do first?
++ Ask what decision or concern is behind the request :: Right. Knowing the decision shapes what analysis is useful.
+- Send the report immediately :: Fast, but it may answer the wrong question.
+- Refuse until a formal request is made :: That damages the relationship.
+- Build a dashboard of every metric :: Over-delivers noise rather than an answer.
+= Start from the question behind the question.
+
+## mcq | Partnering | 2
+Put these in the right order: action, insight, data, question, recommendation, follow-up.
++ Question → data → insight → recommendation → action → follow-up :: Right. That's the partnering loop.
+- Data → question → action → insight → follow-up → recommendation :: Starting with data risks answering nothing in particular.
+- Insight → data → question → follow-up → action → recommendation :: Insight needs data first.
+- Recommendation → action → question → data → insight → follow-up :: Recommending before analysing is guessing.
+= Lead with the question; finish with follow-up.
+
+## spot-error | Partnering | 2
+A finance partner always agrees with the operations director to keep the relationship smooth, even when the numbers don't support a project. What's the problem?
++ Partners must stay independent; credibility depends on saying when the numbers don't support something :: Right. A yes-person adds no value to a decision.
+- The partner should agree more enthusiastically :: Enthusiasm doesn't fix the lack of challenge.
+- The partner should escalate everything to the CFO :: Escalation is sometimes right, but the issue is honest challenge.
+- Nothing; relationships come first :: Relationships built on agreement collapse when a bad project fails.
+= Partner, not cheerleader.
+
+## mcq | Partnering | 2
+Why are automation and good models partnering skills?
++ They free time from data preparation for analysis and conversations :: Right. Partnering needs time, and routine work eats it.
+- Managers like automated reports more :: Possibly, but the key is time for insight.
+- They replace the need to talk to managers :: Automation supports conversations, it doesn't replace them.
+- They're required by IFRS :: Standards don't cover this.
+= Automate the routine; spend the time on insight.
+
+## mcq | Partnering | 3
+Kibera's beans cost 18% more per kg than at other kitchens because of small local purchases. Which recommendation is most complete?
++ Join the central contract (saving about KES 30,000 a month), with a week's stock buffer for the new delivery days; agree an owner and a start date :: Right. Benefit, risk, mitigation, owner and date.
+- "Beans are expensive at Kibera" :: That's an insight, not a recommendation.
+- "Stop buying beans" :: Not feasible for a meal programme.
+- "Ask procurement to look into it" :: No owner, no date, no quantified benefit.
+= Recommendations need a number, a risk and an owner.
+
+## mcq | Partnering | 2
+Why follow up a month after an agreed action?
++ To check it happened and worked, and to build trust by closing the loop :: Right. Follow-up is where credibility comes from.
+- To find someone to blame if it didn't :: Follow-up is about learning, not blame.
+- Because auditors require it :: Not the reason here.
+- It isn't necessary once agreed :: Many agreed actions never happen without follow-up.
+= Close the loop.
+
+## mcq | Careers | 1
+Which statement best describes how FP&A roles change as you progress?
++ From accuracy and speed, to ownership, to leading and influencing, to setting direction :: Right. Each level adds a different kind of skill.
+- From Excel to more advanced Excel :: Technical skill stays important but stops being the differentiator.
+- From working alone to never using models :: Leaders still rely on models; they just build fewer.
+- There's no change; only the title changes :: Scope and expectations change a lot.
+= Build the base, then add ownership and influence.
+
+## mcq | Careers | 1
+What is CPA(K)?
++ Kenya's professional accounting qualification, awarded by KASNEB :: Right. It's widely recognised by Kenyan employers.
+- An FP&A-only certificate from the US :: That describes certificates like the AFP's FPAC.
+- An investment analyst charter :: That's closer to the CFA.
+- A Power BI certification :: That's a Microsoft certification.
+= You're already on this track; this programme complements it.
+
+## numeric | Careers | 2 | valueAddPct | 35 | 0 | %
+An analyst's 40-hour week: 14 hours data gathering, 12 hours recurring reports, 10 hours analysis, 4 hours with managers. What percentage of the week goes to analysis and partnering?
+= (10 + 4) ÷ 40 = 35%.
+
+## numeric | Careers | 2 | valueAddPctAfter | 60 | 0 | %
+Automation frees 10 hours, which move to analysis and partnering. What percentage of the 40-hour week goes to analysis and partnering now?
+= (10 + 4 + 10) ÷ 40 = 60%.
+
+## mcq | Careers | 2
+Which is the strongest evidence of skill on an FP&A CV?
++ "Built a refreshable petty-cash pipeline that saves 17 hours a year", with a link or screenshot :: Right. Specific, quantified, provable work.
+- "Proficient in Power Query" :: A claim without evidence.
+- "Hard-working team player" :: True of most candidates and impossible to verify.
+- "Attended a Power Query webinar" :: Attendance isn't capability.
+= Your Projects tab is your portfolio.
+
+## mcq | Careers | 2
+Which is a "side door" move that FP&A skills transfer well to?
++ Finance BI and data analytics :: Right. Also strategy, controllership, treasury and investor relations.
+- Only external audit :: Audit is possible, but it isn't the only or most natural move.
+- None; FP&A skills are very narrow :: FP&A skills are among the most transferable in finance.
+- Human resources administration :: Possible but not a natural extension of FP&A skills.
+= A sideways move can be a step up in skills.
+
+## spot-error | Careers | 2
+A candidate answers "Where do you see yourself in five years?" with "In your job." What's the weakness?
++ It's vague and may sound threatening; a strong answer is specific, credible and linked to current actions :: Right. Ambition with a plan convinces.
+- It's too modest :: Modesty isn't the issue.
+- It's too long :: Length isn't the issue.
+- Nothing; confidence is always good :: Confidence without substance doesn't help.
+= Specific role, specific skills, linked to what you're doing now.
+
+## mcq | Careers | 3
+Three FP&A adverts all ask for "three-statement modelling", "Power BI" and "stakeholder communication". You're strong on the first, learning the second and haven't started the third. What's the best next step?
++ Pick one concrete way to practise communication this month (e.g. present a variance story to your manager) and log it :: Right. Turn one red skill amber, with evidence.
+- Do another modelling course :: That's already your strength.
+- Wait until Phase 4 :: Communication matters from your first commentary.
+- Ignore it; technical skills matter most :: Employers explicitly list it.
+= Use the traffic-light exercise to choose your next skill.
+
+## case | Partnering | 3
+Your manager asks why January food cost was KES 76,440 over budget at one kitchen. Write the 4–6 sentence commentary you'd send, using the price-volume split.
+> January food cost was KES 1,756,440, KES 76,440 (4.5%) above budget. Most of the gap, KES 42,000, is volume: we served 86,100 meals against 84,000 planned, because two schools added classes, so this is more children fed rather than overspending. The remaining KES 34,440 is price: cost per meal was KES 20.40 against KES 20.00, mainly because of higher bean prices. I recommend we raise the meal forecast for the rest of the term and ask procurement to review the bean contract before the February order. I'll report on both in next month's pack.
+* Leads with the total variance and its size in %
+* Splits volume and price with numbers
+* Gives the cause of each part
+* Makes a recommendation with an action
+* Commits to follow-up
+= This is the variance commentary pattern you'll master in module 2.3.
+
+## excel | Maturity | 2
+In the starter workbook, complete the Maturity self-assessment for your own finance function so All checks is TRUE.
+> Six scores between 1 and 5 with one line of evidence each (e.g. Data 2: "kitchen costs come from three exports that don't reconcile; close takes 15 days"), targets one level up where it matters, and a next step for every gap (e.g. "Automate the petty-cash export with Power Query by March: owner Arthur"). Average computed by formula.
+* Every dimension scored 1–5 with evidence
+* Targets realistic (mostly one level up)
+* A next step for every gap, with owner and date
+* All checks TRUE
+= This feeds your one-page diagnosis.
+
+## numeric | Role and cycle | 2 | totalVarPct | 4.55 | 0.01 | %
+The food overspend is KES 76,440 against a budget of KES 1,680,000. What is it as a % of budget? (2 decimal places.)
+= 76,440 ÷ 1,680,000 = 4.55%.
+
+## numeric | Role and cycle | 1 | costPerMealVarPct | 2 | 0.01 | %
+Cost per meal was KES 20.40 against a budget of KES 20.00. By what % was cost per meal above budget?
+= 0.40 ÷ 20 = 2%.
+
+## mcq | Maturity | 2
+After a maturity self-assessment, what turns a gap into progress?
++ A specific project for each priority gap, with an owner, a date and a re-score next year :: Right. Gaps without owners stay gaps.
+- Sharing the scores widely :: Visibility helps, but it doesn't close gaps.
+- Buying new software for every gap :: Many gaps are about data definitions, skills or process.
+- Repeating the assessment every month :: Too often; change takes time to show.
+= Score, prioritise, assign, re-score.
+
+## mcq | Careers | 2
+Which is usually checked in a live FP&A interview test?
++ Building or fixing a small model in Excel under time, with checks and clear structure :: Right. Modelling tests are common at analyst and senior analyst level.
+- Reciting IFRS paragraph numbers :: Knowing the principles matters; memorising paragraph numbers rarely does.
+- Typing speed :: Speed in Excel matters, but typing tests aren't the norm.
+- Personal investment returns :: Not relevant to FP&A hiring.
+= Phase 4 includes timed mock tests.

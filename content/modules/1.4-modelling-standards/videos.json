@@ -1,0 +1,17 @@
+{
+  "1": [
+    { "youtubeId": "OoNeFnogkf4", "title": "Understanding Financial Modeling Standard FAST", "channel": "YouTube (independent tutor)", "start": 0, "end": 0, "why": "Walks through the FAST rules on a sample model. Good for seeing structure on screen after reading the lesson.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "url": "https://www.fast-standard.org", "title": "The FAST Standard (free PDF)", "channel": "FAST Standard Organisation", "start": 0, "end": 0, "why": "The plan's primary resource for this module. Read the sections on workbook structure and formulas.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "2": [
+    { "youtubeId": "l6BuidiZ1KM", "title": "FAST Level 1 Online Course - The FAST Standard", "channel": "FAST Level 1 course provider", "start": 0, "end": 0, "why": "An overview of the FAST Standard, taken from a FAST Level 1 online course.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "SJFp1VTbrhg", "title": "10 important features of FAST financial modelling", "channel": "F1F9", "start": 0, "end": 0, "why": "Ten FAST features in one short video: a good revision aid.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "youtubeId": "x4i0r_XVoGU", "title": "Introduction to modelling balances", "channel": "F1F9", "start": 0, "end": 0, "why": "Flows versus balances and the corkscrew: the structure that makes balance checks possible.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "url": "https://www.icaew.com/technical/technology/excel-community/improve-your-financial-modelling-practice", "title": "ICAEW Financial Modelling Code (free download)", "channel": "ICAEW Excel Community", "start": 0, "end": 0, "why": "A short, widely supported code of practice. Its later sections cover documentation, review and change control.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "url": "https://www.icaew.com/technical/technology/excel/webinars-excel/2019-02-22-financial-modelling-code", "title": "Financial Modelling Code webinar (broadcast 22 Feb 2019)", "channel": "ICAEW Excel Community", "start": 0, "end": 0, "why": "The code's project lead walks through its key lessons. Free page; some resources may need an ICAEW login.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ]
+}

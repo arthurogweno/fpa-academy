@@ -1,0 +1,290 @@
+## mcq | Get data | 1
+What does Power Query's Applied Steps list record?
++ Every transformation, in order, so it can be replayed on new data at refresh :: Right. It's the recipe that makes cleaning repeatable.
+- Every change you make to the source file :: Power Query never changes the source; it builds a cleaned copy.
+- Your Excel formula history :: Worksheet formulas aren't recorded there.
+- The undo history for the workbook :: It's a list of query steps, not workbook undo.
+= Click any step to see the data at that point.
+
+## mcq | Get data | 1
+You refresh a query next month. What happens to the original export file?
++ Nothing; Power Query reads it and rebuilds the cleaned output :: Right. The source is untouched, so the same steps can run on any month.
+- It's overwritten with the cleaned data :: Power Query doesn't write back to sources.
+- It's deleted :: Power Query never deletes or edits its sources.
+- Its blank rows are removed in place :: Cleaning happens in the query's output only.
+= Leaving the source untouched is what makes refresh safe.
+
+## numeric | Get data | 1 | janCleanRows | 9 | 0 | rows
+January's export has 10 data rows, one of which is completely blank. After filtering out blank rows, how many rows remain?
+= 10 − 1 = 9.
+
+## numeric | Get data | 2 | janPaidTotal | 87100 | 0 | KES
+January's 9 clean rows include 7 payments and 2 "Transaction cost" rows of KES 56 and KES 34. Total paid out is KES 87,190. What is the total of payments only, in KES?
+= 87,190 − (56 + 34) = 87,100.
+
+## mcq | Get data | 2
+Power Query typed the Completion Time column as a date automatically, and 04/01/2027 now shows as 1 April. What should you do?
++ Change the type using locale English (Kenya) so day/month is read correctly :: Right. The automatic step used the wrong regional format.
+- Retype the dates by hand :: Manual fixes won't repeat at the next refresh.
+- Leave it; it only affects early dates :: It affects every date where the day is 12 or less: wrong months for a big share of rows.
+- Delete the column :: You need the dates.
+= Check every automatic "Changed Type" step.
+
+## mcq | Get data | 2
+Where can you see the M code for all of a query's steps?
++ Home → Advanced Editor :: Correct. It shows the whole recipe as M code.
+- File → Options :: That's for Excel settings.
+- The Name Manager :: That's for named ranges.
+- Data → Edit Links :: That's for workbook links.
+= You rarely write M from scratch, but reading it helps you debug.
+
+## mcq | Get data | 2
+Which load option is best for a staging query that only feeds other queries?
++ Connection only :: Right. It's available to other queries without cluttering a worksheet.
+- Table on a new sheet :: That adds an unnecessary sheet of intermediate data.
+- PivotTable report :: Pivots are for outputs, not staging.
+- Copy and paste values :: That breaks the refresh chain.
+= Load only the outputs people use.
+
+## spot-error | Get data | 2
+A colleague's query has a step "Removed Top Rows: 3" to drop the report header. Next month the export has four header lines. What's the problem?
++ Removing rows by position breaks when the layout shifts; filter by a rule (e.g. remove rows where Receipt No. is blank or equals the header text) :: Right. Rules survive layout changes; positions don't.
+- It should remove 4 rows :: Then it would break the month it changes back.
+- Headers should be removed in the source file :: Manual edits to the source defeat automation.
+- Nothing; the query will adjust :: Power Query repeats exactly what you recorded.
+= Ask of every step: will this still be right next month?
+
+## mcq | Get data | 3
+After cleaning, how should you prove nothing was lost?
++ Reconcile the cleaned total (and row count) to the source export's total :: Right. A check that cleaned paid-out equals raw paid-out catches dropped rows.
+- Look at the first ten rows :: Errors usually hide further down.
+- Trust Power Query; it doesn't lose data :: Your filters can drop rows you didn't mean to.
+- Compare with last month's total :: Months differ; that's a reasonableness check, not a reconciliation.
+= Total in = total out (plus explained removals).
+
+## mcq | Cleaning | 1
+Why does SUMIFS for "KAY" miss a row whose code is " KAY"?
++ The leading space makes it a different text value :: Right. Trim before matching.
+- SUMIFS ignores the first row :: It doesn't; the space is the issue.
+- KAY must be lower-case :: SUMIFS isn't case-sensitive; spaces are the problem.
+- The amount is too large :: Size doesn't matter to matching.
+= Trim and upper-case every key column.
+
+## numeric | Cleaning | 2 | distinctCodesClean | 4 | 0 | codes
+The raw Kitchen column across two months contains these spellings: " KAY", "KAY", "KIB ", "KIB", "kib", "rui", " RUI", "RUI", "MUK", "MUK ". After Trim and Uppercase, how many distinct codes remain?
+= KAY, KIB, RUI, MUK: 4.
+
+## numeric | Cleaning | 2 | unpivotRows | 12 | 0 | rows
+A budget cross-tab has 4 kitchens down and 3 months across. After Unpivot Other Columns (keeping Kitchen), how many rows are there?
+= 4 × 3 = 12 rows of Kitchen, Month, Budget.
+
+## mcq | Cleaning | 2
+Why choose "Unpivot Other Columns" rather than selecting the month columns and choosing "Unpivot Columns"?
++ New month columns added later are unpivoted automatically :: Right. The step names the column to keep, not the ones to unpivot.
+- It's faster to run :: Speed isn't the difference.
+- It keeps the original layout :: Both unpivot the data.
+- Unpivot Columns is deprecated :: Both exist; the difference is robustness.
+= Write steps that expect next month's file to be a bit different.
+
+## mcq | Cleaning | 2
+An amount column contains " 18,450.00 " as text. What's the right order of steps?
++ Trim, then change type to Decimal Number (with the right locale) :: Right. Clean the text first, then convert.
+- Change type first, then trim :: Conversion fails on the spaces, giving errors.
+- Multiply by 1 in Excel afterwards :: That's a worksheet workaround, not a repeatable step.
+- Delete the commas by hand :: Manual fixes don't repeat.
+= Clean text, then type.
+
+## mcq | Cleaning | 2
+A report lists the kitchen name only on the first row of each block, with blanks below. Which transformation fixes it?
++ Fill Down :: Correct. It copies each value into the blank cells beneath it.
+- Unpivot :: That reshapes columns into rows; it doesn't fill blanks.
+- Remove Duplicates :: That removes rows; it doesn't fill blanks.
+- Merge :: Merge joins tables; it won't fill blanks.
+= Common in exports formatted for printing.
+
+## mcq | Cleaning | 3
+Column profiling shows the Kitchen column has 10 distinct values but you have 4 kitchens. What does that tell you?
++ There are spelling, spacing or case variations to clean before the data can be trusted :: Right. Profiling turns invisible problems into a number.
+- There are 6 new kitchens :: Possible, but far more likely it's inconsistent text.
+- The column type is wrong :: Type doesn't create extra distinct values.
+- Profiling only samples 1,000 rows :: By default it does profile the top 1,000 rows, but that doesn't explain extra values.
+= Profile first, clean second.
+
+## spot-error | Cleaning | 3
+A query unpivots the budget with "Unpivot Columns" on Jan, Feb and Mar. In April, a new "Apr" column appears and April's budget is missing from the report. Why?
++ The step named the specific columns to unpivot, so the new Apr column was ignored; use Unpivot Other Columns on Kitchen :: Right. Name what to keep, not what to change.
+- April data was in the wrong format :: The format is fine; the step never touched it.
+- Power Query can only unpivot three columns :: There's no such limit.
+- The refresh failed :: It succeeded, doing exactly what it was told.
+= Robust steps anticipate new columns and rows.
+
+## mcq | Cleaning | 2
+Should you fix data errors in the source export before loading it into Power Query?
++ No; fix them as query steps so they're repeated automatically every month :: Right. Manual fixes must be redone by hand each month.
+- Yes, it's faster :: It's faster once and slower forever.
+- Yes, Power Query can't fix text :: It can: Trim, Replace Values, Split and more.
+- Only if the file is small :: Size doesn't change the principle.
+= Every fix belongs in the recipe.
+
+## mcq | Append and merge | 1
+What does Append do?
++ Stacks tables with the same columns into one longer table :: Right. More rows.
+- Adds columns from a lookup table :: That's Merge.
+- Removes duplicate rows :: That's Remove Duplicates.
+- Summarises by group :: That's Group By.
+= Append = more rows; Merge = more columns.
+
+## numeric | Append and merge | 1 | appendedRows | 17 | 0 | rows
+January cleans to 9 rows and February to 8 rows. How many rows after appending them?
+= 9 + 8 = 17.
+
+## numeric | Append and merge | 2 | paidTotal | 163900 | 0 | KES
+After appending, the 14 payment rows (fees excluded) are January KES 87,100 and February KES 76,800. What's the total paid, in KES?
+= 87,100 + 76,800 = 163,900.
+
+## numeric | Append and merge | 2 | nairobiTotal | 126250 | 0 | KES
+After merging with the Kitchens table: Kayole 55,150, Mukuru 48,100, Kibera 23,000 (all Nairobi) and Ruiru 37,650 (Kiambu). What's the Nairobi total, in KES?
+= 55,150 + 48,100 + 23,000 = 126,250.
+
+## mcq | Append and merge | 2
+You append January and February, and get an extra column full of nulls. What's the likely cause?
++ A header differs slightly (e.g. "Paid Out" vs "Paid out"), so Append treats them as two columns :: Right. Append matches columns by exact name.
+- February has more rows :: Row counts don't create columns.
+- Append always adds a null column :: It doesn't.
+- The data types differ :: Types don't create new columns; names do.
+= Standardise headers before appending.
+
+## mcq | Append and merge | 2
+Which join finds payments whose kitchen code is missing from the master Kitchens table?
++ Left anti join (payments first) :: Right. It returns rows in the first table with no match in the second.
+- Inner join :: That returns only matches, hiding the problem rows.
+- Left outer join :: It keeps the unmatched rows but mixes them with everything else (as nulls).
+- Full outer join :: It returns everything; you'd still have to filter.
+= Anti joins are reconciliation tools.
+
+## spot-error | Append and merge | 3
+After a left outer merge with the Kitchens table, total payments jump from 163,900 to 219,050. What most likely happened?
++ The Kitchens table has a duplicate key (KAY listed twice), so every Kayole payment was duplicated :: Right. 219,050 − 163,900 = 55,150, exactly Kayole's total.
+- The merge added fees back in :: Fees aren't in the Kitchens table.
+- Power Query converted amounts wrongly :: Type errors produce errors or nulls, not neat duplicates.
+- A left outer join always increases totals :: With a unique key, totals stay the same.
+= Check row counts and totals before and after every merge.
+
+## mcq | Append and merge | 2
+A merge on kitchen code returns nulls for some rows even though the codes look identical. What should you check first?
++ That both key columns are trimmed, the same case and the same data type :: Right. Invisible spaces, case and text-vs-number are the usual culprits.
+- Whether the file is too large :: Size doesn't cause selective mismatches.
+- Whether you used Append instead :: Append doesn't match keys.
+- Whether Excel needs updating :: The data is the problem, not the software.
+= "094" as text doesn't match 94 as a number.
+
+## mcq | Append and merge | 3
+What's the easiest way to append twelve monthly exports that share the same layout?
++ Get Data → From Folder → Combine & Transform, with the files in one folder :: Right. One set of steps applies to every file, and new files are picked up on refresh.
+- Twelve separate queries and an Append with all twelve :: Works, but each new month needs editing.
+- Copy-paste the files into one sheet :: Manual and error-prone.
+- VLOOKUP across the files :: VLOOKUP doesn't append.
+= The folder pattern is the heart of a refreshable pipeline.
+
+## mcq | Append and merge | 1
+How is Merge related to XLOOKUP?
++ Both bring a value from a lookup table by matching a key; Merge does it once in the query for the whole table :: Right. Same idea, applied at the data-preparation stage.
+- They're unrelated :: They solve the same problem.
+- XLOOKUP appends rows :: XLOOKUP returns matching values; it doesn't stack tables.
+- Merge only works with numbers :: Text keys are the most common.
+= Lookups in the query keep worksheets light.
+
+## mcq | Refreshable pipelines | 1
+Why use a parameter for the folder path?
++ So the query can point to a new location by changing one value, without editing M code :: Right. Moving to SharePoint or a colleague's laptop becomes a one-cell change.
+- Parameters make queries faster :: Speed isn't the purpose.
+- Folder paths can't be typed into queries :: They can; parameters just make it safer.
+- It encrypts the path :: Parameters aren't security.
+= Put anything that changes into a parameter.
+
+## numeric | Refreshable pipelines | 2 | hoursSavedYear | 17 | 0 | hours
+Cleaning the export by hand takes 90 minutes; with the pipeline it takes 5. You do it 12 times a year. How many hours a year does the pipeline save?
+= (90 − 5) × 12 ÷ 60 = 17 hours.
+
+## mcq | Refreshable pipelines | 2
+Which naming and layering is most maintainable?
++ stg_Lotus_Raw (connection only) → fct_Payments → chk_UnmatchedCodes :: Right. Each query does one job and names say what they are.
+- Query1, Query2, Query3 :: Nobody can tell what they do.
+- One query that does everything :: Hard to debug and to reuse.
+- A query per kitchen :: Splitting by kitchen multiplies work; filter later instead.
+= Stage, name and group your queries.
+
+## mcq | Refreshable pipelines | 2
+A new column "Agent ID" appears in next month's export. How do you stop it breaking later steps?
++ Use Choose Columns to keep only the columns you need :: Right. Keeping named columns ignores new ones.
+- Remove Columns, listing the unwanted ones :: That doesn't help with columns you haven't seen yet.
+- Delete it from the source each month :: Manual, and easy to forget.
+- Nothing can be done :: Designing steps defensively handles it.
+= Keep what you need, rather than removing what you don't.
+
+## mcq | Refreshable pipelines | 2
+What should a checks query show after each refresh?
++ Row counts, totals versus source, unmatched codes and any errors, so you know at a glance it worked :: Right. Silent failures are the danger of automation.
+- Only the final report :: That hides problems.
+- The M code :: Code doesn't tell you if this month's data is right.
+- Last month's numbers :: Useful context, but not a check of this refresh.
+= Automation without checks just makes errors faster.
+
+## spot-error | Refreshable pipelines | 2
+A pipeline works on your laptop but fails on your manager's with "DataSource.NotFound". What's the likely fix?
++ The Source step has a hard-coded path to your folder; use a parameter (or a shared location) for the path :: Right. The query is looking for C:\Users\you\... on her machine.
+- Her Excel is too old :: Possible in rare cases, but the error names the data source.
+- The data has errors :: Data errors don't cause a missing source.
+- Power Query only works for the person who built it :: Anyone can refresh it with access to the source.
+= Parameterise paths; document how to refresh.
+
+## mcq | Refreshable pipelines | 3
+Power Query in Excel refreshes when someone opens the file and clicks Refresh. What would you use for a refresh every morning at 6 am without anyone present?
++ A scheduled refresh in a server tool such as Power BI Service :: Right. Desktop Excel isn't a scheduler.
+- Excel's "Refresh every 60 minutes" while the file is closed :: That only runs while the workbook is open.
+- A macro that runs at 6 am on its own :: Macros need Excel running and a trigger.
+- It's not possible :: It is, with the right tool.
+= Know the limits of the tool you're using.
+
+## mcq | Refreshable pipelines | 2
+What should the cover sheet of a pipeline workbook say?
++ Where to put new files, what to click to refresh, and which checks must be green :: Right. Someone else should be able to run it while you're on leave.
+- The full M code :: That's in the Advanced Editor.
+- Nothing; the queries are self-explanatory :: They're not, to a non-builder.
+- Only your phone number :: People need instructions, not just a contact.
+= Documentation is part of automation (module 1.4).
+
+## case | Refreshable pipelines | 3
+Your Financial Controller asks whether it's worth spending a day automating the monthly petty-cash cleaning. Make the case in 4–6 sentences, with numbers.
+> Today the cleaning takes about 90 minutes a month by hand and depends on one person doing the same steps perfectly. A Power Query pipeline would cut that to about 5 minutes: drop the file in a folder, refresh, check the totals. That saves 17 hours a year on this one report, so a day's build (about 8 hours) pays back in about six months, well within the first year, and the same pattern can be reused for the other kitchens' exports. It also reduces errors: the steps are identical every month, and built-in checks (totals versus the export, unmatched kitchen codes) flag problems before the numbers are used. I'd document how to refresh it so anyone in the team can run it.
+* Quantifies current and future time
+* Computes payback on the build effort
+* Mentions accuracy and control, not just speed
+* Mentions reuse across reports or kitchens
+* Mentions documentation or handover
+= Business cases for automation are judged on time, risk and reuse.
+
+## excel | Append and merge | 2
+In the starter workbook, build the pipeline (clean, append, merge, unpivot, anti-join) and fill in the Checks sheet so All checks is TRUE.
+> Two queries from the Jan and Feb sheets: promote headers, filter blank receipts, trim and upper-case Kitchen, type Paid Out as number (locale en-KE for dates), add IsFee. Append (17 rows). Filter IsFee = false: 14 payments, total 163,900; fees 146. Merge with Kitchens on Code (left outer), expand Kitchen and County. Unpivot the budget on Kitchen: 12 rows. Left anti merge Payments → Kitchens returns 0 rows.
+* Steps are rules, not manual edits
+* 14 payments, 163,900 paid, 146 fees
+* 4 distinct codes, 12 unpivoted budget rows
+* All checks TRUE
+= This is the pipeline you'll reuse for your real Lotus exports.
+
+## numeric | Append and merge | 2 | feesTotal | 146 | 0 | KES
+January has transaction costs of KES 56 and KES 34; February has one of KES 56. What are total fees for the two months, in KES?
+= 56 + 34 + 56 = 146. Report fees separately from payments so both can be tracked.
+
+## numeric | Cleaning | 2 | distinctCodesRaw | 10 | 0 | spellings
+Before cleaning, the Kitchen column holds " KAY", "KAY", "KIB ", "KIB", "kib", "rui", " RUI", "RUI", "MUK" and "MUK ". How many distinct values would a raw PivotTable show?
+= 10, each treated as a different kitchen. That's why reports built on raw exports don't reconcile.
+
+## mcq | Refreshable pipelines | 3
+Your pipeline's checks show "unmatched codes: 1" after refreshing March. What should you do?
++ Look at the anti-join output, then either fix the code at source or add the new kitchen to the master table, and refresh again :: Right. The check did its job; now resolve the cause.
+- Ignore it; one row doesn't matter :: That row's spend will be missing from every kitchen report.
+- Delete the row in the query :: Deleting hides spend instead of explaining it.
+- Turn the check off :: Then the next problem goes unnoticed too.
+= Checks are only useful if someone acts on them.
