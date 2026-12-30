@@ -2,7 +2,7 @@
 
 ## Stage 3, Phase 2 — 2026-12-30
 ### Added
-- Modules 2.1 to 2.6 written to the Phase 1 standard: 25 lessons with all nine layers, 246 questions, 150 flashcards, six animated explainers (80–94 s), six starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 38 free videos and official pages.
+- Modules 2.1 to 2.6 written to the Phase 1 standard: 25 lessons with all nine layers, 246 questions, 150 flashcards, six animated explainers (80–94 s), six starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 44 free videos and official pages.
   - 2.1 Budgeting: the Eastlands cluster budget built from an assumptions book; top-down vs bottom-up gap (KES 30.72 vs KES 28 a meal) with priced levers; incremental vs zero-based; the budget calendar; phasing by school days. Food-inflation assumption anchored to KNBS (Nov 2026).
   - 2.2 Driver-based planning: a cost-per-meal driver tree (recipe grams × price per kg), P&L and cash from the same drivers, sensitivity ranking, rolling forecasts; the plan's three-input proof test.
   - 2.3 Variance analysis: flexed budgets, a price/volume/mix/rate bridge that closes to the shilling, rice price and usage variances, and three-line commentary.
