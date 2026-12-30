@@ -1,0 +1,1138 @@
+[
+ {
+  "id": "3.3-q-01",
+  "type": "mcq",
+  "objective": "Python basics",
+  "difficulty": 1,
+  "prompt": "Which monthly job is the best first candidate for a Python script?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Downloading two exports, cleaning them the same way and building the same variance table every month",
+    "correct": true,
+    "why": "Repeated, rule-based steps on new files."
+   },
+   {
+    "id": "b",
+    "text": "A one-off board paper that needs judgement",
+    "correct": false,
+    "why": "Judgement work doesn't repeat."
+   },
+   {
+    "id": "c",
+    "text": "A model managers edit by hand every day",
+    "correct": false,
+    "why": "That belongs in Excel."
+   },
+   {
+    "id": "d",
+    "text": "A task nobody has checked is correct",
+    "correct": false,
+    "why": "Fix the process first, then automate it."
+   }
+  ],
+  "explanation": "Automate the repeatable."
+ },
+ {
+  "id": "3.3-q-02",
+  "type": "mcq",
+  "objective": "Python basics",
+  "difficulty": 1,
+  "prompt": "What does budget = {\"KAY\": 50000, \"MUK\": 45000} create?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A dictionary mapping each kitchen code to its budget",
+    "correct": true,
+    "why": "Key-to-value lookup."
+   },
+   {
+    "id": "b",
+    "text": "A list of two numbers",
+    "correct": false,
+    "why": "Lists use square brackets and have no keys."
+   },
+   {
+    "id": "c",
+    "text": "A DataFrame",
+    "correct": false,
+    "why": "That needs pandas."
+   },
+   {
+    "id": "d",
+    "text": "A function",
+    "correct": false,
+    "why": "Functions use def."
+   }
+  ],
+  "explanation": "Dictionaries map keys to values."
+ },
+ {
+  "id": "3.3-q-03",
+  "type": "numeric",
+  "objective": "Python basics",
+  "difficulty": 1,
+  "prompt": "budget[\"KAY\"] is 50000 and actual[\"KAY\"] is 55150. What does budget[\"KAY\"] − actual[\"KAY\"] return?",
+  "answer": {
+   "value": -5150,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "kayVar"
+  },
+  "explanation": "50,000 − 55,150 = −5,150."
+ },
+ {
+  "id": "3.3-q-04",
+  "type": "mcq",
+  "objective": "Python basics",
+  "difficulty": 1,
+  "prompt": "Where can you run Python for free without installing anything?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Kaggle notebooks or Google Colab in the browser",
+    "correct": true,
+    "why": "Start there."
+   },
+   {
+    "id": "b",
+    "text": "Only on a paid server",
+    "correct": false,
+    "why": "Free notebooks exist."
+   },
+   {
+    "id": "c",
+    "text": "Inside Sage 300",
+    "correct": false,
+    "why": "Sage doesn't run Python."
+   },
+   {
+    "id": "d",
+    "text": "In Excel's formula bar",
+    "correct": false,
+    "why": "Standard formulas aren't Python."
+   }
+  ],
+  "explanation": "Browser notebooks."
+ },
+ {
+  "id": "3.3-q-05",
+  "type": "spot-error",
+  "objective": "Python basics",
+  "difficulty": 2,
+  "prompt": "A loop's body lines are indented with a mix of tabs and spaces, and Python raises an error. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Python uses indentation as syntax and the mix is inconsistent",
+    "correct": true,
+    "why": "Use four spaces throughout."
+   },
+   {
+    "id": "b",
+    "text": "Loops can't have more than one line",
+    "correct": false,
+    "why": "They can have many."
+   },
+   {
+    "id": "c",
+    "text": "Python needs semicolons",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "d",
+    "text": "The variable names are too long",
+    "correct": false,
+    "why": "Length isn't the issue."
+   }
+  ],
+  "explanation": "Indentation is syntax."
+ },
+ {
+  "id": "3.3-q-06",
+  "type": "numeric",
+  "objective": "Python basics",
+  "difficulty": 2,
+  "prompt": "A task takes 60 minutes by hand and 2 minutes by script, monthly. How many hours a year does the script save? (1 dp)",
+  "answer": {
+   "value": 11.6,
+   "tolerance": 0.05,
+   "unit": "hours",
+   "calc": "hoursSavedYear"
+  },
+  "explanation": "(60 − 2) × 12 ÷ 60 = 11.6."
+ },
+ {
+  "id": "3.3-q-07",
+  "type": "mcq",
+  "objective": "Python basics",
+  "difficulty": 2,
+  "prompt": "When is Power Query a better choice than Python?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A refreshable cleaning step inside an Excel or Power BI file that colleagues open",
+    "correct": true,
+    "why": "Power Query lives in the file."
+   },
+   {
+    "id": "b",
+    "text": "A job that spans dozens of files and complex logic",
+    "correct": false,
+    "why": "That favours Python."
+   },
+   {
+    "id": "c",
+    "text": "A task that should run without anyone opening Excel",
+    "correct": false,
+    "why": "That favours a script."
+   },
+   {
+    "id": "d",
+    "text": "Never; Python is always better",
+    "correct": false,
+    "why": "Each tool has its place."
+   }
+  ],
+  "explanation": "Right tool for the job."
+ },
+ {
+  "id": "3.3-q-08",
+  "type": "mcq",
+  "objective": "Python basics",
+  "difficulty": 2,
+  "prompt": "0.1 + 0.2 prints 0.30000000000000004. What should you do for money?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Round for display, and for exact sums work in cents or use the decimal module",
+    "correct": true,
+    "why": "Binary floats are approximate."
+   },
+   {
+    "id": "b",
+    "text": "Stop using Python for finance",
+    "correct": false,
+    "why": "Excel has the same issue."
+   },
+   {
+    "id": "c",
+    "text": "Ignore it; it never matters",
+    "correct": false,
+    "why": "It can matter in equality checks."
+   },
+   {
+    "id": "d",
+    "text": "Add 0.00000000000000004 back",
+    "correct": false,
+    "why": "That's fragile."
+   }
+  ],
+  "explanation": "Round deliberately; compare with a tolerance."
+ },
+ {
+  "id": "3.3-q-09",
+  "type": "mcq",
+  "objective": "Python basics",
+  "difficulty": 3,
+  "prompt": "Your interviewer asks, \"Have you automated anything?\" Best answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A specific task, minutes before and after, and the checks that prove the output is right",
+    "correct": true,
+    "why": "Concrete and verifiable."
+   },
+   {
+    "id": "b",
+    "text": "\"I know Python and pandas\"",
+    "correct": false,
+    "why": "Knowing isn't doing."
+   },
+   {
+    "id": "c",
+    "text": "A list of libraries",
+    "correct": false,
+    "why": "Lists don't show impact."
+   },
+   {
+    "id": "d",
+    "text": "\"I prefer Excel\"",
+    "correct": false,
+    "why": "Misses the question."
+   }
+  ],
+  "explanation": "Show impact."
+ },
+ {
+  "id": "3.3-q-10",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 1,
+  "prompt": "What is a pandas DataFrame?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A table with named columns, each with one data type",
+    "correct": true,
+    "why": "A sheet in code."
+   },
+   {
+    "id": "b",
+    "text": "A single number",
+    "correct": false,
+    "why": "That's a scalar."
+   },
+   {
+    "id": "c",
+    "text": "An Excel file on disk",
+    "correct": false,
+    "why": "pandas reads files into DataFrames."
+   },
+   {
+    "id": "d",
+    "text": "A chart",
+    "correct": false,
+    "why": "Charts are drawn from DataFrames."
+   }
+  ],
+  "explanation": "DataFrame ≈ sheet."
+ },
+ {
+  "id": "3.3-q-11",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 1,
+  "prompt": "January's export has 10 rows (one blank) and February's 8. How many rows after pd.concat?",
+  "answer": {
+   "value": 18,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "rawRows"
+  },
+  "explanation": "10 + 8 = 18."
+ },
+ {
+  "id": "3.3-q-12",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "After concat you have 18 rows, including one blank row. How many after dropna(subset=[\"Receipt No.\"])?",
+  "answer": {
+   "value": 17,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "cleanRows"
+  },
+  "explanation": "18 − 1 = 17."
+ },
+ {
+  "id": "3.3-q-13",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Of the 17 clean rows, 3 are \"Transaction cost\" fees. How many payment rows remain after filtering them out?",
+  "answer": {
+   "value": 14,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "payRows"
+  },
+  "explanation": "17 − 3 = 14."
+ },
+ {
+  "id": "3.3-q-14",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Why read the exports with dtype=str?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So pandas doesn't guess types wrongly (codes losing zeros, dates flipped); you convert on purpose",
+    "correct": true,
+    "why": "Control types yourself."
+   },
+   {
+    "id": "b",
+    "text": "Strings are faster to sum",
+    "correct": false,
+    "why": "You can't sum text."
+   },
+   {
+    "id": "c",
+    "text": "It's required by read_excel",
+    "correct": false,
+    "why": "It's optional."
+   },
+   {
+    "id": "d",
+    "text": "To save memory",
+    "correct": false,
+    "why": "Not the reason."
+   }
+  ],
+  "explanation": "Read as text, convert deliberately."
+ },
+ {
+  "id": "3.3-q-15",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Which line turns \" KAY\" into \"KAY\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "df[\"Kitchen\"].str.strip().str.upper()",
+    "correct": true,
+    "why": "strip removes spaces; upper fixes case."
+   },
+   {
+    "id": "b",
+    "text": "df[\"Kitchen\"].strip()",
+    "correct": false,
+    "why": "Columns need .str first."
+   },
+   {
+    "id": "c",
+    "text": "df[\"Kitchen\"].astype(float)",
+    "correct": false,
+    "why": "That converts to numbers."
+   },
+   {
+    "id": "d",
+    "text": "df.dropna()",
+    "correct": false,
+    "why": "That removes missing rows."
+   }
+  ],
+  "explanation": ".str methods."
+ },
+ {
+  "id": "3.3-q-16",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "Which line converts \"18,450.00\" to the number 18450.0?",
+  "options": [
+   {
+    "id": "a",
+    "text": "df[\"Paid Out\"].str.replace(\",\", \"\").astype(float)",
+    "correct": true,
+    "why": "Remove commas, then convert."
+   },
+   {
+    "id": "b",
+    "text": "df[\"Paid Out\"].astype(int)",
+    "correct": false,
+    "why": "Commas and decimals make that fail."
+   },
+   {
+    "id": "c",
+    "text": "float(df[\"Paid Out\"])",
+    "correct": false,
+    "why": "float() takes one value, not a column."
+   },
+   {
+    "id": "d",
+    "text": "df[\"Paid Out\"].str.upper()",
+    "correct": false,
+    "why": "That changes case."
+   }
+  ],
+  "explanation": "Clean the text, then convert."
+ },
+ {
+  "id": "3.3-q-17",
+  "type": "spot-error",
+  "objective": "Cleaning",
+  "difficulty": 3,
+  "prompt": "A Kenyan export's date \"04/01/2027\" becomes 1 April after pd.to_datetime. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "pandas read it month-first; pass dayfirst=True",
+    "correct": true,
+    "why": "Local exports are day-first."
+   },
+   {
+    "id": "b",
+    "text": "The year is invalid",
+    "correct": false,
+    "why": "2027 is fine."
+   },
+   {
+    "id": "c",
+    "text": "Dates can't be converted",
+    "correct": false,
+    "why": "They can, with the right format."
+   },
+   {
+    "id": "d",
+    "text": "It needs .str.upper()",
+    "correct": false,
+    "why": "Case is irrelevant to dates."
+   }
+  ],
+  "explanation": "dayfirst=True."
+ },
+ {
+  "id": "3.3-q-18",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "January payments total 87,100 and February 76,800. What does pays[\"amount\"].sum() return?",
+  "answer": {
+   "value": 163900,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "paidTotal"
+  },
+  "explanation": "87,100 + 76,800 = 163,900."
+ },
+ {
+  "id": "3.3-q-19",
+  "type": "mcq",
+  "objective": "Cleaning",
+  "difficulty": 3,
+  "prompt": "Python gives KES 163,900 and Power Query gave KES 163,900 for the same exports. What does that tell you?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Two independent methods agree, which is strong evidence both are right",
+    "correct": true,
+    "why": "Independent agreement is a check."
+   },
+   {
+    "id": "b",
+    "text": "One of them must be wrong",
+    "correct": false,
+    "why": "Agreement suggests the opposite."
+   },
+   {
+    "id": "c",
+    "text": "Python copied Power Query",
+    "correct": false,
+    "why": "They ran separately."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "It's useful evidence."
+   }
+  ],
+  "explanation": "Cross-check with a second method."
+ },
+ {
+  "id": "3.3-q-20",
+  "type": "spot-error",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "df[df[\"amount\"] > 0][\"code\"] = \"X\" runs without error but df is unchanged. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Chained indexing edits a temporary copy; use df.loc[df[\"amount\"] > 0, \"code\"] = \"X\"",
+    "correct": true,
+    "why": ".loc edits in place."
+   },
+   {
+    "id": "b",
+    "text": "Strings can't be assigned",
+    "correct": false,
+    "why": "Text values assign fine; the indexing is the problem."
+   },
+   {
+    "id": "c",
+    "text": "The condition is wrong",
+    "correct": false,
+    "why": "The condition is fine."
+   },
+   {
+    "id": "d",
+    "text": "pandas is read-only",
+    "correct": false,
+    "why": "DataFrames are editable; .loc edits them in place."
+   }
+  ],
+  "explanation": "Use .loc."
+ },
+ {
+  "id": "3.3-q-21",
+  "type": "mcq",
+  "objective": "groupby and merge",
+  "difficulty": 1,
+  "prompt": "What does pays.groupby(\"code\")[\"amount\"].sum() do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Splits payments by kitchen code, sums each group, and returns one total per code",
+    "correct": true,
+    "why": "Split-apply-combine."
+   },
+   {
+    "id": "b",
+    "text": "Sorts the payments by code",
+    "correct": false,
+    "why": "That's sort_values."
+   },
+   {
+    "id": "c",
+    "text": "Deletes duplicate codes",
+    "correct": false,
+    "why": "That's drop_duplicates."
+   },
+   {
+    "id": "d",
+    "text": "Joins to the budget",
+    "correct": false,
+    "why": "That's merge."
+   }
+  ],
+  "explanation": "One row per group."
+ },
+ {
+  "id": "3.3-q-22",
+  "type": "numeric",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "Budgets: KAY 50,000; MUK 45,000; KIB 25,000; RUI 40,000. What's the total?",
+  "answer": {
+   "value": 160000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "budgetTotal"
+  },
+  "explanation": "160,000."
+ },
+ {
+  "id": "3.3-q-23",
+  "type": "numeric",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "Total budget is 160,000 and total actual 163,900. What's total variance (budget − actual)?",
+  "answer": {
+   "value": -3900,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "totalVar"
+  },
+  "explanation": "160,000 − 163,900 = −3,900."
+ },
+ {
+  "id": "3.3-q-24",
+  "type": "numeric",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "Variances: KAY −5,150; MUK −3,100; KIB +2,000; RUI +2,350. What does (rep[\"variance\"] < 0).sum() return?",
+  "answer": {
+   "value": 2,
+   "tolerance": 0,
+   "unit": "kitchens",
+   "calc": "overBudgetCount"
+  },
+  "explanation": "Two kitchens are negative: 2."
+ },
+ {
+  "id": "3.3-q-25",
+  "type": "numeric",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "Kayole's budget is 50,000 and actual 55,150. By what percentage is it over? (1 dp)",
+  "answer": {
+   "value": 10.3,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "kayVarPct"
+  },
+  "explanation": "5,150 ÷ 50,000 = 10.3%."
+ },
+ {
+  "id": "3.3-q-26",
+  "type": "mcq",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "Why merge with how=\"left\" from the budget table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It keeps every budgeted kitchen, even one with no spend yet",
+    "correct": true,
+    "why": "Inner would drop it."
+   },
+   {
+    "id": "b",
+    "text": "It's faster than inner",
+    "correct": false,
+    "why": "Speed isn't the reason."
+   },
+   {
+    "id": "c",
+    "text": "It removes duplicates",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "d",
+    "text": "It sorts the result",
+    "correct": false,
+    "why": "Sorting is separate."
+   }
+  ],
+  "explanation": "Keep all budget lines."
+ },
+ {
+  "id": "3.3-q-27",
+  "type": "spot-error",
+  "objective": "groupby and merge",
+  "difficulty": 3,
+  "prompt": "After merging actuals to a budget table, Mukuru's variance is twice as negative as expected. What's likely?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The budget table has Mukuru twice, so its actual row was duplicated; use validate=\"one_to_one\"",
+    "correct": true,
+    "why": "Duplicate keys multiply rows."
+   },
+   {
+    "id": "b",
+    "text": "groupby double counts",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "c",
+    "text": "Mukuru really overspent twice as much",
+    "correct": false,
+    "why": "Check keys before believing it."
+   },
+   {
+    "id": "d",
+    "text": "merge always doubles",
+    "correct": false,
+    "why": "Only with duplicate keys."
+   }
+  ],
+  "explanation": "Validate merges."
+ },
+ {
+  "id": "3.3-q-28",
+  "type": "mcq",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "How do you see which codes match in both tables and which don't?",
+  "options": [
+   {
+    "id": "a",
+    "text": "merge(..., how=\"outer\", indicator=True) and look at the _merge column",
+    "correct": true,
+    "why": "both / left_only / right_only."
+   },
+   {
+    "id": "b",
+    "text": "groupby with count",
+    "correct": false,
+    "why": "That counts rows per code."
+   },
+   {
+    "id": "c",
+    "text": "sort_values on code",
+    "correct": false,
+    "why": "Sorting doesn't compare tables."
+   },
+   {
+    "id": "d",
+    "text": "dropna",
+    "correct": false,
+    "why": "That removes missing values."
+   }
+  ],
+  "explanation": "indicator=True."
+ },
+ {
+  "id": "3.3-q-29",
+  "type": "mcq",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "A merged row has NaN in amount because a kitchen had no spend. What happens to budget − amount?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It's NaN too, so fill amount with 0 first: fillna({\"amount\": 0})",
+    "correct": true,
+    "why": "NaN spreads through arithmetic."
+   },
+   {
+    "id": "b",
+    "text": "It equals the budget automatically",
+    "correct": false,
+    "why": "NaN doesn't become 0 on its own."
+   },
+   {
+    "id": "c",
+    "text": "Python raises an error",
+    "correct": false,
+    "why": "It returns NaN silently."
+   },
+   {
+    "id": "d",
+    "text": "The row is deleted",
+    "correct": false,
+    "why": "It stays, with NaN."
+   }
+  ],
+  "explanation": "Fill missing values deliberately."
+ },
+ {
+  "id": "3.3-q-30",
+  "type": "mcq",
+  "objective": "groupby and merge",
+  "difficulty": 2,
+  "prompt": "Which builds a table with kitchens as rows and months as columns?",
+  "options": [
+   {
+    "id": "a",
+    "text": "pays.pivot_table(index=\"code\", columns=\"month\", values=\"amount\", aggfunc=\"sum\")",
+    "correct": true,
+    "why": "A pivot table in code."
+   },
+   {
+    "id": "b",
+    "text": "pays.groupby(\"month\").sum()",
+    "correct": false,
+    "why": "Rows by month only."
+   },
+   {
+    "id": "c",
+    "text": "pays.merge(budget)",
+    "correct": false,
+    "why": "That joins tables."
+   },
+   {
+    "id": "d",
+    "text": "pays.T",
+    "correct": false,
+    "why": "Transposing isn't aggregating."
+   }
+  ],
+  "explanation": "pivot_table."
+ },
+ {
+  "id": "3.3-q-31",
+  "type": "mcq",
+  "objective": "Report scripts",
+  "difficulty": 1,
+  "prompt": "What order should a report script follow?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Read, clean, summarise, check, write",
+    "correct": true,
+    "why": "Check before you write."
+   },
+   {
+    "id": "b",
+    "text": "Write, then read",
+    "correct": false,
+    "why": "You can't write what you haven't read."
+   },
+   {
+    "id": "c",
+    "text": "Clean, write, read",
+    "correct": false,
+    "why": "Out of order."
+   },
+   {
+    "id": "d",
+    "text": "Summarise, then clean",
+    "correct": false,
+    "why": "Clean data first."
+   }
+  ],
+  "explanation": "Five stages."
+ },
+ {
+  "id": "3.3-q-32",
+  "type": "mcq",
+  "objective": "Report scripts",
+  "difficulty": 2,
+  "prompt": "What does assert len(rep) == 4, \"a kitchen is missing\" do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Stops the script with that message if the variance table doesn't have four kitchens",
+    "correct": true,
+    "why": "Fail loudly."
+   },
+   {
+    "id": "b",
+    "text": "Adds a fourth kitchen",
+    "correct": false,
+    "why": "It only checks."
+   },
+   {
+    "id": "c",
+    "text": "Prints a warning and continues",
+    "correct": false,
+    "why": "assert stops execution."
+   },
+   {
+    "id": "d",
+    "text": "Counts the kitchens for display",
+    "correct": false,
+    "why": "It tests a condition."
+   }
+  ],
+  "explanation": "Checks stop bad output."
+ },
+ {
+  "id": "3.3-q-33",
+  "type": "spot-error",
+  "objective": "Report scripts",
+  "difficulty": 3,
+  "prompt": "A script ran every month for a year without checks. This month the export added a column, codes shifted, and the report showed zero spend for Kibera. What should have caught it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Checks: control total vs the export, no unmapped codes, expected row counts",
+    "correct": true,
+    "why": "A script without checks makes mistakes faster."
+   },
+   {
+    "id": "b",
+    "text": "Running it twice",
+    "correct": false,
+    "why": "It would fail the same way twice."
+   },
+   {
+    "id": "c",
+    "text": "A bigger computer",
+    "correct": false,
+    "why": "Hardware doesn't check logic."
+   },
+   {
+    "id": "d",
+    "text": "Nothing could catch it",
+    "correct": false,
+    "why": "Simple asserts would."
+   }
+  ],
+  "explanation": "Build checks in."
+ },
+ {
+  "id": "3.3-q-34",
+  "type": "mcq",
+  "objective": "Report scripts",
+  "difficulty": 2,
+  "prompt": "Where should file paths and sheet names live in a script?",
+  "options": [
+   {
+    "id": "a",
+    "text": "At the top, as variables or command-line arguments",
+    "correct": true,
+    "why": "Easy to change next month."
+   },
+   {
+    "id": "b",
+    "text": "Repeated throughout the code",
+    "correct": false,
+    "why": "Each copy must be found and edited."
+   },
+   {
+    "id": "c",
+    "text": "In a comment",
+    "correct": false,
+    "why": "Comments don't run."
+   },
+   {
+    "id": "d",
+    "text": "Hard-coded inside the merge",
+    "correct": false,
+    "why": "Hard to maintain."
+   }
+  ],
+  "explanation": "Inputs at the top."
+ },
+ {
+  "id": "3.3-q-35",
+  "type": "mcq",
+  "objective": "Report scripts",
+  "difficulty": 2,
+  "prompt": "Your script needs a database password. Where should it go?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In an environment variable or secure store, never in the script",
+    "correct": true,
+    "why": "Secrets don't belong in code."
+   },
+   {
+    "id": "b",
+    "text": "At the top of the script",
+    "correct": false,
+    "why": "Anyone with the file sees it."
+   },
+   {
+    "id": "c",
+    "text": "In the README",
+    "correct": false,
+    "why": "Same problem."
+   },
+   {
+    "id": "d",
+    "text": "In a comment so you remember it",
+    "correct": false,
+    "why": "Still exposed."
+   }
+  ],
+  "explanation": "No secrets in code."
+ },
+ {
+  "id": "3.3-q-36",
+  "type": "mcq",
+  "objective": "Report scripts",
+  "difficulty": 3,
+  "prompt": "A script feeds numbers into the monthly board pack. What governance does it need?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A named owner, a README, version history, and someone else able to rerun it and get the same answer",
+    "correct": true,
+    "why": "It's part of your controls."
+   },
+   {
+    "id": "b",
+    "text": "None; it's just code",
+    "correct": false,
+    "why": "Reported numbers need controls."
+   },
+   {
+    "id": "c",
+    "text": "Only the author should ever run it",
+    "correct": false,
+    "why": "Key-person risk."
+   },
+   {
+    "id": "d",
+    "text": "Delete it after each run",
+    "correct": false,
+    "why": "Reproducibility needs it kept."
+   }
+  ],
+  "explanation": "Treat scripts as controls."
+ },
+ {
+  "id": "3.3-q-37",
+  "type": "mcq",
+  "objective": "Report scripts",
+  "difficulty": 2,
+  "prompt": "What does pd.ExcelWriter let you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Write several DataFrames to separate sheets in one Excel file",
+    "correct": true,
+    "why": "One output file."
+   },
+   {
+    "id": "b",
+    "text": "Read Excel files",
+    "correct": false,
+    "why": "That's read_excel."
+   },
+   {
+    "id": "c",
+    "text": "Edit formulas in Excel",
+    "correct": false,
+    "why": "It writes values; openpyxl handles more."
+   },
+   {
+    "id": "d",
+    "text": "Email the file",
+    "correct": false,
+    "why": "That's a separate step."
+   }
+  ],
+  "explanation": "Multi-sheet output."
+ },
+ {
+  "id": "3.3-q-38",
+  "type": "case",
+  "objective": "Report scripts",
+  "difficulty": 3,
+  "prompt": "Your manager says: \"The petty cash variance takes Ambiyo an hour every month. Can we automate it?\" Outline the script, its checks, and the business case.",
+  "modelAnswer": "Script (pandas): read both exports and the budget; clean (drop blank rows, strip/upper codes, convert text amounts, remove \"Transaction cost\" fees); group payments by code, merge the budget (how=\"left\", validate one-to-one), variance = budget − actual, sort worst first; checks: four kitchens present, no unmapped codes, paid total equals the export's control total, row counts in the expected range; write Variance and Payments sheets to Excel. Business case: about 60 minutes to 2 minutes, roughly 11.6 hours a year back for analysis, plus fewer errors; about 6 hours to build, paying back in about six months. Owner named, README written, a second person can run it.",
+  "rubric": [
+   "Five stages: read, clean, summarise, check, write",
+   "At least three specific checks",
+   "Hours saved and payback quantified",
+   "Owner, README and reproducibility"
+  ],
+  "explanation": "Script, checks, case."
+ },
+ {
+  "id": "3.3-q-39",
+  "type": "case",
+  "objective": "groupby and merge",
+  "difficulty": 3,
+  "prompt": "Write pandas code that produces the variance table (code, budget, actual, variance) from a payments DataFrame pays (columns code, amount) and a budget DataFrame budget (columns code, budget), worst first, failing if keys duplicate.",
+  "modelAnswer": "actual = pays.groupby(\"code\", as_index=False)[\"amount\"].sum(); rep = budget.merge(actual, on=\"code\", how=\"left\", validate=\"one_to_one\").fillna({\"amount\": 0}); rep[\"variance\"] = rep[\"budget\"] - rep[\"amount\"]; rep = rep.sort_values(\"variance\")",
+  "rubric": [
+   "groupby with sum",
+   "Left merge from budget with validate",
+   "fillna before subtracting",
+   "Variance sign stated and sorted worst first"
+  ],
+  "explanation": "Short, safe code."
+ },
+ {
+  "id": "3.3-q-40",
+  "type": "numeric",
+  "objective": "Cleaning",
+  "difficulty": 2,
+  "prompt": "After cleaning, len(pays) should equal the payment rows in the exports. January has 7 payments and February 7. What should len(pays) be?",
+  "answer": {
+   "value": 14,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "payRows"
+  },
+  "explanation": "7 + 7 = 14."
+ },
+ {
+  "id": "3.3-q-41",
+  "type": "mcq",
+  "objective": "groupby and merge",
+  "difficulty": 3,
+  "prompt": "Why compute Kayole's \"% over budget\" on the summary table rather than averaging each payment's share?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The percentage is total variance ÷ total budget; row-level averages ignore payment sizes",
+    "correct": true,
+    "why": "Ratios from totals."
+   },
+   {
+    "id": "b",
+    "text": "Averages are faster",
+    "correct": false,
+    "why": "Speed doesn't make them right."
+   },
+   {
+    "id": "c",
+    "text": "pandas can't divide summaries",
+    "correct": false,
+    "why": "Dividing summary columns works fine."
+   },
+   {
+    "id": "d",
+    "text": "Payments have no budget",
+    "correct": false,
+    "why": "That's exactly why row ratios don't make sense."
+   }
+  ],
+  "explanation": "Aggregate, then divide."
+ }
+]

@@ -1,0 +1,10 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "Python basics for finance",
+    "pandas: read and clean",
+    "groupby, merge and pivot",
+    "An end-to-end report script"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Value Mlo Bora Foods: a DCF and a multiples cross-check",
+  "brief": "Download the starter workbook. **Forecast** holds EBIT, depreciation, capex, working capital and EBITDA for 2028–2032 from your module 2.4 model. **Inputs** holds the discount-rate inputs, terminal growth, cash, debt and four comparable multiples, each with its source.\n\n1. On **Valuation**, build FCFF for each year, discount it, add the terminal value, and get enterprise and equity value. Use formulas that point to **Inputs**.\n2. Add the EV from the median EV/EBITDA multiple.\n3. Build a two-way sensitivity table: discount rate 17–21% against terminal growth 4–8%.\n4. **All checks** turns TRUE when EV and equity are right to the nearest thousand.\n5. Write a one-page valuation memo: range, key assumptions, what would change your mind.\n\nThen value one listed Kenyan company from its annual report and compare with its market value.\n\n*Proof of mastery for this module (from your plan): a valuation range you can defend line by line, with a sensitivity table.*",
+  "rubric": [
+    "FCFF = EBIT × (1 − t) + depreciation − capex − Δ working capital, every year",
+    "Discount rate {{dec1:rPct}}% built from inputs, with sources",
+    "EV {{kes:ev}}; equity {{kes:equity}}; \"All checks\" TRUE",
+    "Terminal value share ({{dec1:tvShare}}%) shown and discussed",
+    "Multiples EV {{kes:evMultiple}} and why it differs from the DCF",
+    "Sensitivity table: discount rate × growth",
+    "One-page memo with a range and the assumptions that matter most",
+    "A listed Kenyan company valued and compared with its market value"
+  ]
+}

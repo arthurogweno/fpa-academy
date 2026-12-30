@@ -1,0 +1,122 @@
+{
+ "1": [
+  {
+   "youtubeId": "vZndrBBPiQc",
+   "title": "Why Power BI loves a Star Schema",
+   "channel": "Guy in a Cube",
+   "start": 0,
+   "end": 0,
+   "why": "The clearest short case for facts and dimensions, from people who build Power BI models every day.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  },
+  {
+   "url": "https://learn.microsoft.com/power-bi/learning-catalog/learning-catalog-data-analyst",
+   "title": "Power BI learning catalog for data analysts",
+   "channel": "Microsoft Learn",
+   "start": 0,
+   "end": 0,
+   "why": "The plan's primary resource: free, official modules from getting data to publishing reports.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "plan-source"
+  }
+ ],
+ "2": [
+  {
+   "url": "https://learn.microsoft.com/training/paths/get-started-power-bi",
+   "title": "Get started with Microsoft Power BI (learning path)",
+   "channel": "Microsoft Learn",
+   "start": 0,
+   "end": 0,
+   "why": "Hands-on units on getting data, cleaning it in Power Query and building the model.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "plan-source"
+  },
+  {
+   "youtubeId": "QmAN4yPa-J0",
+   "title": "EMT 1451: Data model and DAX",
+   "channel": "ExcelIsFun",
+   "start": 0,
+   "end": 0,
+   "why": "Builds a data model with relationships step by step, at an analyst's pace.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  }
+ ],
+ "3": [
+  {
+   "youtubeId": "L5WR-imfyYI",
+   "title": "Filter context in DAX explained visually",
+   "channel": "SQLBI",
+   "start": 0,
+   "end": 0,
+   "why": "SQLBI wrote the book on DAX. This shows filter context as pictures, which is how to think about it.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  },
+  {
+   "youtubeId": "Tk-7gBt9CDE",
+   "title": "CALCULATE in DAX #01",
+   "channel": "SQLBI",
+   "start": 0,
+   "end": 0,
+   "why": "How CALCULATE changes filter context, the single most important DAX idea.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  },
+  {
+   "youtubeId": "cgIi3iFKOvE",
+   "title": "CALCULATE in DAX #02",
+   "channel": "SQLBI",
+   "start": 0,
+   "end": 0,
+   "why": "The second part: ALL and removing filters, which you need for shares of total.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  }
+ ],
+ "4": [
+  {
+   "youtubeId": "1UdswHPRE2c",
+   "title": "Time intelligence: SAMEPERIODLASTYEAR, DATEADD, TOTALYTD",
+   "channel": "YouTube (Power BI educator)",
+   "start": 0,
+   "end": 0,
+   "why": "The three time-intelligence functions FP&A uses most, built in one file.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  },
+  {
+   "youtubeId": "Oea2HV5cOcs",
+   "title": "TOTALYTD, TOTALQTD and TOTALMTD",
+   "channel": "YouTube (Power BI educator)",
+   "start": 0,
+   "end": 0,
+   "why": "Year-, quarter- and month-to-date measures side by side.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  }
+ ],
+ "5": [
+  {
+   "url": "https://learn.microsoft.com/en-us/training/modules/power-bi-effective-reports/2-design-layout",
+   "title": "Design the analytical report layout (Design effective reports in Power BI)",
+   "channel": "Microsoft Learn",
+   "start": 0,
+   "end": 0,
+   "why": "Microsoft's own unit on page purpose, placement, balance and repetition: the principles behind this lesson's layout.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "search-listing"
+  },
+  {
+   "url": "https://learn.microsoft.com/power-bi/learning-catalog/learning-catalog-data-analyst",
+   "title": "Power BI learning catalog (PL-300 path)",
+   "channel": "Microsoft Learn",
+   "start": 0,
+   "end": 0,
+   "why": "When you're ready, the same catalog leads to the PL-300 Power BI Data Analyst certification.",
+   "verifiedAt": "2026-12-30",
+   "verifiedVia": "plan-source"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+## mcq | Scenarios | 1
+What's a scenario?
++ A coherent set of driver changes that tells one story about the future :: Several drivers, one story.
+- A single driver changed by 10% :: That's a sensitivity.
+- The approved budget :: That's one point, the base.
+- A forecast with more decimals :: Precision isn't a scenario.
+= Stories made of drivers.
+
+## numeric | Scenarios | 1 | closeBase | 13 | 0.01 | KES m
+Opening reserves 10m; income 60m; costs 57m. What are closing reserves?
+= 10 + 60 − 57 = 13m.
+
+## numeric | Scenarios | 2 | closeBull | 17.8 | 0.01 | KES m
+Bull case: donor 36m +10%, fees 24m +5%, costs unchanged at 57m, opening reserves 10m. Closing reserves?
+= 10 + 39.6 + 25.2 − 57 = 17.8m.
+
+## numeric | Scenarios | 2 | closeBear | 7.64 | 0.01 | KES m
+Bear case: fees 24m −10%, variable costs 37m +8%, donor 36m, fixed 20m, opening 10m. Closing reserves?
+= 10 + 36 + 21.6 − 20 − 39.96 = 7.64m.
+
+## numeric | Scenarios | 2 | netBear | -2.36 | 0.01 | KES m
+In the bear case, what's the net surplus (income − costs) for the year?
+= 57.6 − 59.96 = −2.36m.
+
+## numeric | Scenarios | 1 | donorShare | 60 | 0 | %
+Donor income is 36m of total income of 60m. What share of income comes from the donor?
+= 36 ÷ 60 = 60%.
+
+## mcq | Scenarios | 2
+Why flex drivers (fee collection rate, food price index) rather than totals ("income −5%")?
++ Drivers explain why the numbers move and let you build coherent stories quickly :: Explainable and fast.
+- Totals can't be changed in Excel :: They can; it's just less useful.
+- Drivers always give smaller numbers :: Not necessarily.
+- Auditors require drivers :: The reason is usefulness.
+= Driver-based scenarios.
+
+## spot-error | Scenarios | 2
+A bear case applies −10% to every line: income, food, salaries and rent. What's wrong?
++ It isn't a coherent story: costs falling with income makes the bear case milder than reality, and rent is fixed by a lease :: Move drivers the way they'd really move.
+- −10% is too small :: The size isn't the main problem.
+- Bear cases should only change income :: Costs matter too.
+- Nothing; it's standard :: It's a common but weak shortcut.
+= Coherent stories.
+
+## mcq | Scenarios | 2
+According to the 2026 FP&A Trends Survey, roughly what share of organisations could run a scenario in real time or within a day?
++ About one in five :: 19% in the survey.
+- Almost all :: Far fewer.
+- About half :: Less than that.
+- None :: Some could.
+= Speed is rare; driver models help.
+
+## mcq | Scenarios | 3
+What should come first when building scenarios?
++ The decision the scenarios will inform :: Start from the question, not the data.
+- Collecting every available dataset :: Data without a question wastes time.
+- Choosing chart colours :: Presentation comes last.
+- Assigning probabilities to each case :: Only if you can support them.
+= Decision first.
+
+## numeric | Scenarios | 2 | close20Cut | 5.8 | 0.01 | KES m
+Base plan, but the donor cuts 20% (36m → 28.8m). Closing reserves?
+= 10 + 28.8 + 24 − 57 = 5.8m.
+
+## mcq | Sensitivity and stress | 1
+What's a sensitivity analysis?
++ Changing one driver at a time, holding others at base, to measure its effect :: One at a time.
+- Changing all drivers together :: That's a scenario.
+- Checking formulas for errors :: That's model review.
+- Asking managers how they feel about the budget :: Not quantitative.
+= One driver at a time.
+
+## numeric | Sensitivity and stress | 1 | sensVar | 3.7 | 0.01 | KES m
+Variable costs are 37m. By how much do closing reserves move if they change ±10%?
+= 37 × 10% = 3.7m.
+
+## numeric | Sensitivity and stress | 1 | sensDonor | 3.6 | 0.01 | KES m
+Donor income is 36m. Effect on reserves of ±10%?
+= 3.6m.
+
+## mcq | Sensitivity and stress | 2
+In a tornado chart, which driver goes at the top?
++ The one whose change moves the result most :: Biggest bar first.
+- The one alphabetically first :: Order by effect.
+- The one management controls best :: Controllability is a separate question.
+- The newest driver :: Age is irrelevant.
+= Sort by impact.
+
+## mcq | Sensitivity and stress | 2
+Ranked by effect of ±10%, which two drivers dominate Chakula Bora's reserves?
++ Food and gas costs (3.7m) and donor income (3.6m) :: Focus monitoring there.
+- Fixed costs and fees :: Those are smaller: 2.0m and 2.4m.
+- Fees and donor :: Fees are third.
+- Fixed costs and food :: Fixed costs are smallest.
+= Top of the tornado.
+
+## spot-error | Sensitivity and stress | 3
+A sensitivity flexes rent and food prices both by ±10%. Why is that misleading?
++ Rent is fixed by lease while food can swing 20% or more; use realistic ranges for each driver :: Equal percentages hide real risk.
+- Rent should be flexed by 50% :: Use realistic ranges, not arbitrary ones.
+- Food prices never change :: They do, sharply.
+- Sensitivities must use ±5% :: No fixed rule.
+= Realistic ranges.
+
+## numeric | Sensitivity and stress | 2 | bearPlusCut | 0.44 | 0.01 | KES m
+Stress: bear case (fees −10%, variable +8%) plus a 20% donor cut. Closing reserves?
+= 10 + 28.8 + 21.6 − 20 − 39.96 = 0.44m.
+
+## mcq | Sensitivity and stress | 2
+What makes a good stress test?
++ Severe but plausible combined shocks, measured against a real limit :: It should hurt.
+- A mild shock everyone is comfortable with :: Too mild to learn from.
+- An impossible catastrophe :: Implausible tests get dismissed.
+- One driver at a time :: That's a sensitivity.
+= Severe but plausible.
+
+## mcq | Sensitivity and stress | 2
+Why report the stress result against the reserve minimum, not just as a number?
++ "5.56m below the board minimum" calls for a decision; "0.44m" alone doesn't :: Show the constraint.
+- Boards dislike numbers :: They dislike numbers without meaning.
+- It makes the result smaller :: It makes it clearer.
+- It's an accounting rule :: It's good communication.
+= Results against limits.
+
+## mcq | Sensitivity and stress | 3
+Which Excel feature quickly produces a two-way table of donor change against food inflation?
++ Data Table (What-If Analysis) with row and column inputs :: Built for this.
+- Goal Seek :: That solves for one input.
+- Remove Duplicates :: Unrelated.
+- Conditional Formatting alone :: It shades, but doesn't compute.
+= Data Table.
+
+## mcq | Reverse stress | 1
+What does a reverse stress test ask?
++ What size of shock would cause failure, such as breaching the reserve minimum :: Work backwards from failure.
+- What happens if things go well :: That's a bull case.
+- How to reverse a journal :: Unrelated.
+- Whether last year's stress test was right :: That's a review.
+= From failure to shock.
+
+## numeric | Reverse stress | 1 | headroomBase | 7 | 0.01 | KES m
+Base closing reserves 13m; minimum 6m. What's the headroom?
+= 13 − 6 = 7m.
+
+## numeric | Reverse stress | 2 | reverseCutPct | 19.4 | 0.05 | %
+Headroom is 7m and donor income 36m. What donor cut breaches the minimum? (1 dp)
+= 7 ÷ 36 = 19.4%.
+
+## numeric | Reverse stress | 2 | revVarPct | 18.9 | 0.05 | %
+Headroom 7m; variable costs 37m. What rise in variable costs breaches the minimum? (1 dp)
+= 7 ÷ 37 = 18.9%.
+
+## numeric | Reverse stress | 2 | monthlyBurn | 2.75 | 0.01 | KES m
+If the donor stops, annual costs are 57m and fees 24m. What's the monthly net burn?
+= (57 − 24) ÷ 12 = 2.75m.
+
+## numeric | Reverse stress | 2 | runwayMonths | 3.6 | 0.05 | months
+Reserves are 10m and the monthly burn 2.75m. Runway in months? (1 dp)
+= 10 ÷ 2.75 = 3.6 months.
+
+## spot-error | Reverse stress | 3
+Runway is computed as reserves ÷ monthly accounting loss, which includes depreciation. What's wrong?
++ Runway is a cash measure; depreciation isn't cash, so runway is understated :: Use net cash burn.
+- Depreciation should be doubled :: Doubling a non-cash cost makes it worse, not better.
+- Runway should use revenue :: Revenue alone ignores costs.
+- Nothing :: It mixes accrual and cash.
+= Cash, not profit.
+
+## mcq | Reverse stress | 2
+The annual donor total is safe, but the first tranche arrives three months late. Why might the reserve minimum still be breached?
++ Timing: cash can dip below the minimum mid-year even if the annual total is fine :: Use the 13-week forecast.
+- Annual totals always protect you :: Timing matters.
+- Late tranches reduce the grant :: They delay it.
+- It can't happen :: It often does.
+= Watch timing.
+
+## mcq | Reverse stress | 3
+Why do reverse stress tests reveal fragility that normal stress tests miss?
++ People anchor on mild shocks; solving for the breaking point removes the anchor :: Asks how close the edge is.
+- They use more data :: Same data.
+- They're required by IFRS :: Not for non-banks.
+- They always show bigger losses :: They show breaking points.
+= Remove the anchor.
+
+## mcq | Playbooks | 1
+What's a trigger-based playbook?
++ Pre-agreed actions linked to numeric triggers on signals, each with an owner :: Fast response.
+- A list of past mistakes :: That's a lessons log.
+- A sports strategy :: In FP&A it means pre-agreed financial responses.
+- A budget template :: It's about response.
+= Signal → trigger → action → owner.
+
+## mcq | Playbooks | 2
+Which is a leading signal for Chakula Bora?
++ The donor's renewal letter :: It arrives before the cash impact.
+- The year-end deficit :: Lagging: too late to act.
+- Last year's audit opinion :: Backward-looking.
+- The number of board members :: Unrelated.
+= Lead, don't lag.
+
+## mcq | Playbooks | 2
+Which is a usable trigger?
++ Fee collection rate below 85% for three consecutive weeks :: Numeric and time-bound.
+- "If things get worse" :: Not measurable.
+- "When the CFO feels concerned" :: Subjective.
+- "At some point next year" :: Not a threshold.
+= Numeric triggers.
+
+## numeric | Playbooks | 2 | leversTotal | 4.61 | 0.01 | KES m
+Levers: defer capex 2m; freeze hiring 1.5m; re-cost the menu 3% of 37m food and gas. Total?
+= 2 + 1.5 + 1.11 = 4.61m.
+
+## numeric | Playbooks | 2 | bearPlusCutAfterLevers | 5.05 | 0.01 | KES m
+Stress-case reserves are 0.44m. After the levers of 4.61m, what are reserves?
+= 0.44 + 4.61 = 5.05m.
+
+## numeric | Playbooks | 3 | shortfallAfterLevers | 0.95 | 0.01 | KES m
+After the levers, reserves are 5.05m against a 6m minimum. What's the remaining shortfall?
+= 6 − 5.05 = 0.95m.
+
+## mcq | Playbooks | 3
+The levers don't cover the stress case. Best next step?
++ Propose a fourth lever now, such as a standby facility or second-donor commitment, for board approval :: Close the gap before you need it.
+- Make the stress test milder :: That hides the risk.
+- Ignore it; stress cases rarely happen :: The point is preparation.
+- Cut all spending immediately :: Premature and harmful.
+= Fill the gap in advance.
+
+## mcq | Playbooks | 2
+Why agree the playbook with the board in advance?
++ So that in a crisis the response takes days, not months of debate :: Speed from signal to action.
+- Boards enjoy long meetings :: Not the reason.
+- It's a legal requirement :: Good governance, not law.
+- To avoid ever changing it :: Review it regularly.
+= Decide when calm.
+
+## case | Playbooks | 3
+Write the one-page board summary for Chakula Bora's 2028 scenarios and stress tests, ending with a decision request.
+> Base: income 60m, costs 57m; reserves close at 13m, 7m above the 6m minimum. Biggest risks: food and gas prices (±3.7m per 10%) and the main donor (±3.6m), which is 60% of income. Bear case (fees −10%, food +8%): 7.64m, still above the minimum. Stress (bear plus donor −20%): 0.44m, 5.56m below. Breaking points: donor −19.4% or food +18.9% alone; runway 3.6 months if the donor stops. Playbook: donor renewal below 90% → defer 2m capex and freeze 1.5m hiring (CFO, 2 weeks); food index +8% two months running → re-cost menu, 1.1m (operations). Levers bring the stress case to 5.05m, 0.95m short. Decision requested: approve the triggers and actions, and mandate the CFO to secure a KES 1–2m standby facility or second-donor commitment by 30 June.
+* Base, bear and stress with reserves against the minimum
+* Tornado drivers named and sized
+* Reverse stress and runway
+* Playbook with signals, numeric triggers, sized actions and owners
+* Remaining gap and a specific decision request
+= One page, ending in a decision.
+
+## numeric | Scenarios | 2 | close30Cut | 2.2 | 0.01 | KES m
+Base plan, but the donor cuts 30% (36m → 25.2m). Closing reserves?
+= 10 + 25.2 + 24 − 57 = 2.2m.
+
+## mcq | Sensitivity and stress | 2
+A two-way table shows donor change down the side and food inflation across the top. What does it reveal that two separate sensitivities don't?
++ How the two shocks combine, and which combinations breach the minimum :: Interaction.
+- Which driver is alphabetically first :: Irrelevant.
+- The exact probability of each cell :: It shows outcomes, not probabilities.
+- Nothing more :: Combined effects are the point.
+= Combinations matter.

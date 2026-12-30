@@ -1,0 +1,82 @@
+[
+ {
+  "id": "3.5-c-01",
+  "front": "Scenario?",
+  "back": "A coherent set of driver changes telling one story."
+ },
+ {
+  "id": "3.5-c-02",
+  "front": "Sensitivity?",
+  "back": "One driver changed at a time, others held at base."
+ },
+ {
+  "id": "3.5-c-03",
+  "front": "Stress test?",
+  "back": "A severe but plausible combination of shocks."
+ },
+ {
+  "id": "3.5-c-04",
+  "front": "Reverse stress test?",
+  "back": "Solving for the shock size that causes failure."
+ },
+ {
+  "id": "3.5-c-05",
+  "front": "Tornado chart?",
+  "back": "Sensitivities sorted with the biggest effect on top."
+ },
+ {
+  "id": "3.5-c-06",
+  "front": "Why flex drivers, not totals?",
+  "back": "Explains why numbers move; builds coherent stories fast."
+ },
+ {
+  "id": "3.5-c-07",
+  "front": "Headroom?",
+  "back": "Distance between the result and a limit (reserve minimum, covenant)."
+ },
+ {
+  "id": "3.5-c-08",
+  "front": "Runway?",
+  "back": "Cash ÷ monthly net cash burn."
+ },
+ {
+  "id": "3.5-c-09",
+  "front": "Leading vs lagging signal?",
+  "back": "Leading arrives before the impact (renewal letter); lagging after (year-end deficit)."
+ },
+ {
+  "id": "3.5-c-10",
+  "front": "Good trigger?",
+  "back": "Numeric and time-bound, e.g. collection below 85% for 3 weeks."
+ },
+ {
+  "id": "3.5-c-11",
+  "front": "Playbook row?",
+  "back": "Signal, trigger, action, size in KES, owner and deadline."
+ },
+ {
+  "id": "3.5-c-12",
+  "front": "What should a stress test do?",
+  "back": "Hurt: show where limits break so you prepare now."
+ },
+ {
+  "id": "3.5-c-13",
+  "front": "Chakula Bora base reserves?",
+  "back": "13m; bear 7.64m; stress 0.44m; minimum 6m."
+ },
+ {
+  "id": "3.5-c-14",
+  "front": "Breaking points?",
+  "back": "Donor −19.4% or food +18.9% alone; runway 3.6 months with no donor."
+ },
+ {
+  "id": "3.5-c-15",
+  "front": "Levers' total?",
+  "back": "4.61m: stress case to 5.05m, still 0.95m short."
+ },
+ {
+  "id": "3.5-c-16",
+  "front": "Survey stat on speed?",
+  "back": "2026 FP&A Trends Survey: 19% could run a scenario in real time or within a day."
+ }
+]

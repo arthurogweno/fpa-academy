@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "3.5-q-01",
+  "type": "mcq",
+  "objective": "Scenarios",
+  "difficulty": 1,
+  "prompt": "What's a scenario?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A coherent set of driver changes that tells one story about the future",
+    "correct": true,
+    "why": "Several drivers, one story."
+   },
+   {
+    "id": "b",
+    "text": "A single driver changed by 10%",
+    "correct": false,
+    "why": "That's a sensitivity."
+   },
+   {
+    "id": "c",
+    "text": "The approved budget",
+    "correct": false,
+    "why": "That's one point, the base."
+   },
+   {
+    "id": "d",
+    "text": "A forecast with more decimals",
+    "correct": false,
+    "why": "Precision isn't a scenario."
+   }
+  ],
+  "explanation": "Stories made of drivers."
+ },
+ {
+  "id": "3.5-q-02",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 1,
+  "prompt": "Opening reserves 10m; income 60m; costs 57m. What are closing reserves?",
+  "answer": {
+   "value": 13,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "closeBase"
+  },
+  "explanation": "10 + 60 − 57 = 13m."
+ },
+ {
+  "id": "3.5-q-03",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "Bull case: donor 36m +10%, fees 24m +5%, costs unchanged at 57m, opening reserves 10m. Closing reserves?",
+  "answer": {
+   "value": 17.8,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "closeBull"
+  },
+  "explanation": "10 + 39.6 + 25.2 − 57 = 17.8m."
+ },
+ {
+  "id": "3.5-q-04",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "Bear case: fees 24m −10%, variable costs 37m +8%, donor 36m, fixed 20m, opening 10m. Closing reserves?",
+  "answer": {
+   "value": 7.64,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "closeBear"
+  },
+  "explanation": "10 + 36 + 21.6 − 20 − 39.96 = 7.64m."
+ },
+ {
+  "id": "3.5-q-05",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "In the bear case, what's the net surplus (income − costs) for the year?",
+  "answer": {
+   "value": -2.36,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "netBear"
+  },
+  "explanation": "57.6 − 59.96 = −2.36m."
+ },
+ {
+  "id": "3.5-q-06",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 1,
+  "prompt": "Donor income is 36m of total income of 60m. What share of income comes from the donor?",
+  "answer": {
+   "value": 60,
+   "tolerance": 0,
+   "unit": "%",
+   "calc": "donorShare"
+  },
+  "explanation": "36 ÷ 60 = 60%."
+ },
+ {
+  "id": "3.5-q-07",
+  "type": "mcq",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "Why flex drivers (fee collection rate, food price index) rather than totals (\"income −5%\")?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Drivers explain why the numbers move and let you build coherent stories quickly",
+    "correct": true,
+    "why": "Explainable and fast."
+   },
+   {
+    "id": "b",
+    "text": "Totals can't be changed in Excel",
+    "correct": false,
+    "why": "They can; it's just less useful."
+   },
+   {
+    "id": "c",
+    "text": "Drivers always give smaller numbers",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "d",
+    "text": "Auditors require drivers",
+    "correct": false,
+    "why": "The reason is usefulness."
+   }
+  ],
+  "explanation": "Driver-based scenarios."
+ },
+ {
+  "id": "3.5-q-08",
+  "type": "spot-error",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "A bear case applies −10% to every line: income, food, salaries and rent. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It isn't a coherent story: costs falling with income makes the bear case milder than reality, and rent is fixed by a lease",
+    "correct": true,
+    "why": "Move drivers the way they'd really move."
+   },
+   {
+    "id": "b",
+    "text": "−10% is too small",
+    "correct": false,
+    "why": "The size isn't the main problem."
+   },
+   {
+    "id": "c",
+    "text": "Bear cases should only change income",
+    "correct": false,
+    "why": "Costs matter too."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; it's standard",
+    "correct": false,
+    "why": "It's a common but weak shortcut."
+   }
+  ],
+  "explanation": "Coherent stories."
+ },
+ {
+  "id": "3.5-q-09",
+  "type": "mcq",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "According to the 2026 FP&A Trends Survey, roughly what share of organisations could run a scenario in real time or within a day?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About one in five",
+    "correct": true,
+    "why": "19% in the survey."
+   },
+   {
+    "id": "b",
+    "text": "Almost all",
+    "correct": false,
+    "why": "Far fewer."
+   },
+   {
+    "id": "c",
+    "text": "About half",
+    "correct": false,
+    "why": "Less than that."
+   },
+   {
+    "id": "d",
+    "text": "None",
+    "correct": false,
+    "why": "Some could."
+   }
+  ],
+  "explanation": "Speed is rare; driver models help."
+ },
+ {
+  "id": "3.5-q-10",
+  "type": "mcq",
+  "objective": "Scenarios",
+  "difficulty": 3,
+  "prompt": "What should come first when building scenarios?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The decision the scenarios will inform",
+    "correct": true,
+    "why": "Start from the question, not the data."
+   },
+   {
+    "id": "b",
+    "text": "Collecting every available dataset",
+    "correct": false,
+    "why": "Data without a question wastes time."
+   },
+   {
+    "id": "c",
+    "text": "Choosing chart colours",
+    "correct": false,
+    "why": "Presentation comes last."
+   },
+   {
+    "id": "d",
+    "text": "Assigning probabilities to each case",
+    "correct": false,
+    "why": "Only if you can support them."
+   }
+  ],
+  "explanation": "Decision first."
+ },
+ {
+  "id": "3.5-q-11",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "Base plan, but the donor cuts 20% (36m → 28.8m). Closing reserves?",
+  "answer": {
+   "value": 5.8,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "close20Cut"
+  },
+  "explanation": "10 + 28.8 + 24 − 57 = 5.8m."
+ },
+ {
+  "id": "3.5-q-12",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 1,
+  "prompt": "What's a sensitivity analysis?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Changing one driver at a time, holding others at base, to measure its effect",
+    "correct": true,
+    "why": "One at a time."
+   },
+   {
+    "id": "b",
+    "text": "Changing all drivers together",
+    "correct": false,
+    "why": "That's a scenario."
+   },
+   {
+    "id": "c",
+    "text": "Checking formulas for errors",
+    "correct": false,
+    "why": "That's model review."
+   },
+   {
+    "id": "d",
+    "text": "Asking managers how they feel about the budget",
+    "correct": false,
+    "why": "Not quantitative."
+   }
+  ],
+  "explanation": "One driver at a time."
+ },
+ {
+  "id": "3.5-q-13",
+  "type": "numeric",
+  "objective": "Sensitivity and stress",
+  "difficulty": 1,
+  "prompt": "Variable costs are 37m. By how much do closing reserves move if they change ±10%?",
+  "answer": {
+   "value": 3.7,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "sensVar"
+  },
+  "explanation": "37 × 10% = 3.7m."
+ },
+ {
+  "id": "3.5-q-14",
+  "type": "numeric",
+  "objective": "Sensitivity and stress",
+  "difficulty": 1,
+  "prompt": "Donor income is 36m. Effect on reserves of ±10%?",
+  "answer": {
+   "value": 3.6,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "sensDonor"
+  },
+  "explanation": "3.6m."
+ },
+ {
+  "id": "3.5-q-15",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 2,
+  "prompt": "In a tornado chart, which driver goes at the top?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The one whose change moves the result most",
+    "correct": true,
+    "why": "Biggest bar first."
+   },
+   {
+    "id": "b",
+    "text": "The one alphabetically first",
+    "correct": false,
+    "why": "Order by effect."
+   },
+   {
+    "id": "c",
+    "text": "The one management controls best",
+    "correct": false,
+    "why": "Controllability is a separate question."
+   },
+   {
+    "id": "d",
+    "text": "The newest driver",
+    "correct": false,
+    "why": "Age is irrelevant."
+   }
+  ],
+  "explanation": "Sort by impact."
+ },
+ {
+  "id": "3.5-q-16",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 2,
+  "prompt": "Ranked by effect of ±10%, which two drivers dominate Chakula Bora's reserves?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Food and gas costs (3.7m) and donor income (3.6m)",
+    "correct": true,
+    "why": "Focus monitoring there."
+   },
+   {
+    "id": "b",
+    "text": "Fixed costs and fees",
+    "correct": false,
+    "why": "Those are smaller: 2.0m and 2.4m."
+   },
+   {
+    "id": "c",
+    "text": "Fees and donor",
+    "correct": false,
+    "why": "Fees are third."
+   },
+   {
+    "id": "d",
+    "text": "Fixed costs and food",
+    "correct": false,
+    "why": "Fixed costs are smallest."
+   }
+  ],
+  "explanation": "Top of the tornado."
+ },
+ {
+  "id": "3.5-q-17",
+  "type": "spot-error",
+  "objective": "Sensitivity and stress",
+  "difficulty": 3,
+  "prompt": "A sensitivity flexes rent and food prices both by ±10%. Why is that misleading?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rent is fixed by lease while food can swing 20% or more; use realistic ranges for each driver",
+    "correct": true,
+    "why": "Equal percentages hide real risk."
+   },
+   {
+    "id": "b",
+    "text": "Rent should be flexed by 50%",
+    "correct": false,
+    "why": "Use realistic ranges, not arbitrary ones."
+   },
+   {
+    "id": "c",
+    "text": "Food prices never change",
+    "correct": false,
+    "why": "They do, sharply."
+   },
+   {
+    "id": "d",
+    "text": "Sensitivities must use ±5%",
+    "correct": false,
+    "why": "No fixed rule."
+   }
+  ],
+  "explanation": "Realistic ranges."
+ },
+ {
+  "id": "3.5-q-18",
+  "type": "numeric",
+  "objective": "Sensitivity and stress",
+  "difficulty": 2,
+  "prompt": "Stress: bear case (fees −10%, variable +8%) plus a 20% donor cut. Closing reserves?",
+  "answer": {
+   "value": 0.44,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "bearPlusCut"
+  },
+  "explanation": "10 + 28.8 + 21.6 − 20 − 39.96 = 0.44m."
+ },
+ {
+  "id": "3.5-q-19",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 2,
+  "prompt": "What makes a good stress test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Severe but plausible combined shocks, measured against a real limit",
+    "correct": true,
+    "why": "It should hurt."
+   },
+   {
+    "id": "b",
+    "text": "A mild shock everyone is comfortable with",
+    "correct": false,
+    "why": "Too mild to learn from."
+   },
+   {
+    "id": "c",
+    "text": "An impossible catastrophe",
+    "correct": false,
+    "why": "Implausible tests get dismissed."
+   },
+   {
+    "id": "d",
+    "text": "One driver at a time",
+    "correct": false,
+    "why": "That's a sensitivity."
+   }
+  ],
+  "explanation": "Severe but plausible."
+ },
+ {
+  "id": "3.5-q-20",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 2,
+  "prompt": "Why report the stress result against the reserve minimum, not just as a number?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"5.56m below the board minimum\" calls for a decision; \"0.44m\" alone doesn't",
+    "correct": true,
+    "why": "Show the constraint."
+   },
+   {
+    "id": "b",
+    "text": "Boards dislike numbers",
+    "correct": false,
+    "why": "They dislike numbers without meaning."
+   },
+   {
+    "id": "c",
+    "text": "It makes the result smaller",
+    "correct": false,
+    "why": "It makes it clearer."
+   },
+   {
+    "id": "d",
+    "text": "It's an accounting rule",
+    "correct": false,
+    "why": "It's good communication."
+   }
+  ],
+  "explanation": "Results against limits."
+ },
+ {
+  "id": "3.5-q-21",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 3,
+  "prompt": "Which Excel feature quickly produces a two-way table of donor change against food inflation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Data Table (What-If Analysis) with row and column inputs",
+    "correct": true,
+    "why": "Built for this."
+   },
+   {
+    "id": "b",
+    "text": "Goal Seek",
+    "correct": false,
+    "why": "That solves for one input."
+   },
+   {
+    "id": "c",
+    "text": "Remove Duplicates",
+    "correct": false,
+    "why": "Unrelated."
+   },
+   {
+    "id": "d",
+    "text": "Conditional Formatting alone",
+    "correct": false,
+    "why": "It shades, but doesn't compute."
+   }
+  ],
+  "explanation": "Data Table."
+ },
+ {
+  "id": "3.5-q-22",
+  "type": "mcq",
+  "objective": "Reverse stress",
+  "difficulty": 1,
+  "prompt": "What does a reverse stress test ask?",
+  "options": [
+   {
+    "id": "a",
+    "text": "What size of shock would cause failure, such as breaching the reserve minimum",
+    "correct": true,
+    "why": "Work backwards from failure."
+   },
+   {
+    "id": "b",
+    "text": "What happens if things go well",
+    "correct": false,
+    "why": "That's a bull case."
+   },
+   {
+    "id": "c",
+    "text": "How to reverse a journal",
+    "correct": false,
+    "why": "Unrelated."
+   },
+   {
+    "id": "d",
+    "text": "Whether last year's stress test was right",
+    "correct": false,
+    "why": "That's a review."
+   }
+  ],
+  "explanation": "From failure to shock."
+ },
+ {
+  "id": "3.5-q-23",
+  "type": "numeric",
+  "objective": "Reverse stress",
+  "difficulty": 1,
+  "prompt": "Base closing reserves 13m; minimum 6m. What's the headroom?",
+  "answer": {
+   "value": 7,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "headroomBase"
+  },
+  "explanation": "13 − 6 = 7m."
+ },
+ {
+  "id": "3.5-q-24",
+  "type": "numeric",
+  "objective": "Reverse stress",
+  "difficulty": 2,
+  "prompt": "Headroom is 7m and donor income 36m. What donor cut breaches the minimum? (1 dp)",
+  "answer": {
+   "value": 19.4,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "reverseCutPct"
+  },
+  "explanation": "7 ÷ 36 = 19.4%."
+ },
+ {
+  "id": "3.5-q-25",
+  "type": "numeric",
+  "objective": "Reverse stress",
+  "difficulty": 2,
+  "prompt": "Headroom 7m; variable costs 37m. What rise in variable costs breaches the minimum? (1 dp)",
+  "answer": {
+   "value": 18.9,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "revVarPct"
+  },
+  "explanation": "7 ÷ 37 = 18.9%."
+ },
+ {
+  "id": "3.5-q-26",
+  "type": "numeric",
+  "objective": "Reverse stress",
+  "difficulty": 2,
+  "prompt": "If the donor stops, annual costs are 57m and fees 24m. What's the monthly net burn?",
+  "answer": {
+   "value": 2.75,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "monthlyBurn"
+  },
+  "explanation": "(57 − 24) ÷ 12 = 2.75m."
+ },
+ {
+  "id": "3.5-q-27",
+  "type": "numeric",
+  "objective": "Reverse stress",
+  "difficulty": 2,
+  "prompt": "Reserves are 10m and the monthly burn 2.75m. Runway in months? (1 dp)",
+  "answer": {
+   "value": 3.6,
+   "tolerance": 0.05,
+   "unit": "months",
+   "calc": "runwayMonths"
+  },
+  "explanation": "10 ÷ 2.75 = 3.6 months."
+ },
+ {
+  "id": "3.5-q-28",
+  "type": "spot-error",
+  "objective": "Reverse stress",
+  "difficulty": 3,
+  "prompt": "Runway is computed as reserves ÷ monthly accounting loss, which includes depreciation. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Runway is a cash measure; depreciation isn't cash, so runway is understated",
+    "correct": true,
+    "why": "Use net cash burn."
+   },
+   {
+    "id": "b",
+    "text": "Depreciation should be doubled",
+    "correct": false,
+    "why": "Doubling a non-cash cost makes it worse, not better."
+   },
+   {
+    "id": "c",
+    "text": "Runway should use revenue",
+    "correct": false,
+    "why": "Revenue alone ignores costs."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "It mixes accrual and cash."
+   }
+  ],
+  "explanation": "Cash, not profit."
+ },
+ {
+  "id": "3.5-q-29",
+  "type": "mcq",
+  "objective": "Reverse stress",
+  "difficulty": 2,
+  "prompt": "The annual donor total is safe, but the first tranche arrives three months late. Why might the reserve minimum still be breached?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Timing: cash can dip below the minimum mid-year even if the annual total is fine",
+    "correct": true,
+    "why": "Use the 13-week forecast."
+   },
+   {
+    "id": "b",
+    "text": "Annual totals always protect you",
+    "correct": false,
+    "why": "Timing matters."
+   },
+   {
+    "id": "c",
+    "text": "Late tranches reduce the grant",
+    "correct": false,
+    "why": "They delay it."
+   },
+   {
+    "id": "d",
+    "text": "It can't happen",
+    "correct": false,
+    "why": "It often does."
+   }
+  ],
+  "explanation": "Watch timing."
+ },
+ {
+  "id": "3.5-q-30",
+  "type": "mcq",
+  "objective": "Reverse stress",
+  "difficulty": 3,
+  "prompt": "Why do reverse stress tests reveal fragility that normal stress tests miss?",
+  "options": [
+   {
+    "id": "a",
+    "text": "People anchor on mild shocks; solving for the breaking point removes the anchor",
+    "correct": true,
+    "why": "Asks how close the edge is."
+   },
+   {
+    "id": "b",
+    "text": "They use more data",
+    "correct": false,
+    "why": "Same data."
+   },
+   {
+    "id": "c",
+    "text": "They're required by IFRS",
+    "correct": false,
+    "why": "Not for non-banks."
+   },
+   {
+    "id": "d",
+    "text": "They always show bigger losses",
+    "correct": false,
+    "why": "They show breaking points."
+   }
+  ],
+  "explanation": "Remove the anchor."
+ },
+ {
+  "id": "3.5-q-31",
+  "type": "mcq",
+  "objective": "Playbooks",
+  "difficulty": 1,
+  "prompt": "What's a trigger-based playbook?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Pre-agreed actions linked to numeric triggers on signals, each with an owner",
+    "correct": true,
+    "why": "Fast response."
+   },
+   {
+    "id": "b",
+    "text": "A list of past mistakes",
+    "correct": false,
+    "why": "That's a lessons log."
+   },
+   {
+    "id": "c",
+    "text": "A sports strategy",
+    "correct": false,
+    "why": "In FP&A it means pre-agreed financial responses."
+   },
+   {
+    "id": "d",
+    "text": "A budget template",
+    "correct": false,
+    "why": "It's about response."
+   }
+  ],
+  "explanation": "Signal → trigger → action → owner."
+ },
+ {
+  "id": "3.5-q-32",
+  "type": "mcq",
+  "objective": "Playbooks",
+  "difficulty": 2,
+  "prompt": "Which is a leading signal for Chakula Bora?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The donor's renewal letter",
+    "correct": true,
+    "why": "It arrives before the cash impact."
+   },
+   {
+    "id": "b",
+    "text": "The year-end deficit",
+    "correct": false,
+    "why": "Lagging: too late to act."
+   },
+   {
+    "id": "c",
+    "text": "Last year's audit opinion",
+    "correct": false,
+    "why": "Backward-looking."
+   },
+   {
+    "id": "d",
+    "text": "The number of board members",
+    "correct": false,
+    "why": "Unrelated."
+   }
+  ],
+  "explanation": "Lead, don't lag."
+ },
+ {
+  "id": "3.5-q-33",
+  "type": "mcq",
+  "objective": "Playbooks",
+  "difficulty": 2,
+  "prompt": "Which is a usable trigger?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fee collection rate below 85% for three consecutive weeks",
+    "correct": true,
+    "why": "Numeric and time-bound."
+   },
+   {
+    "id": "b",
+    "text": "\"If things get worse\"",
+    "correct": false,
+    "why": "Not measurable."
+   },
+   {
+    "id": "c",
+    "text": "\"When the CFO feels concerned\"",
+    "correct": false,
+    "why": "Subjective."
+   },
+   {
+    "id": "d",
+    "text": "\"At some point next year\"",
+    "correct": false,
+    "why": "Not a threshold."
+   }
+  ],
+  "explanation": "Numeric triggers."
+ },
+ {
+  "id": "3.5-q-34",
+  "type": "numeric",
+  "objective": "Playbooks",
+  "difficulty": 2,
+  "prompt": "Levers: defer capex 2m; freeze hiring 1.5m; re-cost the menu 3% of 37m food and gas. Total?",
+  "answer": {
+   "value": 4.61,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "leversTotal"
+  },
+  "explanation": "2 + 1.5 + 1.11 = 4.61m."
+ },
+ {
+  "id": "3.5-q-35",
+  "type": "numeric",
+  "objective": "Playbooks",
+  "difficulty": 2,
+  "prompt": "Stress-case reserves are 0.44m. After the levers of 4.61m, what are reserves?",
+  "answer": {
+   "value": 5.05,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "bearPlusCutAfterLevers"
+  },
+  "explanation": "0.44 + 4.61 = 5.05m."
+ },
+ {
+  "id": "3.5-q-36",
+  "type": "numeric",
+  "objective": "Playbooks",
+  "difficulty": 3,
+  "prompt": "After the levers, reserves are 5.05m against a 6m minimum. What's the remaining shortfall?",
+  "answer": {
+   "value": 0.95,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "shortfallAfterLevers"
+  },
+  "explanation": "6 − 5.05 = 0.95m."
+ },
+ {
+  "id": "3.5-q-37",
+  "type": "mcq",
+  "objective": "Playbooks",
+  "difficulty": 3,
+  "prompt": "The levers don't cover the stress case. Best next step?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Propose a fourth lever now, such as a standby facility or second-donor commitment, for board approval",
+    "correct": true,
+    "why": "Close the gap before you need it."
+   },
+   {
+    "id": "b",
+    "text": "Make the stress test milder",
+    "correct": false,
+    "why": "That hides the risk."
+   },
+   {
+    "id": "c",
+    "text": "Ignore it; stress cases rarely happen",
+    "correct": false,
+    "why": "The point is preparation."
+   },
+   {
+    "id": "d",
+    "text": "Cut all spending immediately",
+    "correct": false,
+    "why": "Premature and harmful."
+   }
+  ],
+  "explanation": "Fill the gap in advance."
+ },
+ {
+  "id": "3.5-q-38",
+  "type": "mcq",
+  "objective": "Playbooks",
+  "difficulty": 2,
+  "prompt": "Why agree the playbook with the board in advance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So that in a crisis the response takes days, not months of debate",
+    "correct": true,
+    "why": "Speed from signal to action."
+   },
+   {
+    "id": "b",
+    "text": "Boards enjoy long meetings",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "c",
+    "text": "It's a legal requirement",
+    "correct": false,
+    "why": "Good governance, not law."
+   },
+   {
+    "id": "d",
+    "text": "To avoid ever changing it",
+    "correct": false,
+    "why": "Review it regularly."
+   }
+  ],
+  "explanation": "Decide when calm."
+ },
+ {
+  "id": "3.5-q-39",
+  "type": "case",
+  "objective": "Playbooks",
+  "difficulty": 3,
+  "prompt": "Write the one-page board summary for Chakula Bora's 2028 scenarios and stress tests, ending with a decision request.",
+  "modelAnswer": "Base: income 60m, costs 57m; reserves close at 13m, 7m above the 6m minimum. Biggest risks: food and gas prices (±3.7m per 10%) and the main donor (±3.6m), which is 60% of income. Bear case (fees −10%, food +8%): 7.64m, still above the minimum. Stress (bear plus donor −20%): 0.44m, 5.56m below. Breaking points: donor −19.4% or food +18.9% alone; runway 3.6 months if the donor stops. Playbook: donor renewal below 90% → defer 2m capex and freeze 1.5m hiring (CFO, 2 weeks); food index +8% two months running → re-cost menu, 1.1m (operations). Levers bring the stress case to 5.05m, 0.95m short. Decision requested: approve the triggers and actions, and mandate the CFO to secure a KES 1–2m standby facility or second-donor commitment by 30 June.",
+  "rubric": [
+   "Base, bear and stress with reserves against the minimum",
+   "Tornado drivers named and sized",
+   "Reverse stress and runway",
+   "Playbook with signals, numeric triggers, sized actions and owners",
+   "Remaining gap and a specific decision request"
+  ],
+  "explanation": "One page, ending in a decision."
+ },
+ {
+  "id": "3.5-q-40",
+  "type": "numeric",
+  "objective": "Scenarios",
+  "difficulty": 2,
+  "prompt": "Base plan, but the donor cuts 30% (36m → 25.2m). Closing reserves?",
+  "answer": {
+   "value": 2.2,
+   "tolerance": 0.01,
+   "unit": "KES m",
+   "calc": "close30Cut"
+  },
+  "explanation": "10 + 25.2 + 24 − 57 = 2.2m."
+ },
+ {
+  "id": "3.5-q-41",
+  "type": "mcq",
+  "objective": "Sensitivity and stress",
+  "difficulty": 2,
+  "prompt": "A two-way table shows donor change down the side and food inflation across the top. What does it reveal that two separate sensitivities don't?",
+  "options": [
+   {
+    "id": "a",
+    "text": "How the two shocks combine, and which combinations breach the minimum",
+    "correct": true,
+    "why": "Interaction."
+   },
+   {
+    "id": "b",
+    "text": "Which driver is alphabetically first",
+    "correct": false,
+    "why": "Irrelevant."
+   },
+   {
+    "id": "c",
+    "text": "The exact probability of each cell",
+    "correct": false,
+    "why": "It shows outcomes, not probabilities."
+   },
+   {
+    "id": "d",
+    "text": "Nothing more",
+    "correct": false,
+    "why": "Combined effects are the point."
+   }
+  ],
+  "explanation": "Combinations matter."
+ }
+]

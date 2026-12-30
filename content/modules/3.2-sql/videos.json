@@ -1,0 +1,16 @@
+{
+  "1": [
+    { "url": "https://www.kaggle.com/learn/intro-to-sql", "title": "Intro to SQL", "channel": "Kaggle Learn", "start": 0, "end": 0, "why": "The plan's primary resource: free, in the browser, with exercises after each lesson on real BigQuery datasets.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "2": [
+    { "youtubeId": "aY7z4HcHm5M", "title": "SQL Joins Basics (Visually Explained)", "channel": "Data with Baraa", "start": 0, "end": 0, "why": "Joins drawn as pictures, the way this lesson explains them.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "2HVMiPPuPIM", "title": "SQL joins explained: INNER and LEFT JOIN", "channel": "YouTube (SQL educator)", "start": 70, "end": 0, "why": "Starts at INNER JOIN (1:10); LEFT JOIN follows at 4:20.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "url": "https://www.kaggle.com/learn/advanced-sql", "title": "Advanced SQL", "channel": "Kaggle Learn", "start": 0, "end": 0, "why": "The plan's next course: JOINs and UNIONs, analytic functions, nested and repeated data, and writing efficient queries.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "4": [
+    { "youtubeId": "AEE9pp11hIM", "title": "SQL window functions: running totals, LEAD and LAG", "channel": "YouTube (SQL educator)", "start": 0, "end": 0, "why": "The exact functions this lesson uses, on finance-style data.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "url": "https://www.kaggle.com/learn/advanced-sql", "title": "Advanced SQL: analytic functions", "channel": "Kaggle Learn", "start": 0, "end": 0, "why": "Kaggle's analytic-functions lesson has exercises on window frames.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ]
+}

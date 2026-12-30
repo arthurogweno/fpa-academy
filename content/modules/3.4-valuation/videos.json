@@ -1,0 +1,19 @@
+{
+  "1": [
+    { "url": "https://pages.stern.nyu.edu/%7Eadamodar/New_Home_Page/webcastvalonline.htm", "title": "Valuation (online class): webcasts and slides", "channel": "Aswath Damodaran, NYU Stern", "start": 0, "end": 0, "why": "The plan's primary resource: free sessions from the most-cited valuation teacher, with slides and datasets.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "2": [
+    { "youtubeId": "A3MJAXEyJiY", "title": "Session 12: The Terminal Value", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "Why terminal value dominates a DCF, and the limits on growth that keep it honest.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "83yR6EFEl5Y", "title": "Session 9: Terminal Value", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "A second, shorter pass at the same topic from another run of the course.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "url": "https://pages.stern.nyu.edu/%7Eadamodar/New_Home_Page/webcastvalonline.htm", "title": "Valuation sessions on risk-free rates, risk premiums and betas", "channel": "Aswath Damodaran, NYU Stern", "start": 0, "end": 0, "why": "The discount-rate sessions explain risk-free rates in local currency and where equity risk premiums come from.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "4": [
+    { "youtubeId": "WDZwqSierZ4", "title": "Session 14: Relative Valuation - First Principles", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "What a multiple really assumes, and how to pick comparables.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "NRFWRuN-Alw", "title": "Session 18: Relative Valuation - Analysis and Application", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "Applying multiples carefully, and reconciling them with intrinsic value.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "5": [
+    { "youtubeId": "chfx6qE1LwU", "title": "Session 20 (Valuation)", "channel": "Aswath Damodaran", "start": 0, "end": 0, "why": "A later session in the same series, for going beyond the basics once the DCF is built.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "3.1-explainer",
+  "moduleId": "3.1",
+  "title": "Why Power BI wants a star",
+  "duration": 78,
+  "illustration": "star",
+  "steps": [
+    { "at": 0, "caption": "Numbers in facts, words in dimensions.", "narration": "Every Power BI report answers questions about numbers, sliced by words. Kitchen, county, month. Keep those two kinds of data apart.", "state": { "step": 0 } },
+    { "at": 12, "caption": "Facts: long, narrow, many rows.", "narration": "Facts hold the amounts. One row per kitchen per month. Actual, budget, and last year each get their own fact table.", "state": { "step": 1 } },
+    { "at": 25, "caption": "Dimensions: short, one row each.", "narration": "A dimension lists each kitchen once, with its name and county. Every fact row points to it by a key.", "state": { "step": 2 } },
+    { "at": 37, "caption": "A date table makes time work.", "narration": "Add a date table, one row per day, and mark it. That is what makes year-to-date and last-year comparisons possible.", "state": { "step": 3 } },
+    { "at": 50, "caption": "One slicer filters every fact.", "narration": "Now choose Nairobi once. Actual, budget and last year all filter together, because each dimension points at every fact.", "state": { "step": 4 } },
+    { "at": 63, "caption": "That shape is a star.", "narration": "Facts in the middle, dimensions around them. Simple measures, fast reports, and totals you can trust.", "state": { "step": 5 } }
+  ]
+}

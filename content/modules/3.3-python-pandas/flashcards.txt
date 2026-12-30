@@ -1,0 +1,18 @@
+DataFrame? :: A pandas table with named columns, one type per column.
+Series? :: One column of a DataFrame.
+Free places to run Python? :: Kaggle notebooks, Google Colab, or Jupyter after installing Python.
+Dictionary? :: Key-to-value map, e.g. {"KAY": 50000}.
+Why read exports with dtype=str? :: To stop pandas guessing types; convert on purpose.
+Strip and upper-case a code column? :: df["c"].str.strip().str.upper()
+Text "18,450.00" to a number? :: .str.replace(",", "").astype(float)
+Kenyan dates? :: pd.to_datetime(..., dayfirst=True)
+Edit rows safely? :: df.loc[mask, "col"] = value (not chained indexing).
+groupby? :: Split by key, aggregate, combine.
+merge how="left"? :: Keeps every row of the left table.
+Stop duplicate keys in a merge? :: validate="one_to_one" (or "one_to_many").
+Find unmatched keys? :: merge(..., how="outer", indicator=True).
+NaN in arithmetic? :: Spreads; fill deliberately with fillna.
+Report script stages? :: Read, clean, summarise, check, write.
+assert? :: Stops the script if a condition is false.
+Where do secrets go? :: Environment variables or a secure store, never the script.
+This module's result? :: 14 payments, KES 163,900 vs 160,000 budget: −3,900; Kayole 10.3% over.

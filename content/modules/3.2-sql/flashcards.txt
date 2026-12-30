@@ -1,0 +1,18 @@
+Order SQL runs in? :: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT.
+WHERE vs HAVING? :: WHERE filters rows before grouping; HAVING filters groups after.
+How to test for a missing value? :: IS NULL (never = NULL).
+Rule for SELECT with GROUP BY? :: Every column is grouped or inside an aggregate.
+First query on an unfamiliar table? :: SELECT * … LIMIT 20.
+INNER JOIN? :: Keeps only rows that match on both sides.
+LEFT JOIN? :: Keeps all left rows; NULLs where the right has no match.
+Find accounts with no postings? :: accounts LEFT JOIN gl … WHERE gl.account IS NULL.
+Why did totals double after a join? :: Duplicate keys in the lookup table.
+Filter on the right table in a LEFT JOIN? :: Put it in ON, not WHERE.
+CTE? :: WITH name AS (…): a named, testable step of a query.
+CASE WHEN? :: SQL's IF; always add an ELSE.
+Pivot in SQL? :: SUM(CASE WHEN month = … THEN amt END) AS col.
+Prove a SQL P&L is complete? :: Tie it to the trial balance.
+Window function? :: Computes across related rows without collapsing them.
+LAG? :: The previous row's value within the partition and order.
+Latest row per key? :: ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC) = 1.
+Jan–Feb surplus in this module? :: KES 1,919,000 (917,000 + 1,002,000).

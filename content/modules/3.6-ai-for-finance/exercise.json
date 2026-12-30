@@ -1,0 +1,13 @@
+{
+  "title": "Audit an AI-drafted variance commentary and start your AI error log",
+  "brief": "Download the starter workbook. **AI draft audit** lists the eight claims an AI tool made in Kayole's February commentary (from module 2.3), with the number it gave.\n\n1. Open your module 2.3 workbook (or the lesson numbers). For each claim, enter the true figure in **Your check**, Y or N in **OK?**, and the source you used.\n2. **All checks** turns TRUE when you've found the right number of errors.\n3. Rewrite the commentary correctly in three lines.\n4. Start the **AI error log**: one row per error, with how you caught it and a rule to prevent it.\n5. Use an AI assistant to draft a formula, a SQL query or a Python snippet from Phase 3, test it, and log anything it got wrong.\n\nKeep the log going for every AI-assisted task at work for a month.\n\n*Proof of mastery for this module (from your plan): a log of AI errors you caught.*",
+  "rubric": [
+    "Each claim checked against the source, with the source named",
+    "Errors found: {{int:errors}} of {{int:claims}} (rice price, mix sign, invented cause)",
+    "\"All checks\" TRUE",
+    "Corrected three-line commentary",
+    "AI error log started: what, how caught, prevention rule",
+    "One AI-drafted formula or code tested and logged",
+    "A month of logging at work, with minutes saved after review"
+  ]
+}

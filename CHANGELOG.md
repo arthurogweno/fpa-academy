@@ -1,5 +1,24 @@
 # Changelog
 
+## Stage 3, Phase 3 — 2026-12-30
+### Added
+- Modules 3.1 to 3.6 written to the same standard: 26 lessons with all nine layers, 249 questions (every option explained), 103 flashcards, six animated explainers (74–92 s), six starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 41 free videos and official pages.
+  - 3.1 Power BI: a star schema of kitchen food spend (actual, budget, last year), Power Query and relationships, DAX measures with CALCULATE and ALL, time intelligence (TOTALYTD, SAMEPERIODLASTYEAR, fiscal year ends), and one-page report design.
+  - 3.2 SQL: a ledger extract queried with SELECT/WHERE/GROUP BY, JOINs (finding unused accounts), CTEs and CASE for a P&L, and window functions (LAG, running totals). Every query in the lessons was run in SQLite and matches the stated results.
+  - 3.3 Python: pandas reads and cleans the module 1.5 petty-cash exports, groups and merges with the budget, and writes an Excel report with checks. The lesson's script was run on the starter workbook and gives the stated numbers (KES 163,900; variance −3,900).
+  - 3.4 Valuation: a DCF of Mlo Bora from the 2.4 model (FCFF, 19% from a shilling risk-free rate of 12% rounded from 2026 10-year yields, 6% terminal growth): EV KES 12.9m, equity 16.0m, terminal value 64% of EV; multiples cross-check (median 5.85×, EV 15.6m); ROIC 28% vs 19%.
+  - 3.5 Scenarios and stress: Chakula Bora's 2028 plan with base, bull and bear; a tornado; a stress case that breaches the reserve minimum; reverse stress tests (donor −19.4%, food +18.9%, runway 3.6 months); a sized, trigger-based playbook. Cites the 2026 FP&A Trends Survey.
+  - 3.6 AI for finance: strengths and limits, a five-part finance prompt, auditing an AI-drafted commentary of the 2.3 bridge (3 errors in 8 claims), the AI error log, honest time savings, and data protection.
+- Module 2.4's calcs now export the forecast, which 3.4 values directly.
+
+### Changed
+- Chart labels show up to two decimals for small values (KES millions), so they match the outputs above them.
+- The end-to-end test now opens every lesson in Phases 1–3.
+
+### Known gaps
+- Videos are confirmed by search listings; re-verify before release.
+- Phase 4 (4.1–4.4), then Stage 4 (exams, interview bank, capstone, weekly email, SETUP.md, Lighthouse, deploy).
+
 ## Stage 3, Phase 2 — 2026-12-30
 ### Added
 - Modules 2.1 to 2.6 written to the Phase 1 standard: 25 lessons with all nine layers, 246 questions, 150 flashcards, six animated explainers (80–94 s), six starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 44 free videos and official pages.

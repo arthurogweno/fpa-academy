@@ -1,0 +1,280 @@
+## mcq | Querying | 1
+Which clause does the database run first?
++ FROM :: It needs to know which table before anything else.
+- SELECT :: It's written first but runs near the end.
+- WHERE :: WHERE runs after FROM.
+- ORDER BY :: Sorting is almost last.
+= FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.
+
+## mcq | Querying | 1
+What does WHERE do?
++ Keeps rows that pass a test, before any grouping :: Row-level filter.
+- Filters groups after totals are computed :: That's HAVING.
+- Sorts the result :: That's ORDER BY.
+- Renames columns :: That's AS in SELECT.
+= WHERE filters rows.
+
+## numeric | Querying | 1 | rows | 20 | 0 | rows
+gl_entries has two months × two kitchens × five accounts. How many rows does SELECT COUNT(*) FROM gl_entries return?
+= 2 × 2 × 5 = 20.
+
+## numeric | Querying | 1 | janIncome | 6000000 | 0 | KES
+January income (account 4000): Kayole 2,800,000 and Mukuru 3,200,000. What does SUM(amount) WHERE month = '2028-01' AND account = 4000 return?
+= 2,800,000 + 3,200,000 = 6,000,000.
+
+## numeric | Querying | 2 | janCosts | 5083000 | 0 | KES
+January costs (accounts other than 4000): Kayole 2,402,000 and Mukuru 2,681,000. What's the total?
+= 2,402,000 + 2,681,000 = 5,083,000.
+
+## numeric | Querying | 2 | janSurplus | 917000 | 0 | KES
+Using the January income of 6,000,000 and costs of 5,083,000, what's January's surplus?
+= 6,000,000 − 5,083,000 = 917,000.
+
+## spot-error | Querying | 2
+SELECT kitchen, SUM(amount) FROM gl_entries WHERE SUM(amount) > 2500000 GROUP BY kitchen; returns an error. Why?
++ Aggregates can't go in WHERE, which runs before grouping; use HAVING :: HAVING filters groups.
+- SUM needs a DISTINCT :: DISTINCT isn't the issue.
+- GROUP BY must come before WHERE :: The written order is WHERE then GROUP BY.
+- The number needs commas :: SQL numbers have no commas.
+= WHERE for rows, HAVING for groups.
+
+## spot-error | Querying | 2
+SELECT * FROM gl_entries WHERE amount = NULL; returns nothing, though some rows have no amount. Why?
++ NULL isn't equal to anything, even NULL; use IS NULL :: Comparisons with NULL are unknown.
+- The table is empty :: It has 20 rows.
+- NULL must be in quotes :: 'NULL' is the text NULL, not a missing value.
+- SELECT * isn't allowed with WHERE :: It is allowed.
+= IS NULL.
+
+## mcq | Querying | 2
+SELECT kitchen, account, SUM(amount) FROM gl_entries GROUP BY kitchen; What's wrong?
++ account is in SELECT but neither grouped nor aggregated :: Add it to GROUP BY or remove it.
+- SUM can't be used with GROUP BY :: That's exactly what it's for.
+- kitchen must be aggregated :: It's grouped, which is correct.
+- Nothing :: Most databases reject it; some return arbitrary values, which is worse.
+= Every selected column is grouped or aggregated.
+
+## numeric | Querying | 2 | costRowsOver200k | 8 | 0 | rows
+How many cost rows (account <> 4000) have an amount above 200,000? (Food and salaries are above in every kitchen-month; gas and rent never are.)
+= Food 4 rows + salaries 4 rows = 8.
+
+## numeric | Querying | 2 | avgFood | 2000000 | 0 | KES
+Food (5100) rows: 1,850,000; 2,050,000; 1,920,000; 2,180,000. What does AVG(amount) return?
+= 8,000,000 ÷ 4 = 2,000,000.
+
+## mcq | Querying | 2
+You're exploring a ledger table with 40 million rows for the first time. Best first query?
++ SELECT * FROM gl LIMIT 20 to see the shape :: Look before you aggregate.
+- SELECT * FROM gl to see everything :: That's slow and unreadable.
+- DELETE FROM gl WHERE amount = 0 :: Never change data while exploring; you should have read-only access.
+- DROP TABLE gl :: Destructive and irrelevant.
+= LIMIT first.
+
+## mcq | Joins | 1
+What does INNER JOIN keep?
++ Only rows with a match on both sides :: Unmatched rows drop out.
+- Every row from the left table :: That's LEFT JOIN.
+- Every row from both tables :: That's FULL OUTER JOIN.
+- Every combination of rows :: That's CROSS JOIN.
+= Matches only.
+
+## mcq | Joins | 1
+Which Excel function is closest to joining gl_entries to accounts to get each row's account name?
++ XLOOKUP filled down every row :: A join does the lookup for all rows at once.
+- SUMIFS :: That aggregates rather than looks up.
+- COUNTIF :: That counts.
+- TRANSPOSE :: That flips ranges.
+= JOIN ≈ XLOOKUP for every row.
+
+## numeric | Joins | 2 | unusedAccounts | 1 | 0 | accounts
+accounts has 6 rows; the ledger uses 5 of them. How many rows does accounts LEFT JOIN gl_entries … WHERE g.account IS NULL return?
+= Only 6300 Training: 1.
+
+## mcq | Joins | 2
+accounts LEFT JOIN gl_entries (20 postings, 5 accounts used, account 6300 unused). How many rows?
++ 21: the 20 postings plus one NULL row for 6300 :: Unmatched left rows are kept once.
+- 20 :: That's INNER JOIN.
+- 6 :: The join returns one row per match, not per account.
+- 120 :: That's a cross join.
+= LEFT keeps unmatched left rows.
+
+## spot-error | Joins | 3
+After joining sales to a customers table, revenue doubles. What's the most likely cause?
++ Duplicate keys in customers, so each sale matches twice :: Check with GROUP BY key HAVING COUNT(*) > 1.
+- INNER JOIN always doubles amounts :: It doesn't when keys are unique.
+- SUM counts twice by default :: It doesn't.
+- The database is caching :: Caching doesn't change results.
+= Check uniqueness before joining.
+
+## spot-error | Joins | 3
+accounts a LEFT JOIN gl_entries g ON … WHERE g.month = '2028-01' no longer shows account 6300. Why?
++ The WHERE on the right table removes the NULL rows, turning it into an INNER JOIN; move the condition into ON :: ON g.account = a.account AND g.month = '2028-01'.
+- LEFT JOIN can't be filtered :: It can, in the right place.
+- 6300 was deleted :: The data didn't change.
+- Months must be dates :: Text YYYY-MM compares fine.
+= Right-table filters go in ON.
+
+## mcq | Joins | 2
+What's the best key to join two kitchen tables from different systems?
++ A kitchen code agreed in both systems :: Codes don't have spelling variants.
+- The kitchen name as typed :: "Mukuru " and "Mukuru" won't match.
+- The row number :: Row order isn't stable.
+- The amount :: Amounts aren't identifiers.
+= Join on codes.
+
+## mcq | Joins | 3
+Which join best reconciles Sage balances to bank balances, showing items in either system but not the other?
++ FULL OUTER JOIN :: Keeps unmatched rows from both sides.
+- INNER JOIN :: Hides the differences.
+- CROSS JOIN :: Pairs everything with everything.
+- LEFT JOIN only :: Misses items only in the right table.
+= Reconciliations need both sides.
+
+## mcq | Joins | 2
+Why find postings whose account isn't in the chart of accounts (gl LEFT JOIN accounts WHERE a.account IS NULL)?
++ They'd silently drop from an INNER JOIN, so reports would be understated :: It's a completeness control.
+- To delete them :: Investigate and fix the coding instead.
+- It speeds up queries :: It's about accuracy.
+- Auditors require deleting them :: They'd want them explained, not deleted.
+= Completeness checks.
+
+## mcq | CTEs and CASE | 1
+What does a CTE (WITH name AS (…)) do?
++ Names a step of a query so later steps can read it like a table :: Readable, testable stages.
+- Creates a permanent table :: It lasts only for the query.
+- Speeds up every query :: Readability is the main gain.
+- Deletes duplicates :: That's a different operation.
+= Named steps.
+
+## mcq | CTEs and CASE | 1
+CASE WHEN type = 'Income' THEN amount ELSE -amount END does what?
++ Keeps income positive and flips costs negative so a SUM gives surplus :: Signing for a P&L.
+- Removes costs :: Costs are kept, just negative.
+- Converts amounts to text :: Types stay numeric.
+- Sorts income first :: CASE doesn't sort.
+= CASE is SQL's IF.
+
+## numeric | CTEs and CASE | 2 | kayoleJanSurplus | 398000 | 0 | KES
+Kayole January: income 2,800,000; food 1,850,000; gas 160,000; salaries 242,000; rent 150,000. What surplus does the pnl CTE return?
+= 2,800,000 − 2,402,000 = 398,000.
+
+## numeric | CTEs and CASE | 2 | mukuruFebSurplus | 534000 | 0 | KES
+Mukuru February: income 3,350,000; food 2,180,000; gas 190,000; salaries 286,000; rent 160,000. What surplus?
+= 3,350,000 − 2,816,000 = 534,000.
+
+## numeric | CTEs and CASE | 2 | ytdSurplus | 1919000 | 0 | KES
+January surplus is 917,000 and February 1,002,000. What's the Jan–Feb total?
+= 917,000 + 1,002,000 = 1,919,000.
+
+## numeric | CTEs and CASE | 2 | surplusMarginJan | 15.28 | 0.01 | %
+January surplus is 917,000 on income of 6,000,000. What's the surplus margin? (2 dp)
+= 917,000 ÷ 6,000,000 = 15.28%.
+
+## spot-error | CTEs and CASE | 2
+A mapping uses CASE WHEN account BETWEEN 5000 AND 5999 THEN 'Direct' WHEN account BETWEEN 6000 AND 6999 THEN 'Overheads' END, and a new account 7100 appears. What happens?
++ 7100 gets NULL as its line, and the SUM by line quietly leaves it out :: Add an ELSE 'Unmapped' and check for it.
+- The query errors :: CASE returns NULL, not an error.
+- 7100 is added to Overheads :: Only 6000–6999 map there.
+- Nothing changes :: The total by line falls short.
+= Always add ELSE and check for unmapped rows.
+
+## mcq | CTEs and CASE | 2
+How do you get one column per month (a pivot) in SQL?
++ SUM(CASE WHEN month = '2028-01' THEN amt END) AS jan, … :: Conditional aggregation.
+- ORDER BY month :: That sorts rows.
+- GROUP BY month only :: That gives rows, not columns.
+- A LEFT JOIN on month :: Joins combine tables.
+= Conditional aggregation pivots.
+
+## mcq | CTEs and CASE | 3
+Two kitchens have margins of 14.2% and 15.9%. Why not report the average of those as the total margin?
++ The total margin is total surplus ÷ total income; averaging ignores the kitchens' different sizes :: Ratio of totals.
+- Averages are never used in finance :: They are, for the right things.
+- SQL can't average percentages :: It can; it's just the wrong maths here.
+- The margins should be added :: Adding percentages is wrong too.
+= Ratios from totals.
+
+## mcq | CTEs and CASE | 2
+How do you prove a SQL P&L is complete?
++ Tie its total to the trial balance for the same accounts and period :: The analyst's balance check.
+- Run it twice :: Same query, same answer, same errors.
+- Check that it has no NULLs :: NULLs aren't the only risk.
+- Ask IT if the database is correct :: You still need to tie out.
+= Tie to the TB.
+
+## mcq | CTEs and CASE | 3
+Where should the account-to-report-line mapping live?
++ In its own mapping table that finance owns and SQL joins to :: One place to change.
+- In CASE statements copied into every query :: Copies drift apart.
+- In a comment :: Comments don't run.
+- In the report's chart titles :: That isn't data.
+= Mapping tables.
+
+## mcq | Window functions | 1
+How does a window function differ from GROUP BY?
++ It keeps every row and adds a value computed across related rows :: GROUP BY collapses rows.
+- It always returns one row per table :: That's an aggregate without GROUP BY.
+- It only works on dates :: It works on any ordered data.
+- It deletes rows outside the window :: It doesn't remove rows.
+= Rows kept, context added.
+
+## numeric | Window functions | 1 | foodMoMMukuru | 130000 | 0 | KES
+Mukuru food was 2,050,000 in January and 2,180,000 in February. What does amount − LAG(amount) OVER (PARTITION BY kitchen ORDER BY month) return for February?
+= 2,180,000 − 2,050,000 = 130,000.
+
+## numeric | Window functions | 2 | foodMoMKayole | 70000 | 0 | KES
+Kayole food was 1,850,000 in January and 1,920,000 in February. What's February's LAG change?
+= 1,920,000 − 1,850,000 = 70,000.
+
+## mcq | Window functions | 2
+What does LAG return for each kitchen's January row?
++ NULL, because there's no earlier row in that kitchen's partition :: Show it blank, not zero.
+- Zero :: Missing isn't zero.
+- December's value from another table :: It only sees rows in the query.
+- The other kitchen's January :: PARTITION BY kitchen prevents that.
+= First row has no prior.
+
+## spot-error | Window functions | 2
+LAG(amount) OVER (ORDER BY month) gives Mukuru January a "previous" value of Kayole's January. Why?
++ PARTITION BY kitchen is missing, so the window runs across kitchens :: Partition by the entity.
+- LAG only works on dates :: It works on any order.
+- ORDER BY should be DESC :: Direction isn't the problem.
+- The data has duplicates :: It's the window definition.
+= Partition first.
+
+## numeric | Window functions | 2 | foodTotal | 8000000 | 0 | KES
+A running total SUM(amount) OVER (ORDER BY month, kitchen) on food rows (1,850,000; 2,050,000; 1,920,000; 2,180,000). What's the last row's value?
+= 8,000,000.
+
+## spot-error | Window functions | 2
+Months are stored as 'Jan', 'Feb', 'Mar'. A running total ordered by month starts with February. Why?
++ Text sorts alphabetically: Feb before Jan before Mar; store YYYY-MM or real dates :: ISO formats sort correctly.
+- Running totals always start in February :: They start with the first ordered row.
+- The window needs PARTITION BY month :: That would reset every month.
+- SUM can't run over text :: It sums amounts; the order is the issue.
+= Sortable dates.
+
+## mcq | Window functions | 3
+How do you return only the latest month's row for each kitchen?
++ ROW_NUMBER() OVER (PARTITION BY kitchen ORDER BY month DESC) in a CTE, then WHERE rn = 1 :: Classic latest-row pattern.
+- WHERE month = MAX(month) :: Aggregates can't go in WHERE.
+- GROUP BY kitchen with SELECT * :: Invalid or arbitrary rows.
+- LAG(month) = NULL :: That finds the first row, not the last.
+= ROW_NUMBER then filter.
+
+## mcq | Window functions | 3
+Which gives a three-month moving average of food by kitchen?
++ AVG(amount) OVER (PARTITION BY kitchen ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) :: A sliding frame.
+- AVG(amount) GROUP BY kitchen :: That's one average per kitchen.
+- SUM(amount) / 3 :: That's not per row or per window.
+- LAG(amount, 3) :: That's one value three rows back.
+= Frames define the window.
+
+## case | Window functions | 3
+Your manager asks: "Which kitchen's food cost grew fastest from January to February, and is it explained by income growth?" Write the SQL approach and the answer from this data (Kayole food 1.85m → 1.92m, income 2.80m → 2.95m; Mukuru food 2.05m → 2.18m, income 3.20m → 3.35m).
+> Use a CTE that pivots food and income by kitchen and month (SUM(CASE…)), then LAG over month partitioned by kitchen for both, and compute change and % change. Result: Mukuru food +130,000 (+6.3%) vs Kayole +70,000 (+3.8%), while income rose +150,000 in both (+4.7% and +5.4%). Mukuru's food grew faster than its income; Kayole's slower. So Mukuru's rise isn't explained by income alone: next step is a price/usage bridge on Mukuru food (module 2.3) and a check of meals served.
+* Uses LAG partitioned by kitchen (or a pivot)
+* Correct changes: +130k and +70k; income +150k each
+* Compares food growth to income growth in %
+* States the so-what and the next analysis
+= Query, answer, so what.

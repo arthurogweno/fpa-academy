@@ -1,0 +1,303 @@
+## mcq | Star schema | 1
+In a star schema, where do the amounts (food spend, budget) live?
++ In fact tables, one row per event or period at a stated grain :: Facts hold the numbers you add up.
+- In dimension tables :: Dimensions hold descriptions such as kitchen name and county.
+- In the date table :: The date table holds dates, not amounts.
+- In calculated columns on every table :: Amounts are loaded into facts; columns don't replace them.
+= Facts hold amounts; dimensions describe them.
+
+## mcq | Star schema | 1
+What does DimKitchen hold?
++ One row per kitchen with its key, name and county :: A dimension lists each thing once.
+- One row per kitchen per month with spend :: That's the fact table's grain.
+- Every transaction in the ledger :: That's a transaction-level fact.
+- Only the measures :: Measures live in the model, usually in a measure table.
+= One row per thing.
+
+## numeric | Star schema | 1 | factRows | 12 | 0 | rows
+FactActual has one row per kitchen per month. With 4 kitchens and 3 months, how many rows does it have?
+= 4 × 3 = 12 rows.
+
+## mcq | Star schema | 2
+Why use a star instead of one big flat table with actual and budget side by side?
++ Facts at different grains can share the same dimensions, and one slicer filters them all :: That's the core benefit.
+- Flat tables can't be loaded into Power BI :: They can; they just model badly.
+- Stars use less colour :: Colour is a report choice, not a model choice.
+- DAX only works on stars :: DAX works on any model, but measures are far simpler on a star.
+= Separate facts, shared dimensions.
+
+## mcq | Star schema | 2
+What is the "grain" of a fact table?
++ What one row means, such as "one kitchen, one month" :: Decide and write it down first.
+- The number of columns :: Width isn't grain.
+- The file size :: Size isn't grain.
+- The level of rounding :: Rounding is a display choice.
+= Grain is the meaning of one row.
+
+## spot-error | Star schema | 3
+A fact table holds monthly rows for Jan–Feb and a single quarterly row for Q1 in the same column. Totals look too high. Why?
++ Mixed grains: the quarterly row double counts the months it contains :: Keep one grain per fact table.
+- The date table is wrong :: The date table can't fix mixed grain.
+- DAX can't add months :: It can; the data is the problem.
+- Quarterly rows must be text :: Type isn't the issue.
+= One grain per fact.
+
+## numeric | Star schema | 2 | nairobiQ1 | 16950 | 0 | KES '000
+Q1 actual by kitchen (KES '000): Kayole 5,560, Mukuru 6,490, Kibera 4,900, Ruiru 4,540. Ruiru is in Kiambu; the rest are in Nairobi. What's Nairobi's actual?
+= 5,560 + 6,490 + 4,900 = 16,950.
+
+## mcq | Star schema | 2
+Why does time intelligence need a separate date table?
++ Functions like TOTALYTD need a complete, continuous set of dates to shift and extend :: That's why the table must have no gaps.
+- Power BI can't read dates in fact tables :: It can; it just can't do time intelligence reliably on them.
+- Date tables make reports faster to load :: Speed isn't the reason.
+- Auditors require it :: The reason is technical.
+= Mark a full date table.
+
+## mcq | Model | 1
+Where should you clean and reshape data such as removing junk rows and unpivoting months?
++ In Power Query, as recorded steps that rerun on refresh :: Clean upstream, once.
+- By hand in Excel before every load :: Manual steps repeat every month and introduce errors.
+- In the visual, by filtering out bad rows :: Fixes in visuals are hidden and fragile.
+- In a DAX measure :: Measures calculate; they shouldn't clean.
+= Clean upstream.
+
+## mcq | Model | 2
+In a one-to-many relationship from DimKitchen to FactActual, which way do filters flow by default?
++ From DimKitchen (one) to FactActual (many) :: Filters flow downhill to the facts.
+- From FactActual to DimKitchen :: That's the reverse of the default.
+- Both ways always :: Bi-directional is optional and risky.
+- They don't flow; you filter each table separately :: Relationships exist to carry filters.
+= One to many, single direction.
+
+## spot-error | Model | 2
+A table visual by kitchen shows a "(Blank)" row with KES 1,450 of spend. What's the most likely cause?
++ Some fact rows have keys that don't match any kitchen in DimKitchen :: Fix the key upstream and add a check.
+- Power BI adds a blank row to every table :: It only appears when keys don't match.
+- The measure uses DIVIDE :: DIVIDE doesn't create blank kitchens.
+- The report theme hides the kitchen name :: Formatting doesn't create rows.
+= Unmatched keys show as (Blank).
+
+## mcq | Model | 2
+KitchenKey is text in FactActual and a whole number in DimKitchen. What happens?
++ The relationship fails or matches nothing until both are the same type :: Set types explicitly in Power Query.
+- Power BI converts it silently and everything works :: Don't rely on that; types must match.
+- Only totals are affected :: Every kitchen-level number is affected.
+- Nothing; keys can be any type :: Both sides must match.
+= Types must match.
+
+## mcq | Model | 3
+When is a bi-directional or many-to-many relationship a reasonable choice?
++ Rarely, when you can explain exactly how filters should travel and have tested the totals :: Otherwise totals can look right and be wrong.
+- Always, because it makes more visuals work :: That's how wrong totals happen.
+- Whenever a visual shows blank :: Blank usually means a key problem.
+- For every date table :: Date tables use one-to-many.
+= Prefer one-to-many, single direction.
+
+## mcq | Model | 2
+Which should be a measure rather than a calculated column?
++ Variance % for whatever kitchens and months are selected :: It depends on the filter context, so it's a measure.
+- A "Region" label derived from county :: That's a stored attribute you slice by: a column is fine.
+- A fiscal month number in the date table :: A column you slice by.
+- A kitchen's short code :: A descriptive attribute.
+= Aggregations and ratios are measures.
+
+## mcq | DAX | 1
+What's a DAX measure?
++ A formula evaluated at query time in the current filter context :: Same formula, different answer per cell.
+- A stored column computed at refresh :: That's a calculated column.
+- A Power Query step :: Power Query uses M, not DAX measures.
+- A fixed number typed into a card :: Measures compute.
+= Measures respond to context.
+
+## numeric | DAX | 1 | varQ1 | -490 | 0 | KES '000
+Budget is 21,000 and actual 21,490 (KES '000). Variance = [Budget] − [Actual]. What is it? (Use a minus sign if over budget.)
+= 21,000 − 21,490 = −490.
+
+## numeric | DAX | 2 | varPctQ1 | 2.33 | 0.01 | %
+Variance % = DIVIDE([Actual] − [Budget], [Budget]) with actual 21,490 and budget 21,000. What percentage? (2 dp)
+= 490 ÷ 21,000 = 2.33%.
+
+## mcq | DAX | 2
+What does CALCULATE([Actual], DimKitchen[County] = "Nairobi") return in the Ruiru row of a table by kitchen?
++ Nairobi's total, 16,950: the County filter replaces the row's kitchen filter :: CALCULATE overrides filters on that table's columns.
+- Ruiru's actual, 4,540 :: CALCULATE changed the filter.
+- Blank, because Ruiru isn't in Nairobi :: The new filter replaces the kitchen filter rather than intersecting with it here.
+- An error :: The syntax is valid.
+= Filter arguments replace existing filters on the same table's columns.
+
+## numeric | DAX | 2 | mukuruShare | 30.2 | 0.05 | %
+Mukuru's Q1 actual is 6,490 and the total is 21,490 (KES '000). Share = DIVIDE([Actual], CALCULATE([Actual], ALL(DimKitchen))). What's the share? (1 dp)
+= 6,490 ÷ 21,490 = 30.2%.
+
+## mcq | DAX | 2
+Why use DIVIDE instead of "/" in a ratio measure?
++ DIVIDE returns blank when the denominator is zero instead of an error :: Safer on kitchens with no budget.
+- DIVIDE is faster for every calculation :: Speed isn't the reason.
+- "/" doesn't work in DAX :: It does, but it errors on zero.
+- DIVIDE rounds automatically :: It doesn't round.
+= Safe division.
+
+## spot-error | DAX | 2
+A measure reads: Variance % = ([Actual] − 21000) / 21000. What's wrong?
++ The budget is hard-coded, so the measure is wrong for any filter other than the full Q1 total :: Use [Budget].
+- Measures can't subtract :: Subtraction works fine in DAX; the fixed number is the issue.
+- It should use SUM, not brackets :: [Actual] is already a measure.
+- Percentages need a calculated column :: Ratios belong in measures.
+= Never hard-code in measures.
+
+## mcq | DAX | 3
+A table shows Variance % by kitchen, and the total row isn't the sum of the kitchen rows. Is that a bug?
++ No: the total is computed in its own context, giving the overall ratio, which is correct :: Ratios don't add.
+- Yes: totals should always add up :: Only additive measures add up.
+- Yes: switch to a calculated column :: That would give the wrong total.
+- No, but you should hide the total :: The total is correct and useful.
+= Measure totals are evaluated, not summed.
+
+## mcq | DAX | 3
+What does ALL(DimKitchen) do inside CALCULATE?
++ Removes any filters on DimKitchen so the expression sees all kitchens :: Used for shares of total.
+- Selects all columns of the table for display :: It's a filter modifier, not a display option.
+- Adds every kitchen as a separate row :: It doesn't change the visual.
+- Sorts kitchens alphabetically :: Sorting is a visual setting.
+= ALL removes filters.
+
+## numeric | DAX | 2 | mukuruVar | -190 | 0 | KES '000
+Mukuru's Q1 budget is 6,300 and actual 6,490 (KES '000). Variance = budget − actual?
+= 6,300 − 6,490 = −190.
+
+## mcq | DAX | 2
+Why build Variance from [Budget] and [Actual] rather than repeating SUM(...) inside it?
++ One definition of Actual to maintain; change it once and every dependent measure follows :: Reuse measures like named cells.
+- DAX doesn't allow SUM inside another measure :: It does allow it; reuse is about maintenance.
+- It changes the result :: Same result; better maintenance.
+- It's required by Power BI :: It's good practice, not a rule.
+= Measures on measures.
+
+## mcq | Time intelligence | 1
+What does TOTALYTD([Actual], DimDate[Date]) return in the February 2028 column?
++ Actual from 1 January to 29 February 2028 :: Year to date ends at the last date in context.
+- February only :: That's [Actual] alone.
+- The whole of 2028 :: YTD stops at the context's end date.
+- February 2027 :: That's last year.
+= YTD extends back to 1 January.
+
+## numeric | Time intelligence | 1 | ytdFeb | 14210 | 0 | KES '000
+January actual is 6,970 and February 7,240 (KES '000). What's YTD at the end of February?
+= 6,970 + 7,240 = 14,210.
+
+## numeric | Time intelligence | 2 | yoyPct | 10.3 | 0.05 | %
+Q1 2028 actual is 21,490 and Q1 2027 is 19,480 (KES '000). What's year-on-year growth? (1 dp)
+= 21,490 ÷ 19,480 − 1 = 10.3%.
+
+## spot-error | Time intelligence | 2
+SAMEPERIODLASTYEAR returns blank for every month. The date table runs 1 Jan–31 Dec 2028. What's wrong?
++ The date table doesn't cover 2027, so there are no last-year dates to shift to :: Extend it to cover every year in the facts.
+- SAMEPERIODLASTYEAR only works on fiscal years :: It works on calendar years.
+- The measure needs DIVIDE :: DIVIDE isn't involved.
+- Last year's facts must be in the same table as this year's :: Separate facts are fine.
+= The date table must span all years.
+
+## mcq | Time intelligence | 2
+F4E's financial year ends on 30 June. How do you get financial-year-to-date?
++ TOTALYTD([Actual], DimDate[Date], "30/6") :: The third argument sets the year end.
+- TOTALYTD with no change; Power BI detects it :: It assumes 31 December.
+- Filter the visual to July–June by hand :: That isn't a reusable measure.
+- Use SAMEPERIODLASTYEAR :: That shifts a year; it doesn't set a year end.
+= Pass the year-end date.
+
+## spot-error | Time intelligence | 3
+In mid-March, a card compares YTD 2028 (Jan–mid-March) with YTD 2027 (full Jan–Mar). What's misleading?
++ It compares a partial period with a full one, understating growth :: Align both to the last closed date.
+- YTD can't be compared across years :: It can, if the periods match.
+- The date table must be daily :: It is; the comparison is the problem.
+- Nothing; that's the standard approach :: It isn't like for like.
+= Compare like with like.
+
+## mcq | Time intelligence | 2
+Which function gives the previous month's actual for month-on-month change?
++ CALCULATE([Actual], DATEADD(DimDate[Date], -1, MONTH)) :: DATEADD shifts by any interval.
+- TOTALYTD([Actual], DimDate[Date]) :: That's year to date.
+- ALL(DimDate) :: That removes date filters entirely.
+- SUM(FactActual[Date]) :: Summing dates is meaningless.
+= DATEADD shifts periods.
+
+## mcq | Time intelligence | 2
+What must be true of a date table for time intelligence to work?
++ One row per day, no gaps, every year in the facts, marked as the date table :: Those are the rules.
+- One row per month only :: Daily rows are required.
+- Dates stored as text "Jan-2028" :: It needs a true date column.
+- It must be inside the fact table :: It's a separate dimension.
+= Complete, continuous, marked.
+
+## mcq | Report design | 1
+Which page title is best for a manager?
++ "Q1 food spend 2.3% over budget; Mukuru and Kayole drive 71% of it" :: The title states the finding.
+- "Food spend by kitchen" :: That describes the chart, not the finding.
+- "Dashboard v3 final" :: Tells the reader nothing.
+- "Q1 data" :: Too vague to act on.
+= Action titles.
+
+## numeric | Report design | 2 | mukuruVar | -190 | 0 | KES '000
+The variance by kitchen is Mukuru −190, Kayole −160, Kibera −100, Ruiru −40. Which value goes at the top of a bar chart sorted from worst to best? (KES '000)
+= Sorted worst first, Mukuru's −190 leads.
+
+## mcq | Report design | 2
+Where should the KPI cards go on a page read in a Z-pattern?
++ Across the top, starting top-left :: The eye lands there first.
+- Bottom-right :: That's where readers finish.
+- On a hidden page :: Hidden KPIs help nobody.
+- Spread around the edges :: Scattered cards are hard to read.
+= Summary first.
+
+## mcq | Report design | 2
+How should colour be used on a finance dashboard?
++ Grey for normal, one accent colour for what needs attention, the same across pages :: Colour carries meaning.
+- A different colour for every kitchen on every chart :: That makes colour meaningless.
+- Bright gradients to make it engaging :: Decoration distracts.
+- Red and green for everything :: Overuse dilutes the signal, and some readers can't tell them apart.
+= One accent colour.
+
+## spot-error | Report design | 2
+A page has 14 visuals: two pies, a gauge, a map, and four tables. Users say it's slow and confusing. First fix?
++ Restate the page's one question and keep only the visuals that answer it :: One page, one question.
+- Add more slicers :: More controls add complexity.
+- Use 3-D charts :: Decoration doesn't fix structure.
+- Make every visual smaller :: Smaller visuals are harder to read.
+= Cut to the question.
+
+## mcq | Report design | 2
+Why add a "data as at" date and source note to the page?
++ Readers trust and act on numbers when they know how current and where from they are :: Trust drives use.
+- Power BI requires it to publish :: It doesn't.
+- It improves refresh speed :: It doesn't affect speed.
+- To fill empty space :: It has a purpose.
+= Trust is a feature.
+
+## case | Report design | 3
+Design a one-page dashboard answering "Are kitchens spending to budget on food, and where not?" for Q1 2028 (actual 21,490; budget 21,000; last year 19,480; variance by kitchen Mukuru −190, Kayole −160, Kibera −100, Ruiru −40; KES '000).
+> Title: "Q1 food spend 2.3% over budget; Mukuru and Kayole drive 71%." Top row cards: Actual 21,490 · Budget 21,000 · Variance −490 (2.3% over) · +10.3% vs Q1 2027. Middle left: columns of monthly actual with a budget line. Middle right: horizontal bars of variance by kitchen, sorted, Mukuru and Kayole in the accent colour, others grey. Bottom: a kitchen × month matrix, plus a drill-through to a kitchen page. Slicers: kitchen and month. Footer: data as at, source (Sage GL), and a check that the total ties to the ledger. Action line: Mukuru menu costing review with procurement by 15 April.
+* Title states the finding with numbers
+* Cards, trend, sorted breakdown, detail in a Z order
+* One accent colour for the problem kitchens
+* Data date, source and a reconciliation check
+* An owner, action and date
+= A page a manager reads in five seconds.
+
+## case | DAX | 3
+Write the DAX measures for Actual, Budget, Variance, Variance %, Mukuru share of total and YoY %, assuming tables FactActual, FactBudget, FactLastYear, DimKitchen and a marked DimDate.
+> Actual = SUM(FactActual[Food spend]); Budget = SUM(FactBudget[Budget]); Variance = [Budget] - [Actual]; Variance % = DIVIDE([Actual] - [Budget], [Budget]); Share of total = DIVIDE([Actual], CALCULATE([Actual], ALL(DimKitchen))) (filtered to Mukuru by the visual or a slicer); Last year = SUM(FactLastYear[Food spend]) related through a DimDate covering 2027 (or CALCULATE([Actual], SAMEPERIODLASTYEAR(DimDate[Date])) when last year sits in the same fact); YoY % = DIVIDE([Actual] - [Last year], [Last year]).
+* Measures built on measures
+* DIVIDE for every ratio
+* CALCULATE with ALL for the share
+* Explains how last year is obtained
+* No hard-coded numbers
+= Clean, reusable measures.
+
+## mcq | Model | 2
+Before Power BI, you'd answer "Nairobi Q1 actual" in Excel. Which formula on the flat export (columns County in B, Amount in D) matches the measure?
++ =SUMIFS(D:D, B:B, "Nairobi") :: Same logic as CALCULATE with a County filter.
+- =VLOOKUP("Nairobi", B:D, 3, FALSE) :: That returns one row, not a total.
+- =SUM(D:D)/3 :: An average isn't a filter.
+- =COUNTIF(B:B, "Nairobi") :: That counts rows.
+= SUMIFS is Excel's filter context.

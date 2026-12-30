@@ -1,0 +1,14 @@
+{
+  "id": "3.5-explainer",
+  "moduleId": "3.5",
+  "title": "How bad can it get, and what do we do?",
+  "duration": 84,
+  "illustration": "stress",
+  "steps": [
+    { "at": 0, "caption": "Base: reserves close at 13m.", "narration": "Chakula Bora's plan for 2028. Sixty million in, fifty-seven out. Reserves close at thirteen million, comfortably above the board's six million minimum.", "state": { "step": 0 } },
+    { "at": 15, "caption": "Bear: 7.64m.", "narration": "Now a bad year. Parents pay ten percent less, and food costs eight percent more. Reserves fall to seven point six million. Tight, but above the line.", "state": { "step": 1 } },
+    { "at": 30, "caption": "Stress: 0.44m.", "narration": "Add one more shock. The main donor cuts its grant by a fifth. Reserves almost disappear: under half a million. That's a breach.", "state": { "step": 2 } },
+    { "at": 46, "caption": "Playbook: 5.05m.", "narration": "Pull the levers the board agreed in advance: defer capex, freeze hiring, re-cost the menu. Reserves recover to just over five million.", "state": { "step": 3 } },
+    { "at": 62, "caption": "Still short: act now.", "narration": "Still short of six. That's the point of a stress test. It tells the board today that this combination needs one more option, before anyone needs it.", "state": { "step": 4 } }
+  ]
+}

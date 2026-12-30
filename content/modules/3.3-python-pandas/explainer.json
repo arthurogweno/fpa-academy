@@ -1,0 +1,15 @@
+{
+  "id": "3.3-explainer",
+  "moduleId": "3.3",
+  "title": "One script, one hour back every month",
+  "duration": 80,
+  "illustration": "pipeline",
+  "steps": [
+    { "at": 0, "caption": "An hour of copy, paste and fix, every month.", "narration": "Every month, two petty cash exports arrive. Someone cleans them by hand and builds a variance table. About an hour, and a new chance to make a mistake.", "state": { "step": 0 } },
+    { "at": 13, "caption": "Read.", "narration": "A Python script reads both exports and the budget. Eighteen raw rows.", "state": { "step": 1 } },
+    { "at": 22, "caption": "Clean.", "narration": "It drops the blank row, fixes the kitchen codes, turns text amounts into numbers, and removes the fees. Fourteen payments.", "state": { "step": 2 } },
+    { "at": 36, "caption": "Summarise.", "narration": "It totals by kitchen, joins the budget, and computes the variance. Two kitchens over budget.", "state": { "step": 3 } },
+    { "at": 48, "caption": "Check.", "narration": "Then it checks itself. If a kitchen is missing or totals don't tie, it stops, rather than writing a wrong report.", "state": { "step": 4 } },
+    { "at": 61, "caption": "Write. Two minutes.", "narration": "Finally it writes the Excel report. Two minutes instead of sixty. Over a year, that's more than eleven hours back for analysis.", "state": { "step": 5 } }
+  ]
+}

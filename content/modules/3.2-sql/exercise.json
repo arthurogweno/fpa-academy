@@ -1,0 +1,13 @@
+{
+  "title": "A monthly P&L by kitchen in SQL",
+  "brief": "Download the starter workbook. It holds **gl_entries** (20 ledger rows: month, kitchen, account, amount) and **accounts** (6 accounts with name and type).\n\n1. Load both sheets into a free SQL engine: Kaggle's notebooks (BigQuery or SQLite), DB Browser for SQLite, or `sqlite3` in Python. Keep the table names.\n2. Write queries for: total surplus Jan–Feb; surplus by month; accounts with no entries (LEFT JOIN); Mukuru food change Feb vs Jan (LAG); Kayole January surplus (a CTE).\n3. Type each result into the **Answers** sheet. **All checks** turns TRUE when they're right.\n4. Save your queries in a .sql file with a comment above each one.\n\nThen write one real query against a ledger extract at work (read-only access).\n\n*Proof of mastery for this module (from your plan): answer three real business questions from raw tables with SQL, without help.*",
+  "rubric": [
+    "Both tables loaded with the same names and types",
+    "Surplus YTD {{kes:ytdSurplus}}; January {{kes:janSurplus}}",
+    "LEFT JOIN finds {{int:unusedAccounts}} unused account",
+    "LAG gives Mukuru food +{{int:foodMoMMukuru}}",
+    "CTE gives Kayole January {{kes:kayoleJanSurplus}}",
+    "\"All checks\" TRUE; queries saved and commented",
+    "One real business question answered from a work extract"
+  ]
+}

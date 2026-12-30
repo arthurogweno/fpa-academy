@@ -1,0 +1,1131 @@
+[
+ {
+  "id": "3.2-q-01",
+  "type": "mcq",
+  "objective": "Querying",
+  "difficulty": 1,
+  "prompt": "Which clause does the database run first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "FROM",
+    "correct": true,
+    "why": "It needs to know which table before anything else."
+   },
+   {
+    "id": "b",
+    "text": "SELECT",
+    "correct": false,
+    "why": "It's written first but runs near the end."
+   },
+   {
+    "id": "c",
+    "text": "WHERE",
+    "correct": false,
+    "why": "WHERE runs after FROM."
+   },
+   {
+    "id": "d",
+    "text": "ORDER BY",
+    "correct": false,
+    "why": "Sorting is almost last."
+   }
+  ],
+  "explanation": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY."
+ },
+ {
+  "id": "3.2-q-02",
+  "type": "mcq",
+  "objective": "Querying",
+  "difficulty": 1,
+  "prompt": "What does WHERE do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keeps rows that pass a test, before any grouping",
+    "correct": true,
+    "why": "Row-level filter."
+   },
+   {
+    "id": "b",
+    "text": "Filters groups after totals are computed",
+    "correct": false,
+    "why": "That's HAVING."
+   },
+   {
+    "id": "c",
+    "text": "Sorts the result",
+    "correct": false,
+    "why": "That's ORDER BY."
+   },
+   {
+    "id": "d",
+    "text": "Renames columns",
+    "correct": false,
+    "why": "That's AS in SELECT."
+   }
+  ],
+  "explanation": "WHERE filters rows."
+ },
+ {
+  "id": "3.2-q-03",
+  "type": "numeric",
+  "objective": "Querying",
+  "difficulty": 1,
+  "prompt": "gl_entries has two months × two kitchens × five accounts. How many rows does SELECT COUNT(*) FROM gl_entries return?",
+  "answer": {
+   "value": 20,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "rows"
+  },
+  "explanation": "2 × 2 × 5 = 20."
+ },
+ {
+  "id": "3.2-q-04",
+  "type": "numeric",
+  "objective": "Querying",
+  "difficulty": 1,
+  "prompt": "January income (account 4000): Kayole 2,800,000 and Mukuru 3,200,000. What does SUM(amount) WHERE month = '2028-01' AND account = 4000 return?",
+  "answer": {
+   "value": 6000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "janIncome"
+  },
+  "explanation": "2,800,000 + 3,200,000 = 6,000,000."
+ },
+ {
+  "id": "3.2-q-05",
+  "type": "numeric",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "January costs (accounts other than 4000): Kayole 2,402,000 and Mukuru 2,681,000. What's the total?",
+  "answer": {
+   "value": 5083000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "janCosts"
+  },
+  "explanation": "2,402,000 + 2,681,000 = 5,083,000."
+ },
+ {
+  "id": "3.2-q-06",
+  "type": "numeric",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "Using the January income of 6,000,000 and costs of 5,083,000, what's January's surplus?",
+  "answer": {
+   "value": 917000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "janSurplus"
+  },
+  "explanation": "6,000,000 − 5,083,000 = 917,000."
+ },
+ {
+  "id": "3.2-q-07",
+  "type": "spot-error",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "SELECT kitchen, SUM(amount) FROM gl_entries WHERE SUM(amount) > 2500000 GROUP BY kitchen; returns an error. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Aggregates can't go in WHERE, which runs before grouping; use HAVING",
+    "correct": true,
+    "why": "HAVING filters groups."
+   },
+   {
+    "id": "b",
+    "text": "SUM needs a DISTINCT",
+    "correct": false,
+    "why": "DISTINCT isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "GROUP BY must come before WHERE",
+    "correct": false,
+    "why": "The written order is WHERE then GROUP BY."
+   },
+   {
+    "id": "d",
+    "text": "The number needs commas",
+    "correct": false,
+    "why": "SQL numbers have no commas."
+   }
+  ],
+  "explanation": "WHERE for rows, HAVING for groups."
+ },
+ {
+  "id": "3.2-q-08",
+  "type": "spot-error",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "SELECT * FROM gl_entries WHERE amount = NULL; returns nothing, though some rows have no amount. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "NULL isn't equal to anything, even NULL; use IS NULL",
+    "correct": true,
+    "why": "Comparisons with NULL are unknown."
+   },
+   {
+    "id": "b",
+    "text": "The table is empty",
+    "correct": false,
+    "why": "It has 20 rows."
+   },
+   {
+    "id": "c",
+    "text": "NULL must be in quotes",
+    "correct": false,
+    "why": "'NULL' is the text NULL, not a missing value."
+   },
+   {
+    "id": "d",
+    "text": "SELECT * isn't allowed with WHERE",
+    "correct": false,
+    "why": "It is allowed."
+   }
+  ],
+  "explanation": "IS NULL."
+ },
+ {
+  "id": "3.2-q-09",
+  "type": "mcq",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "SELECT kitchen, account, SUM(amount) FROM gl_entries GROUP BY kitchen; What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "account is in SELECT but neither grouped nor aggregated",
+    "correct": true,
+    "why": "Add it to GROUP BY or remove it."
+   },
+   {
+    "id": "b",
+    "text": "SUM can't be used with GROUP BY",
+    "correct": false,
+    "why": "That's exactly what it's for."
+   },
+   {
+    "id": "c",
+    "text": "kitchen must be aggregated",
+    "correct": false,
+    "why": "It's grouped, which is correct."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "Most databases reject it; some return arbitrary values, which is worse."
+   }
+  ],
+  "explanation": "Every selected column is grouped or aggregated."
+ },
+ {
+  "id": "3.2-q-10",
+  "type": "numeric",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "How many cost rows (account <> 4000) have an amount above 200,000? (Food and salaries are above in every kitchen-month; gas and rent never are.)",
+  "answer": {
+   "value": 8,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "costRowsOver200k"
+  },
+  "explanation": "Food 4 rows + salaries 4 rows = 8."
+ },
+ {
+  "id": "3.2-q-11",
+  "type": "numeric",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "Food (5100) rows: 1,850,000; 2,050,000; 1,920,000; 2,180,000. What does AVG(amount) return?",
+  "answer": {
+   "value": 2000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "avgFood"
+  },
+  "explanation": "8,000,000 ÷ 4 = 2,000,000."
+ },
+ {
+  "id": "3.2-q-12",
+  "type": "mcq",
+  "objective": "Querying",
+  "difficulty": 2,
+  "prompt": "You're exploring a ledger table with 40 million rows for the first time. Best first query?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SELECT * FROM gl LIMIT 20 to see the shape",
+    "correct": true,
+    "why": "Look before you aggregate."
+   },
+   {
+    "id": "b",
+    "text": "SELECT * FROM gl to see everything",
+    "correct": false,
+    "why": "That's slow and unreadable."
+   },
+   {
+    "id": "c",
+    "text": "DELETE FROM gl WHERE amount = 0",
+    "correct": false,
+    "why": "Never change data while exploring; you should have read-only access."
+   },
+   {
+    "id": "d",
+    "text": "DROP TABLE gl",
+    "correct": false,
+    "why": "Destructive and irrelevant."
+   }
+  ],
+  "explanation": "LIMIT first."
+ },
+ {
+  "id": "3.2-q-13",
+  "type": "mcq",
+  "objective": "Joins",
+  "difficulty": 1,
+  "prompt": "What does INNER JOIN keep?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Only rows with a match on both sides",
+    "correct": true,
+    "why": "Unmatched rows drop out."
+   },
+   {
+    "id": "b",
+    "text": "Every row from the left table",
+    "correct": false,
+    "why": "That's LEFT JOIN."
+   },
+   {
+    "id": "c",
+    "text": "Every row from both tables",
+    "correct": false,
+    "why": "That's FULL OUTER JOIN."
+   },
+   {
+    "id": "d",
+    "text": "Every combination of rows",
+    "correct": false,
+    "why": "That's CROSS JOIN."
+   }
+  ],
+  "explanation": "Matches only."
+ },
+ {
+  "id": "3.2-q-14",
+  "type": "mcq",
+  "objective": "Joins",
+  "difficulty": 1,
+  "prompt": "Which Excel function is closest to joining gl_entries to accounts to get each row's account name?",
+  "options": [
+   {
+    "id": "a",
+    "text": "XLOOKUP filled down every row",
+    "correct": true,
+    "why": "A join does the lookup for all rows at once."
+   },
+   {
+    "id": "b",
+    "text": "SUMIFS",
+    "correct": false,
+    "why": "That aggregates rather than looks up."
+   },
+   {
+    "id": "c",
+    "text": "COUNTIF",
+    "correct": false,
+    "why": "That counts."
+   },
+   {
+    "id": "d",
+    "text": "TRANSPOSE",
+    "correct": false,
+    "why": "That flips ranges."
+   }
+  ],
+  "explanation": "JOIN ≈ XLOOKUP for every row."
+ },
+ {
+  "id": "3.2-q-15",
+  "type": "numeric",
+  "objective": "Joins",
+  "difficulty": 2,
+  "prompt": "accounts has 6 rows; the ledger uses 5 of them. How many rows does accounts LEFT JOIN gl_entries … WHERE g.account IS NULL return?",
+  "answer": {
+   "value": 1,
+   "tolerance": 0,
+   "unit": "accounts",
+   "calc": "unusedAccounts"
+  },
+  "explanation": "Only 6300 Training: 1."
+ },
+ {
+  "id": "3.2-q-16",
+  "type": "mcq",
+  "objective": "Joins",
+  "difficulty": 2,
+  "prompt": "accounts LEFT JOIN gl_entries (20 postings, 5 accounts used, account 6300 unused). How many rows?",
+  "options": [
+   {
+    "id": "a",
+    "text": "21: the 20 postings plus one NULL row for 6300",
+    "correct": true,
+    "why": "Unmatched left rows are kept once."
+   },
+   {
+    "id": "b",
+    "text": "20",
+    "correct": false,
+    "why": "That's INNER JOIN."
+   },
+   {
+    "id": "c",
+    "text": "6",
+    "correct": false,
+    "why": "The join returns one row per match, not per account."
+   },
+   {
+    "id": "d",
+    "text": "120",
+    "correct": false,
+    "why": "That's a cross join."
+   }
+  ],
+  "explanation": "LEFT keeps unmatched left rows."
+ },
+ {
+  "id": "3.2-q-17",
+  "type": "spot-error",
+  "objective": "Joins",
+  "difficulty": 3,
+  "prompt": "After joining sales to a customers table, revenue doubles. What's the most likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Duplicate keys in customers, so each sale matches twice",
+    "correct": true,
+    "why": "Check with GROUP BY key HAVING COUNT(*) > 1."
+   },
+   {
+    "id": "b",
+    "text": "INNER JOIN always doubles amounts",
+    "correct": false,
+    "why": "It doesn't when keys are unique."
+   },
+   {
+    "id": "c",
+    "text": "SUM counts twice by default",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "d",
+    "text": "The database is caching",
+    "correct": false,
+    "why": "Caching doesn't change results."
+   }
+  ],
+  "explanation": "Check uniqueness before joining."
+ },
+ {
+  "id": "3.2-q-18",
+  "type": "spot-error",
+  "objective": "Joins",
+  "difficulty": 3,
+  "prompt": "accounts a LEFT JOIN gl_entries g ON … WHERE g.month = '2028-01' no longer shows account 6300. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The WHERE on the right table removes the NULL rows, turning it into an INNER JOIN; move the condition into ON",
+    "correct": true,
+    "why": "ON g.account = a.account AND g.month = '2028-01'."
+   },
+   {
+    "id": "b",
+    "text": "LEFT JOIN can't be filtered",
+    "correct": false,
+    "why": "It can, in the right place."
+   },
+   {
+    "id": "c",
+    "text": "6300 was deleted",
+    "correct": false,
+    "why": "The data didn't change."
+   },
+   {
+    "id": "d",
+    "text": "Months must be dates",
+    "correct": false,
+    "why": "Text YYYY-MM compares fine."
+   }
+  ],
+  "explanation": "Right-table filters go in ON."
+ },
+ {
+  "id": "3.2-q-19",
+  "type": "mcq",
+  "objective": "Joins",
+  "difficulty": 2,
+  "prompt": "What's the best key to join two kitchen tables from different systems?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A kitchen code agreed in both systems",
+    "correct": true,
+    "why": "Codes don't have spelling variants."
+   },
+   {
+    "id": "b",
+    "text": "The kitchen name as typed",
+    "correct": false,
+    "why": "\"Mukuru \" and \"Mukuru\" won't match."
+   },
+   {
+    "id": "c",
+    "text": "The row number",
+    "correct": false,
+    "why": "Row order isn't stable."
+   },
+   {
+    "id": "d",
+    "text": "The amount",
+    "correct": false,
+    "why": "Amounts aren't identifiers."
+   }
+  ],
+  "explanation": "Join on codes."
+ },
+ {
+  "id": "3.2-q-20",
+  "type": "mcq",
+  "objective": "Joins",
+  "difficulty": 3,
+  "prompt": "Which join best reconciles Sage balances to bank balances, showing items in either system but not the other?",
+  "options": [
+   {
+    "id": "a",
+    "text": "FULL OUTER JOIN",
+    "correct": true,
+    "why": "Keeps unmatched rows from both sides."
+   },
+   {
+    "id": "b",
+    "text": "INNER JOIN",
+    "correct": false,
+    "why": "Hides the differences."
+   },
+   {
+    "id": "c",
+    "text": "CROSS JOIN",
+    "correct": false,
+    "why": "Pairs everything with everything."
+   },
+   {
+    "id": "d",
+    "text": "LEFT JOIN only",
+    "correct": false,
+    "why": "Misses items only in the right table."
+   }
+  ],
+  "explanation": "Reconciliations need both sides."
+ },
+ {
+  "id": "3.2-q-21",
+  "type": "mcq",
+  "objective": "Joins",
+  "difficulty": 2,
+  "prompt": "Why find postings whose account isn't in the chart of accounts (gl LEFT JOIN accounts WHERE a.account IS NULL)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "They'd silently drop from an INNER JOIN, so reports would be understated",
+    "correct": true,
+    "why": "It's a completeness control."
+   },
+   {
+    "id": "b",
+    "text": "To delete them",
+    "correct": false,
+    "why": "Investigate and fix the coding instead."
+   },
+   {
+    "id": "c",
+    "text": "It speeds up queries",
+    "correct": false,
+    "why": "It's about accuracy."
+   },
+   {
+    "id": "d",
+    "text": "Auditors require deleting them",
+    "correct": false,
+    "why": "They'd want them explained, not deleted."
+   }
+  ],
+  "explanation": "Completeness checks."
+ },
+ {
+  "id": "3.2-q-22",
+  "type": "mcq",
+  "objective": "CTEs and CASE",
+  "difficulty": 1,
+  "prompt": "What does a CTE (WITH name AS (…)) do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Names a step of a query so later steps can read it like a table",
+    "correct": true,
+    "why": "Readable, testable stages."
+   },
+   {
+    "id": "b",
+    "text": "Creates a permanent table",
+    "correct": false,
+    "why": "It lasts only for the query."
+   },
+   {
+    "id": "c",
+    "text": "Speeds up every query",
+    "correct": false,
+    "why": "Readability is the main gain."
+   },
+   {
+    "id": "d",
+    "text": "Deletes duplicates",
+    "correct": false,
+    "why": "That's a different operation."
+   }
+  ],
+  "explanation": "Named steps."
+ },
+ {
+  "id": "3.2-q-23",
+  "type": "mcq",
+  "objective": "CTEs and CASE",
+  "difficulty": 1,
+  "prompt": "CASE WHEN type = 'Income' THEN amount ELSE -amount END does what?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keeps income positive and flips costs negative so a SUM gives surplus",
+    "correct": true,
+    "why": "Signing for a P&L."
+   },
+   {
+    "id": "b",
+    "text": "Removes costs",
+    "correct": false,
+    "why": "Costs are kept, just negative."
+   },
+   {
+    "id": "c",
+    "text": "Converts amounts to text",
+    "correct": false,
+    "why": "Types stay numeric."
+   },
+   {
+    "id": "d",
+    "text": "Sorts income first",
+    "correct": false,
+    "why": "CASE doesn't sort."
+   }
+  ],
+  "explanation": "CASE is SQL's IF."
+ },
+ {
+  "id": "3.2-q-24",
+  "type": "numeric",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "Kayole January: income 2,800,000; food 1,850,000; gas 160,000; salaries 242,000; rent 150,000. What surplus does the pnl CTE return?",
+  "answer": {
+   "value": 398000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "kayoleJanSurplus"
+  },
+  "explanation": "2,800,000 − 2,402,000 = 398,000."
+ },
+ {
+  "id": "3.2-q-25",
+  "type": "numeric",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "Mukuru February: income 3,350,000; food 2,180,000; gas 190,000; salaries 286,000; rent 160,000. What surplus?",
+  "answer": {
+   "value": 534000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "mukuruFebSurplus"
+  },
+  "explanation": "3,350,000 − 2,816,000 = 534,000."
+ },
+ {
+  "id": "3.2-q-26",
+  "type": "numeric",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "January surplus is 917,000 and February 1,002,000. What's the Jan–Feb total?",
+  "answer": {
+   "value": 1919000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "ytdSurplus"
+  },
+  "explanation": "917,000 + 1,002,000 = 1,919,000."
+ },
+ {
+  "id": "3.2-q-27",
+  "type": "numeric",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "January surplus is 917,000 on income of 6,000,000. What's the surplus margin? (2 dp)",
+  "answer": {
+   "value": 15.28,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "surplusMarginJan"
+  },
+  "explanation": "917,000 ÷ 6,000,000 = 15.28%."
+ },
+ {
+  "id": "3.2-q-28",
+  "type": "spot-error",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "A mapping uses CASE WHEN account BETWEEN 5000 AND 5999 THEN 'Direct' WHEN account BETWEEN 6000 AND 6999 THEN 'Overheads' END, and a new account 7100 appears. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "7100 gets NULL as its line, and the SUM by line quietly leaves it out",
+    "correct": true,
+    "why": "Add an ELSE 'Unmapped' and check for it."
+   },
+   {
+    "id": "b",
+    "text": "The query errors",
+    "correct": false,
+    "why": "CASE returns NULL, not an error."
+   },
+   {
+    "id": "c",
+    "text": "7100 is added to Overheads",
+    "correct": false,
+    "why": "Only 6000–6999 map there."
+   },
+   {
+    "id": "d",
+    "text": "Nothing changes",
+    "correct": false,
+    "why": "The total by line falls short."
+   }
+  ],
+  "explanation": "Always add ELSE and check for unmapped rows."
+ },
+ {
+  "id": "3.2-q-29",
+  "type": "mcq",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "How do you get one column per month (a pivot) in SQL?",
+  "options": [
+   {
+    "id": "a",
+    "text": "SUM(CASE WHEN month = '2028-01' THEN amt END) AS jan, …",
+    "correct": true,
+    "why": "Conditional aggregation."
+   },
+   {
+    "id": "b",
+    "text": "ORDER BY month",
+    "correct": false,
+    "why": "That sorts rows."
+   },
+   {
+    "id": "c",
+    "text": "GROUP BY month only",
+    "correct": false,
+    "why": "That gives rows, not columns."
+   },
+   {
+    "id": "d",
+    "text": "A LEFT JOIN on month",
+    "correct": false,
+    "why": "Joins combine tables."
+   }
+  ],
+  "explanation": "Conditional aggregation pivots."
+ },
+ {
+  "id": "3.2-q-30",
+  "type": "mcq",
+  "objective": "CTEs and CASE",
+  "difficulty": 3,
+  "prompt": "Two kitchens have margins of 14.2% and 15.9%. Why not report the average of those as the total margin?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The total margin is total surplus ÷ total income; averaging ignores the kitchens' different sizes",
+    "correct": true,
+    "why": "Ratio of totals."
+   },
+   {
+    "id": "b",
+    "text": "Averages are never used in finance",
+    "correct": false,
+    "why": "They are, for the right things."
+   },
+   {
+    "id": "c",
+    "text": "SQL can't average percentages",
+    "correct": false,
+    "why": "It can; it's just the wrong maths here."
+   },
+   {
+    "id": "d",
+    "text": "The margins should be added",
+    "correct": false,
+    "why": "Adding percentages is wrong too."
+   }
+  ],
+  "explanation": "Ratios from totals."
+ },
+ {
+  "id": "3.2-q-31",
+  "type": "mcq",
+  "objective": "CTEs and CASE",
+  "difficulty": 2,
+  "prompt": "How do you prove a SQL P&L is complete?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tie its total to the trial balance for the same accounts and period",
+    "correct": true,
+    "why": "The analyst's balance check."
+   },
+   {
+    "id": "b",
+    "text": "Run it twice",
+    "correct": false,
+    "why": "Same query, same answer, same errors."
+   },
+   {
+    "id": "c",
+    "text": "Check that it has no NULLs",
+    "correct": false,
+    "why": "NULLs aren't the only risk."
+   },
+   {
+    "id": "d",
+    "text": "Ask IT if the database is correct",
+    "correct": false,
+    "why": "You still need to tie out."
+   }
+  ],
+  "explanation": "Tie to the TB."
+ },
+ {
+  "id": "3.2-q-32",
+  "type": "mcq",
+  "objective": "CTEs and CASE",
+  "difficulty": 3,
+  "prompt": "Where should the account-to-report-line mapping live?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In its own mapping table that finance owns and SQL joins to",
+    "correct": true,
+    "why": "One place to change."
+   },
+   {
+    "id": "b",
+    "text": "In CASE statements copied into every query",
+    "correct": false,
+    "why": "Copies drift apart."
+   },
+   {
+    "id": "c",
+    "text": "In a comment",
+    "correct": false,
+    "why": "Comments don't run."
+   },
+   {
+    "id": "d",
+    "text": "In the report's chart titles",
+    "correct": false,
+    "why": "That isn't data."
+   }
+  ],
+  "explanation": "Mapping tables."
+ },
+ {
+  "id": "3.2-q-33",
+  "type": "mcq",
+  "objective": "Window functions",
+  "difficulty": 1,
+  "prompt": "How does a window function differ from GROUP BY?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It keeps every row and adds a value computed across related rows",
+    "correct": true,
+    "why": "GROUP BY collapses rows."
+   },
+   {
+    "id": "b",
+    "text": "It always returns one row per table",
+    "correct": false,
+    "why": "That's an aggregate without GROUP BY."
+   },
+   {
+    "id": "c",
+    "text": "It only works on dates",
+    "correct": false,
+    "why": "It works on any ordered data."
+   },
+   {
+    "id": "d",
+    "text": "It deletes rows outside the window",
+    "correct": false,
+    "why": "It doesn't remove rows."
+   }
+  ],
+  "explanation": "Rows kept, context added."
+ },
+ {
+  "id": "3.2-q-34",
+  "type": "numeric",
+  "objective": "Window functions",
+  "difficulty": 1,
+  "prompt": "Mukuru food was 2,050,000 in January and 2,180,000 in February. What does amount − LAG(amount) OVER (PARTITION BY kitchen ORDER BY month) return for February?",
+  "answer": {
+   "value": 130000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "foodMoMMukuru"
+  },
+  "explanation": "2,180,000 − 2,050,000 = 130,000."
+ },
+ {
+  "id": "3.2-q-35",
+  "type": "numeric",
+  "objective": "Window functions",
+  "difficulty": 2,
+  "prompt": "Kayole food was 1,850,000 in January and 1,920,000 in February. What's February's LAG change?",
+  "answer": {
+   "value": 70000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "foodMoMKayole"
+  },
+  "explanation": "1,920,000 − 1,850,000 = 70,000."
+ },
+ {
+  "id": "3.2-q-36",
+  "type": "mcq",
+  "objective": "Window functions",
+  "difficulty": 2,
+  "prompt": "What does LAG return for each kitchen's January row?",
+  "options": [
+   {
+    "id": "a",
+    "text": "NULL, because there's no earlier row in that kitchen's partition",
+    "correct": true,
+    "why": "Show it blank, not zero."
+   },
+   {
+    "id": "b",
+    "text": "Zero",
+    "correct": false,
+    "why": "Missing isn't zero."
+   },
+   {
+    "id": "c",
+    "text": "December's value from another table",
+    "correct": false,
+    "why": "It only sees rows in the query."
+   },
+   {
+    "id": "d",
+    "text": "The other kitchen's January",
+    "correct": false,
+    "why": "PARTITION BY kitchen prevents that."
+   }
+  ],
+  "explanation": "First row has no prior."
+ },
+ {
+  "id": "3.2-q-37",
+  "type": "spot-error",
+  "objective": "Window functions",
+  "difficulty": 2,
+  "prompt": "LAG(amount) OVER (ORDER BY month) gives Mukuru January a \"previous\" value of Kayole's January. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "PARTITION BY kitchen is missing, so the window runs across kitchens",
+    "correct": true,
+    "why": "Partition by the entity."
+   },
+   {
+    "id": "b",
+    "text": "LAG only works on dates",
+    "correct": false,
+    "why": "It works on any order."
+   },
+   {
+    "id": "c",
+    "text": "ORDER BY should be DESC",
+    "correct": false,
+    "why": "Direction isn't the problem."
+   },
+   {
+    "id": "d",
+    "text": "The data has duplicates",
+    "correct": false,
+    "why": "It's the window definition."
+   }
+  ],
+  "explanation": "Partition first."
+ },
+ {
+  "id": "3.2-q-38",
+  "type": "numeric",
+  "objective": "Window functions",
+  "difficulty": 2,
+  "prompt": "A running total SUM(amount) OVER (ORDER BY month, kitchen) on food rows (1,850,000; 2,050,000; 1,920,000; 2,180,000). What's the last row's value?",
+  "answer": {
+   "value": 8000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "foodTotal"
+  },
+  "explanation": "8,000,000."
+ },
+ {
+  "id": "3.2-q-39",
+  "type": "spot-error",
+  "objective": "Window functions",
+  "difficulty": 2,
+  "prompt": "Months are stored as 'Jan', 'Feb', 'Mar'. A running total ordered by month starts with February. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Text sorts alphabetically: Feb before Jan before Mar; store YYYY-MM or real dates",
+    "correct": true,
+    "why": "ISO formats sort correctly."
+   },
+   {
+    "id": "b",
+    "text": "Running totals always start in February",
+    "correct": false,
+    "why": "They start with the first ordered row."
+   },
+   {
+    "id": "c",
+    "text": "The window needs PARTITION BY month",
+    "correct": false,
+    "why": "That would reset every month."
+   },
+   {
+    "id": "d",
+    "text": "SUM can't run over text",
+    "correct": false,
+    "why": "It sums amounts; the order is the issue."
+   }
+  ],
+  "explanation": "Sortable dates."
+ },
+ {
+  "id": "3.2-q-40",
+  "type": "mcq",
+  "objective": "Window functions",
+  "difficulty": 3,
+  "prompt": "How do you return only the latest month's row for each kitchen?",
+  "options": [
+   {
+    "id": "a",
+    "text": "ROW_NUMBER() OVER (PARTITION BY kitchen ORDER BY month DESC) in a CTE, then WHERE rn = 1",
+    "correct": true,
+    "why": "Classic latest-row pattern."
+   },
+   {
+    "id": "b",
+    "text": "WHERE month = MAX(month)",
+    "correct": false,
+    "why": "Aggregates can't go in WHERE."
+   },
+   {
+    "id": "c",
+    "text": "GROUP BY kitchen with SELECT *",
+    "correct": false,
+    "why": "Invalid or arbitrary rows."
+   },
+   {
+    "id": "d",
+    "text": "LAG(month) = NULL",
+    "correct": false,
+    "why": "That finds the first row, not the last."
+   }
+  ],
+  "explanation": "ROW_NUMBER then filter."
+ },
+ {
+  "id": "3.2-q-41",
+  "type": "mcq",
+  "objective": "Window functions",
+  "difficulty": 3,
+  "prompt": "Which gives a three-month moving average of food by kitchen?",
+  "options": [
+   {
+    "id": "a",
+    "text": "AVG(amount) OVER (PARTITION BY kitchen ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)",
+    "correct": true,
+    "why": "A sliding frame."
+   },
+   {
+    "id": "b",
+    "text": "AVG(amount) GROUP BY kitchen",
+    "correct": false,
+    "why": "That's one average per kitchen."
+   },
+   {
+    "id": "c",
+    "text": "SUM(amount) / 3",
+    "correct": false,
+    "why": "That's not per row or per window."
+   },
+   {
+    "id": "d",
+    "text": "LAG(amount, 3)",
+    "correct": false,
+    "why": "That's one value three rows back."
+   }
+  ],
+  "explanation": "Frames define the window."
+ },
+ {
+  "id": "3.2-q-42",
+  "type": "case",
+  "objective": "Window functions",
+  "difficulty": 3,
+  "prompt": "Your manager asks: \"Which kitchen's food cost grew fastest from January to February, and is it explained by income growth?\" Write the SQL approach and the answer from this data (Kayole food 1.85m → 1.92m, income 2.80m → 2.95m; Mukuru food 2.05m → 2.18m, income 3.20m → 3.35m).",
+  "modelAnswer": "Use a CTE that pivots food and income by kitchen and month (SUM(CASE…)), then LAG over month partitioned by kitchen for both, and compute change and % change. Result: Mukuru food +130,000 (+6.3%) vs Kayole +70,000 (+3.8%), while income rose +150,000 in both (+4.7% and +5.4%). Mukuru's food grew faster than its income; Kayole's slower. So Mukuru's rise isn't explained by income alone: next step is a price/usage bridge on Mukuru food (module 2.3) and a check of meals served.",
+  "rubric": [
+   "Uses LAG partitioned by kitchen (or a pivot)",
+   "Correct changes: +130k and +70k; income +150k each",
+   "Compares food growth to income growth in %",
+   "States the so-what and the next analysis"
+  ],
+  "explanation": "Query, answer, so what."
+ }
+]

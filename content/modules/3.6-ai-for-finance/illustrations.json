@@ -1,0 +1,81 @@
+{
+  "strengths": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "draft", "label": "Drafting words", "x": 10, "y": 20, "w": 160, "h": 50 },
+      { "id": "code", "label": "Formulas and code", "x": 190, "y": 20, "w": 160, "h": 50 },
+      { "id": "explain", "label": "Explaining and reviewing", "x": 370, "y": 20, "w": 160, "h": 50 },
+      { "id": "facts", "label": "Facts and sources", "x": 10, "y": 150, "w": 160, "h": 50 },
+      { "id": "maths", "label": "Arithmetic in prose", "x": 190, "y": 150, "w": 160, "h": 50 },
+      { "id": "why", "label": "Causes it can't see", "x": 370, "y": 150, "w": 160, "h": 50 }
+    ],
+    "edges": [],
+    "steps": [
+      { "caption": "AI language models predict plausible text. That makes them strong at some finance tasks and risky at others.", "active": [] },
+      { "caption": "Strong: first drafts of commentary, emails and memos, from numbers you provide.", "active": ["draft"] },
+      { "caption": "Strong: writing and explaining Excel formulas, DAX, SQL and Python. You can test code, so errors are catchable.", "active": ["draft", "code"] },
+      { "caption": "Strong: explaining a concept, reviewing a model for hard-codes, suggesting what to check.", "active": ["draft", "code", "explain"] },
+      { "caption": "Risky: facts, figures and sources it wasn't given. It can state them confidently and wrongly.", "active": ["facts"] },
+      { "caption": "Risky: copying or calculating numbers inside prose. A 59,280 can come back as 39,280, or a minus as a plus.", "active": ["facts", "maths"] },
+      { "caption": "Risky: causes. It doesn't know why rice cost more; it may invent a plausible reason. Use AI for the drafting; keep the facts and the judgement yours.", "active": ["facts", "maths", "why"] }
+    ]
+  },
+  "prompt": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "role", "label": "1. Context", "x": 10, "y": 20, "w": 250, "h": 44 },
+      { "id": "data", "label": "2. The data (pasted)", "x": 280, "y": 20, "w": 250, "h": 44 },
+      { "id": "task", "label": "3. The task", "x": 10, "y": 80, "w": 250, "h": 44 },
+      { "id": "format", "label": "4. Format and length", "x": 280, "y": 80, "w": 250, "h": 44 },
+      { "id": "rules", "label": "5. Rules: use only given numbers", "x": 10, "y": 140, "w": 520, "h": 44 },
+      { "id": "out", "label": "A draft you can check line by line", "x": 110, "y": 205, "w": 320, "h": 44 }
+    ],
+    "edges": [ { "from": "rules", "to": "out" } ],
+    "steps": [
+      { "caption": "Context: 'You are drafting variance commentary for a school-feeding kitchen's monthly report to its operations manager.'", "active": ["role"] },
+      { "caption": "Data: paste the bridge itself (budget 128,800; volume +11,836; mix −12,276; rate −85,280; fixed −18,000; actual 25,080) and the known causes.", "active": ["role", "data"] },
+      { "caption": "Task: 'Write the three-line commentary: what happened, why, and the action, with owner and date.'", "active": ["data", "task"] },
+      { "caption": "Format: 'Under 100 words. KES with thousands separators. Adverse shown with a minus sign.'", "active": ["task", "format"] },
+      { "caption": "Rules: 'Use only the numbers and causes given. If something is missing, say so; don't guess.' This one line prevents most invented facts.", "active": ["rules"] },
+      { "caption": "The result is a draft. Your job now is to check every number and claim against the source. Lesson 3.", "active": ["rules", "out"] }
+    ]
+  },
+  "audit": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "draft", "label": "AI draft: 8 claims", "x": 10, "y": 20, "w": 160, "h": 56 },
+      { "id": "split", "label": "One claim per row", "x": 190, "y": 20, "w": 160, "h": 56 },
+      { "id": "source", "label": "Check each vs source", "x": 370, "y": 20, "w": 160, "h": 56 },
+      { "id": "errs", "label": "3 errors found", "x": 100, "y": 150, "w": 160, "h": 56 },
+      { "id": "log", "label": "AI error log", "x": 290, "y": 150, "w": 160, "h": 56 }
+    ],
+    "edges": [ { "from": "draft", "to": "split" }, { "from": "split", "to": "source" }, { "from": "source", "to": "errs" }, { "from": "errs", "to": "log" } ],
+    "steps": [
+      { "caption": "An AI tool drafted Kayole's February commentary from the module 2.3 bridge. It reads well. Is it right?", "active": ["draft"] },
+      { "caption": "Split it into claims: one number or one cause per row. Eight claims.", "active": ["draft", "split"], "values": { "split": "8 rows" } },
+      { "caption": "Check each against the source workbook. Rice price: the draft says −39,280; the bridge says −59,280. A copied digit, 20,000 out.", "active": ["split", "source"], "values": { "source": "−39,280 vs −59,280" } },
+      { "caption": "Mix: the draft says the enriched-plate shift 'added' 12,276. It cost 12,276. Wrong sign: a swing of 24,552 in the story.", "active": ["source"], "values": { "source": "+12,276 vs −12,276" } },
+      { "caption": "Cause: 'a fuel price increase'. Nothing in the data says that; the overtime came from a gas outage. An invented reason.", "active": ["source", "errs"], "values": { "errs": "3 of 8 = 37.5%" } },
+      { "caption": "Fix the draft, then record each error in your AI error log: what, how you caught it, and the rule that prevents it next time.", "active": ["errs", "log"] }
+    ]
+  },
+  "ai-time": {
+    "kind": "calc",
+    "formula": "Minutes saved per report = manual minutes − (AI drafting minutes + review minutes). The review is not optional: without it, the time saved is borrowed against the risk of a wrong report.",
+    "inputs": [
+      { "id": "man", "label": "Manual drafting (minutes)", "min": 10, "max": 120, "step": 5, "value": 45 },
+      { "id": "ai", "label": "AI drafting (minutes)", "min": 1, "max": 30, "step": 1, "value": 10 },
+      { "id": "rev", "label": "Your review (minutes)", "min": 0, "max": 60, "step": 1, "value": 15 },
+      { "id": "n", "label": "Reports a year", "min": 1, "max": 200, "step": 1, "value": 72 }
+    ],
+    "formulas": [
+      { "id": "saved", "expr": "man - (ai + rev)" },
+      { "id": "hours", "expr": "saved * n / 60" }
+    ],
+    "outputs": [
+      { "id": "saved", "label": "Minutes saved per report", "format": "num", "good": "pos" },
+      { "id": "hours", "label": "Hours saved a year", "format": "num", "good": "pos" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Manual", "id": "man" }, { "label": "AI draft", "id": "ai" }, { "label": "Review", "id": "rev" } ] }
+  }
+}

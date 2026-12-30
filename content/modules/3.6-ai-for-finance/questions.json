@@ -1,0 +1,1185 @@
+[
+ {
+  "id": "3.6-q-01",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 1,
+  "prompt": "Which task is an AI assistant most reliable at?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Writing an Excel formula from a clear description, which you then test",
+    "correct": true,
+    "why": "Testable output."
+   },
+   {
+    "id": "b",
+    "text": "Stating today's Kenya bond yield from memory",
+    "correct": false,
+    "why": "Recall of current facts is unreliable."
+   },
+   {
+    "id": "c",
+    "text": "Explaining why your rice cost rose, with no data",
+    "correct": false,
+    "why": "It may invent a cause."
+   },
+   {
+    "id": "d",
+    "text": "Signing off the monthly pack",
+    "correct": false,
+    "why": "Accountability stays with you."
+   }
+  ],
+  "explanation": "Drafting testable things."
+ },
+ {
+  "id": "3.6-q-02",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 1,
+  "prompt": "What's a \"hallucination\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Confident output not supported by the input or by fact",
+    "correct": true,
+    "why": "Fluent and wrong."
+   },
+   {
+    "id": "b",
+    "text": "A slow response",
+    "correct": false,
+    "why": "Speed isn't accuracy."
+   },
+   {
+    "id": "c",
+    "text": "A refusal to answer",
+    "correct": false,
+    "why": "That's a refusal."
+   },
+   {
+    "id": "d",
+    "text": "A spelling error",
+    "correct": false,
+    "why": "Too minor to be the term."
+   }
+  ],
+  "explanation": "Plausible but unsupported."
+ },
+ {
+  "id": "3.6-q-03",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 2,
+  "prompt": "Why is a wrong number in fluent AI prose dangerous?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fluency lowers your guard, so errors are harder to spot than in messy drafts",
+    "correct": true,
+    "why": "Read every number."
+   },
+   {
+    "id": "b",
+    "text": "Fluent text is always wrong",
+    "correct": false,
+    "why": "It's often right, which is the trap."
+   },
+   {
+    "id": "c",
+    "text": "Managers can't read fluent text",
+    "correct": false,
+    "why": "Readability isn't the problem; hidden errors are."
+   },
+   {
+    "id": "d",
+    "text": "It isn't dangerous",
+    "correct": false,
+    "why": "It reaches decisions."
+   }
+  ],
+  "explanation": "Don't trust the polish."
+ },
+ {
+  "id": "3.6-q-04",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 2,
+  "prompt": "\"Summarise this pasted table\" vs \"What was our food cost last month?\" Which is safer and why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first: the model transforms data you gave it rather than recalling something it can't know",
+    "correct": true,
+    "why": "Grounding."
+   },
+   {
+    "id": "b",
+    "text": "The second, because it's shorter",
+    "correct": false,
+    "why": "Short isn't safer."
+   },
+   {
+    "id": "c",
+    "text": "Both are equally safe",
+    "correct": false,
+    "why": "Recall is riskier."
+   },
+   {
+    "id": "d",
+    "text": "Neither can be used",
+    "correct": false,
+    "why": "The first is a good use."
+   }
+  ],
+  "explanation": "Give it the data."
+ },
+ {
+  "id": "3.6-q-05",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 2,
+  "prompt": "Why did this course teach DAX, SQL and pandas before AI?",
+  "options": [
+   {
+    "id": "a",
+    "text": "You can only check AI output in skills you understand yourself",
+    "correct": true,
+    "why": "Judgement needs knowledge."
+   },
+   {
+    "id": "b",
+    "text": "AI can't write DAX",
+    "correct": false,
+    "why": "It can draft it."
+   },
+   {
+    "id": "c",
+    "text": "AI is banned in finance",
+    "correct": false,
+    "why": "It's widely used, under policies and controls."
+   },
+   {
+    "id": "d",
+    "text": "To make the course longer",
+    "correct": false,
+    "why": "The order is deliberate."
+   }
+  ],
+  "explanation": "Learn, then accelerate."
+ },
+ {
+  "id": "3.6-q-06",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 3,
+  "prompt": "Which output type is easiest to verify mechanically?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Code or formulas, which you can run against known results",
+    "correct": true,
+    "why": "Tests are cheap."
+   },
+   {
+    "id": "b",
+    "text": "A persuasive memo",
+    "correct": false,
+    "why": "Needs a claim-by-claim review."
+   },
+   {
+    "id": "c",
+    "text": "A list of \"industry trends\"",
+    "correct": false,
+    "why": "Needs sources."
+   },
+   {
+    "id": "d",
+    "text": "A summary of a meeting it didn't attend",
+    "correct": false,
+    "why": "Unverifiable."
+   }
+  ],
+  "explanation": "Prefer testable outputs."
+ },
+ {
+  "id": "3.6-q-07",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 2,
+  "prompt": "An AI assistant states a tax rate with no source. What should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Confirm it from an official, dated source before using it",
+    "correct": true,
+    "why": "Facts need sources."
+   },
+   {
+    "id": "b",
+    "text": "Use it; AI is usually right",
+    "correct": false,
+    "why": "Usually isn't good enough."
+   },
+   {
+    "id": "c",
+    "text": "Round it",
+    "correct": false,
+    "why": "Rounding doesn't verify it."
+   },
+   {
+    "id": "d",
+    "text": "Ask the AI again",
+    "correct": false,
+    "why": "The same model may repeat the error."
+   }
+  ],
+  "explanation": "Verify facts at source."
+ },
+ {
+  "id": "3.6-q-08",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 3,
+  "prompt": "Which is the best one-line rule for AI in finance?",
+  "options": [
+   {
+    "id": "a",
+    "text": "AI drafts; you verify and own the output",
+    "correct": true,
+    "why": "Speed with accountability."
+   },
+   {
+    "id": "b",
+    "text": "AI decides; you present",
+    "correct": false,
+    "why": "Abdicates judgement."
+   },
+   {
+    "id": "c",
+    "text": "Never use AI",
+    "correct": false,
+    "why": "Gives up real time savings."
+   },
+   {
+    "id": "d",
+    "text": "Use AI only for spelling",
+    "correct": false,
+    "why": "Too narrow."
+   }
+  ],
+  "explanation": "Draft vs verify."
+ },
+ {
+  "id": "3.6-q-09",
+  "type": "mcq",
+  "objective": "Strengths and limits",
+  "difficulty": 2,
+  "prompt": "What's the best use of AI as a reviewer of your model?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ask it to list hard-coded numbers and inconsistent formulas, then check each finding",
+    "correct": true,
+    "why": "A second pair of eyes."
+   },
+   {
+    "id": "b",
+    "text": "Ask it to confirm the model is correct",
+    "correct": false,
+    "why": "It can't guarantee that."
+   },
+   {
+    "id": "c",
+    "text": "Paste the whole confidential model into any free tool",
+    "correct": false,
+    "why": "Privacy risk."
+   },
+   {
+    "id": "d",
+    "text": "Let it rewrite every formula",
+    "correct": false,
+    "why": "Changes you haven't checked."
+   }
+  ],
+  "explanation": "Review, then verify the review."
+ },
+ {
+  "id": "3.6-q-10",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 1,
+  "prompt": "Which is part of a good finance prompt?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The data itself, pasted in",
+    "correct": true,
+    "why": "Ground the model."
+   },
+   {
+    "id": "b",
+    "text": "\"Be smart\"",
+    "correct": false,
+    "why": "Adjectives don't help."
+   },
+   {
+    "id": "c",
+    "text": "Asking it to guess missing numbers",
+    "correct": false,
+    "why": "Invites invention."
+   },
+   {
+    "id": "d",
+    "text": "Leaving out the audience",
+    "correct": false,
+    "why": "Context matters."
+   }
+  ],
+  "explanation": "Context, data, task, format, rules."
+ },
+ {
+  "id": "3.6-q-11",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 2,
+  "prompt": "Which instruction prevents most invented facts in commentary?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Use only the numbers and causes given; if something is missing, say so\"",
+    "correct": true,
+    "why": "A grounding rule."
+   },
+   {
+    "id": "b",
+    "text": "\"Write in a professional tone\"",
+    "correct": false,
+    "why": "Tone doesn't stop invention."
+   },
+   {
+    "id": "c",
+    "text": "\"Be concise\"",
+    "correct": false,
+    "why": "Length doesn't stop invention."
+   },
+   {
+    "id": "d",
+    "text": "\"Use the latest data\"",
+    "correct": false,
+    "why": "Invites recall."
+   }
+  ],
+  "explanation": "Constrain to the source."
+ },
+ {
+  "id": "3.6-q-12",
+  "type": "spot-error",
+  "objective": "Prompting",
+  "difficulty": 2,
+  "prompt": "A prompt says \"Analyse Kayole's February.\" The output is generic and has invented numbers. What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The data, a specific task, a format, and the \"use only given numbers\" rule",
+    "correct": true,
+    "why": "Vague in, vague out."
+   },
+   {
+    "id": "b",
+    "text": "A longer deadline",
+    "correct": false,
+    "why": "Time isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "Capital letters",
+    "correct": false,
+    "why": "Style isn't the issue."
+   },
+   {
+    "id": "d",
+    "text": "A different AI tool",
+    "correct": false,
+    "why": "The prompt is the problem."
+   }
+  ],
+  "explanation": "Specific prompts."
+ },
+ {
+  "id": "3.6-q-13",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 2,
+  "prompt": "When asking for Python code, what should you include?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Sheet and column names, data types, sample rows, and a test the code must pass",
+    "correct": true,
+    "why": "Makes it checkable."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; it will figure it out",
+    "correct": false,
+    "why": "It will guess."
+   },
+   {
+    "id": "c",
+    "text": "Your password",
+    "correct": false,
+    "why": "Never share secrets."
+   },
+   {
+    "id": "d",
+    "text": "Only the word \"pandas\"",
+    "correct": false,
+    "why": "Too little."
+   }
+  ],
+  "explanation": "Specify layout and tests."
+ },
+ {
+  "id": "3.6-q-14",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 2,
+  "prompt": "Why iterate in small steps instead of one giant prompt for a whole pack?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Each step can be checked before the next builds on it, so errors don't compound",
+    "correct": true,
+    "why": "Smaller, checkable pieces."
+   },
+   {
+    "id": "b",
+    "text": "AI can't read long prompts",
+    "correct": false,
+    "why": "It can, but errors hide."
+   },
+   {
+    "id": "c",
+    "text": "It's cheaper",
+    "correct": false,
+    "why": "Cost isn't the main reason."
+   },
+   {
+    "id": "d",
+    "text": "It's required",
+    "correct": false,
+    "why": "It's good practice."
+   }
+  ],
+  "explanation": "Check as you go."
+ },
+ {
+  "id": "3.6-q-15",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 3,
+  "prompt": "What should stay your decision even if AI drafts it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Which costs are controllable and who owns the action",
+    "correct": true,
+    "why": "Judgement and accountability."
+   },
+   {
+    "id": "b",
+    "text": "Thousand separators",
+    "correct": false,
+    "why": "Formatting can be delegated."
+   },
+   {
+    "id": "c",
+    "text": "Sentence order",
+    "correct": false,
+    "why": "Can be drafted."
+   },
+   {
+    "id": "d",
+    "text": "Spelling",
+    "correct": false,
+    "why": "Can be checked by tools."
+   }
+  ],
+  "explanation": "Judgement stays human."
+ },
+ {
+  "id": "3.6-q-16",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 2,
+  "prompt": "How does an example of a past good commentary help a prompt?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It shows the style and structure you want better than adjectives can",
+    "correct": true,
+    "why": "Few-shot examples."
+   },
+   {
+    "id": "b",
+    "text": "It makes the numbers right",
+    "correct": false,
+    "why": "Numbers still need checking."
+   },
+   {
+    "id": "c",
+    "text": "It's required for every prompt",
+    "correct": false,
+    "why": "Helpful, not required."
+   },
+   {
+    "id": "d",
+    "text": "It hides your data",
+    "correct": false,
+    "why": "It adds data, so mind confidentiality."
+   }
+  ],
+  "explanation": "Show, don't describe."
+ },
+ {
+  "id": "3.6-q-17",
+  "type": "mcq",
+  "objective": "Prompting",
+  "difficulty": 3,
+  "prompt": "Asking the model to \"list each number you used and its source\" helps because:",
+  "options": [
+   {
+    "id": "a",
+    "text": "You can compare that table with the source mechanically",
+    "correct": true,
+    "why": "Faster verification."
+   },
+   {
+    "id": "b",
+    "text": "It makes the commentary longer",
+    "correct": false,
+    "why": "Length isn't the aim."
+   },
+   {
+    "id": "c",
+    "text": "The model never errs in tables",
+    "correct": false,
+    "why": "It can; that's why you compare."
+   },
+   {
+    "id": "d",
+    "text": "It replaces checking",
+    "correct": false,
+    "why": "It speeds checking up."
+   }
+  ],
+  "explanation": "Structured output for checks."
+ },
+ {
+  "id": "3.6-q-18",
+  "type": "mcq",
+  "objective": "Checking output",
+  "difficulty": 1,
+  "prompt": "What's the first step in checking an AI draft?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Split it into individual claims: one number or cause each",
+    "correct": true,
+    "why": "Then check each."
+   },
+   {
+    "id": "b",
+    "text": "Read it once for tone",
+    "correct": false,
+    "why": "Tone isn't accuracy."
+   },
+   {
+    "id": "c",
+    "text": "Count its words",
+    "correct": false,
+    "why": "Irrelevant."
+   },
+   {
+    "id": "d",
+    "text": "Ask the AI if it's right",
+    "correct": false,
+    "why": "Self-checks aren't independent."
+   }
+  ],
+  "explanation": "One claim per row."
+ },
+ {
+  "id": "3.6-q-19",
+  "type": "numeric",
+  "objective": "Checking output",
+  "difficulty": 1,
+  "prompt": "Of the eight claims in the AI draft, the rice price, the mix sign and the cause were wrong. How many errors?",
+  "answer": {
+   "value": 3,
+   "tolerance": 0,
+   "unit": "errors",
+   "calc": "errors"
+  },
+  "explanation": "3."
+ },
+ {
+  "id": "3.6-q-20",
+  "type": "numeric",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "3 errors in 8 claims. What's the error rate?",
+  "answer": {
+   "value": 37.5,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "errorRatePct"
+  },
+  "explanation": "3 ÷ 8 = 37.5%."
+ },
+ {
+  "id": "3.6-q-21",
+  "type": "numeric",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "The AI wrote the rice price variance as −39,280. What does the module 2.3 bridge say? (Use a minus sign if adverse.)",
+  "answer": {
+   "value": -59280,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "ricePriceTruth"
+  },
+  "explanation": "−59,280."
+ },
+ {
+  "id": "3.6-q-22",
+  "type": "numeric",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "By how much was the AI's rice price figure wrong?",
+  "answer": {
+   "value": 20000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "ricePriceGap"
+  },
+  "explanation": "59,280 − 39,280 = 20,000."
+ },
+ {
+  "id": "3.6-q-23",
+  "type": "numeric",
+  "objective": "Checking output",
+  "difficulty": 3,
+  "prompt": "The AI said the mix shift \"added 12,276\"; the truth is −12,276. How big is the swing in the story between the two?",
+  "answer": {
+   "value": 24552,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "mixSwing"
+  },
+  "explanation": "12,276 − (−12,276) = 24,552."
+ },
+ {
+  "id": "3.6-q-24",
+  "type": "spot-error",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "The draft says \"The overspend was caused by a fuel price increase.\" The data shows overtime during a gas outage. What kind of error is this?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An invented cause: plausible but not supported by the data",
+    "correct": true,
+    "why": "Remove or ask the kitchen."
+   },
+   {
+    "id": "b",
+    "text": "A rounding error",
+    "correct": false,
+    "why": "It's not a number."
+   },
+   {
+    "id": "c",
+    "text": "A sign error",
+    "correct": false,
+    "why": "It's a cause."
+   },
+   {
+    "id": "d",
+    "text": "Not an error; fuel and gas are similar",
+    "correct": false,
+    "why": "Different cause, different action."
+   }
+  ],
+  "explanation": "Causes need evidence."
+ },
+ {
+  "id": "3.6-q-25",
+  "type": "mcq",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "You checked every number in an AI draft and all match. What else must you check?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Signs, causes, units and periods, and whether anything material is missing",
+    "correct": true,
+    "why": "Numbers aren't everything."
+   },
+   {
+    "id": "b",
+    "text": "Nothing more",
+    "correct": false,
+    "why": "Signs and causes fail too."
+   },
+   {
+    "id": "c",
+    "text": "Only the font",
+    "correct": false,
+    "why": "Presentation isn't accuracy."
+   },
+   {
+    "id": "d",
+    "text": "The AI's confidence score",
+    "correct": false,
+    "why": "Not a substitute for checking."
+   }
+  ],
+  "explanation": "Full checklist."
+ },
+ {
+  "id": "3.6-q-26",
+  "type": "mcq",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "What goes in an AI error log row?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Date, tool and task, what was wrong, how you caught it, and the rule to prevent it",
+    "correct": true,
+    "why": "Learning loop."
+   },
+   {
+    "id": "b",
+    "text": "Only the date",
+    "correct": false,
+    "why": "Too little to learn from."
+   },
+   {
+    "id": "c",
+    "text": "The AI's apology",
+    "correct": false,
+    "why": "Not useful."
+   },
+   {
+    "id": "d",
+    "text": "The whole conversation",
+    "correct": false,
+    "why": "Too much; summarise."
+   }
+  ],
+  "explanation": "Error, catch, prevention."
+ },
+ {
+  "id": "3.6-q-27",
+  "type": "mcq",
+  "objective": "Checking output",
+  "difficulty": 3,
+  "prompt": "After catching a flipped sign, what should you change besides the draft?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The prompt template, e.g. paste the bridge with explicit signs and a sign convention",
+    "correct": true,
+    "why": "Prevent the repeat."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; it was a one-off",
+    "correct": false,
+    "why": "Patterns repeat."
+   },
+   {
+    "id": "c",
+    "text": "Switch off AI permanently",
+    "correct": false,
+    "why": "Overreaction."
+   },
+   {
+    "id": "d",
+    "text": "Delete the log entry",
+    "correct": false,
+    "why": "The log is the evidence."
+   }
+  ],
+  "explanation": "Fix the process."
+ },
+ {
+  "id": "3.6-q-28",
+  "type": "spot-error",
+  "objective": "Checking output",
+  "difficulty": 3,
+  "prompt": "An analyst checks two of eight AI numbers at random, finds both right, and sends the commentary. What's the risk?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Spot checks miss errors in unchecked claims; here three of eight were wrong",
+    "correct": true,
+    "why": "Check every claim that reaches a decision."
+   },
+   {
+    "id": "b",
+    "text": "None; two is a good sample",
+    "correct": false,
+    "why": "Not for a short, high-stakes draft."
+   },
+   {
+    "id": "c",
+    "text": "The commentary will be too long",
+    "correct": false,
+    "why": "Length isn't the risk."
+   },
+   {
+    "id": "d",
+    "text": "AI errors only appear in the first lines",
+    "correct": false,
+    "why": "They can be anywhere."
+   }
+  ],
+  "explanation": "Check all material claims."
+ },
+ {
+  "id": "3.6-q-29",
+  "type": "mcq",
+  "objective": "Checking output",
+  "difficulty": 2,
+  "prompt": "What makes the check mechanical rather than manual?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A formula comparing the AI's list of numbers with the source cells, flagging mismatches",
+    "correct": true,
+    "why": "Repeatable and fast."
+   },
+   {
+    "id": "b",
+    "text": "Reading more carefully",
+    "correct": false,
+    "why": "Still manual."
+   },
+   {
+    "id": "c",
+    "text": "Printing the draft",
+    "correct": false,
+    "why": "Doesn't compare anything."
+   },
+   {
+    "id": "d",
+    "text": "Asking a second AI",
+    "correct": false,
+    "why": "Not independent of the same failure modes."
+   }
+  ],
+  "explanation": "Formulas check numbers."
+ },
+ {
+  "id": "3.6-q-30",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 1,
+  "prompt": "Who is accountable for numbers in a pack drafted with AI?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The analyst who sends it",
+    "correct": true,
+    "why": "The tool isn't accountable."
+   },
+   {
+    "id": "b",
+    "text": "The AI vendor",
+    "correct": false,
+    "why": "Vendors don't own your reports."
+   },
+   {
+    "id": "c",
+    "text": "Nobody",
+    "correct": false,
+    "why": "Someone always is."
+   },
+   {
+    "id": "d",
+    "text": "The IT department",
+    "correct": false,
+    "why": "They manage tools, not your numbers."
+   }
+  ],
+  "explanation": "You own the output."
+ },
+ {
+  "id": "3.6-q-31",
+  "type": "numeric",
+  "objective": "Governance",
+  "difficulty": 1,
+  "prompt": "Manual drafting takes 45 minutes. With AI it takes 10 minutes to draft and 15 to review. Minutes saved?",
+  "answer": {
+   "value": 20,
+   "tolerance": 0,
+   "unit": "minutes",
+   "calc": "minutesSaved"
+  },
+  "explanation": "45 − (10 + 15) = 20."
+ },
+ {
+  "id": "3.6-q-32",
+  "type": "numeric",
+  "objective": "Governance",
+  "difficulty": 2,
+  "prompt": "20 minutes saved per kitchen report, 6 kitchens, monthly. Hours saved a year?",
+  "answer": {
+   "value": 24,
+   "tolerance": 0,
+   "unit": "hours",
+   "calc": "hoursSavedYear"
+  },
+  "explanation": "20 × 6 × 12 ÷ 60 = 24."
+ },
+ {
+  "id": "3.6-q-33",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 2,
+  "prompt": "Why include review time when measuring AI time savings?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The review is part of the workflow; without it the \"saving\" is borrowed against the risk of an error",
+    "correct": true,
+    "why": "Honest measurement."
+   },
+   {
+    "id": "b",
+    "text": "Reviews are optional",
+    "correct": false,
+    "why": "Not for reported numbers."
+   },
+   {
+    "id": "c",
+    "text": "To make AI look worse",
+    "correct": false,
+    "why": "To make the case accurate."
+   },
+   {
+    "id": "d",
+    "text": "Managers prefer smaller numbers",
+    "correct": false,
+    "why": "Accuracy is the point."
+   }
+  ],
+  "explanation": "Count the full workflow."
+ },
+ {
+  "id": "3.6-q-34",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 2,
+  "prompt": "Which data should you not paste into an unapproved public AI tool?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A payroll extract with staff names and salaries",
+    "correct": true,
+    "why": "Personal and confidential data."
+   },
+   {
+    "id": "b",
+    "text": "A made-up practice dataset",
+    "correct": false,
+    "why": "Fictional data is fine."
+   },
+   {
+    "id": "c",
+    "text": "A public annual report",
+    "correct": false,
+    "why": "Already public."
+   },
+   {
+    "id": "d",
+    "text": "An anonymised, aggregated kitchen total",
+    "correct": false,
+    "why": "Low risk if allowed by policy."
+   }
+  ],
+  "explanation": "Keep personal data out."
+ },
+ {
+  "id": "3.6-q-35",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 2,
+  "prompt": "Which Kenyan law governs personal data you might paste into an AI tool?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The Data Protection Act, 2019",
+    "correct": true,
+    "why": "Personal data rules."
+   },
+   {
+    "id": "b",
+    "text": "The Companies Act only",
+    "correct": false,
+    "why": "Governs companies, not personal data handling."
+   },
+   {
+    "id": "c",
+    "text": "The Employment Act only",
+    "correct": false,
+    "why": "Covers employment, not data processing generally."
+   },
+   {
+    "id": "d",
+    "text": "There's no such law",
+    "correct": false,
+    "why": "Kenya passed one in 2019."
+   }
+  ],
+  "explanation": "Data Protection Act, 2019."
+ },
+ {
+  "id": "3.6-q-36",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 3,
+  "prompt": "AI-written Python feeds a number in the board pack. What controls should it have?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Tests, a second person's review, documentation and a named owner, like any model",
+    "correct": true,
+    "why": "Model risk applies."
+   },
+   {
+    "id": "b",
+    "text": "None; AI wrote it",
+    "correct": false,
+    "why": "Origin doesn't remove risk."
+   },
+   {
+    "id": "c",
+    "text": "Run it once and delete it",
+    "correct": false,
+    "why": "No reproducibility."
+   },
+   {
+    "id": "d",
+    "text": "Only the AI's comments",
+    "correct": false,
+    "why": "Not a review."
+   }
+  ],
+  "explanation": "Treat it as a model."
+ },
+ {
+  "id": "3.6-q-37",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 2,
+  "prompt": "What's a \"controlled AI workflow\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Template prompt → AI draft → mechanical check → human review → log",
+    "correct": true,
+    "why": "Repeatable with controls."
+   },
+   {
+    "id": "b",
+    "text": "Asking AI whenever you feel like it",
+    "correct": false,
+    "why": "Uncontrolled."
+   },
+   {
+    "id": "c",
+    "text": "Letting AI email reports directly",
+    "correct": false,
+    "why": "No review."
+   },
+   {
+    "id": "d",
+    "text": "Using several AI tools at once",
+    "correct": false,
+    "why": "Not a control."
+   }
+  ],
+  "explanation": "Steps with checks."
+ },
+ {
+  "id": "3.6-q-38",
+  "type": "mcq",
+  "objective": "Governance",
+  "difficulty": 3,
+  "prompt": "An interviewer asks: \"Will AI replace FP&A analysts?\" Best answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It replaces drafting time, not judgement; analysts who check AI and design controlled workflows gain",
+    "correct": true,
+    "why": "Balanced and specific."
+   },
+   {
+    "id": "b",
+    "text": "Yes, within a year",
+    "correct": false,
+    "why": "Overclaims."
+   },
+   {
+    "id": "c",
+    "text": "No, AI is useless",
+    "correct": false,
+    "why": "Wrong and dismissive."
+   },
+   {
+    "id": "d",
+    "text": "I don't use AI",
+    "correct": false,
+    "why": "Misses the point."
+   }
+  ],
+  "explanation": "Judgement and control."
+ },
+ {
+  "id": "3.6-q-39",
+  "type": "case",
+  "objective": "Checking output",
+  "difficulty": 3,
+  "prompt": "Rewrite the AI-drafted Kayole commentary correctly (three lines), and write the three AI error log entries.",
+  "modelAnswer": "Commentary: \"February surplus KES 25k vs KES 129k budget (KES 104k adverse). Rice cost KES 93k more (price KES 59k, over-portioning KES 34k); more enriched plates cost KES 12k; gas-outage overtime KES 18k; 2,000 extra meals added KES 12k and cheaper beans KES 15k. Action: kitchen manager to re-train servers on 75 g scoops by 10 March; procurement to confirm the March rice contract.\" Log: (1) Rice price −39,280 vs −59,280: caught by tracing to the bridge cell; rule: ask for a table of numbers used and compare with a formula. (2) Mix described as a gain of 12,276 (a cost): caught by checking signs; rule: paste the bridge with explicit signs and state the convention. (3) Invented cause \"fuel price increase\": caught because it wasn't in the source; rule: \"use only the causes given; if unknown, say so\".",
+  "rubric": [
+   "All numbers and signs correct",
+   "Causes only from the data",
+   "Action with owner and date",
+   "Three log entries with how caught and a prevention rule"
+  ],
+  "explanation": "Corrected and learned from."
+ },
+ {
+  "id": "3.6-q-40",
+  "type": "case",
+  "objective": "Governance",
+  "difficulty": 3,
+  "prompt": "Design an AI workflow for monthly kitchen variance commentary at your organisation, including controls and data rules.",
+  "modelAnswer": "1) Saved prompt template (context, format, sign convention, \"use only these numbers and causes\"). 2) Paste the bridge from the model with signs; kitchen codes not staff names; no personal data. 3) AI drafts and lists the numbers it used in a table. 4) A formula compares that table with the bridge and flags mismatches. 5) The analyst reviews causes, controllability, owner and date. 6) Log errors; update the template monthly. Tool: the organisation's approved AI tool under its AI policy. Measure: minutes per report including review (about 25 vs 45), and error rate over time. Owner: the FP&A analyst; reviewed by the finance manager.",
+  "rubric": [
+   "Template with grounding rule",
+   "Data rules: approved tool, no personal data",
+   "Mechanical check plus human review",
+   "Log and continuous improvement",
+   "Time saved measured including review; owner named"
+  ],
+  "explanation": "Fast and controlled."
+ }
+]

@@ -1,0 +1,15 @@
+{
+  "1": [
+    { "url": "https://learn.microsoft.com/en-us/training/modules/work-smarter-excel", "title": "Work smarter in Excel with Copilot Chat", "channel": "Microsoft Learn", "start": 0, "end": 0, "why": "The plan's primary resource: a free module on using an AI assistant for Excel work.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "2": [
+    { "youtubeId": "IubHw-so5eM", "title": "Variance Analysis feature - Microsoft 365 Copilot for Finance", "channel": "YouTube (Microsoft finance)", "start": 0, "end": 0, "why": "See an AI tool draft variance analysis, then compare its output with the checklist in lesson 3.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "url": "https://learn.microsoft.com/en-us/copilot/finance/variance/analyze-variances", "title": "Analyze variances (Finance in Microsoft 365 Copilot)", "channel": "Microsoft Learn", "start": 0, "end": 0, "why": "Microsoft's own documentation for AI-assisted variance analysis: useful for seeing what a vendor tool does and what you still have to check.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "m627AzO7bhE", "title": "Finance Agent in Microsoft 365 Copilot - Variance Analysis", "channel": "YouTube (Microsoft finance)", "start": 0, "end": 0, "why": "A second demonstration; watch for the points where a human must confirm the numbers.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "url": "https://www.fpa-trends.com/fpa-webinars", "title": "FP&A Trends webinars (AI in FP&A)", "channel": "FP&A Trends", "start": 0, "end": 0, "why": "The plan's second resource: practitioners on AI workflows, controls and where AI fails.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ]
+}

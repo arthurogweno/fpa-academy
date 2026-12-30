@@ -1,0 +1,15 @@
+{
+  "id": "3.6-explainer",
+  "moduleId": "3.6",
+  "title": "Auditing an AI draft in five minutes",
+  "duration": 86,
+  "illustration": "audit",
+  "steps": [
+    { "at": 0, "caption": "A fluent draft. Is it right?", "narration": "An AI tool has drafted this month's variance commentary. It reads well, it's on time, and it sounds confident. Before it goes anywhere, check it.", "state": { "step": 0 } },
+    { "at": 13, "caption": "One claim per row.", "narration": "Break the draft into claims: one number or one cause per line. Here, eight.", "state": { "step": 1 } },
+    { "at": 23, "caption": "A copied digit.", "narration": "Check each against the source. The rice price variance says thirty-nine thousand. The workbook says fifty-nine. Twenty thousand out.", "state": { "step": 2 } },
+    { "at": 38, "caption": "A flipped sign.", "narration": "The mix effect is described as a gain. It was a cost. One word turns the story around.", "state": { "step": 3 } },
+    { "at": 50, "caption": "An invented cause.", "narration": "And the draft blames a fuel price rise. Nothing in the data says so. It invented a plausible reason. Three errors in eight claims.", "state": { "step": 4 } },
+    { "at": 66, "caption": "Fix it, log it.", "narration": "Fix the draft. Then log each error: what it was, how you caught it, and the rule that stops it next time. That log is how you get faster and safer at the same time.", "state": { "step": 5 } }
+  ]
+}

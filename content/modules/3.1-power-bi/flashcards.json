@@ -1,0 +1,92 @@
+[
+ {
+  "id": "3.1-c-01",
+  "front": "Fact table?",
+  "back": "Amounts at a stated grain, with keys to dimensions."
+ },
+ {
+  "id": "3.1-c-02",
+  "front": "Dimension table?",
+  "back": "One row per thing (kitchen, account, date) with descriptive columns."
+ },
+ {
+  "id": "3.1-c-03",
+  "front": "Grain?",
+  "back": "What one row of a fact table means, e.g. one kitchen, one month."
+ },
+ {
+  "id": "3.1-c-04",
+  "front": "Star schema?",
+  "back": "Facts in the middle, dimensions around them, one-to-many relationships."
+ },
+ {
+  "id": "3.1-c-05",
+  "front": "Which way do filters flow by default?",
+  "back": "From the one side (dimension) to the many side (fact)."
+ },
+ {
+  "id": "3.1-c-06",
+  "front": "What does a (Blank) row usually mean?",
+  "back": "Fact keys that don't match any dimension row."
+ },
+ {
+  "id": "3.1-c-07",
+  "front": "Measure vs calculated column?",
+  "back": "Measure: computed at query time in filter context. Column: stored row by row at refresh."
+ },
+ {
+  "id": "3.1-c-08",
+  "front": "Filter context?",
+  "back": "The filters in force for a cell: rows, columns, slicers, page filters."
+ },
+ {
+  "id": "3.1-c-09",
+  "front": "CALCULATE?",
+  "back": "Evaluates an expression in a changed filter context."
+ },
+ {
+  "id": "3.1-c-10",
+  "front": "ALL(DimKitchen) inside CALCULATE?",
+  "back": "Removes kitchen filters, e.g. for share of total."
+ },
+ {
+  "id": "3.1-c-11",
+  "front": "Why DIVIDE?",
+  "back": "Returns blank instead of an error when dividing by zero."
+ },
+ {
+  "id": "3.1-c-12",
+  "front": "TOTALYTD?",
+  "back": "Total from the start of the year to the last date in context."
+ },
+ {
+  "id": "3.1-c-13",
+  "front": "SAMEPERIODLASTYEAR?",
+  "back": "The same dates shifted back one year."
+ },
+ {
+  "id": "3.1-c-14",
+  "front": "Date table rules?",
+  "back": "One row per day, no gaps, all years covered, marked as date table."
+ },
+ {
+  "id": "3.1-c-15",
+  "front": "Fiscal YTD to 30 June?",
+  "back": "TOTALYTD([Actual], DimDate[Date], \"30/6\")."
+ },
+ {
+  "id": "3.1-c-16",
+  "front": "Action title?",
+  "back": "A page title that states the finding, not the chart type."
+ },
+ {
+  "id": "3.1-c-17",
+  "front": "Z-pattern?",
+  "back": "Readers scan top-left to bottom-right: put the summary top-left."
+ },
+ {
+  "id": "3.1-c-18",
+  "front": "Q1 actual vs budget in this module?",
+  "back": "21,490 vs 21,000 (KES '000): 2.3% over; +10.3% on last year."
+ }
+]

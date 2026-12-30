@@ -1,0 +1,57 @@
+{
+ "id": "3.2-explainer",
+ "moduleId": "3.2",
+ "title": "The order SQL really runs in",
+ "duration": 74,
+ "illustration": "query-order",
+ "steps": [
+  {
+   "at": 0,
+   "caption": "Written: SELECT first. Run: FROM first.",
+   "narration": "You write SELECT at the top of a query. But the database starts somewhere else: FROM. Which table are we reading? Twenty ledger rows.",
+   "state": {
+    "step": 0
+   }
+  },
+  {
+   "at": 13,
+   "caption": "WHERE filters rows.",
+   "narration": "WHERE keeps only rows that pass a test. January costs only: eight rows left.",
+   "state": {
+    "step": 1
+   }
+  },
+  {
+   "at": 24,
+   "caption": "GROUP BY collapses them.",
+   "narration": "GROUP BY turns many rows into one per group. One row for Kayole, one for Mukuru.",
+   "state": {
+    "step": 2
+   }
+  },
+  {
+   "at": 35,
+   "caption": "HAVING filters groups.",
+   "narration": "HAVING filters after the totals exist. Keep kitchens whose costs top two and a half million: only Mukuru.",
+   "state": {
+    "step": 3
+   }
+  },
+  {
+   "at": 47,
+   "caption": "SELECT, then sort.",
+   "narration": "Only now does SELECT choose the columns, and ORDER BY sort them.",
+   "state": {
+    "step": 4
+   }
+  },
+  {
+   "at": 56,
+   "caption": "Know the order, fix the error.",
+   "narration": "That order explains most SQL errors. An alias made in SELECT doesn't exist yet in WHERE. Think in this order and queries start to make sense.",
+   "state": {
+    "step": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+FCFF? :: EBIT × (1 − t) + depreciation − capex − increase in operating working capital.
+NOPAT? :: EBIT × (1 − tax rate).
+Why is interest excluded from FCFF? :: Lenders are paid through the discount rate (WACC).
+Enterprise value? :: Value of the operating business to lenders and owners together.
+Terminal value (growth method)? :: FCFF(final) × (1 + g) ÷ (r − g), then discount to today.
+Limit on terminal growth? :: At or below long-run nominal economic growth, well below r.
+Normalise the final year? :: Make it a steady-state year: no one-offs, capex fit for growth.
+Implied exit multiple? :: Terminal value ÷ final-year EBITDA: a sense check.
+Risk-free rate for a shilling DCF? :: A Kenya government shilling bond yield matched to horizon, dated and sourced.
+CAPM? :: rf + beta × equity risk premium.
+WACC weights? :: Target long-run weights at market values.
+EV/EBITDA vs P/E? :: EV multiples use pre-interest metrics; P/E is an equity multiple.
+Median or mean of comps? :: Median, with the range shown.
+Equity value? :: EV − debt − other claims + surplus cash.
+ROIC? :: NOPAT ÷ (fixed assets + operating working capital).
+When does growth create value? :: When ROIC exceeds the cost of capital.
+Mlo Bora result? :: EV KES 12.9m (r 19%, g 6%); equity 16.0m; TV 64% of EV; comps 15.6m.

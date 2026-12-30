@@ -1,0 +1,10 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "SELECT, WHERE and GROUP BY",
+    "JOINs",
+    "CTEs and CASE: a P&L in SQL",
+    "Window functions"
+  ]
+}

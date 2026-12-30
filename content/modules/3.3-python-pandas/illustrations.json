@@ -1,0 +1,78 @@
+{
+  "time-saved": {
+    "kind": "calc",
+    "formula": "Hours saved a year = (manual minutes − script minutes) × runs a year ÷ 60. Writing the script is a one-off cost; it pays back when hours saved exceed hours spent building it.",
+    "inputs": [
+      { "id": "man", "label": "Manual minutes per run", "min": 10, "max": 240, "step": 5, "value": 60 },
+      { "id": "scr", "label": "Script minutes per run", "min": 1, "max": 30, "step": 1, "value": 2 },
+      { "id": "runs", "label": "Runs a year", "min": 1, "max": 260, "step": 1, "value": 12 },
+      { "id": "build", "label": "Hours to build the script", "min": 1, "max": 40, "step": 1, "value": 6 }
+    ],
+    "formulas": [
+      { "id": "saved", "expr": "(man - scr) * runs / 60" },
+      { "id": "payback", "expr": "if(saved > 0, build / saved * 12, 0)" }
+    ],
+    "outputs": [
+      { "id": "saved", "label": "Hours saved a year", "format": "num", "good": "pos" },
+      { "id": "payback", "label": "Months to pay back the build", "format": "num" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Saved a year", "id": "saved" }, { "label": "Build hours", "id": "build" } ] }
+  },
+  "clean": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "read", "label": "read_excel × 2", "x": 10, "y": 20, "w": 160, "h": 50 },
+      { "id": "concat", "label": "concat", "x": 190, "y": 20, "w": 160, "h": 50 },
+      { "id": "drop", "label": "dropna", "x": 370, "y": 20, "w": 160, "h": 50 },
+      { "id": "fix", "label": "strip / upper / to number", "x": 10, "y": 150, "w": 250, "h": 50 },
+      { "id": "filter", "label": "filter out fees", "x": 280, "y": 150, "w": 250, "h": 50 }
+    ],
+    "edges": [ { "from": "read", "to": "concat" }, { "from": "concat", "to": "drop" }, { "from": "drop", "to": "fix" }, { "from": "fix", "to": "filter" } ],
+    "steps": [
+      { "caption": "pd.read_excel reads each month's export into a DataFrame: a table with named columns.", "active": ["read"] },
+      { "caption": "pd.concat stacks January and February: 18 rows, the same shape as the raw exports in module 1.5.", "active": ["read", "concat"], "values": { "concat": "18 rows" } },
+      { "caption": "dropna(subset=['Receipt No.']) removes the blank row: 17.", "active": ["concat", "drop"], "values": { "drop": "17 rows" } },
+      { "caption": "Fix columns: .str.strip().str.upper() turns ' KAY' into 'KAY'; .str.replace(',', '').astype(float) turns '18,450.00' into 18450.0.", "active": ["drop", "fix"], "values": { "fix": "' KAY' → 'KAY'" } },
+      { "caption": "Keep payments only: df[df['Details'] != 'Transaction cost']. 14 rows, KES 163,900.", "active": ["fix", "filter"], "values": { "filter": "14 rows · 163,900" } },
+      { "caption": "Same steps as Power Query, written as code: readable, rerunnable, and easy to put under version control.", "active": ["read", "concat", "drop", "fix", "filter"] }
+    ]
+  },
+  "groupby": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "pays", "label": "payments (14 rows)", "x": 10, "y": 20, "w": 160, "h": 50 },
+      { "id": "split", "label": "split by code", "x": 190, "y": 20, "w": 160, "h": 50 },
+      { "id": "agg", "label": "sum each group", "x": 370, "y": 20, "w": 160, "h": 50 },
+      { "id": "bud", "label": "budget (4 rows)", "x": 10, "y": 150, "w": 160, "h": 50 },
+      { "id": "merge", "label": "merge on code", "x": 190, "y": 150, "w": 160, "h": 50 },
+      { "id": "var", "label": "variance column", "x": 370, "y": 150, "w": 160, "h": 50 }
+    ],
+    "edges": [ { "from": "pays", "to": "split" }, { "from": "split", "to": "agg" }, { "from": "agg", "to": "merge" }, { "from": "bud", "to": "merge" }, { "from": "merge", "to": "var" } ],
+    "steps": [
+      { "caption": "groupby is split-apply-combine: split rows by kitchen code, apply a sum, combine into one row each.", "active": ["pays", "split"] },
+      { "caption": "pays.groupby('code')['amount'].sum(): KAY 55,150; MUK 48,100; KIB 23,000; RUI 37,650.", "active": ["split", "agg"], "values": { "agg": "4 rows" } },
+      { "caption": "The budget lives in another table. merge joins them on code, like a SQL LEFT JOIN or XLOOKUP.", "active": ["agg", "bud", "merge"] },
+      { "caption": "Variance = budget − actual. Kayole −5,150 and Mukuru −3,100 are over; Kibera +2,000 and Ruiru +2,350 under.", "active": ["merge", "var"], "values": { "var": "total −3,900" } },
+      { "caption": "pivot_table does the same in one line and can add months as columns: a pivot table, written as code.", "active": ["pays", "agg", "var"] }
+    ]
+  },
+  "pipeline": {
+    "kind": "steps", "width": 540, "height": 220,
+    "nodes": [
+      { "id": "read", "label": "Read", "x": 4, "y": 60, "w": 100, "h": 60 },
+      { "id": "clean", "label": "Clean", "x": 112, "y": 60, "w": 100, "h": 60 },
+      { "id": "sum", "label": "Summarise", "x": 220, "y": 60, "w": 100, "h": 60 },
+      { "id": "check", "label": "Check", "x": 328, "y": 60, "w": 100, "h": 60 },
+      { "id": "write", "label": "Write", "x": 436, "y": 60, "w": 100, "h": 60 }
+    ],
+    "edges": [ { "from": "read", "to": "clean" }, { "from": "clean", "to": "sum" }, { "from": "sum", "to": "check" }, { "from": "check", "to": "write" } ],
+    "steps": [
+      { "caption": "Every month, someone downloads two exports, cleans them by hand and builds a variance table. About an hour.", "active": ["read", "clean", "sum", "write"] },
+      { "caption": "Read: the script opens both exports and the budget. 18 raw rows.", "active": ["read"], "values": { "read": "18 rows" } },
+      { "caption": "Clean: drop blanks, fix codes and amounts, remove fees. 14 payments, KES 163,900.", "active": ["read", "clean"], "values": { "clean": "14 rows" } },
+      { "caption": "Summarise: group by kitchen, merge the budget, compute variance. Total −3,900; two kitchens over.", "active": ["clean", "sum"], "values": { "sum": "−3,900" } },
+      { "caption": "Check: assert four kitchens and totals that tie to the export. If a check fails, the script stops loudly instead of writing a wrong report.", "active": ["sum", "check"], "values": { "check": "assert" } },
+      { "caption": "Write: one Excel file with Variance and Payments sheets. Two minutes instead of sixty: about 11.6 hours a year back.", "active": ["read", "clean", "sum", "check", "write"], "values": { "write": "2 min" } }
+    ]
+  }
+}

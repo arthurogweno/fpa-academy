@@ -1,0 +1,13 @@
+{
+  "title": "Base, bull and bear for Chakula Bora's 2028 plan",
+  "brief": "Download the starter workbook. **Scenarios** holds the 2028 base plan (KES m) for Chakula Bora Trust and the driver changes for each case.\n\n1. Fill the Bull and Bear columns with formulas that apply the driver changes to the base (bull: donor +10%, fees +5%; bear: fees −10%, food and gas +8%).\n2. Compute net surplus, closing reserves and headroom over the 6m minimum for each case. **All checks** turns TRUE when base and bear are right.\n3. Add a sensitivity table (each driver ±10%) and sort it as a tornado.\n4. Reverse stress test: the donor cut, and the food rise, that would breach the minimum; and runway if the donor stops.\n5. Write a one-page playbook: three signals, triggers, actions, owners.\n\nThen run the same exercise on your own organisation's budget.\n\n*Proof of mastery for this module (from your plan): a scenario pack with base, bull and bear, a reverse stress test, and a trigger-based playbook that leadership agrees.*",
+  "rubric": [
+    "Scenarios driven by formulas from the base and the driver changes, not typed",
+    "Closing reserves: base {{dec:closeBase}}m, bull {{dec:closeBull}}m, bear {{dec:closeBear}}m",
+    "\"All checks\" TRUE",
+    "Tornado: food and gas ±{{dec:sensVar}}m and donor ±{{dec:sensDonor}}m at the top",
+    "Reverse stress: donor −{{dec1:reverseCutPct}}%, food +{{dec1:revVarPct}}%, runway {{dec1:runwayMonths}} months",
+    "Playbook with signals, numeric triggers, actions sized in KES, owners and dates",
+    "Run on a real budget and discussed with a manager"
+  ]
+}

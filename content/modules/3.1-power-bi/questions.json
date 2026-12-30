@@ -1,0 +1,1214 @@
+[
+ {
+  "id": "3.1-q-01",
+  "type": "mcq",
+  "objective": "Star schema",
+  "difficulty": 1,
+  "prompt": "In a star schema, where do the amounts (food spend, budget) live?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In fact tables, one row per event or period at a stated grain",
+    "correct": true,
+    "why": "Facts hold the numbers you add up."
+   },
+   {
+    "id": "b",
+    "text": "In dimension tables",
+    "correct": false,
+    "why": "Dimensions hold descriptions such as kitchen name and county."
+   },
+   {
+    "id": "c",
+    "text": "In the date table",
+    "correct": false,
+    "why": "The date table holds dates, not amounts."
+   },
+   {
+    "id": "d",
+    "text": "In calculated columns on every table",
+    "correct": false,
+    "why": "Amounts are loaded into facts; columns don't replace them."
+   }
+  ],
+  "explanation": "Facts hold amounts; dimensions describe them."
+ },
+ {
+  "id": "3.1-q-02",
+  "type": "mcq",
+  "objective": "Star schema",
+  "difficulty": 1,
+  "prompt": "What does DimKitchen hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One row per kitchen with its key, name and county",
+    "correct": true,
+    "why": "A dimension lists each thing once."
+   },
+   {
+    "id": "b",
+    "text": "One row per kitchen per month with spend",
+    "correct": false,
+    "why": "That's the fact table's grain."
+   },
+   {
+    "id": "c",
+    "text": "Every transaction in the ledger",
+    "correct": false,
+    "why": "That's a transaction-level fact."
+   },
+   {
+    "id": "d",
+    "text": "Only the measures",
+    "correct": false,
+    "why": "Measures live in the model, usually in a measure table."
+   }
+  ],
+  "explanation": "One row per thing."
+ },
+ {
+  "id": "3.1-q-03",
+  "type": "numeric",
+  "objective": "Star schema",
+  "difficulty": 1,
+  "prompt": "FactActual has one row per kitchen per month. With 4 kitchens and 3 months, how many rows does it have?",
+  "answer": {
+   "value": 12,
+   "tolerance": 0,
+   "unit": "rows",
+   "calc": "factRows"
+  },
+  "explanation": "4 × 3 = 12 rows."
+ },
+ {
+  "id": "3.1-q-04",
+  "type": "mcq",
+  "objective": "Star schema",
+  "difficulty": 2,
+  "prompt": "Why use a star instead of one big flat table with actual and budget side by side?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Facts at different grains can share the same dimensions, and one slicer filters them all",
+    "correct": true,
+    "why": "That's the core benefit."
+   },
+   {
+    "id": "b",
+    "text": "Flat tables can't be loaded into Power BI",
+    "correct": false,
+    "why": "They can; they just model badly."
+   },
+   {
+    "id": "c",
+    "text": "Stars use less colour",
+    "correct": false,
+    "why": "Colour is a report choice, not a model choice."
+   },
+   {
+    "id": "d",
+    "text": "DAX only works on stars",
+    "correct": false,
+    "why": "DAX works on any model, but measures are far simpler on a star."
+   }
+  ],
+  "explanation": "Separate facts, shared dimensions."
+ },
+ {
+  "id": "3.1-q-05",
+  "type": "mcq",
+  "objective": "Star schema",
+  "difficulty": 2,
+  "prompt": "What is the \"grain\" of a fact table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "What one row means, such as \"one kitchen, one month\"",
+    "correct": true,
+    "why": "Decide and write it down first."
+   },
+   {
+    "id": "b",
+    "text": "The number of columns",
+    "correct": false,
+    "why": "Width isn't grain."
+   },
+   {
+    "id": "c",
+    "text": "The file size",
+    "correct": false,
+    "why": "Size isn't grain."
+   },
+   {
+    "id": "d",
+    "text": "The level of rounding",
+    "correct": false,
+    "why": "Rounding is a display choice."
+   }
+  ],
+  "explanation": "Grain is the meaning of one row."
+ },
+ {
+  "id": "3.1-q-06",
+  "type": "spot-error",
+  "objective": "Star schema",
+  "difficulty": 3,
+  "prompt": "A fact table holds monthly rows for Jan–Feb and a single quarterly row for Q1 in the same column. Totals look too high. Why?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Mixed grains: the quarterly row double counts the months it contains",
+    "correct": true,
+    "why": "Keep one grain per fact table."
+   },
+   {
+    "id": "b",
+    "text": "The date table is wrong",
+    "correct": false,
+    "why": "The date table can't fix mixed grain."
+   },
+   {
+    "id": "c",
+    "text": "DAX can't add months",
+    "correct": false,
+    "why": "It can; the data is the problem."
+   },
+   {
+    "id": "d",
+    "text": "Quarterly rows must be text",
+    "correct": false,
+    "why": "Type isn't the issue."
+   }
+  ],
+  "explanation": "One grain per fact."
+ },
+ {
+  "id": "3.1-q-07",
+  "type": "numeric",
+  "objective": "Star schema",
+  "difficulty": 2,
+  "prompt": "Q1 actual by kitchen (KES '000): Kayole 5,560, Mukuru 6,490, Kibera 4,900, Ruiru 4,540. Ruiru is in Kiambu; the rest are in Nairobi. What's Nairobi's actual?",
+  "answer": {
+   "value": 16950,
+   "tolerance": 0,
+   "unit": "KES '000",
+   "calc": "nairobiQ1"
+  },
+  "explanation": "5,560 + 6,490 + 4,900 = 16,950."
+ },
+ {
+  "id": "3.1-q-08",
+  "type": "mcq",
+  "objective": "Star schema",
+  "difficulty": 2,
+  "prompt": "Why does time intelligence need a separate date table?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Functions like TOTALYTD need a complete, continuous set of dates to shift and extend",
+    "correct": true,
+    "why": "That's why the table must have no gaps."
+   },
+   {
+    "id": "b",
+    "text": "Power BI can't read dates in fact tables",
+    "correct": false,
+    "why": "It can; it just can't do time intelligence reliably on them."
+   },
+   {
+    "id": "c",
+    "text": "Date tables make reports faster to load",
+    "correct": false,
+    "why": "Speed isn't the reason."
+   },
+   {
+    "id": "d",
+    "text": "Auditors require it",
+    "correct": false,
+    "why": "The reason is technical."
+   }
+  ],
+  "explanation": "Mark a full date table."
+ },
+ {
+  "id": "3.1-q-09",
+  "type": "mcq",
+  "objective": "Model",
+  "difficulty": 1,
+  "prompt": "Where should you clean and reshape data such as removing junk rows and unpivoting months?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In Power Query, as recorded steps that rerun on refresh",
+    "correct": true,
+    "why": "Clean upstream, once."
+   },
+   {
+    "id": "b",
+    "text": "By hand in Excel before every load",
+    "correct": false,
+    "why": "Manual steps repeat every month and introduce errors."
+   },
+   {
+    "id": "c",
+    "text": "In the visual, by filtering out bad rows",
+    "correct": false,
+    "why": "Fixes in visuals are hidden and fragile."
+   },
+   {
+    "id": "d",
+    "text": "In a DAX measure",
+    "correct": false,
+    "why": "Measures calculate; they shouldn't clean."
+   }
+  ],
+  "explanation": "Clean upstream."
+ },
+ {
+  "id": "3.1-q-10",
+  "type": "mcq",
+  "objective": "Model",
+  "difficulty": 2,
+  "prompt": "In a one-to-many relationship from DimKitchen to FactActual, which way do filters flow by default?",
+  "options": [
+   {
+    "id": "a",
+    "text": "From DimKitchen (one) to FactActual (many)",
+    "correct": true,
+    "why": "Filters flow downhill to the facts."
+   },
+   {
+    "id": "b",
+    "text": "From FactActual to DimKitchen",
+    "correct": false,
+    "why": "That's the reverse of the default."
+   },
+   {
+    "id": "c",
+    "text": "Both ways always",
+    "correct": false,
+    "why": "Bi-directional is optional and risky."
+   },
+   {
+    "id": "d",
+    "text": "They don't flow; you filter each table separately",
+    "correct": false,
+    "why": "Relationships exist to carry filters."
+   }
+  ],
+  "explanation": "One to many, single direction."
+ },
+ {
+  "id": "3.1-q-11",
+  "type": "spot-error",
+  "objective": "Model",
+  "difficulty": 2,
+  "prompt": "A table visual by kitchen shows a \"(Blank)\" row with KES 1,450 of spend. What's the most likely cause?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Some fact rows have keys that don't match any kitchen in DimKitchen",
+    "correct": true,
+    "why": "Fix the key upstream and add a check."
+   },
+   {
+    "id": "b",
+    "text": "Power BI adds a blank row to every table",
+    "correct": false,
+    "why": "It only appears when keys don't match."
+   },
+   {
+    "id": "c",
+    "text": "The measure uses DIVIDE",
+    "correct": false,
+    "why": "DIVIDE doesn't create blank kitchens."
+   },
+   {
+    "id": "d",
+    "text": "The report theme hides the kitchen name",
+    "correct": false,
+    "why": "Formatting doesn't create rows."
+   }
+  ],
+  "explanation": "Unmatched keys show as (Blank)."
+ },
+ {
+  "id": "3.1-q-12",
+  "type": "mcq",
+  "objective": "Model",
+  "difficulty": 2,
+  "prompt": "KitchenKey is text in FactActual and a whole number in DimKitchen. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The relationship fails or matches nothing until both are the same type",
+    "correct": true,
+    "why": "Set types explicitly in Power Query."
+   },
+   {
+    "id": "b",
+    "text": "Power BI converts it silently and everything works",
+    "correct": false,
+    "why": "Don't rely on that; types must match."
+   },
+   {
+    "id": "c",
+    "text": "Only totals are affected",
+    "correct": false,
+    "why": "Every kitchen-level number is affected."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; keys can be any type",
+    "correct": false,
+    "why": "Both sides must match."
+   }
+  ],
+  "explanation": "Types must match."
+ },
+ {
+  "id": "3.1-q-13",
+  "type": "mcq",
+  "objective": "Model",
+  "difficulty": 3,
+  "prompt": "When is a bi-directional or many-to-many relationship a reasonable choice?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rarely, when you can explain exactly how filters should travel and have tested the totals",
+    "correct": true,
+    "why": "Otherwise totals can look right and be wrong."
+   },
+   {
+    "id": "b",
+    "text": "Always, because it makes more visuals work",
+    "correct": false,
+    "why": "That's how wrong totals happen."
+   },
+   {
+    "id": "c",
+    "text": "Whenever a visual shows blank",
+    "correct": false,
+    "why": "Blank usually means a key problem."
+   },
+   {
+    "id": "d",
+    "text": "For every date table",
+    "correct": false,
+    "why": "Date tables use one-to-many."
+   }
+  ],
+  "explanation": "Prefer one-to-many, single direction."
+ },
+ {
+  "id": "3.1-q-14",
+  "type": "mcq",
+  "objective": "Model",
+  "difficulty": 2,
+  "prompt": "Which should be a measure rather than a calculated column?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Variance % for whatever kitchens and months are selected",
+    "correct": true,
+    "why": "It depends on the filter context, so it's a measure."
+   },
+   {
+    "id": "b",
+    "text": "A \"Region\" label derived from county",
+    "correct": false,
+    "why": "That's a stored attribute you slice by: a column is fine."
+   },
+   {
+    "id": "c",
+    "text": "A fiscal month number in the date table",
+    "correct": false,
+    "why": "A column you slice by."
+   },
+   {
+    "id": "d",
+    "text": "A kitchen's short code",
+    "correct": false,
+    "why": "A descriptive attribute."
+   }
+  ],
+  "explanation": "Aggregations and ratios are measures."
+ },
+ {
+  "id": "3.1-q-15",
+  "type": "mcq",
+  "objective": "DAX",
+  "difficulty": 1,
+  "prompt": "What's a DAX measure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A formula evaluated at query time in the current filter context",
+    "correct": true,
+    "why": "Same formula, different answer per cell."
+   },
+   {
+    "id": "b",
+    "text": "A stored column computed at refresh",
+    "correct": false,
+    "why": "That's a calculated column."
+   },
+   {
+    "id": "c",
+    "text": "A Power Query step",
+    "correct": false,
+    "why": "Power Query uses M, not DAX measures."
+   },
+   {
+    "id": "d",
+    "text": "A fixed number typed into a card",
+    "correct": false,
+    "why": "Measures compute."
+   }
+  ],
+  "explanation": "Measures respond to context."
+ },
+ {
+  "id": "3.1-q-16",
+  "type": "numeric",
+  "objective": "DAX",
+  "difficulty": 1,
+  "prompt": "Budget is 21,000 and actual 21,490 (KES '000). Variance = [Budget] − [Actual]. What is it? (Use a minus sign if over budget.)",
+  "answer": {
+   "value": -490,
+   "tolerance": 0,
+   "unit": "KES '000",
+   "calc": "varQ1"
+  },
+  "explanation": "21,000 − 21,490 = −490."
+ },
+ {
+  "id": "3.1-q-17",
+  "type": "numeric",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "Variance % = DIVIDE([Actual] − [Budget], [Budget]) with actual 21,490 and budget 21,000. What percentage? (2 dp)",
+  "answer": {
+   "value": 2.33,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "varPctQ1"
+  },
+  "explanation": "490 ÷ 21,000 = 2.33%."
+ },
+ {
+  "id": "3.1-q-18",
+  "type": "mcq",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "What does CALCULATE([Actual], DimKitchen[County] = \"Nairobi\") return in the Ruiru row of a table by kitchen?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Nairobi's total, 16,950: the County filter replaces the row's kitchen filter",
+    "correct": true,
+    "why": "CALCULATE overrides filters on that table's columns."
+   },
+   {
+    "id": "b",
+    "text": "Ruiru's actual, 4,540",
+    "correct": false,
+    "why": "CALCULATE changed the filter."
+   },
+   {
+    "id": "c",
+    "text": "Blank, because Ruiru isn't in Nairobi",
+    "correct": false,
+    "why": "The new filter replaces the kitchen filter rather than intersecting with it here."
+   },
+   {
+    "id": "d",
+    "text": "An error",
+    "correct": false,
+    "why": "The syntax is valid."
+   }
+  ],
+  "explanation": "Filter arguments replace existing filters on the same table's columns."
+ },
+ {
+  "id": "3.1-q-19",
+  "type": "numeric",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "Mukuru's Q1 actual is 6,490 and the total is 21,490 (KES '000). Share = DIVIDE([Actual], CALCULATE([Actual], ALL(DimKitchen))). What's the share? (1 dp)",
+  "answer": {
+   "value": 30.2,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "mukuruShare"
+  },
+  "explanation": "6,490 ÷ 21,490 = 30.2%."
+ },
+ {
+  "id": "3.1-q-20",
+  "type": "mcq",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "Why use DIVIDE instead of \"/\" in a ratio measure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "DIVIDE returns blank when the denominator is zero instead of an error",
+    "correct": true,
+    "why": "Safer on kitchens with no budget."
+   },
+   {
+    "id": "b",
+    "text": "DIVIDE is faster for every calculation",
+    "correct": false,
+    "why": "Speed isn't the reason."
+   },
+   {
+    "id": "c",
+    "text": "\"/\" doesn't work in DAX",
+    "correct": false,
+    "why": "It does, but it errors on zero."
+   },
+   {
+    "id": "d",
+    "text": "DIVIDE rounds automatically",
+    "correct": false,
+    "why": "It doesn't round."
+   }
+  ],
+  "explanation": "Safe division."
+ },
+ {
+  "id": "3.1-q-21",
+  "type": "spot-error",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "A measure reads: Variance % = ([Actual] − 21000) / 21000. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The budget is hard-coded, so the measure is wrong for any filter other than the full Q1 total",
+    "correct": true,
+    "why": "Use [Budget]."
+   },
+   {
+    "id": "b",
+    "text": "Measures can't subtract",
+    "correct": false,
+    "why": "Subtraction works fine in DAX; the fixed number is the issue."
+   },
+   {
+    "id": "c",
+    "text": "It should use SUM, not brackets",
+    "correct": false,
+    "why": "[Actual] is already a measure."
+   },
+   {
+    "id": "d",
+    "text": "Percentages need a calculated column",
+    "correct": false,
+    "why": "Ratios belong in measures."
+   }
+  ],
+  "explanation": "Never hard-code in measures."
+ },
+ {
+  "id": "3.1-q-22",
+  "type": "mcq",
+  "objective": "DAX",
+  "difficulty": 3,
+  "prompt": "A table shows Variance % by kitchen, and the total row isn't the sum of the kitchen rows. Is that a bug?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No: the total is computed in its own context, giving the overall ratio, which is correct",
+    "correct": true,
+    "why": "Ratios don't add."
+   },
+   {
+    "id": "b",
+    "text": "Yes: totals should always add up",
+    "correct": false,
+    "why": "Only additive measures add up."
+   },
+   {
+    "id": "c",
+    "text": "Yes: switch to a calculated column",
+    "correct": false,
+    "why": "That would give the wrong total."
+   },
+   {
+    "id": "d",
+    "text": "No, but you should hide the total",
+    "correct": false,
+    "why": "The total is correct and useful."
+   }
+  ],
+  "explanation": "Measure totals are evaluated, not summed."
+ },
+ {
+  "id": "3.1-q-23",
+  "type": "mcq",
+  "objective": "DAX",
+  "difficulty": 3,
+  "prompt": "What does ALL(DimKitchen) do inside CALCULATE?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Removes any filters on DimKitchen so the expression sees all kitchens",
+    "correct": true,
+    "why": "Used for shares of total."
+   },
+   {
+    "id": "b",
+    "text": "Selects all columns of the table for display",
+    "correct": false,
+    "why": "It's a filter modifier, not a display option."
+   },
+   {
+    "id": "c",
+    "text": "Adds every kitchen as a separate row",
+    "correct": false,
+    "why": "It doesn't change the visual."
+   },
+   {
+    "id": "d",
+    "text": "Sorts kitchens alphabetically",
+    "correct": false,
+    "why": "Sorting is a visual setting."
+   }
+  ],
+  "explanation": "ALL removes filters."
+ },
+ {
+  "id": "3.1-q-24",
+  "type": "numeric",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "Mukuru's Q1 budget is 6,300 and actual 6,490 (KES '000). Variance = budget − actual?",
+  "answer": {
+   "value": -190,
+   "tolerance": 0,
+   "unit": "KES '000",
+   "calc": "mukuruVar"
+  },
+  "explanation": "6,300 − 6,490 = −190."
+ },
+ {
+  "id": "3.1-q-25",
+  "type": "mcq",
+  "objective": "DAX",
+  "difficulty": 2,
+  "prompt": "Why build Variance from [Budget] and [Actual] rather than repeating SUM(...) inside it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One definition of Actual to maintain; change it once and every dependent measure follows",
+    "correct": true,
+    "why": "Reuse measures like named cells."
+   },
+   {
+    "id": "b",
+    "text": "DAX doesn't allow SUM inside another measure",
+    "correct": false,
+    "why": "It does allow it; reuse is about maintenance."
+   },
+   {
+    "id": "c",
+    "text": "It changes the result",
+    "correct": false,
+    "why": "Same result; better maintenance."
+   },
+   {
+    "id": "d",
+    "text": "It's required by Power BI",
+    "correct": false,
+    "why": "It's good practice, not a rule."
+   }
+  ],
+  "explanation": "Measures on measures."
+ },
+ {
+  "id": "3.1-q-26",
+  "type": "mcq",
+  "objective": "Time intelligence",
+  "difficulty": 1,
+  "prompt": "What does TOTALYTD([Actual], DimDate[Date]) return in the February 2028 column?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Actual from 1 January to 29 February 2028",
+    "correct": true,
+    "why": "Year to date ends at the last date in context."
+   },
+   {
+    "id": "b",
+    "text": "February only",
+    "correct": false,
+    "why": "That's [Actual] alone."
+   },
+   {
+    "id": "c",
+    "text": "The whole of 2028",
+    "correct": false,
+    "why": "YTD stops at the context's end date."
+   },
+   {
+    "id": "d",
+    "text": "February 2027",
+    "correct": false,
+    "why": "That's last year."
+   }
+  ],
+  "explanation": "YTD extends back to 1 January."
+ },
+ {
+  "id": "3.1-q-27",
+  "type": "numeric",
+  "objective": "Time intelligence",
+  "difficulty": 1,
+  "prompt": "January actual is 6,970 and February 7,240 (KES '000). What's YTD at the end of February?",
+  "answer": {
+   "value": 14210,
+   "tolerance": 0,
+   "unit": "KES '000",
+   "calc": "ytdFeb"
+  },
+  "explanation": "6,970 + 7,240 = 14,210."
+ },
+ {
+  "id": "3.1-q-28",
+  "type": "numeric",
+  "objective": "Time intelligence",
+  "difficulty": 2,
+  "prompt": "Q1 2028 actual is 21,490 and Q1 2027 is 19,480 (KES '000). What's year-on-year growth? (1 dp)",
+  "answer": {
+   "value": 10.3,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "yoyPct"
+  },
+  "explanation": "21,490 ÷ 19,480 − 1 = 10.3%."
+ },
+ {
+  "id": "3.1-q-29",
+  "type": "spot-error",
+  "objective": "Time intelligence",
+  "difficulty": 2,
+  "prompt": "SAMEPERIODLASTYEAR returns blank for every month. The date table runs 1 Jan–31 Dec 2028. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The date table doesn't cover 2027, so there are no last-year dates to shift to",
+    "correct": true,
+    "why": "Extend it to cover every year in the facts."
+   },
+   {
+    "id": "b",
+    "text": "SAMEPERIODLASTYEAR only works on fiscal years",
+    "correct": false,
+    "why": "It works on calendar years."
+   },
+   {
+    "id": "c",
+    "text": "The measure needs DIVIDE",
+    "correct": false,
+    "why": "DIVIDE isn't involved."
+   },
+   {
+    "id": "d",
+    "text": "Last year's facts must be in the same table as this year's",
+    "correct": false,
+    "why": "Separate facts are fine."
+   }
+  ],
+  "explanation": "The date table must span all years."
+ },
+ {
+  "id": "3.1-q-30",
+  "type": "mcq",
+  "objective": "Time intelligence",
+  "difficulty": 2,
+  "prompt": "F4E's financial year ends on 30 June. How do you get financial-year-to-date?",
+  "options": [
+   {
+    "id": "a",
+    "text": "TOTALYTD([Actual], DimDate[Date], \"30/6\")",
+    "correct": true,
+    "why": "The third argument sets the year end."
+   },
+   {
+    "id": "b",
+    "text": "TOTALYTD with no change; Power BI detects it",
+    "correct": false,
+    "why": "It assumes 31 December."
+   },
+   {
+    "id": "c",
+    "text": "Filter the visual to July–June by hand",
+    "correct": false,
+    "why": "That isn't a reusable measure."
+   },
+   {
+    "id": "d",
+    "text": "Use SAMEPERIODLASTYEAR",
+    "correct": false,
+    "why": "That shifts a year; it doesn't set a year end."
+   }
+  ],
+  "explanation": "Pass the year-end date."
+ },
+ {
+  "id": "3.1-q-31",
+  "type": "spot-error",
+  "objective": "Time intelligence",
+  "difficulty": 3,
+  "prompt": "In mid-March, a card compares YTD 2028 (Jan–mid-March) with YTD 2027 (full Jan–Mar). What's misleading?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It compares a partial period with a full one, understating growth",
+    "correct": true,
+    "why": "Align both to the last closed date."
+   },
+   {
+    "id": "b",
+    "text": "YTD can't be compared across years",
+    "correct": false,
+    "why": "It can, if the periods match."
+   },
+   {
+    "id": "c",
+    "text": "The date table must be daily",
+    "correct": false,
+    "why": "It is; the comparison is the problem."
+   },
+   {
+    "id": "d",
+    "text": "Nothing; that's the standard approach",
+    "correct": false,
+    "why": "It isn't like for like."
+   }
+  ],
+  "explanation": "Compare like with like."
+ },
+ {
+  "id": "3.1-q-32",
+  "type": "mcq",
+  "objective": "Time intelligence",
+  "difficulty": 2,
+  "prompt": "Which function gives the previous month's actual for month-on-month change?",
+  "options": [
+   {
+    "id": "a",
+    "text": "CALCULATE([Actual], DATEADD(DimDate[Date], -1, MONTH))",
+    "correct": true,
+    "why": "DATEADD shifts by any interval."
+   },
+   {
+    "id": "b",
+    "text": "TOTALYTD([Actual], DimDate[Date])",
+    "correct": false,
+    "why": "That's year to date."
+   },
+   {
+    "id": "c",
+    "text": "ALL(DimDate)",
+    "correct": false,
+    "why": "That removes date filters entirely."
+   },
+   {
+    "id": "d",
+    "text": "SUM(FactActual[Date])",
+    "correct": false,
+    "why": "Summing dates is meaningless."
+   }
+  ],
+  "explanation": "DATEADD shifts periods."
+ },
+ {
+  "id": "3.1-q-33",
+  "type": "mcq",
+  "objective": "Time intelligence",
+  "difficulty": 2,
+  "prompt": "What must be true of a date table for time intelligence to work?",
+  "options": [
+   {
+    "id": "a",
+    "text": "One row per day, no gaps, every year in the facts, marked as the date table",
+    "correct": true,
+    "why": "Those are the rules."
+   },
+   {
+    "id": "b",
+    "text": "One row per month only",
+    "correct": false,
+    "why": "Daily rows are required."
+   },
+   {
+    "id": "c",
+    "text": "Dates stored as text \"Jan-2028\"",
+    "correct": false,
+    "why": "It needs a true date column."
+   },
+   {
+    "id": "d",
+    "text": "It must be inside the fact table",
+    "correct": false,
+    "why": "It's a separate dimension."
+   }
+  ],
+  "explanation": "Complete, continuous, marked."
+ },
+ {
+  "id": "3.1-q-34",
+  "type": "mcq",
+  "objective": "Report design",
+  "difficulty": 1,
+  "prompt": "Which page title is best for a manager?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Q1 food spend 2.3% over budget; Mukuru and Kayole drive 71% of it\"",
+    "correct": true,
+    "why": "The title states the finding."
+   },
+   {
+    "id": "b",
+    "text": "\"Food spend by kitchen\"",
+    "correct": false,
+    "why": "That describes the chart, not the finding."
+   },
+   {
+    "id": "c",
+    "text": "\"Dashboard v3 final\"",
+    "correct": false,
+    "why": "Tells the reader nothing."
+   },
+   {
+    "id": "d",
+    "text": "\"Q1 data\"",
+    "correct": false,
+    "why": "Too vague to act on."
+   }
+  ],
+  "explanation": "Action titles."
+ },
+ {
+  "id": "3.1-q-35",
+  "type": "numeric",
+  "objective": "Report design",
+  "difficulty": 2,
+  "prompt": "The variance by kitchen is Mukuru −190, Kayole −160, Kibera −100, Ruiru −40. Which value goes at the top of a bar chart sorted from worst to best? (KES '000)",
+  "answer": {
+   "value": -190,
+   "tolerance": 0,
+   "unit": "KES '000",
+   "calc": "mukuruVar"
+  },
+  "explanation": "Sorted worst first, Mukuru's −190 leads."
+ },
+ {
+  "id": "3.1-q-36",
+  "type": "mcq",
+  "objective": "Report design",
+  "difficulty": 2,
+  "prompt": "Where should the KPI cards go on a page read in a Z-pattern?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Across the top, starting top-left",
+    "correct": true,
+    "why": "The eye lands there first."
+   },
+   {
+    "id": "b",
+    "text": "Bottom-right",
+    "correct": false,
+    "why": "That's where readers finish."
+   },
+   {
+    "id": "c",
+    "text": "On a hidden page",
+    "correct": false,
+    "why": "Hidden KPIs help nobody."
+   },
+   {
+    "id": "d",
+    "text": "Spread around the edges",
+    "correct": false,
+    "why": "Scattered cards are hard to read."
+   }
+  ],
+  "explanation": "Summary first."
+ },
+ {
+  "id": "3.1-q-37",
+  "type": "mcq",
+  "objective": "Report design",
+  "difficulty": 2,
+  "prompt": "How should colour be used on a finance dashboard?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Grey for normal, one accent colour for what needs attention, the same across pages",
+    "correct": true,
+    "why": "Colour carries meaning."
+   },
+   {
+    "id": "b",
+    "text": "A different colour for every kitchen on every chart",
+    "correct": false,
+    "why": "That makes colour meaningless."
+   },
+   {
+    "id": "c",
+    "text": "Bright gradients to make it engaging",
+    "correct": false,
+    "why": "Decoration distracts."
+   },
+   {
+    "id": "d",
+    "text": "Red and green for everything",
+    "correct": false,
+    "why": "Overuse dilutes the signal, and some readers can't tell them apart."
+   }
+  ],
+  "explanation": "One accent colour."
+ },
+ {
+  "id": "3.1-q-38",
+  "type": "spot-error",
+  "objective": "Report design",
+  "difficulty": 2,
+  "prompt": "A page has 14 visuals: two pies, a gauge, a map, and four tables. Users say it's slow and confusing. First fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Restate the page's one question and keep only the visuals that answer it",
+    "correct": true,
+    "why": "One page, one question."
+   },
+   {
+    "id": "b",
+    "text": "Add more slicers",
+    "correct": false,
+    "why": "More controls add complexity."
+   },
+   {
+    "id": "c",
+    "text": "Use 3-D charts",
+    "correct": false,
+    "why": "Decoration doesn't fix structure."
+   },
+   {
+    "id": "d",
+    "text": "Make every visual smaller",
+    "correct": false,
+    "why": "Smaller visuals are harder to read."
+   }
+  ],
+  "explanation": "Cut to the question."
+ },
+ {
+  "id": "3.1-q-39",
+  "type": "mcq",
+  "objective": "Report design",
+  "difficulty": 2,
+  "prompt": "Why add a \"data as at\" date and source note to the page?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Readers trust and act on numbers when they know how current and where from they are",
+    "correct": true,
+    "why": "Trust drives use."
+   },
+   {
+    "id": "b",
+    "text": "Power BI requires it to publish",
+    "correct": false,
+    "why": "It doesn't."
+   },
+   {
+    "id": "c",
+    "text": "It improves refresh speed",
+    "correct": false,
+    "why": "It doesn't affect speed."
+   },
+   {
+    "id": "d",
+    "text": "To fill empty space",
+    "correct": false,
+    "why": "It has a purpose."
+   }
+  ],
+  "explanation": "Trust is a feature."
+ },
+ {
+  "id": "3.1-q-40",
+  "type": "case",
+  "objective": "Report design",
+  "difficulty": 3,
+  "prompt": "Design a one-page dashboard answering \"Are kitchens spending to budget on food, and where not?\" for Q1 2028 (actual 21,490; budget 21,000; last year 19,480; variance by kitchen Mukuru −190, Kayole −160, Kibera −100, Ruiru −40; KES '000).",
+  "modelAnswer": "Title: \"Q1 food spend 2.3% over budget; Mukuru and Kayole drive 71%.\" Top row cards: Actual 21,490 · Budget 21,000 · Variance −490 (2.3% over) · +10.3% vs Q1 2027. Middle left: columns of monthly actual with a budget line. Middle right: horizontal bars of variance by kitchen, sorted, Mukuru and Kayole in the accent colour, others grey. Bottom: a kitchen × month matrix, plus a drill-through to a kitchen page. Slicers: kitchen and month. Footer: data as at, source (Sage GL), and a check that the total ties to the ledger. Action line: Mukuru menu costing review with procurement by 15 April.",
+  "rubric": [
+   "Title states the finding with numbers",
+   "Cards, trend, sorted breakdown, detail in a Z order",
+   "One accent colour for the problem kitchens",
+   "Data date, source and a reconciliation check",
+   "An owner, action and date"
+  ],
+  "explanation": "A page a manager reads in five seconds."
+ },
+ {
+  "id": "3.1-q-41",
+  "type": "case",
+  "objective": "DAX",
+  "difficulty": 3,
+  "prompt": "Write the DAX measures for Actual, Budget, Variance, Variance %, Mukuru share of total and YoY %, assuming tables FactActual, FactBudget, FactLastYear, DimKitchen and a marked DimDate.",
+  "modelAnswer": "Actual = SUM(FactActual[Food spend]); Budget = SUM(FactBudget[Budget]); Variance = [Budget] - [Actual]; Variance % = DIVIDE([Actual] - [Budget], [Budget]); Share of total = DIVIDE([Actual], CALCULATE([Actual], ALL(DimKitchen))) (filtered to Mukuru by the visual or a slicer); Last year = SUM(FactLastYear[Food spend]) related through a DimDate covering 2027 (or CALCULATE([Actual], SAMEPERIODLASTYEAR(DimDate[Date])) when last year sits in the same fact); YoY % = DIVIDE([Actual] - [Last year], [Last year]).",
+  "rubric": [
+   "Measures built on measures",
+   "DIVIDE for every ratio",
+   "CALCULATE with ALL for the share",
+   "Explains how last year is obtained",
+   "No hard-coded numbers"
+  ],
+  "explanation": "Clean, reusable measures."
+ },
+ {
+  "id": "3.1-q-42",
+  "type": "mcq",
+  "objective": "Model",
+  "difficulty": 2,
+  "prompt": "Before Power BI, you'd answer \"Nairobi Q1 actual\" in Excel. Which formula on the flat export (columns County in B, Amount in D) matches the measure?",
+  "options": [
+   {
+    "id": "a",
+    "text": "=SUMIFS(D:D, B:B, \"Nairobi\")",
+    "correct": true,
+    "why": "Same logic as CALCULATE with a County filter."
+   },
+   {
+    "id": "b",
+    "text": "=VLOOKUP(\"Nairobi\", B:D, 3, FALSE)",
+    "correct": false,
+    "why": "That returns one row, not a total."
+   },
+   {
+    "id": "c",
+    "text": "=SUM(D:D)/3",
+    "correct": false,
+    "why": "An average isn't a filter."
+   },
+   {
+    "id": "d",
+    "text": "=COUNTIF(B:B, \"Nairobi\")",
+    "correct": false,
+    "why": "That counts rows."
+   }
+  ],
+  "explanation": "SUMIFS is Excel's filter context."
+ }
+]

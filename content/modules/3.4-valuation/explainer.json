@@ -1,0 +1,16 @@
+{
+  "id": "3.4-explainer",
+  "moduleId": "3.4",
+  "title": "From profit to present value",
+  "duration": 92,
+  "illustration": "fcff",
+  "steps": [
+    { "at": 0, "caption": "Start with operating profit.", "narration": "A business is worth the cash it will produce, in today's money. Start with Mlo Bora's operating profit for 2028: one point seven seven million shillings.", "state": { "step": 0 } },
+    { "at": 13, "caption": "Tax it, ignoring debt.", "narration": "Take off tax as if there were no debt. Financing comes in later, through the discount rate.", "state": { "step": 1 } },
+    { "at": 24, "caption": "Add back depreciation.", "narration": "Depreciation is a cost on paper, not a cash payment. Add it back.", "state": { "step": 2 } },
+    { "at": 33, "caption": "Subtract capex.", "narration": "But the kitchens and equipment did cost cash this year. Subtract capital spending.", "state": { "step": 3 } },
+    { "at": 43, "caption": "Subtract working capital growth.", "narration": "A growing business ties up cash in receivables and stock. Subtract the increase.", "state": { "step": 4 } },
+    { "at": 54, "caption": "Free cash flow: 421,945.", "narration": "What's left is free cash flow to the firm: about four hundred and twenty-two thousand shillings in 2028.", "state": { "step": 5 } },
+    { "at": 66, "caption": "Discount it.", "narration": "A shilling next year is worth less than one today. Discount at nineteen percent. Do this for every year, add a value for the years beyond, and you have a DCF.", "state": { "step": 6 } }
+  ]
+}

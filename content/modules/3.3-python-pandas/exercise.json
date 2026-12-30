@@ -1,0 +1,13 @@
+{
+  "title": "A petty cash variance report in Python",
+  "brief": "Download the starter workbook. It holds **jan_export** and **feb_export** (messy mobile-money exports, the same as module 1.5) and **budget** (Jan–Feb budget by kitchen code).\n\n1. Open a free notebook: Kaggle (kaggle.com/code) or Google Colab. Upload the workbook.\n2. Write the script from lesson 4 yourself, step by step: read, clean, summarise, check, write. Don't paste it; type it and run each step.\n3. Type the results into the **Answers** sheet. **All checks** turns TRUE when they're right.\n4. Add one improvement: a month column and a pivot with January and February side by side.\n\nThen automate one real monthly task at work and time it before and after.\n\n*Proof of mastery for this module (from your plan): one script that replaces a monthly manual task, with the hours saved recorded.*",
+  "rubric": [
+    "Reads both exports with pandas and stacks them",
+    "Cleaning gives {{int:payRows}} payment rows and {{kes:paidTotal}}",
+    "groupby + merge gives total variance {{kes:totalVar}}; Kayole {{kes:kayVar}}",
+    "An assert check that stops on a missing kitchen",
+    "Writes an Excel file with Variance and Payments sheets",
+    "\"All checks\" TRUE",
+    "One real task automated, with minutes before and after recorded"
+  ]
+}

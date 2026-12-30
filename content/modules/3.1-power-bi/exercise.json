@@ -1,0 +1,13 @@
+{
+  "title": "Kitchen food-spend dashboard in Power BI Desktop",
+  "brief": "Download the starter workbook. It holds three fact sheets (**FactActual**, **FactBudget**, **FactLastYear**, food spend in KES '000) and **DimKitchen**.\n\n1. Install Power BI Desktop (free, Windows) or use the free Power BI service. Load the four sheets through Power Query and add a date table covering 2027–2028 (`CALENDAR(DATE(2027,1,1), DATE(2028,12,31))`), marked as the date table.\n2. Build the star: one-to-many, single-direction relationships from DimKitchen and DimDate to each fact.\n3. Write the measures: Actual, Budget, Variance, Variance %, Nairobi actual, YTD actual, Mukuru share, Last year and YoY %.\n4. Build one page: KPI cards, actual vs budget by month, variance by kitchen, and a kitchen slicer. Title it with the answer.\n5. Type each card's value into the **Answers** sheet. **All checks** turns TRUE when the numbers are right.\n\nThen rebuild one real monthly report from work as a star.\n\n*Proof of mastery for this module (from your plan): a one-page dashboard a manager uses without asking how to read it.*",
+  "rubric": [
+    "Star schema: facts in the middle, DimKitchen and a marked DimDate around them, one-to-many, single direction",
+    "Measures, not calculated columns, for every number on the page",
+    "Actual {{int:actQ1}}, variance {{int:varQ1}}, Nairobi {{int:nairobiQ1}}, YTD February {{int:ytdFeb}} (KES '000)",
+    "Mukuru share {{dec1:mukuruShare}}% and YoY {{dec1:yoyPct}}% using DIVIDE and CALCULATE",
+    "\"All checks\" TRUE",
+    "One page: cards, trend, breakdown; title states the answer; one accent colour",
+    "A real report rebuilt as a star; a manager used it without help"
+  ]
+}

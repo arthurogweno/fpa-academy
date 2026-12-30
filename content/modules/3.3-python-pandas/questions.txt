@@ -1,0 +1,285 @@
+## mcq | Python basics | 1
+Which monthly job is the best first candidate for a Python script?
++ Downloading two exports, cleaning them the same way and building the same variance table every month :: Repeated, rule-based steps on new files.
+- A one-off board paper that needs judgement :: Judgement work doesn't repeat.
+- A model managers edit by hand every day :: That belongs in Excel.
+- A task nobody has checked is correct :: Fix the process first, then automate it.
+= Automate the repeatable.
+
+## mcq | Python basics | 1
+What does budget = {"KAY": 50000, "MUK": 45000} create?
++ A dictionary mapping each kitchen code to its budget :: Key-to-value lookup.
+- A list of two numbers :: Lists use square brackets and have no keys.
+- A DataFrame :: That needs pandas.
+- A function :: Functions use def.
+= Dictionaries map keys to values.
+
+## numeric | Python basics | 1 | kayVar | -5150 | 0 | KES
+budget["KAY"] is 50000 and actual["KAY"] is 55150. What does budget["KAY"] − actual["KAY"] return?
+= 50,000 − 55,150 = −5,150.
+
+## mcq | Python basics | 1
+Where can you run Python for free without installing anything?
++ Kaggle notebooks or Google Colab in the browser :: Start there.
+- Only on a paid server :: Free notebooks exist.
+- Inside Sage 300 :: Sage doesn't run Python.
+- In Excel's formula bar :: Standard formulas aren't Python.
+= Browser notebooks.
+
+## spot-error | Python basics | 2
+A loop's body lines are indented with a mix of tabs and spaces, and Python raises an error. Why?
++ Python uses indentation as syntax and the mix is inconsistent :: Use four spaces throughout.
+- Loops can't have more than one line :: They can have many.
+- Python needs semicolons :: It doesn't.
+- The variable names are too long :: Length isn't the issue.
+= Indentation is syntax.
+
+## numeric | Python basics | 2 | hoursSavedYear | 11.6 | 0.05 | hours
+A task takes 60 minutes by hand and 2 minutes by script, monthly. How many hours a year does the script save? (1 dp)
+= (60 − 2) × 12 ÷ 60 = 11.6.
+
+## mcq | Python basics | 2
+When is Power Query a better choice than Python?
++ A refreshable cleaning step inside an Excel or Power BI file that colleagues open :: Power Query lives in the file.
+- A job that spans dozens of files and complex logic :: That favours Python.
+- A task that should run without anyone opening Excel :: That favours a script.
+- Never; Python is always better :: Each tool has its place.
+= Right tool for the job.
+
+## mcq | Python basics | 2
+0.1 + 0.2 prints 0.30000000000000004. What should you do for money?
++ Round for display, and for exact sums work in cents or use the decimal module :: Binary floats are approximate.
+- Stop using Python for finance :: Excel has the same issue.
+- Ignore it; it never matters :: It can matter in equality checks.
+- Add 0.00000000000000004 back :: That's fragile.
+= Round deliberately; compare with a tolerance.
+
+## mcq | Python basics | 3
+Your interviewer asks, "Have you automated anything?" Best answer?
++ A specific task, minutes before and after, and the checks that prove the output is right :: Concrete and verifiable.
+- "I know Python and pandas" :: Knowing isn't doing.
+- A list of libraries :: Lists don't show impact.
+- "I prefer Excel" :: Misses the question.
+= Show impact.
+
+## mcq | Cleaning | 1
+What is a pandas DataFrame?
++ A table with named columns, each with one data type :: A sheet in code.
+- A single number :: That's a scalar.
+- An Excel file on disk :: pandas reads files into DataFrames.
+- A chart :: Charts are drawn from DataFrames.
+= DataFrame ≈ sheet.
+
+## numeric | Cleaning | 1 | rawRows | 18 | 0 | rows
+January's export has 10 rows (one blank) and February's 8. How many rows after pd.concat?
+= 10 + 8 = 18.
+
+## numeric | Cleaning | 2 | cleanRows | 17 | 0 | rows
+After concat you have 18 rows, including one blank row. How many after dropna(subset=["Receipt No."])?
+= 18 − 1 = 17.
+
+## numeric | Cleaning | 2 | payRows | 14 | 0 | rows
+Of the 17 clean rows, 3 are "Transaction cost" fees. How many payment rows remain after filtering them out?
+= 17 − 3 = 14.
+
+## mcq | Cleaning | 2
+Why read the exports with dtype=str?
++ So pandas doesn't guess types wrongly (codes losing zeros, dates flipped); you convert on purpose :: Control types yourself.
+- Strings are faster to sum :: You can't sum text.
+- It's required by read_excel :: It's optional.
+- To save memory :: Not the reason.
+= Read as text, convert deliberately.
+
+## mcq | Cleaning | 2
+Which line turns " KAY" into "KAY"?
++ df["Kitchen"].str.strip().str.upper() :: strip removes spaces; upper fixes case.
+- df["Kitchen"].strip() :: Columns need .str first.
+- df["Kitchen"].astype(float) :: That converts to numbers.
+- df.dropna() :: That removes missing rows.
+= .str methods.
+
+## mcq | Cleaning | 2
+Which line converts "18,450.00" to the number 18450.0?
++ df["Paid Out"].str.replace(",", "").astype(float) :: Remove commas, then convert.
+- df["Paid Out"].astype(int) :: Commas and decimals make that fail.
+- float(df["Paid Out"]) :: float() takes one value, not a column.
+- df["Paid Out"].str.upper() :: That changes case.
+= Clean the text, then convert.
+
+## spot-error | Cleaning | 3
+A Kenyan export's date "04/01/2027" becomes 1 April after pd.to_datetime. What's wrong?
++ pandas read it month-first; pass dayfirst=True :: Local exports are day-first.
+- The year is invalid :: 2027 is fine.
+- Dates can't be converted :: They can, with the right format.
+- It needs .str.upper() :: Case is irrelevant to dates.
+= dayfirst=True.
+
+## numeric | Cleaning | 2 | paidTotal | 163900 | 0 | KES
+January payments total 87,100 and February 76,800. What does pays["amount"].sum() return?
+= 87,100 + 76,800 = 163,900.
+
+## mcq | Cleaning | 3
+Python gives KES 163,900 and Power Query gave KES 163,900 for the same exports. What does that tell you?
++ Two independent methods agree, which is strong evidence both are right :: Independent agreement is a check.
+- One of them must be wrong :: Agreement suggests the opposite.
+- Python copied Power Query :: They ran separately.
+- Nothing :: It's useful evidence.
+= Cross-check with a second method.
+
+## spot-error | Cleaning | 2
+df[df["amount"] > 0]["code"] = "X" runs without error but df is unchanged. Why?
++ Chained indexing edits a temporary copy; use df.loc[df["amount"] > 0, "code"] = "X" :: .loc edits in place.
+- Strings can't be assigned :: Text values assign fine; the indexing is the problem.
+- The condition is wrong :: The condition is fine.
+- pandas is read-only :: DataFrames are editable; .loc edits them in place.
+= Use .loc.
+
+## mcq | groupby and merge | 1
+What does pays.groupby("code")["amount"].sum() do?
++ Splits payments by kitchen code, sums each group, and returns one total per code :: Split-apply-combine.
+- Sorts the payments by code :: That's sort_values.
+- Deletes duplicate codes :: That's drop_duplicates.
+- Joins to the budget :: That's merge.
+= One row per group.
+
+## numeric | groupby and merge | 2 | budgetTotal | 160000 | 0 | KES
+Budgets: KAY 50,000; MUK 45,000; KIB 25,000; RUI 40,000. What's the total?
+= 160,000.
+
+## numeric | groupby and merge | 2 | totalVar | -3900 | 0 | KES
+Total budget is 160,000 and total actual 163,900. What's total variance (budget − actual)?
+= 160,000 − 163,900 = −3,900.
+
+## numeric | groupby and merge | 2 | overBudgetCount | 2 | 0 | kitchens
+Variances: KAY −5,150; MUK −3,100; KIB +2,000; RUI +2,350. What does (rep["variance"] < 0).sum() return?
+= Two kitchens are negative: 2.
+
+## numeric | groupby and merge | 2 | kayVarPct | 10.3 | 0.05 | %
+Kayole's budget is 50,000 and actual 55,150. By what percentage is it over? (1 dp)
+= 5,150 ÷ 50,000 = 10.3%.
+
+## mcq | groupby and merge | 2
+Why merge with how="left" from the budget table?
++ It keeps every budgeted kitchen, even one with no spend yet :: Inner would drop it.
+- It's faster than inner :: Speed isn't the reason.
+- It removes duplicates :: It doesn't.
+- It sorts the result :: Sorting is separate.
+= Keep all budget lines.
+
+## spot-error | groupby and merge | 3
+After merging actuals to a budget table, Mukuru's variance is twice as negative as expected. What's likely?
++ The budget table has Mukuru twice, so its actual row was duplicated; use validate="one_to_one" :: Duplicate keys multiply rows.
+- groupby double counts :: It doesn't.
+- Mukuru really overspent twice as much :: Check keys before believing it.
+- merge always doubles :: Only with duplicate keys.
+= Validate merges.
+
+## mcq | groupby and merge | 2
+How do you see which codes match in both tables and which don't?
++ merge(..., how="outer", indicator=True) and look at the _merge column :: both / left_only / right_only.
+- groupby with count :: That counts rows per code.
+- sort_values on code :: Sorting doesn't compare tables.
+- dropna :: That removes missing values.
+= indicator=True.
+
+## mcq | groupby and merge | 2
+A merged row has NaN in amount because a kitchen had no spend. What happens to budget − amount?
++ It's NaN too, so fill amount with 0 first: fillna({"amount": 0}) :: NaN spreads through arithmetic.
+- It equals the budget automatically :: NaN doesn't become 0 on its own.
+- Python raises an error :: It returns NaN silently.
+- The row is deleted :: It stays, with NaN.
+= Fill missing values deliberately.
+
+## mcq | groupby and merge | 2
+Which builds a table with kitchens as rows and months as columns?
++ pays.pivot_table(index="code", columns="month", values="amount", aggfunc="sum") :: A pivot table in code.
+- pays.groupby("month").sum() :: Rows by month only.
+- pays.merge(budget) :: That joins tables.
+- pays.T :: Transposing isn't aggregating.
+= pivot_table.
+
+## mcq | Report scripts | 1
+What order should a report script follow?
++ Read, clean, summarise, check, write :: Check before you write.
+- Write, then read :: You can't write what you haven't read.
+- Clean, write, read :: Out of order.
+- Summarise, then clean :: Clean data first.
+= Five stages.
+
+## mcq | Report scripts | 2
+What does assert len(rep) == 4, "a kitchen is missing" do?
++ Stops the script with that message if the variance table doesn't have four kitchens :: Fail loudly.
+- Adds a fourth kitchen :: It only checks.
+- Prints a warning and continues :: assert stops execution.
+- Counts the kitchens for display :: It tests a condition.
+= Checks stop bad output.
+
+## spot-error | Report scripts | 3
+A script ran every month for a year without checks. This month the export added a column, codes shifted, and the report showed zero spend for Kibera. What should have caught it?
++ Checks: control total vs the export, no unmapped codes, expected row counts :: A script without checks makes mistakes faster.
+- Running it twice :: It would fail the same way twice.
+- A bigger computer :: Hardware doesn't check logic.
+- Nothing could catch it :: Simple asserts would.
+= Build checks in.
+
+## mcq | Report scripts | 2
+Where should file paths and sheet names live in a script?
++ At the top, as variables or command-line arguments :: Easy to change next month.
+- Repeated throughout the code :: Each copy must be found and edited.
+- In a comment :: Comments don't run.
+- Hard-coded inside the merge :: Hard to maintain.
+= Inputs at the top.
+
+## mcq | Report scripts | 2
+Your script needs a database password. Where should it go?
++ In an environment variable or secure store, never in the script :: Secrets don't belong in code.
+- At the top of the script :: Anyone with the file sees it.
+- In the README :: Same problem.
+- In a comment so you remember it :: Still exposed.
+= No secrets in code.
+
+## mcq | Report scripts | 3
+A script feeds numbers into the monthly board pack. What governance does it need?
++ A named owner, a README, version history, and someone else able to rerun it and get the same answer :: It's part of your controls.
+- None; it's just code :: Reported numbers need controls.
+- Only the author should ever run it :: Key-person risk.
+- Delete it after each run :: Reproducibility needs it kept.
+= Treat scripts as controls.
+
+## mcq | Report scripts | 2
+What does pd.ExcelWriter let you do?
++ Write several DataFrames to separate sheets in one Excel file :: One output file.
+- Read Excel files :: That's read_excel.
+- Edit formulas in Excel :: It writes values; openpyxl handles more.
+- Email the file :: That's a separate step.
+= Multi-sheet output.
+
+## case | Report scripts | 3
+Your manager says: "The petty cash variance takes Ambiyo an hour every month. Can we automate it?" Outline the script, its checks, and the business case.
+> Script (pandas): read both exports and the budget; clean (drop blank rows, strip/upper codes, convert text amounts, remove "Transaction cost" fees); group payments by code, merge the budget (how="left", validate one-to-one), variance = budget − actual, sort worst first; checks: four kitchens present, no unmapped codes, paid total equals the export's control total, row counts in the expected range; write Variance and Payments sheets to Excel. Business case: about 60 minutes to 2 minutes, roughly 11.6 hours a year back for analysis, plus fewer errors; about 6 hours to build, paying back in about six months. Owner named, README written, a second person can run it.
+* Five stages: read, clean, summarise, check, write
+* At least three specific checks
+* Hours saved and payback quantified
+* Owner, README and reproducibility
+= Script, checks, case.
+
+## case | groupby and merge | 3
+Write pandas code that produces the variance table (code, budget, actual, variance) from a payments DataFrame pays (columns code, amount) and a budget DataFrame budget (columns code, budget), worst first, failing if keys duplicate.
+> actual = pays.groupby("code", as_index=False)["amount"].sum(); rep = budget.merge(actual, on="code", how="left", validate="one_to_one").fillna({"amount": 0}); rep["variance"] = rep["budget"] - rep["amount"]; rep = rep.sort_values("variance")
+* groupby with sum
+* Left merge from budget with validate
+* fillna before subtracting
+* Variance sign stated and sorted worst first
+= Short, safe code.
+
+## numeric | Cleaning | 2 | payRows | 14 | 0 | rows
+After cleaning, len(pays) should equal the payment rows in the exports. January has 7 payments and February 7. What should len(pays) be?
+= 7 + 7 = 14.
+
+## mcq | groupby and merge | 3
+Why compute Kayole's "% over budget" on the summary table rather than averaging each payment's share?
++ The percentage is total variance ÷ total budget; row-level averages ignore payment sizes :: Ratios from totals.
+- Averages are faster :: Speed doesn't make them right.
+- pandas can't divide summaries :: Dividing summary columns works fine.
+- Payments have no budget :: That's exactly why row ratios don't make sense.
+= Aggregate, then divide.

@@ -1,0 +1,11 @@
+{
+  "examSize": 25,
+  "passMark": 0.8,
+  "outline": [
+    "Star schema: facts and dimensions",
+    "Power Query, relationships and the model",
+    "DAX measures and CALCULATE",
+    "Time intelligence",
+    "Report design that answers a question"
+  ]
+}

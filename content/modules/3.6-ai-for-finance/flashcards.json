@@ -1,0 +1,82 @@
+[
+ {
+  "id": "3.6-c-01",
+  "front": "AI is strong at?",
+  "back": "Drafting words, formulas and code from material you give it; explaining; reviewing."
+ },
+ {
+  "id": "3.6-c-02",
+  "front": "AI is risky at?",
+  "back": "Facts and sources it wasn't given, numbers inside prose, causes."
+ },
+ {
+  "id": "3.6-c-03",
+  "front": "Hallucination?",
+  "back": "Confident output not supported by input or fact."
+ },
+ {
+  "id": "3.6-c-04",
+  "front": "Grounding?",
+  "back": "Giving the model the source data rather than asking it to recall."
+ },
+ {
+  "id": "3.6-c-05",
+  "front": "Five parts of a finance prompt?",
+  "back": "Context, data, task, format, rules."
+ },
+ {
+  "id": "3.6-c-06",
+  "front": "Rule that prevents invented facts?",
+  "back": "\"Use only the numbers and causes given; if missing, say so.\""
+ },
+ {
+  "id": "3.6-c-07",
+  "front": "First step in checking AI output?",
+  "back": "Split it into claims: one number or cause each."
+ },
+ {
+  "id": "3.6-c-08",
+  "front": "Verification checklist?",
+  "back": "Numbers, signs, causes, units and periods, completeness, tone."
+ },
+ {
+  "id": "3.6-c-09",
+  "front": "Three common AI errors in commentary?",
+  "back": "Copied digits, flipped signs, invented causes."
+ },
+ {
+  "id": "3.6-c-10",
+  "front": "AI error log columns?",
+  "back": "Date, tool and task, error, how caught, prevention rule."
+ },
+ {
+  "id": "3.6-c-11",
+  "front": "Honest AI time saving?",
+  "back": "Manual minutes − (AI draft + review minutes)."
+ },
+ {
+  "id": "3.6-c-12",
+  "front": "Who owns AI-drafted numbers?",
+  "back": "The analyst who sends them."
+ },
+ {
+  "id": "3.6-c-13",
+  "front": "Kenyan personal data law?",
+  "back": "Data Protection Act, 2019."
+ },
+ {
+  "id": "3.6-c-14",
+  "front": "Controlled AI workflow?",
+  "back": "Template → draft → mechanical check → human review → log."
+ },
+ {
+  "id": "3.6-c-15",
+  "front": "AI-written code in reporting?",
+  "back": "Treat as a model: tests, review, documentation, owner."
+ },
+ {
+  "id": "3.6-c-16",
+  "front": "This module's audit?",
+  "back": "3 errors in 8 claims (37.5%): rice price, mix sign, invented cause."
+ }
+]

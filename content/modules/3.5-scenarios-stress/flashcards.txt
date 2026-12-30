@@ -1,0 +1,16 @@
+Scenario? :: A coherent set of driver changes telling one story.
+Sensitivity? :: One driver changed at a time, others held at base.
+Stress test? :: A severe but plausible combination of shocks.
+Reverse stress test? :: Solving for the shock size that causes failure.
+Tornado chart? :: Sensitivities sorted with the biggest effect on top.
+Why flex drivers, not totals? :: Explains why numbers move; builds coherent stories fast.
+Headroom? :: Distance between the result and a limit (reserve minimum, covenant).
+Runway? :: Cash ÷ monthly net cash burn.
+Leading vs lagging signal? :: Leading arrives before the impact (renewal letter); lagging after (year-end deficit).
+Good trigger? :: Numeric and time-bound, e.g. collection below 85% for 3 weeks.
+Playbook row? :: Signal, trigger, action, size in KES, owner and deadline.
+What should a stress test do? :: Hurt: show where limits break so you prepare now.
+Chakula Bora base reserves? :: 13m; bear 7.64m; stress 0.44m; minimum 6m.
+Breaking points? :: Donor −19.4% or food +18.9% alone; runway 3.6 months with no donor.
+Levers' total? :: 4.61m: stress case to 5.05m, still 0.95m short.
+Survey stat on speed? :: 2026 FP&A Trends Survey: 19% could run a scenario in real time or within a day.

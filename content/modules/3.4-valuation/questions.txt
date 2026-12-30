@@ -1,0 +1,273 @@
+## mcq | DCF mechanics | 1
+What does a DCF value a business on?
++ The present value of the free cash flow it's expected to generate :: Cash, adjusted for time and risk.
+- Its book value of equity :: Book value is historical cost.
+- Last year's net income times ten :: That's a crude multiple.
+- Its revenue :: Revenue isn't cash available to investors.
+= Cash flow, discounted.
+
+## mcq | DCF mechanics | 1
+Which is the FCFF formula?
++ EBIT × (1 − t) + depreciation − capex − increase in operating working capital :: Before payments to lenders and owners.
+- Net income + depreciation :: Ignores capex and working capital, and is after interest.
+- EBITDA − interest :: Ignores tax, capex and working capital.
+- Revenue − costs :: That's profit, not free cash flow.
+= FCFF.
+
+## numeric | DCF mechanics | 1 | nopat28 | 1239000 | 1 | KES
+2028 EBIT is KES 1,770,000 and the tax rate 30%. What's NOPAT?
+= 1,770,000 × 0.7 = 1,239,000.
+
+## numeric | DCF mechanics | 2 | fcff28 | 421945 | 2 | KES
+2028: NOPAT 1,239,000; depreciation 900,000; capex 1,500,000; increase in operating working capital 217,055. What's FCFF?
+= 1,239,000 + 900,000 − 1,500,000 − 217,055 = 421,945.
+
+## numeric | DCF mechanics | 2 | pv28 | 354576 | 2 | KES
+Discount 2028 FCFF of 421,945 one year at 19%. What's its present value?
+= 421,945 ÷ 1.19 = 354,576.
+
+## numeric | DCF mechanics | 2 | dNwc28 | 217055 | 2 | KES
+Operating working capital was 1,200,000 at the end of 2027 and 1,417,055 at the end of 2028. What's the increase subtracted in 2028 FCFF?
+= 1,417,055 − 1,200,000 = 217,055.
+
+## mcq | DCF mechanics | 2
+Why is interest left out of FCFF?
++ FCFF is cash for all capital providers; the cost of debt is in the discount rate :: Including it would double count.
+- Interest is a non-cash cost :: It is cash.
+- Kenyan companies don't pay interest :: Many borrow and pay interest; that's not the reason.
+- Interest is always small :: Size isn't the reason.
+= Financing goes in the rate.
+
+## spot-error | DCF mechanics | 2
+An analyst uses EBITDA as "free cash flow" in a DCF. What's wrong?
++ EBITDA ignores tax, capex and working capital, so it overstates cash available :: Use FCFF.
+- EBITDA is after interest :: It's before interest.
+- EBITDA can't be forecast :: It can be forecast; it just isn't cash flow.
+- Nothing, they're the same :: They're very different for a growing business.
+= EBITDA isn't cash flow.
+
+## spot-error | DCF mechanics | 2
+Operating working capital includes the company's cash balance. What's the effect on value?
++ Growth in cash is subtracted as if it were tied up, and cash gets counted again in the equity bridge :: Leave cash and debt out of working capital.
+- None :: It distorts FCFF.
+- Value rises :: It usually falls through the double treatment.
+- It only affects the balance sheet :: It flows into FCFF.
+= Working capital is operating only.
+
+## mcq | DCF mechanics | 3
+Why build the DCF on the module 2.4 three-statement model rather than typing cash flows?
++ The valuation inherits the model's checks and stays consistent when assumptions change :: One source of truth.
+- Typed numbers are more precise :: They're more error-prone.
+- Auditors forbid typed numbers :: The reason is reliability.
+- It makes the DCF longer :: Length isn't a goal.
+= Link, don't type.
+
+## mcq | Terminal value | 1
+What does the terminal value represent?
++ The value of all cash flows after the forecast period :: The years beyond 2032.
+- The value if the business closes :: That's liquidation value.
+- The last year's FCFF :: It's the value of all later years.
+- The final share price :: Not a market price.
+= Beyond the forecast.
+
+## numeric | Terminal value | 1 | gordonSimple | 10500000 | 1 | KES
+Next year's cash flow is KES 1,000,000 × 1.05, growing 5% a year for ever, discounted at 15%. Using CF × (1 + g) ÷ (r − g), what's the value?
+= 1,050,000 ÷ 0.10 = 10,500,000.
+
+## numeric | Terminal value | 2 | tv | 19805709 | 5 | KES
+FCFF 2032 is 2,429,002; g 6%; r 19%. What's the terminal value at end-2032?
+= 2,429,002 × 1.06 ÷ 0.13 = 19,805,709.
+
+## numeric | Terminal value | 2 | pvTv | 8299570 | 5 | KES
+Discount the terminal value of 19,805,709 back five years at 19% (÷ 1.19^5). What's its PV?
+= 19,805,709 ÷ 2.3864 = 8,299,570.
+
+## numeric | Terminal value | 2 | tvShare | 64.3 | 0.1 | %
+PV of terminal value is 8,299,570 and EV 12,911,554. What share of EV is the terminal value? (1 dp)
+= 8,299,570 ÷ 12,911,554 = 64.3%.
+
+## mcq | Terminal value | 2
+Why must terminal growth stay modest?
++ No business can grow faster than the economy for ever; g near r makes value explode :: Long-run g ≤ nominal economic growth.
+- Because tax rates rise :: Tax isn't the reason.
+- Because the forecast is only five years :: The TV covers forever.
+- Because auditors cap g at 2% :: No such rule.
+= Steady, sustainable growth.
+
+## spot-error | Terminal value | 3
+Year 5 has unusually low capex (a one-off pause) and the terminal value uses it. What's wrong?
++ The terminal year isn't steady state, so FCFF and value are overstated; normalise capex :: Fix year 5 first.
+- Nothing; year 5 is year 5 :: The TV assumes it repeats forever.
+- Capex doesn't affect FCFF :: Capex is subtracted in every year's FCFF.
+- The discount rate should rise instead :: Fix the cash flow, not the rate.
+= Normalise the final year.
+
+## numeric | Terminal value | 3 | impliedExitMult | 4.26 | 0.02 | ×
+The terminal value is 19,805,709 and 2032 EBITDA is 4,644,383. What EV/EBITDA multiple does it imply? (2 dp)
+= 19,805,709 ÷ 4,644,383 = 4.26×.
+
+## mcq | Terminal value | 3
+The growth formula implies 4.3× EBITDA; comparables trade at 4.8–7.0×. What does that suggest?
++ The terminal value is on the cautious side, not aggressive :: A useful cross-check.
+- The growth formula is wrong :: It's a different view, not wrong.
+- Use 7.0× instead without explanation :: Import a multiple only with reasons.
+- Comparables are irrelevant :: They're a valuable check.
+= Cross-check methods.
+
+## numeric | Terminal value | 2 | evG8 | 14605634 | 5 | KES
+Raising terminal growth to 8% (r 19%) gives what EV? Use the module's figures. (Hint: the illustration.)
+= EV at g = 8% is 14,605,634.
+
+## mcq | Discount rate | 1
+What should the risk-free rate be for a shilling DCF of a Kenyan business?
++ A Kenya government shilling bond yield matched to the horizon, with source and date :: Same currency, similar maturity.
+- The US 10-year Treasury yield :: Wrong currency.
+- The CBK policy rate :: That's an overnight policy rate, not a long yield.
+- Zero :: Money has a time value.
+= Local currency, long horizon.
+
+## numeric | Discount rate | 1 | rPct | 19 | 0 | %
+Risk-free 12%, beta 1.0, ERP 7%. What's the CAPM cost of equity?
+= 12% + 1.0 × 7% = 19%.
+
+## mcq | Discount rate | 2
+Mlo Bora repays its loan during the forecast. Why use the cost of equity as its discount rate?
++ Its long-run capital structure is all equity, so WACC equals the cost of equity :: Use target weights.
+- Debt never affects WACC :: It does when it's lasting.
+- The cost of debt is always higher :: Usually it's lower after tax.
+- Because it's private :: Private status isn't the reason.
+= Target structure decides.
+
+## numeric | Discount rate | 2 | evR17 | 15556035 | 5 | KES
+What EV does the module's DCF give at a 17% discount rate (g 6%)?
+= 15,556,035.
+
+## numeric | Discount rate | 2 | evR21 | 10982557 | 5 | KES
+What EV does it give at 21%?
+= 10,982,557.
+
+## spot-error | Discount rate | 2
+An analyst discounts shilling forecasts at 10%, built from a US risk-free rate and a US beta. What's wrong?
++ Currency mismatch: shilling cash flows need a shilling rate, which includes Kenyan inflation :: Match currency.
+- 10% is too precise :: Precision isn't the issue.
+- Betas can't be used in Kenya :: They can, with care.
+- Nothing :: Value would be badly overstated.
+= Same currency for cash flows and rate.
+
+## mcq | Discount rate | 3
+How do you get a beta for a private company?
++ Take listed comparables' betas, unlever them, then relever at your target debt :: Borrow and adjust.
+- Use 1.0 always :: Sometimes reasonable, but explain it.
+- Regress the company's own share price :: It has no share price.
+- Use the cost of debt :: That's a different input.
+= Comparables, unlevered and relevered.
+
+## mcq | Discount rate | 2
+Why write a date and source next to the risk-free rate?
++ Rates move, so a valuation must say when its inputs were true and where they came from :: Traceability.
+- It's required by law :: It's good practice.
+- It makes the rate more accurate :: It makes it checkable.
+- For decoration :: It's an audit trail.
+= Sources and dates.
+
+## mcq | Discount rate | 2
+In WACC, which weights should you use?
++ Target long-run weights at market values :: Reflects the structure the cash flows will bear.
+- Today's book values :: Book values can be far from market.
+- Equal weights :: Arbitrary.
+- Whatever gives the highest value :: That's bias.
+= Target, market.
+
+## mcq | Multiples | 1
+EV/EBITDA is an enterprise multiple. Why?
++ EV and EBITDA both belong to all capital providers, before interest :: Matched numerator and denominator.
+- Because it's the most popular :: Popularity isn't the reason.
+- Because EBITDA is after interest :: It's before.
+- Because EV includes only equity :: EV includes debt.
+= Match the multiple.
+
+## numeric | Multiples | 1 | medMult | 5.85 | 0.001 | ×
+Comparable multiples: 5.5×, 6.2×, 7.0×, 4.8×. What's the median?
+= Sorted: 4.8, 5.5, 6.2, 7.0. Median = (5.5 + 6.2) ÷ 2 = 5.85.
+
+## numeric | Multiples | 2 | evMultiple | 15619500 | 1 | KES
+Apply the median 5.85× to 2028 EBITDA of 2,670,000. What EV?
+= 5.85 × 2,670,000 = 15,619,500.
+
+## numeric | Multiples | 2 | impliedMult | 4.84 | 0.01 | ×
+The DCF EV is 12,911,554 and 2028 EBITDA 2,670,000. What multiple does the DCF imply? (2 dp)
+= 12,911,554 ÷ 2,670,000 = 4.84×.
+
+## spot-error | Multiples | 2
+An analyst applies a P/E multiple to EBITDA and calls the result enterprise value. What's wrong?
++ P/E is an equity multiple on after-interest earnings; mixing it with EBITDA and EV is inconsistent :: Match multiple and metric.
+- P/E can't be used in Kenya :: It can, consistently.
+- EBITDA must be after tax :: It isn't by definition.
+- Nothing :: It's a mismatch.
+= Consistency.
+
+## mcq | Multiples | 2
+Why use the median rather than the mean of comparable multiples?
++ One outlier distorts the mean; the median is robust :: Show the range too.
+- The mean is always higher :: Not always.
+- Medians are required by IFRS :: No such rule.
+- The mean can't be computed for four numbers :: It can; it's just distorted by outliers.
+= Robust to outliers.
+
+## mcq | Multiples | 3
+The DCF implies 4.8×; comparables' median is 5.85×. Which is the best explanation to test first?
++ The 19% discount rate may be higher than the market applies to larger, lower-risk peers :: Test the biggest driver.
+- The DCF is wrong because it's lower :: Lower isn't wrong.
+- Multiples are always right :: Markets can be mispriced.
+- EBITDA was mistyped :: Possible, but check reasoning first.
+= Explain gaps, don't average them away.
+
+## mcq | Multiples | 2
+What's the difference between trading and transaction multiples?
++ Trading come from listed share prices (minority stakes); transaction from acquisitions, including a control premium :: Don't mix them.
+- Trading multiples are always higher :: Usually lower.
+- Transaction multiples ignore debt :: They're usually EV-based.
+- There's no difference :: Control makes a difference.
+= Minority vs control.
+
+## mcq | EV to equity | 1
+How do you get equity value from enterprise value?
++ Subtract debt and other claims, add cash :: The equity bridge.
+- Add debt, subtract cash :: That's the reverse.
+- Multiply by the tax rate :: Unrelated.
+- Equity always equals EV :: Only with no debt and no cash.
+= EV − debt + cash.
+
+## numeric | EV to equity | 1 | equity | 15971554 | 5 | KES
+EV is 12,911,554, debt 2,000,000 and cash 5,060,000. What's equity value?
+= 12,911,554 − 2,000,000 + 5,060,000 = 15,971,554.
+
+## numeric | EV to equity | 2 | roic28 | 28.05 | 0.05 | %
+2028 NOPAT is 1,239,000; fixed assets 3,000,000; operating working capital 1,417,055. What's ROIC? (2 dp)
+= 1,239,000 ÷ 4,417,055 = 28.05%.
+
+## mcq | EV to equity | 2
+ROIC is 28% and the cost of capital 19%. What does that say about growth investment?
++ Reinvesting creates value, because each shilling earns more than it costs :: ROIC > cost of capital.
+- Growth destroys value :: Only if ROIC were below 19%.
+- Nothing; ROIC is irrelevant to value :: It's central to it.
+- The company should return all cash immediately :: Not while ROIC exceeds the cost.
+= Value creation.
+
+## spot-error | EV to equity | 3
+An analyst adds the full KES 5,060,000 of cash to EV, but KES 1,500,000 is needed to run the kitchens day to day. What's the issue?
++ Operating cash isn't surplus, so equity is overstated by about 1.5m :: Add only surplus cash.
+- Cash should never be added :: Surplus cash should.
+- Operating cash should be added twice :: Double counting only makes the error worse.
+- Nothing :: Judgement is needed.
+= Surplus cash only.
+
+## case | EV to equity | 3
+Write the three-paragraph valuation memo for Mlo Bora Foods for an owner considering selling a stake.
+> Range: enterprise value KES 11–16m; equity KES 14–19m (net cash 3.06m). Central DCF case: EV 12.9m, equity 16.0m, at a 19% discount rate (12% shilling risk-free, rounded from 2026 10-year yields, + 1.0 × 7% ERP) and 6% terminal growth; trading multiples (median 5.85× EBITDA) suggest EV 15.6m. What matters most: 64% of value is in the terminal value, so long-run growth and the discount rate drive the answer; each 2-point change in the rate moves EV by 15–20%. The business earns 28% on capital against a 19% cost, so its growth plan adds value. What would change my mind: a lower Kenyan rate environment (pushes towards the top of the range); evidence that peers are much lower-risk (keeps us at the bottom); failure to hit the 2028–2029 cash flow plan. Recommendation: negotiate within 14–18m for 100% of equity, pro rata for a stake, with the price tied to the 2028 results.
+* Range for EV and equity, central case stated
+* Key inputs with sources (rate build-up, growth)
+* Terminal value share and sensitivity
+* ROIC vs cost of capital
+* What would change the view, and a recommendation
+= A memo you can defend line by line.

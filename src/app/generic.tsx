@@ -4,6 +4,9 @@ import { evaluateAll } from "../lib/expr";
 import type { CalcSpec, StepsSpec, IllustrationSpec } from "../lib/types";
 import { Button } from "./ui";
 
+/** Chart labels: whole numbers for large values, up to 2 decimals for small ones (e.g. KES millions). */
+const lbl = (v: number) => (Math.abs(v) < 100 ? v.toLocaleString("en-KE", { maximumFractionDigits: 2 }) : Math.round(v).toLocaleString("en-KE"));
+
 export function fmtOut(v: number, f: CalcSpec["outputs"][number]["format"]): string {
   if (!isFinite(v)) return "—";
   const sign = v < 0 ? "−" : "";
@@ -50,7 +53,7 @@ export function CalcIllustration({ spec, caption }: { spec: CalcSpec; caption: s
         })}
       </div>
       {chart && (
-        <div className="stack" style={{ marginTop: 12 }} role="img" aria-label={chartVals.map((c) => `${c.label} ${Math.round(c.v).toLocaleString("en-KE")}`).join(", ")}>
+        <div className="stack" style={{ marginTop: 12 }} role="img" aria-label={chartVals.map((c) => `${c.label} ${lbl(c.v)}`).join(", ")}>
           {chartVals.map((c) => {
             const start = chart.type === "waterfall" ? running : 0;
             if (chart.type === "waterfall") running += c.v;
@@ -63,11 +66,11 @@ export function CalcIllustration({ spec, caption }: { spec: CalcSpec; caption: s
                   <span style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, background: "var(--separator)" }} />
                   <span style={{ position: "absolute", left: `${Math.max(0, left)}%`, width: `${Math.min(100, width)}%`, top: 2, bottom: 2, borderRadius: 3, background: c.v >= 0 ? "var(--accent)" : "var(--red-fill)" }} />
                 </span>
-                <span className="t-footnote num" style={{ width: 86, textAlign: "right", flex: "none" }}>{Math.round(c.v).toLocaleString("en-KE")}</span>
+                <span className="t-footnote num" style={{ width: 86, textAlign: "right", flex: "none" }}>{lbl(c.v)}</span>
               </div>
             );
           })}
-          {chart.type === "waterfall" && chart.total && <div className="row row--between t-subhead"><b>{chart.total}</b><b className="num">{Math.round(running).toLocaleString("en-KE")}</b></div>}
+          {chart.type === "waterfall" && chart.total && <div className="row row--between t-subhead"><b>{chart.total}</b><b className="num">{lbl(running)}</b></div>}
         </div>
       )}
       <div className="row" style={{ marginTop: 8 }}><Button small kind="plain" onClick={reset}>Reset</Button></div>

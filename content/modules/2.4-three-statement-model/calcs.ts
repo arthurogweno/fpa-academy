@@ -74,6 +74,7 @@ function run(a = as): Y[] {
   return out;
 }
 const R = run();
+export const forecast = R;
 const Rhi = run({ ...as, cogsPct: 0.57 });   // gross margin 43% instead of 45%
 
 const c: Record<string, () => number> = {};

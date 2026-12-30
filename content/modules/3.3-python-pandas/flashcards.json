@@ -1,0 +1,92 @@
+[
+ {
+  "id": "3.3-c-01",
+  "front": "DataFrame?",
+  "back": "A pandas table with named columns, one type per column."
+ },
+ {
+  "id": "3.3-c-02",
+  "front": "Series?",
+  "back": "One column of a DataFrame."
+ },
+ {
+  "id": "3.3-c-03",
+  "front": "Free places to run Python?",
+  "back": "Kaggle notebooks, Google Colab, or Jupyter after installing Python."
+ },
+ {
+  "id": "3.3-c-04",
+  "front": "Dictionary?",
+  "back": "Key-to-value map, e.g. {\"KAY\": 50000}."
+ },
+ {
+  "id": "3.3-c-05",
+  "front": "Why read exports with dtype=str?",
+  "back": "To stop pandas guessing types; convert on purpose."
+ },
+ {
+  "id": "3.3-c-06",
+  "front": "Strip and upper-case a code column?",
+  "back": "df[\"c\"].str.strip().str.upper()"
+ },
+ {
+  "id": "3.3-c-07",
+  "front": "Text \"18,450.00\" to a number?",
+  "back": ".str.replace(\",\", \"\").astype(float)"
+ },
+ {
+  "id": "3.3-c-08",
+  "front": "Kenyan dates?",
+  "back": "pd.to_datetime(..., dayfirst=True)"
+ },
+ {
+  "id": "3.3-c-09",
+  "front": "Edit rows safely?",
+  "back": "df.loc[mask, \"col\"] = value (not chained indexing)."
+ },
+ {
+  "id": "3.3-c-10",
+  "front": "groupby?",
+  "back": "Split by key, aggregate, combine."
+ },
+ {
+  "id": "3.3-c-11",
+  "front": "merge how=\"left\"?",
+  "back": "Keeps every row of the left table."
+ },
+ {
+  "id": "3.3-c-12",
+  "front": "Stop duplicate keys in a merge?",
+  "back": "validate=\"one_to_one\" (or \"one_to_many\")."
+ },
+ {
+  "id": "3.3-c-13",
+  "front": "Find unmatched keys?",
+  "back": "merge(..., how=\"outer\", indicator=True)."
+ },
+ {
+  "id": "3.3-c-14",
+  "front": "NaN in arithmetic?",
+  "back": "Spreads; fill deliberately with fillna."
+ },
+ {
+  "id": "3.3-c-15",
+  "front": "Report script stages?",
+  "back": "Read, clean, summarise, check, write."
+ },
+ {
+  "id": "3.3-c-16",
+  "front": "assert?",
+  "back": "Stops the script if a condition is false."
+ },
+ {
+  "id": "3.3-c-17",
+  "front": "Where do secrets go?",
+  "back": "Environment variables or a secure store, never the script."
+ },
+ {
+  "id": "3.3-c-18",
+  "front": "This module's result?",
+  "back": "14 payments, KES 163,900 vs 160,000 budget: −3,900; Kayole 10.3% over."
+ }
+]

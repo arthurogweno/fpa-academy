@@ -198,7 +198,7 @@ test("Desktop layout uses the sidebar; locked modules explain themselves; unlock
   await ctx.close();
 });
 
-test("Phases 1–2 (except 1.1): every lesson, illustration and explainer renders without errors", async () => {
+test("Phases 1–3 (except 1.1): every lesson, illustration and explainer renders without errors", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
   const page = await ctx.newPage();
   const errors = [];
@@ -207,7 +207,7 @@ test("Phases 1–2 (except 1.1): every lesson, illustration and explainer render
   await page.goto(base);
   await page.getByRole("button", { name: "Get Started" }).click();
   await page.locator(".sidebar").waitFor();
-  const phase1 = content.modules.filter((m) => m.phase <= 2 && m.id !== "1.1");
+  const phase1 = content.modules.filter((m) => m.phase <= 3 && m.id !== "1.1");
   for (const m of phase1) {
     assert.equal(m.status, "ready", `${m.id} should be ready`);
     for (const l of m.lessons) {
@@ -224,12 +224,12 @@ test("Phases 1–2 (except 1.1): every lesson, illustration and explainer render
       } else if (label === "Step-through diagram") {
         await fig.getByRole("button", { name: /Next/ }).click();
       }
-      if (["1.3-L2", "1.2-L1", "2.3-L2", "2.5-L2", "2.6-L4"].includes(l.id)) { await fig.scrollIntoViewIfNeeded(); await shot(page, `30-illus-${l.id}`); }
+      if (["3.1-L3", "3.2-L2", "3.3-L1", "3.4-L1", "3.5-L1", "3.6-L3"].includes(l.id)) { await fig.scrollIntoViewIfNeeded(); await shot(page, `30-illus-${l.id}`); }
     }
     await page.goto(base + `#/explainer/${m.id}`);
     await page.getByRole("button", { name: "Next step" }).click();
     await page.getByRole("button", { name: "Next step" }).click();
-    if (m.id === "1.2") await shot(page, "31-explainer-1.2");
+    if (m.id === "1.2" || m.id === "3.4") await shot(page, `31-explainer-${m.id}`);
     await page.goto(base + `#/module/${m.id}`);
     await page.getByRole("heading", { name: m.title }).first().waitFor();
   }

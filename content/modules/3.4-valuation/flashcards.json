@@ -1,0 +1,87 @@
+[
+ {
+  "id": "3.4-c-01",
+  "front": "FCFF?",
+  "back": "EBIT × (1 − t) + depreciation − capex − increase in operating working capital."
+ },
+ {
+  "id": "3.4-c-02",
+  "front": "NOPAT?",
+  "back": "EBIT × (1 − tax rate)."
+ },
+ {
+  "id": "3.4-c-03",
+  "front": "Why is interest excluded from FCFF?",
+  "back": "Lenders are paid through the discount rate (WACC)."
+ },
+ {
+  "id": "3.4-c-04",
+  "front": "Enterprise value?",
+  "back": "Value of the operating business to lenders and owners together."
+ },
+ {
+  "id": "3.4-c-05",
+  "front": "Terminal value (growth method)?",
+  "back": "FCFF(final) × (1 + g) ÷ (r − g), then discount to today."
+ },
+ {
+  "id": "3.4-c-06",
+  "front": "Limit on terminal growth?",
+  "back": "At or below long-run nominal economic growth, well below r."
+ },
+ {
+  "id": "3.4-c-07",
+  "front": "Normalise the final year?",
+  "back": "Make it a steady-state year: no one-offs, capex fit for growth."
+ },
+ {
+  "id": "3.4-c-08",
+  "front": "Implied exit multiple?",
+  "back": "Terminal value ÷ final-year EBITDA: a sense check."
+ },
+ {
+  "id": "3.4-c-09",
+  "front": "Risk-free rate for a shilling DCF?",
+  "back": "A Kenya government shilling bond yield matched to horizon, dated and sourced."
+ },
+ {
+  "id": "3.4-c-10",
+  "front": "CAPM?",
+  "back": "rf + beta × equity risk premium."
+ },
+ {
+  "id": "3.4-c-11",
+  "front": "WACC weights?",
+  "back": "Target long-run weights at market values."
+ },
+ {
+  "id": "3.4-c-12",
+  "front": "EV/EBITDA vs P/E?",
+  "back": "EV multiples use pre-interest metrics; P/E is an equity multiple."
+ },
+ {
+  "id": "3.4-c-13",
+  "front": "Median or mean of comps?",
+  "back": "Median, with the range shown."
+ },
+ {
+  "id": "3.4-c-14",
+  "front": "Equity value?",
+  "back": "EV − debt − other claims + surplus cash."
+ },
+ {
+  "id": "3.4-c-15",
+  "front": "ROIC?",
+  "back": "NOPAT ÷ (fixed assets + operating working capital)."
+ },
+ {
+  "id": "3.4-c-16",
+  "front": "When does growth create value?",
+  "back": "When ROIC exceeds the cost of capital."
+ },
+ {
+  "id": "3.4-c-17",
+  "front": "Mlo Bora result?",
+  "back": "EV KES 12.9m (r 19%, g 6%); equity 16.0m; TV 64% of EV; comps 15.6m."
+ }
+]

@@ -1,0 +1,17 @@
+{
+  "1": [
+    { "url": "https://www.kaggle.com/learn/python", "title": "Python", "channel": "Kaggle Learn", "start": 0, "end": 0, "why": "The plan's primary resource: short, free lessons with exercises in the browser. Nothing to install.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" }
+  ],
+  "2": [
+    { "url": "https://www.kaggle.com/learn/pandas", "title": "Pandas", "channel": "Kaggle Learn", "start": 0, "end": 0, "why": "The plan's second course: indexing, cleaning, grouping and combining, with exercises.", "verifiedAt": "2026-12-30", "verifiedVia": "plan-source" },
+    { "youtubeId": "heGdiK2UzMc", "title": "pandas read_excel and to_excel", "channel": "YouTube (Python educator)", "start": 0, "end": 0, "why": "Reading and writing Excel files with pandas: the two functions every finance script starts and ends with.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "3": [
+    { "youtubeId": "Oo0Mio9Gx4A", "title": "pandas GroupBy, pivot and merge for Excel reports", "channel": "YouTube (Python educator)", "start": 0, "end": 0, "why": "groupby, pivot and merge, ending in an Excel report: this lesson in video form.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "7VoxWzXj7QI", "title": "groupby vs pivot_table in pandas", "channel": "YouTube (Python educator)", "start": 0, "end": 0, "why": "When to use groupby and when pivot_table, side by side.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ],
+  "4": [
+    { "youtubeId": "x5Xe1ErLz84", "title": "Automate Excel Reports with Python (Pandas + OpenPyXL)", "channel": "YouTube (Python educator)", "start": 0, "end": 0, "why": "An end-to-end automated Excel report, like this lesson's script, with formatting added.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" },
+    { "youtubeId": "Ajonfbu3-Ws", "title": "Python Excel Automation #1", "channel": "YouTube (Python educator)", "start": 0, "end": 0, "why": "The first of a series on automating Excel work with Python, for when you want to go further.", "verifiedAt": "2026-12-30", "verifiedVia": "search-listing" }
+  ]
+}

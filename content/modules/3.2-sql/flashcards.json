@@ -1,0 +1,92 @@
+[
+ {
+  "id": "3.2-c-01",
+  "front": "Order SQL runs in?",
+  "back": "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT."
+ },
+ {
+  "id": "3.2-c-02",
+  "front": "WHERE vs HAVING?",
+  "back": "WHERE filters rows before grouping; HAVING filters groups after."
+ },
+ {
+  "id": "3.2-c-03",
+  "front": "How to test for a missing value?",
+  "back": "IS NULL (never = NULL)."
+ },
+ {
+  "id": "3.2-c-04",
+  "front": "Rule for SELECT with GROUP BY?",
+  "back": "Every column is grouped or inside an aggregate."
+ },
+ {
+  "id": "3.2-c-05",
+  "front": "First query on an unfamiliar table?",
+  "back": "SELECT * … LIMIT 20."
+ },
+ {
+  "id": "3.2-c-06",
+  "front": "INNER JOIN?",
+  "back": "Keeps only rows that match on both sides."
+ },
+ {
+  "id": "3.2-c-07",
+  "front": "LEFT JOIN?",
+  "back": "Keeps all left rows; NULLs where the right has no match."
+ },
+ {
+  "id": "3.2-c-08",
+  "front": "Find accounts with no postings?",
+  "back": "accounts LEFT JOIN gl … WHERE gl.account IS NULL."
+ },
+ {
+  "id": "3.2-c-09",
+  "front": "Why did totals double after a join?",
+  "back": "Duplicate keys in the lookup table."
+ },
+ {
+  "id": "3.2-c-10",
+  "front": "Filter on the right table in a LEFT JOIN?",
+  "back": "Put it in ON, not WHERE."
+ },
+ {
+  "id": "3.2-c-11",
+  "front": "CTE?",
+  "back": "WITH name AS (…): a named, testable step of a query."
+ },
+ {
+  "id": "3.2-c-12",
+  "front": "CASE WHEN?",
+  "back": "SQL's IF; always add an ELSE."
+ },
+ {
+  "id": "3.2-c-13",
+  "front": "Pivot in SQL?",
+  "back": "SUM(CASE WHEN month = … THEN amt END) AS col."
+ },
+ {
+  "id": "3.2-c-14",
+  "front": "Prove a SQL P&L is complete?",
+  "back": "Tie it to the trial balance."
+ },
+ {
+  "id": "3.2-c-15",
+  "front": "Window function?",
+  "back": "Computes across related rows without collapsing them."
+ },
+ {
+  "id": "3.2-c-16",
+  "front": "LAG?",
+  "back": "The previous row's value within the partition and order."
+ },
+ {
+  "id": "3.2-c-17",
+  "front": "Latest row per key?",
+  "back": "ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC) = 1."
+ },
+ {
+  "id": "3.2-c-18",
+  "front": "Jan–Feb surplus in this module?",
+  "back": "KES 1,919,000 (917,000 + 1,002,000)."
+ }
+]

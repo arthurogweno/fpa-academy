@@ -1,0 +1,294 @@
+## mcq | Strengths and limits | 1
+Which task is an AI assistant most reliable at?
++ Writing an Excel formula from a clear description, which you then test :: Testable output.
+- Stating today's Kenya bond yield from memory :: Recall of current facts is unreliable.
+- Explaining why your rice cost rose, with no data :: It may invent a cause.
+- Signing off the monthly pack :: Accountability stays with you.
+= Drafting testable things.
+
+## mcq | Strengths and limits | 1
+What's a "hallucination"?
++ Confident output not supported by the input or by fact :: Fluent and wrong.
+- A slow response :: Speed isn't accuracy.
+- A refusal to answer :: That's a refusal.
+- A spelling error :: Too minor to be the term.
+= Plausible but unsupported.
+
+## mcq | Strengths and limits | 2
+Why is a wrong number in fluent AI prose dangerous?
++ Fluency lowers your guard, so errors are harder to spot than in messy drafts :: Read every number.
+- Fluent text is always wrong :: It's often right, which is the trap.
+- Managers can't read fluent text :: Readability isn't the problem; hidden errors are.
+- It isn't dangerous :: It reaches decisions.
+= Don't trust the polish.
+
+## mcq | Strengths and limits | 2
+"Summarise this pasted table" vs "What was our food cost last month?" Which is safer and why?
++ The first: the model transforms data you gave it rather than recalling something it can't know :: Grounding.
+- The second, because it's shorter :: Short isn't safer.
+- Both are equally safe :: Recall is riskier.
+- Neither can be used :: The first is a good use.
+= Give it the data.
+
+## mcq | Strengths and limits | 2
+Why did this course teach DAX, SQL and pandas before AI?
++ You can only check AI output in skills you understand yourself :: Judgement needs knowledge.
+- AI can't write DAX :: It can draft it.
+- AI is banned in finance :: It's widely used, under policies and controls.
+- To make the course longer :: The order is deliberate.
+= Learn, then accelerate.
+
+## mcq | Strengths and limits | 3
+Which output type is easiest to verify mechanically?
++ Code or formulas, which you can run against known results :: Tests are cheap.
+- A persuasive memo :: Needs a claim-by-claim review.
+- A list of "industry trends" :: Needs sources.
+- A summary of a meeting it didn't attend :: Unverifiable.
+= Prefer testable outputs.
+
+## mcq | Strengths and limits | 2
+An AI assistant states a tax rate with no source. What should you do?
++ Confirm it from an official, dated source before using it :: Facts need sources.
+- Use it; AI is usually right :: Usually isn't good enough.
+- Round it :: Rounding doesn't verify it.
+- Ask the AI again :: The same model may repeat the error.
+= Verify facts at source.
+
+## mcq | Strengths and limits | 3
+Which is the best one-line rule for AI in finance?
++ AI drafts; you verify and own the output :: Speed with accountability.
+- AI decides; you present :: Abdicates judgement.
+- Never use AI :: Gives up real time savings.
+- Use AI only for spelling :: Too narrow.
+= Draft vs verify.
+
+## mcq | Strengths and limits | 2
+What's the best use of AI as a reviewer of your model?
++ Ask it to list hard-coded numbers and inconsistent formulas, then check each finding :: A second pair of eyes.
+- Ask it to confirm the model is correct :: It can't guarantee that.
+- Paste the whole confidential model into any free tool :: Privacy risk.
+- Let it rewrite every formula :: Changes you haven't checked.
+= Review, then verify the review.
+
+## mcq | Prompting | 1
+Which is part of a good finance prompt?
++ The data itself, pasted in :: Ground the model.
+- "Be smart" :: Adjectives don't help.
+- Asking it to guess missing numbers :: Invites invention.
+- Leaving out the audience :: Context matters.
+= Context, data, task, format, rules.
+
+## mcq | Prompting | 2
+Which instruction prevents most invented facts in commentary?
++ "Use only the numbers and causes given; if something is missing, say so" :: A grounding rule.
+- "Write in a professional tone" :: Tone doesn't stop invention.
+- "Be concise" :: Length doesn't stop invention.
+- "Use the latest data" :: Invites recall.
+= Constrain to the source.
+
+## spot-error | Prompting | 2
+A prompt says "Analyse Kayole's February." The output is generic and has invented numbers. What's missing?
++ The data, a specific task, a format, and the "use only given numbers" rule :: Vague in, vague out.
+- A longer deadline :: Time isn't the issue.
+- Capital letters :: Style isn't the issue.
+- A different AI tool :: The prompt is the problem.
+= Specific prompts.
+
+## mcq | Prompting | 2
+When asking for Python code, what should you include?
++ Sheet and column names, data types, sample rows, and a test the code must pass :: Makes it checkable.
+- Nothing; it will figure it out :: It will guess.
+- Your password :: Never share secrets.
+- Only the word "pandas" :: Too little.
+= Specify layout and tests.
+
+## mcq | Prompting | 2
+Why iterate in small steps instead of one giant prompt for a whole pack?
++ Each step can be checked before the next builds on it, so errors don't compound :: Smaller, checkable pieces.
+- AI can't read long prompts :: It can, but errors hide.
+- It's cheaper :: Cost isn't the main reason.
+- It's required :: It's good practice.
+= Check as you go.
+
+## mcq | Prompting | 3
+What should stay your decision even if AI drafts it?
++ Which costs are controllable and who owns the action :: Judgement and accountability.
+- Thousand separators :: Formatting can be delegated.
+- Sentence order :: Can be drafted.
+- Spelling :: Can be checked by tools.
+= Judgement stays human.
+
+## mcq | Prompting | 2
+How does an example of a past good commentary help a prompt?
++ It shows the style and structure you want better than adjectives can :: Few-shot examples.
+- It makes the numbers right :: Numbers still need checking.
+- It's required for every prompt :: Helpful, not required.
+- It hides your data :: It adds data, so mind confidentiality.
+= Show, don't describe.
+
+## mcq | Prompting | 3
+Asking the model to "list each number you used and its source" helps because:
++ You can compare that table with the source mechanically :: Faster verification.
+- It makes the commentary longer :: Length isn't the aim.
+- The model never errs in tables :: It can; that's why you compare.
+- It replaces checking :: It speeds checking up.
+= Structured output for checks.
+
+## mcq | Checking output | 1
+What's the first step in checking an AI draft?
++ Split it into individual claims: one number or cause each :: Then check each.
+- Read it once for tone :: Tone isn't accuracy.
+- Count its words :: Irrelevant.
+- Ask the AI if it's right :: Self-checks aren't independent.
+= One claim per row.
+
+## numeric | Checking output | 1 | errors | 3 | 0 | errors
+Of the eight claims in the AI draft, the rice price, the mix sign and the cause were wrong. How many errors?
+= 3.
+
+## numeric | Checking output | 2 | errorRatePct | 37.5 | 0.05 | %
+3 errors in 8 claims. What's the error rate?
+= 3 ÷ 8 = 37.5%.
+
+## numeric | Checking output | 2 | ricePriceTruth | -59280 | 0 | KES
+The AI wrote the rice price variance as −39,280. What does the module 2.3 bridge say? (Use a minus sign if adverse.)
+= −59,280.
+
+## numeric | Checking output | 2 | ricePriceGap | 20000 | 0 | KES
+By how much was the AI's rice price figure wrong?
+= 59,280 − 39,280 = 20,000.
+
+## numeric | Checking output | 3 | mixSwing | 24552 | 1 | KES
+The AI said the mix shift "added 12,276"; the truth is −12,276. How big is the swing in the story between the two?
+= 12,276 − (−12,276) = 24,552.
+
+## spot-error | Checking output | 2
+The draft says "The overspend was caused by a fuel price increase." The data shows overtime during a gas outage. What kind of error is this?
++ An invented cause: plausible but not supported by the data :: Remove or ask the kitchen.
+- A rounding error :: It's not a number.
+- A sign error :: It's a cause.
+- Not an error; fuel and gas are similar :: Different cause, different action.
+= Causes need evidence.
+
+## mcq | Checking output | 2
+You checked every number in an AI draft and all match. What else must you check?
++ Signs, causes, units and periods, and whether anything material is missing :: Numbers aren't everything.
+- Nothing more :: Signs and causes fail too.
+- Only the font :: Presentation isn't accuracy.
+- The AI's confidence score :: Not a substitute for checking.
+= Full checklist.
+
+## mcq | Checking output | 2
+What goes in an AI error log row?
++ Date, tool and task, what was wrong, how you caught it, and the rule to prevent it :: Learning loop.
+- Only the date :: Too little to learn from.
+- The AI's apology :: Not useful.
+- The whole conversation :: Too much; summarise.
+= Error, catch, prevention.
+
+## mcq | Checking output | 3
+After catching a flipped sign, what should you change besides the draft?
++ The prompt template, e.g. paste the bridge with explicit signs and a sign convention :: Prevent the repeat.
+- Nothing; it was a one-off :: Patterns repeat.
+- Switch off AI permanently :: Overreaction.
+- Delete the log entry :: The log is the evidence.
+= Fix the process.
+
+## spot-error | Checking output | 3
+An analyst checks two of eight AI numbers at random, finds both right, and sends the commentary. What's the risk?
++ Spot checks miss errors in unchecked claims; here three of eight were wrong :: Check every claim that reaches a decision.
+- None; two is a good sample :: Not for a short, high-stakes draft.
+- The commentary will be too long :: Length isn't the risk.
+- AI errors only appear in the first lines :: They can be anywhere.
+= Check all material claims.
+
+## mcq | Checking output | 2
+What makes the check mechanical rather than manual?
++ A formula comparing the AI's list of numbers with the source cells, flagging mismatches :: Repeatable and fast.
+- Reading more carefully :: Still manual.
+- Printing the draft :: Doesn't compare anything.
+- Asking a second AI :: Not independent of the same failure modes.
+= Formulas check numbers.
+
+## mcq | Governance | 1
+Who is accountable for numbers in a pack drafted with AI?
++ The analyst who sends it :: The tool isn't accountable.
+- The AI vendor :: Vendors don't own your reports.
+- Nobody :: Someone always is.
+- The IT department :: They manage tools, not your numbers.
+= You own the output.
+
+## numeric | Governance | 1 | minutesSaved | 20 | 0 | minutes
+Manual drafting takes 45 minutes. With AI it takes 10 minutes to draft and 15 to review. Minutes saved?
+= 45 − (10 + 15) = 20.
+
+## numeric | Governance | 2 | hoursSavedYear | 24 | 0 | hours
+20 minutes saved per kitchen report, 6 kitchens, monthly. Hours saved a year?
+= 20 × 6 × 12 ÷ 60 = 24.
+
+## mcq | Governance | 2
+Why include review time when measuring AI time savings?
++ The review is part of the workflow; without it the "saving" is borrowed against the risk of an error :: Honest measurement.
+- Reviews are optional :: Not for reported numbers.
+- To make AI look worse :: To make the case accurate.
+- Managers prefer smaller numbers :: Accuracy is the point.
+= Count the full workflow.
+
+## mcq | Governance | 2
+Which data should you not paste into an unapproved public AI tool?
++ A payroll extract with staff names and salaries :: Personal and confidential data.
+- A made-up practice dataset :: Fictional data is fine.
+- A public annual report :: Already public.
+- An anonymised, aggregated kitchen total :: Low risk if allowed by policy.
+= Keep personal data out.
+
+## mcq | Governance | 2
+Which Kenyan law governs personal data you might paste into an AI tool?
++ The Data Protection Act, 2019 :: Personal data rules.
+- The Companies Act only :: Governs companies, not personal data handling.
+- The Employment Act only :: Covers employment, not data processing generally.
+- There's no such law :: Kenya passed one in 2019.
+= Data Protection Act, 2019.
+
+## mcq | Governance | 3
+AI-written Python feeds a number in the board pack. What controls should it have?
++ Tests, a second person's review, documentation and a named owner, like any model :: Model risk applies.
+- None; AI wrote it :: Origin doesn't remove risk.
+- Run it once and delete it :: No reproducibility.
+- Only the AI's comments :: Not a review.
+= Treat it as a model.
+
+## mcq | Governance | 2
+What's a "controlled AI workflow"?
++ Template prompt → AI draft → mechanical check → human review → log :: Repeatable with controls.
+- Asking AI whenever you feel like it :: Uncontrolled.
+- Letting AI email reports directly :: No review.
+- Using several AI tools at once :: Not a control.
+= Steps with checks.
+
+## mcq | Governance | 3
+An interviewer asks: "Will AI replace FP&A analysts?" Best answer?
++ It replaces drafting time, not judgement; analysts who check AI and design controlled workflows gain :: Balanced and specific.
+- Yes, within a year :: Overclaims.
+- No, AI is useless :: Wrong and dismissive.
+- I don't use AI :: Misses the point.
+= Judgement and control.
+
+## case | Checking output | 3
+Rewrite the AI-drafted Kayole commentary correctly (three lines), and write the three AI error log entries.
+> Commentary: "February surplus KES 25k vs KES 129k budget (KES 104k adverse). Rice cost KES 93k more (price KES 59k, over-portioning KES 34k); more enriched plates cost KES 12k; gas-outage overtime KES 18k; 2,000 extra meals added KES 12k and cheaper beans KES 15k. Action: kitchen manager to re-train servers on 75 g scoops by 10 March; procurement to confirm the March rice contract." Log: (1) Rice price −39,280 vs −59,280: caught by tracing to the bridge cell; rule: ask for a table of numbers used and compare with a formula. (2) Mix described as a gain of 12,276 (a cost): caught by checking signs; rule: paste the bridge with explicit signs and state the convention. (3) Invented cause "fuel price increase": caught because it wasn't in the source; rule: "use only the causes given; if unknown, say so".
+* All numbers and signs correct
+* Causes only from the data
+* Action with owner and date
+* Three log entries with how caught and a prevention rule
+= Corrected and learned from.
+
+## case | Governance | 3
+Design an AI workflow for monthly kitchen variance commentary at your organisation, including controls and data rules.
+> 1) Saved prompt template (context, format, sign convention, "use only these numbers and causes"). 2) Paste the bridge from the model with signs; kitchen codes not staff names; no personal data. 3) AI drafts and lists the numbers it used in a table. 4) A formula compares that table with the bridge and flags mismatches. 5) The analyst reviews causes, controllability, owner and date. 6) Log errors; update the template monthly. Tool: the organisation's approved AI tool under its AI policy. Measure: minutes per report including review (about 25 vs 45), and error rate over time. Owner: the FP&A analyst; reviewed by the finance manager.
+* Template with grounding rule
+* Data rules: approved tool, no personal data
+* Mechanical check plus human review
+* Log and continuous improvement
+* Time saved measured including review; owner named
+= Fast and controlled.

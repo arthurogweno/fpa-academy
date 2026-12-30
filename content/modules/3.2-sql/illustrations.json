@@ -1,0 +1,450 @@
+{
+ "query-order": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "from",
+    "label": "FROM / JOIN",
+    "x": 10,
+    "y": 20,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "where",
+    "label": "WHERE",
+    "x": 190,
+    "y": 20,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "group",
+    "label": "GROUP BY",
+    "x": 370,
+    "y": 20,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "having",
+    "label": "HAVING",
+    "x": 10,
+    "y": 150,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "select",
+    "label": "SELECT",
+    "x": 190,
+    "y": 150,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "order",
+    "label": "ORDER BY / LIMIT",
+    "x": 370,
+    "y": 150,
+    "w": 160,
+    "h": 50
+   }
+  ],
+  "edges": [
+   {
+    "from": "from",
+    "to": "where"
+   },
+   {
+    "from": "where",
+    "to": "group"
+   },
+   {
+    "from": "group",
+    "to": "having"
+   },
+   {
+    "from": "having",
+    "to": "select"
+   },
+   {
+    "from": "select",
+    "to": "order"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "You write SELECT first, but the database runs FROM first: which table? gl_entries has 20 rows.",
+    "active": [
+     "from"
+    ],
+    "values": {
+     "from": "20 rows"
+    }
+   },
+   {
+    "caption": "WHERE keeps rows that pass a test, before any grouping. WHERE month = '2028-01' AND account <> 4000 (January costs only) leaves 8.",
+    "active": [
+     "from",
+     "where"
+    ],
+    "values": {
+     "from": "20 rows",
+     "where": "8 rows"
+    }
+   },
+   {
+    "caption": "GROUP BY collapses rows into one per group. GROUP BY kitchen: two rows, Kayole and Mukuru.",
+    "active": [
+     "where",
+     "group"
+    ],
+    "values": {
+     "group": "2 groups"
+    }
+   },
+   {
+    "caption": "HAVING filters groups after aggregation: HAVING SUM(amount) > 2500000 keeps only Mukuru's January costs of 2,681,000 (Kayole: 2,402,000).",
+    "active": [
+     "group",
+     "having"
+    ],
+    "values": {
+     "having": "1 group"
+    }
+   },
+   {
+    "caption": "SELECT picks and computes the output columns: kitchen, SUM(amount) AS total.",
+    "active": [
+     "having",
+     "select"
+    ]
+   },
+   {
+    "caption": "ORDER BY sorts, LIMIT trims. Knowing this order explains most SQL errors: you can't use a SELECT alias in WHERE, because WHERE runs first.",
+    "active": [
+     "from",
+     "where",
+     "group",
+     "having",
+     "select",
+     "order"
+    ]
+   }
+  ]
+ },
+ "joins": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "acc",
+    "label": "accounts (6 rows)",
+    "x": 10,
+    "y": 30,
+    "w": 180,
+    "h": 56
+   },
+   {
+    "id": "gl",
+    "label": "gl_entries (20 rows)",
+    "x": 350,
+    "y": 30,
+    "w": 180,
+    "h": 56
+   },
+   {
+    "id": "inner",
+    "label": "INNER JOIN",
+    "x": 10,
+    "y": 150,
+    "w": 240,
+    "h": 56
+   },
+   {
+    "id": "left",
+    "label": "LEFT JOIN from accounts",
+    "x": 290,
+    "y": 150,
+    "w": 240,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "acc",
+    "to": "inner"
+   },
+   {
+    "from": "gl",
+    "to": "inner"
+   },
+   {
+    "from": "acc",
+    "to": "left"
+   },
+   {
+    "from": "gl",
+    "to": "left"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "The ledger stores account numbers. The names and types (Income or Cost) live in the accounts table. A JOIN brings them together.",
+    "active": [
+     "acc",
+     "gl"
+    ]
+   },
+   {
+    "caption": "Match on the key: ON g.account = a.account. Each ledger row finds its one account row.",
+    "active": [
+     "acc",
+     "gl"
+    ],
+    "values": {
+     "acc": "account",
+     "gl": "account"
+    }
+   },
+   {
+    "caption": "INNER JOIN keeps only rows that match on both sides: all 20 ledger rows, each now with a name and type.",
+    "active": [
+     "inner"
+    ],
+    "values": {
+     "inner": "20 rows"
+    }
+   },
+   {
+    "caption": "Account 6300 Training has no ledger rows, so it disappears from an INNER JOIN.",
+    "active": [
+     "acc",
+     "inner"
+    ],
+    "values": {
+     "acc": "6300 has no entries"
+    }
+   },
+   {
+    "caption": "LEFT JOIN keeps every row from the left table. 6300 appears once with NULL amount: 21 rows.",
+    "active": [
+     "left"
+    ],
+    "values": {
+     "left": "21 rows"
+    }
+   },
+   {
+    "caption": "Add WHERE g.account IS NULL and you get exactly the accounts with no postings: 1. That's a completeness check.",
+    "active": [
+     "left"
+    ],
+    "values": {
+     "left": "1 unused account"
+    }
+   }
+  ]
+ },
+ "cte": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "raw",
+    "label": "gl_entries + accounts",
+    "x": 10,
+    "y": 20,
+    "w": 240,
+    "h": 50
+   },
+   {
+    "id": "signed",
+    "label": "CTE 1: signed amounts",
+    "x": 290,
+    "y": 20,
+    "w": 240,
+    "h": 50
+   },
+   {
+    "id": "pnl",
+    "label": "CTE 2: P&L by kitchen-month",
+    "x": 10,
+    "y": 150,
+    "w": 240,
+    "h": 50
+   },
+   {
+    "id": "final",
+    "label": "Final SELECT",
+    "x": 290,
+    "y": 150,
+    "w": 240,
+    "h": 50
+   }
+  ],
+  "edges": [
+   {
+    "from": "raw",
+    "to": "signed"
+   },
+   {
+    "from": "signed",
+    "to": "pnl"
+   },
+   {
+    "from": "pnl",
+    "to": "final"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "A P&L query has several steps. Writing them nested inside each other is unreadable. A CTE names each step.",
+    "active": [
+     "raw"
+    ]
+   },
+   {
+    "caption": "Step 1 (signed): join to accounts and flip costs negative with CASE WHEN type = 'Income' THEN amount ELSE -amount END.",
+    "active": [
+     "raw",
+     "signed"
+    ]
+   },
+   {
+    "caption": "Step 2 (pnl): GROUP BY month, kitchen and sum the signed amounts. Kayole January: 2,800,000 − 2,402,000 = 398,000.",
+    "active": [
+     "signed",
+     "pnl"
+    ],
+    "values": {
+     "pnl": "Kayole Jan 398,000"
+    }
+   },
+   {
+    "caption": "Final: read from pnl, add the margin and sort. January surplus 917,000; February 1,002,000.",
+    "active": [
+     "pnl",
+     "final"
+    ],
+    "values": {
+     "final": "917k · 1,002k"
+    }
+   },
+   {
+    "caption": "Each step can be tested on its own: SELECT * FROM signed. Readable, testable SQL is the same discipline as a well-built model.",
+    "active": [
+     "raw",
+     "signed",
+     "pnl",
+     "final"
+    ]
+   }
+  ]
+ },
+ "window": {
+  "kind": "steps",
+  "width": 540,
+  "height": 230,
+  "nodes": [
+   {
+    "id": "jan",
+    "label": "Mukuru food Jan",
+    "x": 10,
+    "y": 30,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "feb",
+    "label": "Mukuru food Feb",
+    "x": 190,
+    "y": 30,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "lag",
+    "label": "Change vs prior",
+    "x": 370,
+    "y": 30,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "run",
+    "label": "Running total (all food)",
+    "x": 100,
+    "y": 150,
+    "w": 340,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "jan",
+    "to": "feb"
+   },
+   {
+    "from": "feb",
+    "to": "lag"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "GROUP BY collapses rows. A window function keeps every row and adds a value computed across related rows.",
+    "active": [
+     "jan",
+     "feb"
+    ]
+   },
+   {
+    "caption": "PARTITION BY kitchen splits rows into groups; ORDER BY month sets the order inside each group.",
+    "active": [
+     "jan",
+     "feb"
+    ],
+    "values": {
+     "jan": "2,050,000",
+     "feb": "2,180,000"
+    }
+   },
+   {
+    "caption": "LAG(amount) returns the previous row's amount in the partition. For Mukuru February, that's January's 2,050,000.",
+    "active": [
+     "jan",
+     "feb",
+     "lag"
+    ],
+    "values": {
+     "jan": "2,050,000",
+     "feb": "2,180,000",
+     "lag": "prev 2,050,000"
+    }
+   },
+   {
+    "caption": "amount − LAG(amount) = the month-on-month change: +130,000 for Mukuru, +70,000 for Kayole. January shows NULL: no prior month.",
+    "active": [
+     "lag"
+    ],
+    "values": {
+     "lag": "+130,000"
+    }
+   },
+   {
+    "caption": "SUM(amount) OVER (ORDER BY month, kitchen) gives a running total. Food reaches 8,000,000 by the last row.",
+    "active": [
+     "run"
+    ],
+    "values": {
+     "run": "→ 8,000,000"
+    }
+   }
+  ]
+ }
+}

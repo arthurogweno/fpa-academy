@@ -1,0 +1,18 @@
+Fact table? :: Amounts at a stated grain, with keys to dimensions.
+Dimension table? :: One row per thing (kitchen, account, date) with descriptive columns.
+Grain? :: What one row of a fact table means, e.g. one kitchen, one month.
+Star schema? :: Facts in the middle, dimensions around them, one-to-many relationships.
+Which way do filters flow by default? :: From the one side (dimension) to the many side (fact).
+What does a (Blank) row usually mean? :: Fact keys that don't match any dimension row.
+Measure vs calculated column? :: Measure: computed at query time in filter context. Column: stored row by row at refresh.
+Filter context? :: The filters in force for a cell: rows, columns, slicers, page filters.
+CALCULATE? :: Evaluates an expression in a changed filter context.
+ALL(DimKitchen) inside CALCULATE? :: Removes kitchen filters, e.g. for share of total.
+Why DIVIDE? :: Returns blank instead of an error when dividing by zero.
+TOTALYTD? :: Total from the start of the year to the last date in context.
+SAMEPERIODLASTYEAR? :: The same dates shifted back one year.
+Date table rules? :: One row per day, no gaps, all years covered, marked as date table.
+Fiscal YTD to 30 June? :: TOTALYTD([Actual], DimDate[Date], "30/6").
+Action title? :: A page title that states the finding, not the chart type.
+Z-pattern? :: Readers scan top-left to bottom-right: put the summary top-left.
+Q1 actual vs budget in this module? :: 21,490 vs 21,000 (KES '000): 2.3% over; +10.3% on last year.

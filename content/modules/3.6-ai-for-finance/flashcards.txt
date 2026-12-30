@@ -1,0 +1,16 @@
+AI is strong at? :: Drafting words, formulas and code from material you give it; explaining; reviewing.
+AI is risky at? :: Facts and sources it wasn't given, numbers inside prose, causes.
+Hallucination? :: Confident output not supported by input or fact.
+Grounding? :: Giving the model the source data rather than asking it to recall.
+Five parts of a finance prompt? :: Context, data, task, format, rules.
+Rule that prevents invented facts? :: "Use only the numbers and causes given; if missing, say so."
+First step in checking AI output? :: Split it into claims: one number or cause each.
+Verification checklist? :: Numbers, signs, causes, units and periods, completeness, tone.
+Three common AI errors in commentary? :: Copied digits, flipped signs, invented causes.
+AI error log columns? :: Date, tool and task, error, how caught, prevention rule.
+Honest AI time saving? :: Manual minutes − (AI draft + review minutes).
+Who owns AI-drafted numbers? :: The analyst who sends them.
+Kenyan personal data law? :: Data Protection Act, 2019.
+Controlled AI workflow? :: Template → draft → mechanical check → human review → log.
+AI-written code in reporting? :: Treat as a model: tests, review, documentation, owner.
+This module's audit? :: 3 errors in 8 claims (37.5%): rice price, mix sign, invented cause.
