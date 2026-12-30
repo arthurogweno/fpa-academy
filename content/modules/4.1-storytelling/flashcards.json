@@ -1,0 +1,82 @@
+[
+ {
+  "id": "4.1-c-01",
+  "front": "Topic vs message?",
+  "back": "Topic names the subject; a message states the point with a number and a so-what."
+ },
+ {
+  "id": "4.1-c-02",
+  "front": "Pyramid principle?",
+  "back": "Answer first, then 2–3 grouped reasons, then the data."
+ },
+ {
+  "id": "4.1-c-03",
+  "front": "SCQ?",
+  "back": "Situation, complication, question, then the answer."
+ },
+ {
+  "id": "4.1-c-04",
+  "front": "Time trend chart?",
+  "back": "Line chart."
+ },
+ {
+  "id": "4.1-c-05",
+  "front": "Ranking chart?",
+  "back": "Sorted horizontal bar."
+ },
+ {
+  "id": "4.1-c-06",
+  "front": "Change between totals?",
+  "back": "Waterfall."
+ },
+ {
+  "id": "4.1-c-07",
+  "front": "One key figure?",
+  "back": "Big number with its comparison."
+ },
+ {
+  "id": "4.1-c-08",
+  "front": "Bars and axes?",
+  "back": "Bars start at zero."
+ },
+ {
+  "id": "4.1-c-09",
+  "front": "Avoid by default?",
+  "back": "Pies with many slices, 3-D, dual axes, gauges."
+ },
+ {
+  "id": "4.1-c-10",
+  "front": "Declutter steps?",
+  "back": "Strip clutter, grey the context, colour the point, label sparingly, title = message."
+ },
+ {
+  "id": "4.1-c-11",
+  "front": "Direct labelling?",
+  "back": "Label lines next to the data instead of a legend."
+ },
+ {
+  "id": "4.1-c-12",
+  "front": "Pre-attentive attributes?",
+  "back": "Colour, size, position, weight."
+ },
+ {
+  "id": "4.1-c-13",
+  "front": "Horizontal read?",
+  "back": "Read only the titles: they should tell the story."
+ },
+ {
+  "id": "4.1-c-14",
+  "front": "10-second test?",
+  "back": "A non-finance reader states the point after 10 seconds."
+ },
+ {
+  "id": "4.1-c-15",
+  "front": "Five-slide decision deck?",
+  "back": "Answer and ask; why; what it's worth; plan; risks."
+ },
+ {
+  "id": "4.1-c-16",
+  "front": "Kayole's message?",
+  "back": "Up five months running to KES 30.80, 10% over target; KES 246,400 in June."
+ }
+]

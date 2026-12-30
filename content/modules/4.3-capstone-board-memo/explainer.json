@@ -1,0 +1,14 @@
+{
+  "id": "4.3-explainer",
+  "moduleId": "4.3",
+  "title": "Why the answer is 'yes, in phases'",
+  "duration": 88,
+  "illustration": "phasing",
+  "steps": [
+    { "at": 0, "caption": "Positive, but only just.", "narration": "Ten new kitchens. Eighty million shillings. At a fourteen percent hurdle rate the net present value is positive: six point six million. Good news, but look closer.", "state": { "step": 0 } },
+    { "at": 15, "caption": "3.7% of headroom.", "narration": "The value is zero if each meal earns four eighty-two instead of five shillings. That's less than four percent of headroom.", "state": { "step": 1 } },
+    { "at": 28, "caption": "The downside is severe.", "narration": "If fees fall ten percent and food costs rise three, the ten kitchens lose seventy-three million in value. Almost everything we'd build.", "state": { "step": 2 } },
+    { "at": 44, "caption": "Three first, then seven.", "narration": "So don't bet it all at once. Open three kitchens now. Twenty-four million at risk, not eighty. Open the other seven only if the first three prove the numbers.", "state": { "step": 3 } },
+    { "at": 62, "caption": "A gate and a negotiation.", "narration": "Set the gate now: after twelve months, five shillings a meal and uptake on plan. And ask the donor for one shilling more per meal, which turns a fragile case into a strong one.", "state": { "step": 4 } }
+  ]
+}

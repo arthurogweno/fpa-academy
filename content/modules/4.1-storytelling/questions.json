@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "4.1-q-01",
+  "type": "mcq",
+  "objective": "One message",
+  "difficulty": 1,
+  "prompt": "Which slide title is a message rather than a topic?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Kayole's cost per meal has risen five months running to KES 30.80, 10% over target\"",
+    "correct": true,
+    "why": "A full sentence with a number and a point."
+   },
+   {
+    "id": "b",
+    "text": "\"Cost per meal, H1 2028\"",
+    "correct": false,
+    "why": "That only names the topic."
+   },
+   {
+    "id": "c",
+    "text": "\"Kitchen analysis\"",
+    "correct": false,
+    "why": "Too vague to say anything."
+   },
+   {
+    "id": "d",
+    "text": "\"Update\"",
+    "correct": false,
+    "why": "Says nothing."
+   }
+  ],
+  "explanation": "Messages state the point."
+ },
+ {
+  "id": "4.1-q-02",
+  "type": "mcq",
+  "objective": "One message",
+  "difficulty": 1,
+  "prompt": "What does the pyramid principle say comes first?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The answer, then the grouped reasons, then the data",
+    "correct": true,
+    "why": "Answer first."
+   },
+   {
+    "id": "b",
+    "text": "The data, then the method, then the answer",
+    "correct": false,
+    "why": "That's the order analysts work, not the order readers need."
+   },
+   {
+    "id": "c",
+    "text": "The method",
+    "correct": false,
+    "why": "Method goes in the appendix."
+   },
+   {
+    "id": "d",
+    "text": "A long introduction",
+    "correct": false,
+    "why": "Executives stop reading."
+   }
+  ],
+  "explanation": "Answer first."
+ },
+ {
+  "id": "4.1-q-03",
+  "type": "numeric",
+  "objective": "One message",
+  "difficulty": 1,
+  "prompt": "Kayole's June cost per meal is KES 30.80; the target is KES 28.00. What's the gap per meal?",
+  "answer": {
+   "value": 2.8,
+   "tolerance": 0.001,
+   "unit": "KES",
+   "calc": "kayGapJun"
+  },
+  "explanation": "30.80 − 28.00 = 2.80."
+ },
+ {
+  "id": "4.1-q-04",
+  "type": "numeric",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "By what percentage is Kayole above the KES 28.00 target in June?",
+  "answer": {
+   "value": 10,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "kayOverPct"
+  },
+  "explanation": "2.80 ÷ 28 = 10.0%."
+ },
+ {
+  "id": "4.1-q-05",
+  "type": "numeric",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "The gap is KES 2.80 a meal on 88,000 meals in June. What's the excess cost?",
+  "answer": {
+   "value": 246400,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "kayExcessJun"
+  },
+  "explanation": "2.80 × 88,000 = 246,400."
+ },
+ {
+  "id": "4.1-q-06",
+  "type": "numeric",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "June cost per meal: Mukuru 27.60, Kibera 28.10, Ruiru 27.20. What's their average? (2 dp)",
+  "answer": {
+   "value": 27.63,
+   "tolerance": 0.01,
+   "unit": "KES",
+   "calc": "othersAvgJun"
+  },
+  "explanation": "(27.6 + 28.1 + 27.2) ÷ 3 = 27.63."
+ },
+ {
+  "id": "4.1-q-07",
+  "type": "mcq",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "What does SCQ stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Situation, complication, question",
+    "correct": true,
+    "why": "A way to open before giving the answer."
+   },
+   {
+    "id": "b",
+    "text": "Summary, chart, quote",
+    "correct": false,
+    "why": "Not the framework."
+   },
+   {
+    "id": "c",
+    "text": "Scope, cost, quality",
+    "correct": false,
+    "why": "A project triangle, not a story structure."
+   },
+   {
+    "id": "d",
+    "text": "Start, continue, quit",
+    "correct": false,
+    "why": "Not a framework."
+   }
+  ],
+  "explanation": "SCQ sets up the answer."
+ },
+ {
+  "id": "4.1-q-08",
+  "type": "mcq",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "How many reasons should usually sit under the main message?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Two or three, each a full sentence, not overlapping",
+    "correct": true,
+    "why": "Enough to convince, few enough to remember."
+   },
+   {
+    "id": "b",
+    "text": "As many as you found",
+    "correct": false,
+    "why": "Too many dilutes the message."
+   },
+   {
+    "id": "c",
+    "text": "Exactly one",
+    "correct": false,
+    "why": "Usually too thin."
+   },
+   {
+    "id": "d",
+    "text": "Ten",
+    "correct": false,
+    "why": "Nobody remembers ten."
+   }
+  ],
+  "explanation": "Group and limit."
+ },
+ {
+  "id": "4.1-q-09",
+  "type": "spot-error",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "A slide opens \"We analysed six months of cost data across four kitchens using a variety of methods…\" What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It leads with method instead of the answer",
+    "correct": true,
+    "why": "Lead with what you found and what to do."
+   },
+   {
+    "id": "b",
+    "text": "It's too short",
+    "correct": false,
+    "why": "Length isn't the issue."
+   },
+   {
+    "id": "c",
+    "text": "It mentions kitchens",
+    "correct": false,
+    "why": "Kitchens are relevant."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "The reader waits too long for the point."
+   }
+  ],
+  "explanation": "Answer first."
+ },
+ {
+  "id": "4.1-q-10",
+  "type": "mcq",
+  "objective": "One message",
+  "difficulty": 3,
+  "prompt": "The same data goes to the operations director and to a donor. What changes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The message: actions and owners for operations, impact per shilling for the donor",
+    "correct": true,
+    "why": "Same data, different reader."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; one message fits all",
+    "correct": false,
+    "why": "Readers decide different things."
+   },
+   {
+    "id": "c",
+    "text": "The numbers themselves",
+    "correct": false,
+    "why": "Numbers stay the same."
+   },
+   {
+    "id": "d",
+    "text": "Only the font",
+    "correct": false,
+    "why": "Presentation isn't the main difference."
+   }
+  ],
+  "explanation": "Know the reader."
+ },
+ {
+  "id": "4.1-q-11",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 1,
+  "prompt": "Which chart best shows a trend over six months?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A line chart",
+    "correct": true,
+    "why": "Trends over time."
+   },
+   {
+    "id": "b",
+    "text": "A pie chart",
+    "correct": false,
+    "why": "Pies show parts of a whole at one moment."
+   },
+   {
+    "id": "c",
+    "text": "A gauge",
+    "correct": false,
+    "why": "One number, no trend."
+   },
+   {
+    "id": "d",
+    "text": "A 3-D column chart",
+    "correct": false,
+    "why": "3-D distorts."
+   }
+  ],
+  "explanation": "Time → line."
+ },
+ {
+  "id": "4.1-q-12",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 1,
+  "prompt": "Which chart best ranks kitchens by June cost per meal?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A sorted horizontal bar chart",
+    "correct": true,
+    "why": "Easy to compare lengths."
+   },
+   {
+    "id": "b",
+    "text": "A pie chart",
+    "correct": false,
+    "why": "Angles are hard to compare."
+   },
+   {
+    "id": "c",
+    "text": "A line chart",
+    "correct": false,
+    "why": "Lines imply a sequence over time."
+   },
+   {
+    "id": "d",
+    "text": "A scatter plot",
+    "correct": false,
+    "why": "Needs two numeric variables."
+   }
+  ],
+  "explanation": "Ranking → sorted bar."
+ },
+ {
+  "id": "4.1-q-13",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 2,
+  "prompt": "Which chart shows how budget surplus became actual surplus?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A waterfall",
+    "correct": true,
+    "why": "Steps from one total to another."
+   },
+   {
+    "id": "b",
+    "text": "A pie chart",
+    "correct": false,
+    "why": "Can't show changes."
+   },
+   {
+    "id": "c",
+    "text": "A gauge",
+    "correct": false,
+    "why": "Single number."
+   },
+   {
+    "id": "d",
+    "text": "A map",
+    "correct": false,
+    "why": "No geography in the question."
+   }
+  ],
+  "explanation": "Change → waterfall."
+ },
+ {
+  "id": "4.1-q-14",
+  "type": "spot-error",
+  "objective": "Chart choice",
+  "difficulty": 2,
+  "prompt": "A bar chart's axis starts at 27 instead of 0, making Kayole's bar look three times Ruiru's. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Bar length encodes value, so a cut axis exaggerates the difference",
+    "correct": true,
+    "why": "Start bars at zero."
+   },
+   {
+    "id": "b",
+    "text": "Bars should be 3-D",
+    "correct": false,
+    "why": "3-D makes it worse."
+   },
+   {
+    "id": "c",
+    "text": "The colours are wrong",
+    "correct": false,
+    "why": "The axis is the issue."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "It misleads."
+   }
+  ],
+  "explanation": "Bars start at zero."
+ },
+ {
+  "id": "4.1-q-15",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 2,
+  "prompt": "When is a table better than a chart?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When readers need to look up exact values",
+    "correct": true,
+    "why": "Tables are for lookup."
+   },
+   {
+    "id": "b",
+    "text": "When you want to show a trend quickly",
+    "correct": false,
+    "why": "Charts show trends faster."
+   },
+   {
+    "id": "c",
+    "text": "Always",
+    "correct": false,
+    "why": "Charts show patterns better."
+   },
+   {
+    "id": "d",
+    "text": "Never",
+    "correct": false,
+    "why": "Tables have their place."
+   }
+  ],
+  "explanation": "Lookup → table."
+ },
+ {
+  "id": "4.1-q-16",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 2,
+  "prompt": "A pie chart has nine slices. What should replace it?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A sorted bar chart",
+    "correct": true,
+    "why": "Easier to compare nine values."
+   },
+   {
+    "id": "b",
+    "text": "A 3-D pie",
+    "correct": false,
+    "why": "3-D distorts angles even more."
+   },
+   {
+    "id": "c",
+    "text": "A donut with nine slices",
+    "correct": false,
+    "why": "Same problem."
+   },
+   {
+    "id": "d",
+    "text": "Two pies",
+    "correct": false,
+    "why": "Doubles the problem."
+   }
+  ],
+  "explanation": "Avoid many-slice pies."
+ },
+ {
+  "id": "4.1-q-17",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 3,
+  "prompt": "Every kitchen has a different story over six months. What works better than one tangled chart?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Small multiples: a grid of identical small charts, one per kitchen",
+    "correct": true,
+    "why": "Same scale, easy comparison."
+   },
+   {
+    "id": "b",
+    "text": "One chart with twelve colours",
+    "correct": false,
+    "why": "Lines tangle and colours blur together."
+   },
+   {
+    "id": "c",
+    "text": "A pie per month",
+    "correct": false,
+    "why": "Can't show trends."
+   },
+   {
+    "id": "d",
+    "text": "Only a table",
+    "correct": false,
+    "why": "Loses the patterns."
+   }
+  ],
+  "explanation": "Small multiples."
+ },
+ {
+  "id": "4.1-q-18",
+  "type": "numeric",
+  "objective": "Chart choice",
+  "difficulty": 1,
+  "prompt": "Four kitchens, six months of cost per meal. How many data points?",
+  "answer": {
+   "value": 24,
+   "tolerance": 0,
+   "unit": "points",
+   "calc": "dataPoints"
+  },
+  "explanation": "4 × 6 = 24."
+ },
+ {
+  "id": "4.1-q-19",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 1,
+  "prompt": "What should happen to the three kitchens that are on target?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Show them in grey as context",
+    "correct": true,
+    "why": "They're not the story."
+   },
+   {
+    "id": "b",
+    "text": "Delete them",
+    "correct": false,
+    "why": "Context helps the comparison."
+   },
+   {
+    "id": "c",
+    "text": "Give each a bright colour",
+    "correct": false,
+    "why": "Competes with the point."
+   },
+   {
+    "id": "d",
+    "text": "Make them bold",
+    "correct": false,
+    "why": "Draws attention away."
+   }
+  ],
+  "explanation": "Grey the context."
+ },
+ {
+  "id": "4.1-q-20",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 1,
+  "prompt": "Why label lines directly instead of using a legend?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The reader doesn't have to look back and forth to match colours",
+    "correct": true,
+    "why": "Less work for the eye."
+   },
+   {
+    "id": "b",
+    "text": "Legends are not allowed",
+    "correct": false,
+    "why": "They're allowed; just less efficient."
+   },
+   {
+    "id": "c",
+    "text": "Direct labels are smaller",
+    "correct": false,
+    "why": "Size isn't the point."
+   },
+   {
+    "id": "d",
+    "text": "It hides the data",
+    "correct": false,
+    "why": "It clarifies it."
+   }
+  ],
+  "explanation": "Direct labels."
+ },
+ {
+  "id": "4.1-q-21",
+  "type": "spot-error",
+  "objective": "Decluttering",
+  "difficulty": 2,
+  "prompt": "A chart labels all 24 points, uses four bright colours and has heavy gridlines. What's the first fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Remove gridlines and most labels, grey the context, colour only the point",
+    "correct": true,
+    "why": "Strip, grey, focus."
+   },
+   {
+    "id": "b",
+    "text": "Add a 3-D effect",
+    "correct": false,
+    "why": "Decoration."
+   },
+   {
+    "id": "c",
+    "text": "Add a second axis",
+    "correct": false,
+    "why": "More confusion."
+   },
+   {
+    "id": "d",
+    "text": "Make the font smaller",
+    "correct": false,
+    "why": "Harder to read."
+   }
+  ],
+  "explanation": "Declutter."
+ },
+ {
+  "id": "4.1-q-22",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 2,
+  "prompt": "Which labels should Kayole's line keep?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first and last points (28.40 and 30.80)",
+    "correct": true,
+    "why": "Start and end tell the story."
+   },
+   {
+    "id": "b",
+    "text": "Every point",
+    "correct": false,
+    "why": "Twenty-four labels bury the two that matter."
+   },
+   {
+    "id": "c",
+    "text": "None",
+    "correct": false,
+    "why": "The key numbers help."
+   },
+   {
+    "id": "d",
+    "text": "Only the middle point",
+    "correct": false,
+    "why": "Not the message."
+   }
+  ],
+  "explanation": "Label sparingly."
+ },
+ {
+  "id": "4.1-q-23",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 2,
+  "prompt": "What are pre-attentive attributes?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Colour, size, position and weight that the eye notices before reading",
+    "correct": true,
+    "why": "Use them deliberately."
+   },
+   {
+    "id": "b",
+    "text": "Footnotes",
+    "correct": false,
+    "why": "Read last."
+   },
+   {
+    "id": "c",
+    "text": "Chart titles only",
+    "correct": false,
+    "why": "Titles are read, not pre-attentive."
+   },
+   {
+    "id": "d",
+    "text": "Fonts with serifs",
+    "correct": false,
+    "why": "Typeface detail."
+   }
+  ],
+  "explanation": "What the eye sees first."
+ },
+ {
+  "id": "4.1-q-24",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 3,
+  "prompt": "Why not rely on red and green alone to show bad and good?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Many readers can't tell them apart; add labels or position",
+    "correct": true,
+    "why": "Accessibility."
+   },
+   {
+    "id": "b",
+    "text": "Red is unlucky",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "c",
+    "text": "Green prints badly",
+    "correct": false,
+    "why": "Not the main reason."
+   },
+   {
+    "id": "d",
+    "text": "Boards dislike colour",
+    "correct": false,
+    "why": "Colour is fine with meaning."
+   }
+  ],
+  "explanation": "Don't rely on colour alone."
+ },
+ {
+  "id": "4.1-q-25",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 2,
+  "prompt": "What does an annotation add?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A short explanation next to the data, e.g. \"rice price rose in March\"",
+    "correct": true,
+    "why": "Context where the eye is."
+   },
+   {
+    "id": "b",
+    "text": "Another colour",
+    "correct": false,
+    "why": "Not an annotation."
+   },
+   {
+    "id": "c",
+    "text": "A legend",
+    "correct": false,
+    "why": "Different element."
+   },
+   {
+    "id": "d",
+    "text": "A data table",
+    "correct": false,
+    "why": "Different element."
+   }
+  ],
+  "explanation": "Notes on the chart."
+ },
+ {
+  "id": "4.1-q-26",
+  "type": "mcq",
+  "objective": "Decluttering",
+  "difficulty": 2,
+  "prompt": "Across a deck, how should colours be used?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The same meaning on every slide, so readers learn the code once",
+    "correct": true,
+    "why": "Consistency."
+   },
+   {
+    "id": "b",
+    "text": "A new palette per slide for variety",
+    "correct": false,
+    "why": "Readers must relearn the colours each time."
+   },
+   {
+    "id": "c",
+    "text": "Random",
+    "correct": false,
+    "why": "No meaning."
+   },
+   {
+    "id": "d",
+    "text": "Only black",
+    "correct": false,
+    "why": "One accent colour helps focus."
+   }
+  ],
+  "explanation": "Consistent meaning."
+ },
+ {
+  "id": "4.1-q-27",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 1,
+  "prompt": "What's the 10-second test?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A non-finance reader states the slide's point after seeing it for 10 seconds",
+    "correct": true,
+    "why": "This module's proof of mastery."
+   },
+   {
+    "id": "b",
+    "text": "Presenting each slide in 10 seconds",
+    "correct": false,
+    "why": "Not the test."
+   },
+   {
+    "id": "c",
+    "text": "A 10-slide limit",
+    "correct": false,
+    "why": "Not the test."
+   },
+   {
+    "id": "d",
+    "text": "Ten questions from the board",
+    "correct": false,
+    "why": "Not the test."
+   }
+  ],
+  "explanation": "Can they say the point?"
+ },
+ {
+  "id": "4.1-q-28",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 1,
+  "prompt": "What's the \"horizontal read\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reading only the slide titles in order to check they tell the whole story",
+    "correct": true,
+    "why": "Titles carry the story."
+   },
+   {
+    "id": "b",
+    "text": "Reading slides left to right",
+    "correct": false,
+    "why": "Not the term."
+   },
+   {
+    "id": "c",
+    "text": "Landscape layout",
+    "correct": false,
+    "why": "Not the term."
+   },
+   {
+    "id": "d",
+    "text": "Reading the appendix first",
+    "correct": false,
+    "why": "Not the term."
+   }
+  ],
+  "explanation": "Titles alone should tell it."
+ },
+ {
+  "id": "4.1-q-29",
+  "type": "numeric",
+  "objective": "Executive slides",
+  "difficulty": 2,
+  "prompt": "Kayole's monthly gaps (KES per meal) Jan–Jun: 0.40, 0.90, 1.60, 2.10, 2.50, 2.80, on 88,000 meals a month. Total excess cost?",
+  "answer": {
+   "value": 906400,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "kayH1Excess"
+  },
+  "explanation": "(0.4 + 0.9 + 1.6 + 2.1 + 2.5 + 2.8) × 88,000 = 10.3 × 88,000 = 906,400."
+ },
+ {
+  "id": "4.1-q-30",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 2,
+  "prompt": "Why turn \"KES 2.80 a meal over target\" into \"KES 246,400 in June\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The shilling total shows why a small-looking gap matters",
+    "correct": true,
+    "why": "Impact drives attention."
+   },
+   {
+    "id": "b",
+    "text": "Per-meal numbers are wrong",
+    "correct": false,
+    "why": "They're right; just less striking."
+   },
+   {
+    "id": "c",
+    "text": "Executives can't divide",
+    "correct": false,
+    "why": "Not the point."
+   },
+   {
+    "id": "d",
+    "text": "To make the slide longer",
+    "correct": false,
+    "why": "It makes it clearer."
+   }
+  ],
+  "explanation": "Show the impact."
+ },
+ {
+  "id": "4.1-q-31",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 2,
+  "prompt": "What should slide 1 of a decision deck contain?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The recommendation and the decision you need",
+    "correct": true,
+    "why": "Answer and ask first."
+   },
+   {
+    "id": "b",
+    "text": "An agenda",
+    "correct": false,
+    "why": "Delays the point."
+   },
+   {
+    "id": "c",
+    "text": "The methodology",
+    "correct": false,
+    "why": "Method belongs in the appendix."
+   },
+   {
+    "id": "d",
+    "text": "Thank-you notes",
+    "correct": false,
+    "why": "Not slide 1."
+   }
+  ],
+  "explanation": "Answer and ask."
+ },
+ {
+  "id": "4.1-q-32",
+  "type": "spot-error",
+  "objective": "Executive slides",
+  "difficulty": 2,
+  "prompt": "A slide has 118 words in bullets. The audience is reading instead of listening. Fix?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Keep the message title and one visual; move detail to notes or a memo",
+    "correct": true,
+    "why": "Slides support speech."
+   },
+   {
+    "id": "b",
+    "text": "Shrink the font",
+    "correct": false,
+    "why": "Still too much."
+   },
+   {
+    "id": "c",
+    "text": "Add more bullets",
+    "correct": false,
+    "why": "More words make the problem worse."
+   },
+   {
+    "id": "d",
+    "text": "Read every word aloud",
+    "correct": false,
+    "why": "Duplicates the text."
+   }
+  ],
+  "explanation": "Fewer words."
+ },
+ {
+  "id": "4.1-q-33",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 2,
+  "prompt": "What's the ask on a board slide?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The decision or action needed, stated at the top (\"For decision: approve…\")",
+    "correct": true,
+    "why": "Tells the room what to do."
+   },
+   {
+    "id": "b",
+    "text": "A question to the audience about their weekend",
+    "correct": false,
+    "why": "Not relevant."
+   },
+   {
+    "id": "c",
+    "text": "The appendix title",
+    "correct": false,
+    "why": "Not the ask."
+   },
+   {
+    "id": "d",
+    "text": "The data source",
+    "correct": false,
+    "why": "Belongs in a footnote."
+   }
+  ],
+  "explanation": "State the ask."
+ },
+ {
+  "id": "4.1-q-34",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 3,
+  "prompt": "Which five-slide structure suits a decision?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Answer and ask; why; what it's worth; the plan; risks",
+    "correct": true,
+    "why": "Decision-focused."
+   },
+   {
+    "id": "b",
+    "text": "Agenda; method; data; data; questions",
+    "correct": false,
+    "why": "Data dump."
+   },
+   {
+    "id": "c",
+    "text": "Title; history; org chart; thanks; questions",
+    "correct": false,
+    "why": "No decision."
+   },
+   {
+    "id": "d",
+    "text": "Five charts with no titles",
+    "correct": false,
+    "why": "Without titles there's no story to follow."
+   }
+  ],
+  "explanation": "Story for a decision."
+ },
+ {
+  "id": "4.1-q-35",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 2,
+  "prompt": "How should numbers appear on executive slides?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rounded sensibly, consistent units, period stated, with a comparison",
+    "correct": true,
+    "why": "Readable and meaningful."
+   },
+   {
+    "id": "b",
+    "text": "To two decimals always",
+    "correct": false,
+    "why": "False precision."
+   },
+   {
+    "id": "c",
+    "text": "Without units",
+    "correct": false,
+    "why": "Ambiguous."
+   },
+   {
+    "id": "d",
+    "text": "Mixed thousands and millions",
+    "correct": false,
+    "why": "Confusing."
+   }
+  ],
+  "explanation": "Clean numbers."
+ },
+ {
+  "id": "4.1-q-36",
+  "type": "mcq",
+  "objective": "Executive slides",
+  "difficulty": 3,
+  "prompt": "When can a board deck carry more text than a presented deck?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When it's a pre-read the board studies in advance, though titles must still carry the message",
+    "correct": true,
+    "why": "Purpose sets density."
+   },
+   {
+    "id": "b",
+    "text": "Never",
+    "correct": false,
+    "why": "Pre-reads differ."
+   },
+   {
+    "id": "c",
+    "text": "Always",
+    "correct": false,
+    "why": "Presented decks need fewer words."
+   },
+   {
+    "id": "d",
+    "text": "When the font is small",
+    "correct": false,
+    "why": "Font size isn't the reason."
+   }
+  ],
+  "explanation": "Pre-read vs presentation."
+ },
+ {
+  "id": "4.1-q-37",
+  "type": "case",
+  "objective": "Executive slides",
+  "difficulty": 3,
+  "prompt": "Write the five slide titles for a Kayole decision deck, using the module's numbers.",
+  "modelAnswer": "1. Approve a portioning and rice-price plan for Kayole: it is 10% over target and rising. 2. Kayole's cost per meal has risen five months running to KES 30.80; the other three kitchens are on target. 3. The gap cost KES 246,400 in June and KES 906,400 since January. 4. Re-train servers on 75 g scoops by 15 July; procurement to re-tender rice; FP&A to report grams per plate weekly. 5. If cost per meal is still above KES 29.50 in August, review the menu with nutrition.",
+  "rubric": [
+   "Each title a full-sentence message",
+   "Numbers from the data, correctly computed",
+   "Slide 1 states the ask",
+   "Plan with owners and dates",
+   "Titles alone tell the story (horizontal read)"
+  ],
+  "explanation": "A story in five titles."
+ },
+ {
+  "id": "4.1-q-38",
+  "type": "case",
+  "objective": "One message",
+  "difficulty": 3,
+  "prompt": "Rewrite this email opening as answer-first: \"Hi all, following our review of H1 cost data across the four kitchens, which involved extracting data from Sage and Lotus and reconciling it, we found several interesting patterns that we think are worth discussing…\"",
+  "modelAnswer": "\"Kayole's cost per meal has risen five months running to KES 30.80, 10% over target (KES 246k in June); the other three kitchens are on target. I recommend a portioning and rice-price plan for Kayole, agreed by 15 July. Details below: trend, cost and proposed actions.\"",
+  "rubric": [
+   "Answer in the first sentence with numbers",
+   "Recommendation and date",
+   "Method removed or moved below",
+   "Under 60 words"
+  ],
+  "explanation": "Answer first."
+ },
+ {
+  "id": "4.1-q-39",
+  "type": "mcq",
+  "objective": "Chart choice",
+  "difficulty": 2,
+  "prompt": "What's a reference line used for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Showing a target or budget so readers see the gap at a glance",
+    "correct": true,
+    "why": "Context on the chart."
+   },
+   {
+    "id": "b",
+    "text": "Decorating the chart",
+    "correct": false,
+    "why": "It carries meaning."
+   },
+   {
+    "id": "c",
+    "text": "Replacing the axis",
+    "correct": false,
+    "why": "It complements it."
+   },
+   {
+    "id": "d",
+    "text": "Hiding outliers",
+    "correct": false,
+    "why": "It doesn't hide anything."
+   }
+  ],
+  "explanation": "Targets on charts."
+ },
+ {
+  "id": "4.1-q-40",
+  "type": "numeric",
+  "objective": "Executive slides",
+  "difficulty": 1,
+  "prompt": "Kayole was above KES 28.00 in how many of the six months?",
+  "answer": {
+   "value": 6,
+   "tolerance": 0,
+   "unit": "months",
+   "calc": "kayMonthsAbove"
+  },
+  "explanation": "All six."
+ },
+ {
+  "id": "4.1-q-41",
+  "type": "numeric",
+  "objective": "One message",
+  "difficulty": 2,
+  "prompt": "Kayole rose from KES 28.40 in January to KES 30.80 in June. By how much?",
+  "answer": {
+   "value": 2.4,
+   "tolerance": 0.001,
+   "unit": "KES",
+   "calc": "kayRise"
+  },
+  "explanation": "2.40."
+ }
+]

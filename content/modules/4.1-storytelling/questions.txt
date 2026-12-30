@@ -1,0 +1,298 @@
+## mcq | One message | 1
+Which slide title is a message rather than a topic?
++ "Kayole's cost per meal has risen five months running to KES 30.80, 10% over target" :: A full sentence with a number and a point.
+- "Cost per meal, H1 2028" :: That only names the topic.
+- "Kitchen analysis" :: Too vague to say anything.
+- "Update" :: Says nothing.
+= Messages state the point.
+
+## mcq | One message | 1
+What does the pyramid principle say comes first?
++ The answer, then the grouped reasons, then the data :: Answer first.
+- The data, then the method, then the answer :: That's the order analysts work, not the order readers need.
+- The method :: Method goes in the appendix.
+- A long introduction :: Executives stop reading.
+= Answer first.
+
+## numeric | One message | 1 | kayGapJun | 2.8 | 0.001 | KES
+Kayole's June cost per meal is KES 30.80; the target is KES 28.00. What's the gap per meal?
+= 30.80 − 28.00 = 2.80.
+
+## numeric | One message | 2 | kayOverPct | 10 | 0.05 | %
+By what percentage is Kayole above the KES 28.00 target in June?
+= 2.80 ÷ 28 = 10.0%.
+
+## numeric | One message | 2 | kayExcessJun | 246400 | 1 | KES
+The gap is KES 2.80 a meal on 88,000 meals in June. What's the excess cost?
+= 2.80 × 88,000 = 246,400.
+
+## numeric | One message | 2 | othersAvgJun | 27.63 | 0.01 | KES
+June cost per meal: Mukuru 27.60, Kibera 28.10, Ruiru 27.20. What's their average? (2 dp)
+= (27.6 + 28.1 + 27.2) ÷ 3 = 27.63.
+
+## mcq | One message | 2
+What does SCQ stand for?
++ Situation, complication, question :: A way to open before giving the answer.
+- Summary, chart, quote :: Not the framework.
+- Scope, cost, quality :: A project triangle, not a story structure.
+- Start, continue, quit :: Not a framework.
+= SCQ sets up the answer.
+
+## mcq | One message | 2
+How many reasons should usually sit under the main message?
++ Two or three, each a full sentence, not overlapping :: Enough to convince, few enough to remember.
+- As many as you found :: Too many dilutes the message.
+- Exactly one :: Usually too thin.
+- Ten :: Nobody remembers ten.
+= Group and limit.
+
+## spot-error | One message | 2
+A slide opens "We analysed six months of cost data across four kitchens using a variety of methods…" What's wrong?
++ It leads with method instead of the answer :: Lead with what you found and what to do.
+- It's too short :: Length isn't the issue.
+- It mentions kitchens :: Kitchens are relevant.
+- Nothing :: The reader waits too long for the point.
+= Answer first.
+
+## mcq | One message | 3
+The same data goes to the operations director and to a donor. What changes?
++ The message: actions and owners for operations, impact per shilling for the donor :: Same data, different reader.
+- Nothing; one message fits all :: Readers decide different things.
+- The numbers themselves :: Numbers stay the same.
+- Only the font :: Presentation isn't the main difference.
+= Know the reader.
+
+## mcq | Chart choice | 1
+Which chart best shows a trend over six months?
++ A line chart :: Trends over time.
+- A pie chart :: Pies show parts of a whole at one moment.
+- A gauge :: One number, no trend.
+- A 3-D column chart :: 3-D distorts.
+= Time → line.
+
+## mcq | Chart choice | 1
+Which chart best ranks kitchens by June cost per meal?
++ A sorted horizontal bar chart :: Easy to compare lengths.
+- A pie chart :: Angles are hard to compare.
+- A line chart :: Lines imply a sequence over time.
+- A scatter plot :: Needs two numeric variables.
+= Ranking → sorted bar.
+
+## mcq | Chart choice | 2
+Which chart shows how budget surplus became actual surplus?
++ A waterfall :: Steps from one total to another.
+- A pie chart :: Can't show changes.
+- A gauge :: Single number.
+- A map :: No geography in the question.
+= Change → waterfall.
+
+## spot-error | Chart choice | 2
+A bar chart's axis starts at 27 instead of 0, making Kayole's bar look three times Ruiru's. What's wrong?
++ Bar length encodes value, so a cut axis exaggerates the difference :: Start bars at zero.
+- Bars should be 3-D :: 3-D makes it worse.
+- The colours are wrong :: The axis is the issue.
+- Nothing :: It misleads.
+= Bars start at zero.
+
+## mcq | Chart choice | 2
+When is a table better than a chart?
++ When readers need to look up exact values :: Tables are for lookup.
+- When you want to show a trend quickly :: Charts show trends faster.
+- Always :: Charts show patterns better.
+- Never :: Tables have their place.
+= Lookup → table.
+
+## mcq | Chart choice | 2
+A pie chart has nine slices. What should replace it?
++ A sorted bar chart :: Easier to compare nine values.
+- A 3-D pie :: 3-D distorts angles even more.
+- A donut with nine slices :: Same problem.
+- Two pies :: Doubles the problem.
+= Avoid many-slice pies.
+
+## mcq | Chart choice | 3
+Every kitchen has a different story over six months. What works better than one tangled chart?
++ Small multiples: a grid of identical small charts, one per kitchen :: Same scale, easy comparison.
+- One chart with twelve colours :: Lines tangle and colours blur together.
+- A pie per month :: Can't show trends.
+- Only a table :: Loses the patterns.
+= Small multiples.
+
+## numeric | Chart choice | 1 | dataPoints | 24 | 0 | points
+Four kitchens, six months of cost per meal. How many data points?
+= 4 × 6 = 24.
+
+## mcq | Decluttering | 1
+What should happen to the three kitchens that are on target?
++ Show them in grey as context :: They're not the story.
+- Delete them :: Context helps the comparison.
+- Give each a bright colour :: Competes with the point.
+- Make them bold :: Draws attention away.
+= Grey the context.
+
+## mcq | Decluttering | 1
+Why label lines directly instead of using a legend?
++ The reader doesn't have to look back and forth to match colours :: Less work for the eye.
+- Legends are not allowed :: They're allowed; just less efficient.
+- Direct labels are smaller :: Size isn't the point.
+- It hides the data :: It clarifies it.
+= Direct labels.
+
+## spot-error | Decluttering | 2
+A chart labels all 24 points, uses four bright colours and has heavy gridlines. What's the first fix?
++ Remove gridlines and most labels, grey the context, colour only the point :: Strip, grey, focus.
+- Add a 3-D effect :: Decoration.
+- Add a second axis :: More confusion.
+- Make the font smaller :: Harder to read.
+= Declutter.
+
+## mcq | Decluttering | 2
+Which labels should Kayole's line keep?
++ The first and last points (28.40 and 30.80) :: Start and end tell the story.
+- Every point :: Twenty-four labels bury the two that matter.
+- None :: The key numbers help.
+- Only the middle point :: Not the message.
+= Label sparingly.
+
+## mcq | Decluttering | 2
+What are pre-attentive attributes?
++ Colour, size, position and weight that the eye notices before reading :: Use them deliberately.
+- Footnotes :: Read last.
+- Chart titles only :: Titles are read, not pre-attentive.
+- Fonts with serifs :: Typeface detail.
+= What the eye sees first.
+
+## mcq | Decluttering | 3
+Why not rely on red and green alone to show bad and good?
++ Many readers can't tell them apart; add labels or position :: Accessibility.
+- Red is unlucky :: Not the reason.
+- Green prints badly :: Not the main reason.
+- Boards dislike colour :: Colour is fine with meaning.
+= Don't rely on colour alone.
+
+## mcq | Decluttering | 2
+What does an annotation add?
++ A short explanation next to the data, e.g. "rice price rose in March" :: Context where the eye is.
+- Another colour :: Not an annotation.
+- A legend :: Different element.
+- A data table :: Different element.
+= Notes on the chart.
+
+## mcq | Decluttering | 2
+Across a deck, how should colours be used?
++ The same meaning on every slide, so readers learn the code once :: Consistency.
+- A new palette per slide for variety :: Readers must relearn the colours each time.
+- Random :: No meaning.
+- Only black :: One accent colour helps focus.
+= Consistent meaning.
+
+## mcq | Executive slides | 1
+What's the 10-second test?
++ A non-finance reader states the slide's point after seeing it for 10 seconds :: This module's proof of mastery.
+- Presenting each slide in 10 seconds :: Not the test.
+- A 10-slide limit :: Not the test.
+- Ten questions from the board :: Not the test.
+= Can they say the point?
+
+## mcq | Executive slides | 1
+What's the "horizontal read"?
++ Reading only the slide titles in order to check they tell the whole story :: Titles carry the story.
+- Reading slides left to right :: Not the term.
+- Landscape layout :: Not the term.
+- Reading the appendix first :: Not the term.
+= Titles alone should tell it.
+
+## numeric | Executive slides | 2 | kayH1Excess | 906400 | 1 | KES
+Kayole's monthly gaps (KES per meal) Jan–Jun: 0.40, 0.90, 1.60, 2.10, 2.50, 2.80, on 88,000 meals a month. Total excess cost?
+= (0.4 + 0.9 + 1.6 + 2.1 + 2.5 + 2.8) × 88,000 = 10.3 × 88,000 = 906,400.
+
+## mcq | Executive slides | 2
+Why turn "KES 2.80 a meal over target" into "KES 246,400 in June"?
++ The shilling total shows why a small-looking gap matters :: Impact drives attention.
+- Per-meal numbers are wrong :: They're right; just less striking.
+- Executives can't divide :: Not the point.
+- To make the slide longer :: It makes it clearer.
+= Show the impact.
+
+## mcq | Executive slides | 2
+What should slide 1 of a decision deck contain?
++ The recommendation and the decision you need :: Answer and ask first.
+- An agenda :: Delays the point.
+- The methodology :: Method belongs in the appendix.
+- Thank-you notes :: Not slide 1.
+= Answer and ask.
+
+## spot-error | Executive slides | 2
+A slide has 118 words in bullets. The audience is reading instead of listening. Fix?
++ Keep the message title and one visual; move detail to notes or a memo :: Slides support speech.
+- Shrink the font :: Still too much.
+- Add more bullets :: More words make the problem worse.
+- Read every word aloud :: Duplicates the text.
+= Fewer words.
+
+## mcq | Executive slides | 2
+What's the ask on a board slide?
++ The decision or action needed, stated at the top ("For decision: approve…") :: Tells the room what to do.
+- A question to the audience about their weekend :: Not relevant.
+- The appendix title :: Not the ask.
+- The data source :: Belongs in a footnote.
+= State the ask.
+
+## mcq | Executive slides | 3
+Which five-slide structure suits a decision?
++ Answer and ask; why; what it's worth; the plan; risks :: Decision-focused.
+- Agenda; method; data; data; questions :: Data dump.
+- Title; history; org chart; thanks; questions :: No decision.
+- Five charts with no titles :: Without titles there's no story to follow.
+= Story for a decision.
+
+## mcq | Executive slides | 2
+How should numbers appear on executive slides?
++ Rounded sensibly, consistent units, period stated, with a comparison :: Readable and meaningful.
+- To two decimals always :: False precision.
+- Without units :: Ambiguous.
+- Mixed thousands and millions :: Confusing.
+= Clean numbers.
+
+## mcq | Executive slides | 3
+When can a board deck carry more text than a presented deck?
++ When it's a pre-read the board studies in advance, though titles must still carry the message :: Purpose sets density.
+- Never :: Pre-reads differ.
+- Always :: Presented decks need fewer words.
+- When the font is small :: Font size isn't the reason.
+= Pre-read vs presentation.
+
+## case | Executive slides | 3
+Write the five slide titles for a Kayole decision deck, using the module's numbers.
+> 1. Approve a portioning and rice-price plan for Kayole: it is 10% over target and rising. 2. Kayole's cost per meal has risen five months running to KES 30.80; the other three kitchens are on target. 3. The gap cost KES 246,400 in June and KES 906,400 since January. 4. Re-train servers on 75 g scoops by 15 July; procurement to re-tender rice; FP&A to report grams per plate weekly. 5. If cost per meal is still above KES 29.50 in August, review the menu with nutrition.
+* Each title a full-sentence message
+* Numbers from the data, correctly computed
+* Slide 1 states the ask
+* Plan with owners and dates
+* Titles alone tell the story (horizontal read)
+= A story in five titles.
+
+## case | One message | 3
+Rewrite this email opening as answer-first: "Hi all, following our review of H1 cost data across the four kitchens, which involved extracting data from Sage and Lotus and reconciling it, we found several interesting patterns that we think are worth discussing…"
+> "Kayole's cost per meal has risen five months running to KES 30.80, 10% over target (KES 246k in June); the other three kitchens are on target. I recommend a portioning and rice-price plan for Kayole, agreed by 15 July. Details below: trend, cost and proposed actions."
+* Answer in the first sentence with numbers
+* Recommendation and date
+* Method removed or moved below
+* Under 60 words
+= Answer first.
+
+## mcq | Chart choice | 2
+What's a reference line used for?
++ Showing a target or budget so readers see the gap at a glance :: Context on the chart.
+- Decorating the chart :: It carries meaning.
+- Replacing the axis :: It complements it.
+- Hiding outliers :: It doesn't hide anything.
+= Targets on charts.
+
+## numeric | Executive slides | 1 | kayMonthsAbove | 6 | 0 | months
+Kayole was above KES 28.00 in how many of the six months?
+= All six.
+
+## numeric | One message | 2 | kayRise | 2.4 | 0.001 | KES
+Kayole rose from KES 28.40 in January to KES 30.80 in June. By how much?
+= 2.40.

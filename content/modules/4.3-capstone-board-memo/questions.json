@@ -1,0 +1,985 @@
+[
+ {
+  "id": "4.3-q-01",
+  "type": "mcq",
+  "objective": "Narrative and numbers",
+  "difficulty": 1,
+  "prompt": "What does Damodaran's narrative-to-numbers method start with?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A clear story of how the investment creates value",
+    "correct": true,
+    "why": "Then test it and turn it into drivers."
+   },
+   {
+    "id": "b",
+    "text": "A spreadsheet template",
+    "correct": false,
+    "why": "Numbers come after the story."
+   },
+   {
+    "id": "c",
+    "text": "A discount rate",
+    "correct": false,
+    "why": "One input among many."
+   },
+   {
+    "id": "d",
+    "text": "Comparable companies",
+    "correct": false,
+    "why": "Not the starting point."
+   }
+  ],
+  "explanation": "Story first."
+ },
+ {
+  "id": "4.3-q-02",
+  "type": "mcq",
+  "objective": "Narrative and numbers",
+  "difficulty": 1,
+  "prompt": "What are the three tests of a story?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Possible, plausible, probable",
+    "correct": true,
+    "why": "Could it happen, has something like it happened, is it likely enough?"
+   },
+   {
+    "id": "b",
+    "text": "Cheap, fast, good",
+    "correct": false,
+    "why": "A project triangle."
+   },
+   {
+    "id": "c",
+    "text": "Past, present, future",
+    "correct": false,
+    "why": "Not the tests."
+   },
+   {
+    "id": "d",
+    "text": "Revenue, cost, profit",
+    "correct": false,
+    "why": "Not the tests."
+   }
+  ],
+  "explanation": "Possible, plausible, probable."
+ },
+ {
+  "id": "4.3-q-03",
+  "type": "numeric",
+  "objective": "Narrative and numbers",
+  "difficulty": 1,
+  "prompt": "A kitchen serves 4,000 meals a day for 190 school days. Meals a year at full capacity?",
+  "answer": {
+   "value": 760000,
+   "tolerance": 0,
+   "unit": "meals",
+   "calc": "fullMeals"
+  },
+  "explanation": "4,000 × 190 = 760,000."
+ },
+ {
+  "id": "4.3-q-04",
+  "type": "numeric",
+  "objective": "Narrative and numbers",
+  "difficulty": 1,
+  "prompt": "Ten kitchens of 4,000 meals a day reach how many children a day?",
+  "answer": {
+   "value": 40000,
+   "tolerance": 0,
+   "unit": "children",
+   "calc": "childrenPerDay"
+  },
+  "explanation": "40,000."
+ },
+ {
+  "id": "4.3-q-05",
+  "type": "numeric",
+  "objective": "Narrative and numbers",
+  "difficulty": 2,
+  "prompt": "Year 1 runs at 60% of 760,000 meals with KES 5 contribution a meal and KES 1.8m fixed costs. Net cash flow?",
+  "answer": {
+   "value": 480000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "cf1"
+  },
+  "explanation": "0.6 × 760,000 × 5 − 1,800,000 = 480,000."
+ },
+ {
+  "id": "4.3-q-06",
+  "type": "numeric",
+  "objective": "Narrative and numbers",
+  "difficulty": 2,
+  "prompt": "Year 2 runs at 85%. Net cash flow?",
+  "answer": {
+   "value": 1430000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "cf2"
+  },
+  "explanation": "0.85 × 760,000 × 5 − 1,800,000 = 1,430,000."
+ },
+ {
+  "id": "4.3-q-07",
+  "type": "numeric",
+  "objective": "Narrative and numbers",
+  "difficulty": 2,
+  "prompt": "From year 3, full capacity. Net cash flow?",
+  "answer": {
+   "value": 2000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "cf3"
+  },
+  "explanation": "760,000 × 5 − 1,800,000 = 2,000,000."
+ },
+ {
+  "id": "4.3-q-08",
+  "type": "mcq",
+  "objective": "Narrative and numbers",
+  "difficulty": 2,
+  "prompt": "Why does a non-profit use NPV for new kitchens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Surplus funds future meals and the money has other uses; NPV at a hurdle rate checks value is preserved, alongside impact",
+    "correct": true,
+    "why": "Value and impact together."
+   },
+   {
+    "id": "b",
+    "text": "To pay shareholders",
+    "correct": false,
+    "why": "An NGO has none."
+   },
+   {
+    "id": "c",
+    "text": "Because donors require IRR only",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "d",
+    "text": "It shouldn't; only impact matters",
+    "correct": false,
+    "why": "Wasted money feeds fewer children."
+   }
+  ],
+  "explanation": "Value plus impact."
+ },
+ {
+  "id": "4.3-q-09",
+  "type": "spot-error",
+  "objective": "Narrative and numbers",
+  "difficulty": 3,
+  "prompt": "Existing kitchens earn KES 4.50 a meal, but the new-kitchen model assumes KES 5.00 with no explanation. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "An assumption out of line with history needs a reason, or it should be changed",
+    "correct": true,
+    "why": "Check against history."
+   },
+   {
+    "id": "b",
+    "text": "Nothing; new kitchens are always better",
+    "correct": false,
+    "why": "Needs evidence."
+   },
+   {
+    "id": "c",
+    "text": "KES 5.00 is too round",
+    "correct": false,
+    "why": "Roundness isn't the issue."
+   },
+   {
+    "id": "d",
+    "text": "Contribution doesn't matter",
+    "correct": false,
+    "why": "It's the key driver."
+   }
+  ],
+  "explanation": "Plausibility check."
+ },
+ {
+  "id": "4.3-q-10",
+  "type": "mcq",
+  "objective": "Narrative and numbers",
+  "difficulty": 2,
+  "prompt": "What's the contribution per meal made of here?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Parent fee KES 15 + donor grant KES 14 − food, gas and serving KES 24 = KES 5",
+    "correct": true,
+    "why": "Income per meal minus variable cost."
+   },
+   {
+    "id": "b",
+    "text": "Revenue only",
+    "correct": false,
+    "why": "Ignores costs."
+   },
+   {
+    "id": "c",
+    "text": "Fixed costs per meal",
+    "correct": false,
+    "why": "Fixed costs are separate."
+   },
+   {
+    "id": "d",
+    "text": "Capex per meal",
+    "correct": false,
+    "why": "Capex is separate."
+   }
+  ],
+  "explanation": "Per-meal economics."
+ },
+ {
+  "id": "4.3-q-11",
+  "type": "mcq",
+  "objective": "Investment case",
+  "difficulty": 1,
+  "prompt": "Which measure is the decision rule for value?",
+  "options": [
+   {
+    "id": "a",
+    "text": "NPV at the hurdle rate",
+    "correct": true,
+    "why": "Positive means value created."
+   },
+   {
+    "id": "b",
+    "text": "Payback",
+    "correct": false,
+    "why": "A risk measure."
+   },
+   {
+    "id": "c",
+    "text": "Revenue growth",
+    "correct": false,
+    "why": "Not value."
+   },
+   {
+    "id": "d",
+    "text": "Number of kitchens",
+    "correct": false,
+    "why": "Not value."
+   }
+  ],
+  "explanation": "NPV decides."
+ },
+ {
+  "id": "4.3-q-12",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "PV of ten years' cash flows per kitchen is KES 8,660,301 and capex KES 8,000,000. NPV per kitchen?",
+  "answer": {
+   "value": 660301,
+   "tolerance": 5,
+   "unit": "KES",
+   "calc": "npvKitchen"
+  },
+  "explanation": "8,660,301 − 8,000,000 = 660,301."
+ },
+ {
+  "id": "4.3-q-13",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "NPV for ten identical kitchens?",
+  "answer": {
+   "value": 6603015,
+   "tolerance": 10,
+   "unit": "KES",
+   "calc": "npvAll"
+  },
+  "explanation": "10 × 660,301 = 6,603,015."
+ },
+ {
+  "id": "4.3-q-14",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "Cumulative cash is 7,910,000 after five years and year 6 adds 2,000,000. Payback on KES 8m? (2 dp)",
+  "answer": {
+   "value": 5.05,
+   "tolerance": 0.01,
+   "unit": "years",
+   "calc": "paybackYears"
+  },
+  "explanation": "5 + 90,000 ÷ 2,000,000 = 5.05 years."
+ },
+ {
+  "id": "4.3-q-15",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 3,
+  "prompt": "What IRR does the per-kitchen cash flow earn? (1 dp; use the model)",
+  "answer": {
+   "value": 15.8,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "irrPct"
+  },
+  "explanation": "About 15.8%, against a 14% hurdle."
+ },
+ {
+  "id": "4.3-q-16",
+  "type": "mcq",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "Why is payback not a measure of value?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It ignores cash after payback and the time value of money",
+    "correct": true,
+    "why": "A risk measure."
+   },
+   {
+    "id": "b",
+    "text": "It's always wrong",
+    "correct": false,
+    "why": "It's useful for exposure."
+   },
+   {
+    "id": "c",
+    "text": "It uses the hurdle rate",
+    "correct": false,
+    "why": "Simple payback doesn't."
+   },
+   {
+    "id": "d",
+    "text": "It includes residual value",
+    "correct": false,
+    "why": "It doesn't."
+   }
+  ],
+  "explanation": "Payback ≠ value."
+ },
+ {
+  "id": "4.3-q-17",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "With KES 6 contribution a meal, what's NPV per kitchen? (Use the model or illustration.)",
+  "answer": {
+   "value": 4270163,
+   "tolerance": 10,
+   "unit": "KES",
+   "calc": "npv6"
+  },
+  "explanation": "KES 4,270,163."
+ },
+ {
+  "id": "4.3-q-18",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "With KES 4 contribution, NPV per kitchen?",
+  "answer": {
+   "value": -2949560,
+   "tolerance": 10,
+   "unit": "KES",
+   "calc": "npv4"
+  },
+  "explanation": "−KES 2,949,560."
+ },
+ {
+  "id": "4.3-q-19",
+  "type": "numeric",
+  "objective": "Investment case",
+  "difficulty": 3,
+  "prompt": "At a 16% hurdle rate (KES 5 contribution), NPV per kitchen?",
+  "answer": {
+   "value": -67493,
+   "tolerance": 10,
+   "unit": "KES",
+   "calc": "npvR16"
+  },
+  "explanation": "−KES 67,493: just negative."
+ },
+ {
+  "id": "4.3-q-20",
+  "type": "mcq",
+  "objective": "Investment case",
+  "difficulty": 2,
+  "prompt": "Why include ramp-up (60%, then 85%)?",
+  "options": [
+   {
+    "id": "a",
+    "text": "New kitchens take time to fill; full capacity in year 1 would overstate value",
+    "correct": true,
+    "why": "Realism protects the board."
+   },
+   {
+    "id": "b",
+    "text": "It makes the numbers bigger",
+    "correct": false,
+    "why": "It makes them smaller."
+   },
+   {
+    "id": "c",
+    "text": "Boards require exactly 60%",
+    "correct": false,
+    "why": "There's no such rule."
+   },
+   {
+    "id": "d",
+    "text": "To lengthen the model",
+    "correct": false,
+    "why": "Not the reason."
+   }
+  ],
+  "explanation": "Ramp-up matters."
+ },
+ {
+  "id": "4.3-q-21",
+  "type": "mcq",
+  "objective": "Investment case",
+  "difficulty": 3,
+  "prompt": "The model has no residual value after year 10. How should the memo treat that?",
+  "options": [
+   {
+    "id": "a",
+    "text": "State it as a cautious assumption; residual value would raise NPV",
+    "correct": true,
+    "why": "Transparency."
+   },
+   {
+    "id": "b",
+    "text": "Hide it",
+    "correct": false,
+    "why": "Readers deserve to know."
+   },
+   {
+    "id": "c",
+    "text": "Add a large residual to make NPV look better",
+    "correct": false,
+    "why": "That's bias, not analysis."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't matter",
+    "correct": false,
+    "why": "It affects value."
+   }
+  ],
+  "explanation": "State assumptions."
+ },
+ {
+  "id": "4.3-q-22",
+  "type": "mcq",
+  "objective": "Risks and phasing",
+  "difficulty": 1,
+  "prompt": "What's the break-even contribution?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The contribution per meal at which NPV is zero",
+    "correct": true,
+    "why": "Margin of safety."
+   },
+   {
+    "id": "b",
+    "text": "The average fee",
+    "correct": false,
+    "why": "Not the definition."
+   },
+   {
+    "id": "c",
+    "text": "The donor grant",
+    "correct": false,
+    "why": "That's an input, not the break-even."
+   },
+   {
+    "id": "d",
+    "text": "The food cost",
+    "correct": false,
+    "why": "That's an input, not the break-even."
+   }
+  ],
+  "explanation": "NPV = 0."
+ },
+ {
+  "id": "4.3-q-23",
+  "type": "numeric",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Using Goal Seek, at what contribution per meal is NPV per kitchen zero? (2 dp)",
+  "answer": {
+   "value": 4.82,
+   "tolerance": 0.005,
+   "unit": "KES",
+   "calc": "beContrib"
+  },
+  "explanation": "KES 4.82."
+ },
+ {
+  "id": "4.3-q-24",
+  "type": "numeric",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Base contribution is KES 5.00; break-even KES 4.82. Headroom as a percentage? (1 dp)",
+  "answer": {
+   "value": 3.7,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "contribHeadroomPct"
+  },
+  "explanation": "(5.00 − 4.817) ÷ 5.00 = 3.7%."
+ },
+ {
+  "id": "4.3-q-25",
+  "type": "numeric",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Downside: fees fall 10% (of KES 15) and food rises 3% (of KES 24). New contribution?",
+  "answer": {
+   "value": 2.78,
+   "tolerance": 0.001,
+   "unit": "KES",
+   "calc": "downContrib"
+  },
+  "explanation": "5 − 1.50 − 0.72 = 2.78."
+ },
+ {
+  "id": "4.3-q-26",
+  "type": "numeric",
+  "objective": "Risks and phasing",
+  "difficulty": 3,
+  "prompt": "NPV for ten kitchens in the downside?",
+  "answer": {
+   "value": -73535920,
+   "tolerance": 100,
+   "unit": "KES",
+   "calc": "npvDownAll"
+  },
+  "explanation": "About −KES 73.5m."
+ },
+ {
+  "id": "4.3-q-27",
+  "type": "numeric",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "In a phased plan, three kitchens open first. Capex at risk?",
+  "answer": {
+   "value": 24000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "capexAtRiskPhased"
+  },
+  "explanation": "3 × 8,000,000 = 24,000,000."
+ },
+ {
+  "id": "4.3-q-28",
+  "type": "mcq",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Why does phasing add value beyond its simple NPV?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It gives the board the option to stop after learning, so the downside hits 3 kitchens, not 10",
+    "correct": true,
+    "why": "Option value."
+   },
+   {
+    "id": "b",
+    "text": "It always has a higher NPV",
+    "correct": false,
+    "why": "Here it's slightly lower in the base."
+   },
+   {
+    "id": "c",
+    "text": "It avoids all risk",
+    "correct": false,
+    "why": "Three kitchens are still at risk."
+   },
+   {
+    "id": "d",
+    "text": "It removes the need for a gate",
+    "correct": false,
+    "why": "The gate is essential."
+   }
+  ],
+  "explanation": "Learn before you commit."
+ },
+ {
+  "id": "4.3-q-29",
+  "type": "mcq",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Which is a good gate for opening the other seven kitchens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "After 12 months, contribution at least KES 5.00 a meal and uptake on plan across the pilots",
+    "correct": true,
+    "why": "Measurable."
+   },
+   {
+    "id": "b",
+    "text": "\"If things go well\"",
+    "correct": false,
+    "why": "Not measurable."
+   },
+   {
+    "id": "c",
+    "text": "When the CEO feels ready",
+    "correct": false,
+    "why": "Subjective."
+   },
+   {
+    "id": "d",
+    "text": "After the next election",
+    "correct": false,
+    "why": "Irrelevant."
+   }
+  ],
+  "explanation": "Numeric gates."
+ },
+ {
+  "id": "4.3-q-30",
+  "type": "mcq",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Which mitigation most improves the case?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Negotiating KES 1 more per meal from the donor (contribution 5 → 6)",
+    "correct": true,
+    "why": "Contribution is the swing driver."
+   },
+   {
+    "id": "b",
+    "text": "Painting the kitchens",
+    "correct": false,
+    "why": "Not a financial driver."
+   },
+   {
+    "id": "c",
+    "text": "Extending the model to 20 years without evidence",
+    "correct": false,
+    "why": "Inflates value artificially."
+   },
+   {
+    "id": "d",
+    "text": "Lowering the hurdle rate to 10%",
+    "correct": false,
+    "why": "Moves the goalposts."
+   }
+  ],
+  "explanation": "Work on the key driver."
+ },
+ {
+  "id": "4.3-q-31",
+  "type": "spot-error",
+  "objective": "Risks and phasing",
+  "difficulty": 3,
+  "prompt": "A memo shows only the base NPV of KES 6.6m and recommends opening all ten kitchens. What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Break-even, the downside and a phased option; the margin is only 3.7%",
+    "correct": true,
+    "why": "Show fragility."
+   },
+   {
+    "id": "b",
+    "text": "A bigger NPV",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "c",
+    "text": "More decimals",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "d",
+    "text": "A logo",
+    "correct": false,
+    "why": "Not the issue."
+   }
+  ],
+  "explanation": "Show risk."
+ },
+ {
+  "id": "4.3-q-32",
+  "type": "mcq",
+  "objective": "Risks and phasing",
+  "difficulty": 2,
+  "prompt": "Which non-financial risk belongs in the memo?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Child safeguarding and food safety in new kitchens",
+    "correct": true,
+    "why": "Real risks with owners."
+   },
+   {
+    "id": "b",
+    "text": "The colour of the uniforms",
+    "correct": false,
+    "why": "Too trivial for a board memo."
+   },
+   {
+    "id": "c",
+    "text": "The CEO's holiday",
+    "correct": false,
+    "why": "Irrelevant."
+   },
+   {
+    "id": "d",
+    "text": "The font of the memo",
+    "correct": false,
+    "why": "Too trivial for a board memo."
+   }
+  ],
+  "explanation": "Operational and reputational risks."
+ },
+ {
+  "id": "4.3-q-33",
+  "type": "mcq",
+  "objective": "Board memo",
+  "difficulty": 1,
+  "prompt": "Where does the recommendation go?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The first lines of page 1",
+    "correct": true,
+    "why": "Answer first."
+   },
+   {
+    "id": "b",
+    "text": "The last page",
+    "correct": false,
+    "why": "Too late: readers stop earlier."
+   },
+   {
+    "id": "c",
+    "text": "The appendix",
+    "correct": false,
+    "why": "Hidden where few will look."
+   },
+   {
+    "id": "d",
+    "text": "Nowhere; let the board decide",
+    "correct": false,
+    "why": "Boards expect a recommendation."
+   }
+  ],
+  "explanation": "Page 1."
+ },
+ {
+  "id": "4.3-q-34",
+  "type": "mcq",
+  "objective": "Board memo",
+  "difficulty": 1,
+  "prompt": "What's \"board-ready\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Approvable as written by a board member reading page 1",
+    "correct": true,
+    "why": "This module's proof of mastery."
+   },
+   {
+    "id": "b",
+    "text": "Printed in colour",
+    "correct": false,
+    "why": "Format isn't readiness."
+   },
+   {
+    "id": "c",
+    "text": "More than 20 pages",
+    "correct": false,
+    "why": "Length isn't readiness."
+   },
+   {
+    "id": "d",
+    "text": "Signed by finance",
+    "correct": false,
+    "why": "Content matters."
+   }
+  ],
+  "explanation": "Approvable as written."
+ },
+ {
+  "id": "4.3-q-35",
+  "type": "mcq",
+  "objective": "Board memo",
+  "difficulty": 2,
+  "prompt": "Which ask can a board pass as written?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Approve KES 24m for three pilot kitchens and authorise the CEO to seek KES 1 more per meal by 30 June\"",
+    "correct": true,
+    "why": "A clear resolution."
+   },
+   {
+    "id": "b",
+    "text": "\"Please consider kitchens\"",
+    "correct": false,
+    "why": "Too vague to pass."
+   },
+   {
+    "id": "c",
+    "text": "\"We need more money\"",
+    "correct": false,
+    "why": "Unspecific."
+   },
+   {
+    "id": "d",
+    "text": "\"Discuss\"",
+    "correct": false,
+    "why": "Not a decision."
+   }
+  ],
+  "explanation": "Specific resolutions."
+ },
+ {
+  "id": "4.3-q-36",
+  "type": "mcq",
+  "objective": "Board memo",
+  "difficulty": 2,
+  "prompt": "How should numbers appear in the memo body?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Rounded (KES 6.6m), consistent, traceable to the model",
+    "correct": true,
+    "why": "Readable and checkable."
+   },
+   {
+    "id": "b",
+    "text": "To the shilling (KES 6,603,014.68)",
+    "correct": false,
+    "why": "False precision."
+   },
+   {
+    "id": "c",
+    "text": "Mixed units",
+    "correct": false,
+    "why": "Confusing."
+   },
+   {
+    "id": "d",
+    "text": "Without sources",
+    "correct": false,
+    "why": "Untraceable."
+   }
+  ],
+  "explanation": "Rounded and traceable."
+ },
+ {
+  "id": "4.3-q-37",
+  "type": "mcq",
+  "objective": "Board memo",
+  "difficulty": 2,
+  "prompt": "Why state the case against as well as for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A board trusts a balanced memo; a hidden downside destroys trust when it emerges",
+    "correct": true,
+    "why": "Credibility."
+   },
+   {
+    "id": "b",
+    "text": "To fill space",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "c",
+    "text": "Boards like long memos",
+    "correct": false,
+    "why": "They don't."
+   },
+   {
+    "id": "d",
+    "text": "It's optional",
+    "correct": false,
+    "why": "It's essential."
+   }
+  ],
+  "explanation": "Balance."
+ },
+ {
+  "id": "4.3-q-38",
+  "type": "mcq",
+  "objective": "Board memo",
+  "difficulty": 3,
+  "prompt": "Before sending the memo, what check should you run?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Every number against the model, every sign, every claim (the module 3.6 checklist)",
+    "correct": true,
+    "why": "Accuracy before sending."
+   },
+   {
+    "id": "b",
+    "text": "A spell-check only",
+    "correct": false,
+    "why": "Not enough."
+   },
+   {
+    "id": "c",
+    "text": "Ask an AI if it's good",
+    "correct": false,
+    "why": "Not a verification."
+   },
+   {
+    "id": "d",
+    "text": "None",
+    "correct": false,
+    "why": "Risky: errors reach the board."
+   }
+  ],
+  "explanation": "Verify."
+ },
+ {
+  "id": "4.3-q-39",
+  "type": "case",
+  "objective": "Board memo",
+  "difficulty": 3,
+  "prompt": "Write the page-1 opening of the ten-kitchens memo (under 150 words).",
+  "modelAnswer": "Recommendation: approve three pilot kitchens now (KES 24m), with a decision on seven more in 12 months if the pilots earn at least KES 5.00 a meal with uptake on plan. Why: ten kitchens would feed 40,000 more children a day; the base case gives NPV KES 6.6m at our 14% hurdle (IRR 15.8%, payback 5.0 years). But the margin is thin: value disappears at KES 4.82 a meal, 3.7% below plan, and a fee and food downside (fees −10%, food +3%) would lose about KES 73.5m of value. Phasing limits exposure to KES 24m and lets us learn first. Ask: approve KES 24m and mandate the CEO to seek KES 1 more per meal from the main donor by 30 June (at KES 6, NPV rises to KES 4.3m per kitchen).",
+  "rubric": [
+   "Recommendation and decision first",
+   "Impact and value numbers correct",
+   "Break-even and downside stated honestly",
+   "Phasing and a measurable gate",
+   "A passable ask with amount and date"
+  ],
+  "explanation": "Approvable from page 1."
+ },
+ {
+  "id": "4.3-q-40",
+  "type": "case",
+  "objective": "Risks and phasing",
+  "difficulty": 3,
+  "prompt": "Build the risk table for the memo: four risks, effect, mitigation, owner.",
+  "modelAnswer": "Fees fall 10%: contribution −KES 1.50 a meal → phase and fee-collection plan (Programmes). Food +3%: −KES 0.72 → fixed-price contracts for year 1 (Procurement). Slow uptake: year-1 cash below KES 480k → pilot sites with signed schools (Operations). Grant not renewed: contribution falls sharply → multi-year grant negotiation (CEO). Plus non-financial: safeguarding and food safety → training and audits (Operations).",
+  "rubric": [
+   "Effects sized in KES per meal or cash",
+   "Mitigations that change the numbers",
+   "An owner for each",
+   "At least one non-financial risk"
+  ],
+  "explanation": "Risks with owners."
+ }
+]

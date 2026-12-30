@@ -1,0 +1,282 @@
+## mcq | Partner role | 1
+What distinguishes a business partner from a scorekeeper?
++ The partner helps managers make decisions and follows up on the result :: Decisions, not just reports.
+- The partner produces more reports :: More reports isn't partnering.
+- The partner works fewer hours :: Hours aren't the difference.
+- The partner never closes the books :: Partners still rely on accurate numbers.
+= Decision support.
+
+## mcq | Partner role | 1
+Which comes first in building trust as a partner?
++ Reliable, checked numbers :: One wrong number costs months of trust.
+- A nice slide template :: Presentation follows accuracy.
+- Strong opinions :: Opinions without accuracy don't persuade.
+- A big title :: Titles don't earn trust.
+= Accuracy first.
+
+## numeric | Partner role | 1 | reportingShare | 60 | 0 | %
+Reporting takes 96 of your 160 hours a month. What share of your time is that?
+= 96 ÷ 160 = 60%.
+
+## numeric | Partner role | 2 | hoursPartneringTarget | 64 | 0 | hours
+If you aim for 40% of 160 hours on work with the business, how many hours is that?
+= 160 × 0.4 = 64.
+
+## mcq | Partner role | 2
+How do analysts usually free time for partnering?
++ Automating repeatable reporting (Power Query, Python, controlled AI drafting) :: Buy back hours.
+- Working weekends forever :: Not sustainable.
+- Skipping reconciliations :: Accuracy suffers.
+- Stopping the month-end close :: Essential work.
+= Automate to partner.
+
+## mcq | Partner role | 2
+Who should make the decision on Kayole's portioning?
++ The kitchen lead, with finance's numbers and options :: She owns the kitchen.
+- The FP&A analyst :: Finance advises; operations decides.
+- The donor :: Not their operational decision.
+- Nobody; leave it :: Inaction costs money.
+= Managers decide.
+
+## mcq | Partner role | 2
+What share of organisations named business partnering a priority skill in the 2024 FP&A Trends Survey?
++ About half :: 50% in 2024, up from 41% in 2023.
+- Almost none :: Far more than that: half.
+- All of them :: Half, not all.
+- About a tenth :: Much higher.
+= Partnering is a priority.
+
+## spot-error | Partner role | 3
+An analyst sends a 40-page monthly report to every manager and says, "I'm partnering with the business." What's missing?
++ Conversations, decisions and follow-up; reports alone don't change decisions :: Partnering is a relationship.
+- More pages :: More pages make the problem worse.
+- Colour :: Not the issue.
+- A cover letter :: Not the issue.
+= Reports aren't partnering.
+
+## mcq | Partner role | 2
+How can your accounting work become partnering?
++ Turn your closeness to transactions into insight managers can act on :: "Your gas per meal is 20% higher; here's why."
+- By keeping the detail to yourself :: Insight must be shared.
+- By posting faster :: Speed alone isn't insight.
+- It can't :: It's the foundation.
+= From detail to insight.
+
+## mcq | Operation and drivers | 1
+Why translate "KES 34,200 adverse usage variance" into "3 extra grams of rice a plate"?
++ Kitchen leads control grams, not account codes :: Speak their units.
+- Grams are more accurate :: Same fact, different unit.
+- Auditors require grams :: Not the reason.
+- To hide the cost :: Show both.
+= Translate to drivers.
+
+## numeric | Operation and drivers | 1 | kgPerGram | 76 | 0 | kg
+One extra gram of rice on each of 76,000 plates a month is how many kilograms?
+= 76,000 ÷ 1,000 = 76 kg.
+
+## numeric | Operation and drivers | 2 | costPerGram | 11400 | 0 | KES
+At KES 150/kg, what does one extra gram per plate cost a month on 76,000 plates?
+= 76 × 150 = 11,400.
+
+## numeric | Operation and drivers | 2 | excessFeb | 34200 | 0 | KES
+Kayole served 78 g against a 75 g standard on 76,000 plates at KES 150/kg. Excess cost a month?
+= 3 × 76 × 150 = 34,200.
+
+## numeric | Operation and drivers | 2 | fullYearValue | 307800 | 0 | KES
+If the 3-gram drift continued for nine operating months, what would it cost?
+= 34,200 × 9 = 307,800.
+
+## mcq | Operation and drivers | 2
+Which is the best way to learn how a kitchen really works?
++ Spend a morning there watching serving, weighing and deliveries :: Go and see.
+- Read more reports :: Reports describe, they don't explain.
+- Email a survey :: Less rich than seeing it.
+- Wait for the auditor's report :: Too late and too narrow.
+= Go and see.
+
+## mcq | Operation and drivers | 2
+Which five KPIs suit a school-feeding kitchen best?
++ Cost per meal, meals vs plan (uptake), grams per plate vs recipe, gas cost per meal, fee collection rate :: Drivers managers can move.
+- Revenue, EBITDA, share price, P/E, market cap :: Wrong organisation.
+- Number of emails, meetings, slides, reports, calls :: Activity, not outcomes.
+- Only cost per meal :: One KPI misses quality and volume.
+= Few, owned, controllable.
+
+## mcq | Operation and drivers | 3
+Portions grew because older pupils complained they were hungry. What should the partner do?
++ Explore options with nutrition and operations, such as a recipe or plate-size change, not just smaller scoops :: Understand the constraint.
+- Insist on 75 g regardless :: Ignores a real need.
+- Ignore it :: The cost continues.
+- Report the kitchen lead :: Damages trust.
+= Causes shape solutions.
+
+## mcq | Operation and drivers | 2
+Why add a quality KPI (nutrition or satisfaction) alongside cost KPIs?
++ So cost savings don't quietly harm the children the programme serves :: Balance cost and impact.
+- To make the dashboard longer :: Not the reason.
+- Because donors dislike cost KPIs :: Donors value both.
+- It's legally required :: Not the reason.
+= Balance.
+
+## mcq | Operation and drivers | 1
+What's an operational driver?
++ A quantity managers control that drives cost or output, like grams per plate :: The levers managers pull.
+- An account code :: That's a ledger label.
+- A delivery truck driver :: Not this sense.
+- The budget total :: An output, not a driver.
+= Levers managers control.
+
+## mcq | Monthly review | 1
+What should you prepare for a monthly review?
++ Three numbers that matter, in a one-page pack sent ahead :: Focus beats volume.
+- Every report you have :: Overload hides what matters.
+- Nothing; improvise :: Unprepared reviews waste time.
+- A 30-slide deck to read aloud :: Not a conversation.
+= Few numbers, sent ahead.
+
+## mcq | Monthly review | 1
+What's the first thing to do in the meeting?
++ Ask what the manager is seeing, and listen :: They know what the ledger doesn't.
+- Present your conclusions :: Listen first.
+- Criticise last month's results :: Damages trust.
+- Talk about finance policy :: Off the point.
+= Ask, then listen.
+
+## numeric | Monthly review | 2 | savedMar | 11400 | 0 | KES
+March grams fell to 77 from 78. Saving against February's 34,200 excess?
+= Excess at 77 g = 22,800; saved 34,200 − 22,800 = 11,400.
+
+## numeric | Monthly review | 2 | savedApr | 28500 | 0 | KES
+April grams were 75.5. Saving against February?
+= Excess at 75.5 g = 5,700; saved 28,500.
+
+## numeric | Monthly review | 2 | savedMay | 31920 | 1 | KES
+May grams were 75.2. Saving against February?
+= Excess at 75.2 g = 2,280; saved 31,920.
+
+## numeric | Monthly review | 2 | savedTotal | 71820 | 1 | KES
+Total saved March to May?
+= 11,400 + 28,500 + 31,920 = 71,820.
+
+## mcq | Monthly review | 2
+What must be written down before leaving the review?
++ The decision, its owner and the date :: Otherwise nothing happens.
+- The weather :: Irrelevant.
+- Everyone's opinions in full :: Too much; record the decision.
+- Nothing :: Decisions get lost.
+= Decision, owner, date.
+
+## mcq | Monthly review | 2
+Why give options rather than one instruction?
++ People own and carry out decisions they choose :: Ownership.
+- Options take longer, which looks thorough :: Not the reason.
+- Finance can't decide anything :: Finance advises.
+- To avoid responsibility :: Options come with your view and values.
+= Options with values.
+
+## mcq | Monthly review | 2
+What's a decision log for?
++ Recording insights, decisions, owners, values and follow-ups as evidence of impact :: Your track record.
+- Logging hours worked :: That's a timesheet.
+- Listing complaints :: Not the purpose.
+- Replacing the budget :: Different tool.
+= Evidence of impact.
+
+## mcq | Monthly review | 3
+The savings came through. Who should hear first, and who gets credit?
++ The kitchen lead first; credit her decision in the report :: Builds the partnership.
+- Your boss first, with you taking credit :: Erodes trust.
+- The board, without mentioning her :: Unfair and damaging.
+- Nobody :: Results should be shared.
+= Credit the decision-maker.
+
+## spot-error | Monthly review | 2
+Every month the analyst presents new findings but never mentions last month's decisions. What's wrong?
++ No follow-up, so nobody knows if decisions worked :: Open with last month's results.
+- Too many findings :: Not the main issue.
+- Meetings are too short :: Not the issue.
+- Nothing :: The loop never closes.
+= Close the loop.
+
+## mcq | Ethics and influence | 1
+Which two principles matter most when you're asked to "be optimistic" in a forecast?
++ Integrity and objectivity :: Honesty and unbiased judgement.
+- Confidentiality and speed :: Speed isn't a principle.
+- Creativity and flexibility :: Not code principles.
+- Loyalty and silence :: Not the principles.
+= Integrity, objectivity.
+
+## mcq | Ethics and influence | 2
+Best response to "raise the forecast 10% for the donor report, we're sure it'll pick up"?
++ "Show me what's changed in the drivers; if the evidence supports it I'll update it, if not I can't" :: Engage with the business, hold the line on facts.
+- Raise it quietly :: Misleads donors.
+- Refuse to discuss it :: Damages the relationship unnecessarily.
+- Raise it by 5% as a compromise :: Still unsupported.
+= Evidence decides.
+
+## mcq | Ethics and influence | 2
+What does constructive challenge look like?
++ Questioning assumptions with data: "What would have to be true for fees to rise 10%?" :: Challenge ideas, not people.
+- Telling the manager they're wrong in front of their boss :: Surprises damage trust.
+- Agreeing with everything :: Not challenge.
+- Criticising personally :: Never: challenge ideas, not people.
+= Assumptions, with data.
+
+## mcq | Ethics and influence | 2
+A manager decides against your advice. What should you do?
++ Record your view and reasons in writing, then support the decision :: Their call; your record.
+- Refuse to help :: Damages the partnership.
+- Go over their head immediately :: Escalate only for serious issues.
+- Pretend you agreed :: Dishonest.
+= Disagree and commit, with a record.
+
+## mcq | Ethics and influence | 3
+When should you escalate to your manager or the financial controller?
++ When you're pressed to report something misleading to donors, auditors or the board :: Document and escalate.
+- When a manager disagrees with your option :: That's normal.
+- When a meeting runs late :: Too trivial to escalate.
+- Never :: Sometimes you must.
+= Misleading reporting.
+
+## mcq | Ethics and influence | 2
+How do you influence people you don't manage?
++ By being right, useful, fair and consistent :: Credibility, not authority.
+- By copying their boss on every email :: Feels like pressure.
+- By withholding numbers :: Damages trust.
+- By being loud :: Not influence.
+= Influence without authority.
+
+## mcq | Ethics and influence | 2
+Partnering gives you access to salaries and supplier terms. What applies?
++ Confidentiality: share only with people entitled to it :: A fundamental principle.
+- Share to build rapport :: That breaches confidentiality.
+- Post them in the team chat :: That breaches confidentiality.
+- Use them in your CV :: That breaches confidentiality.
+= Confidentiality.
+
+## case | Monthly review | 3
+Write the one-page review pack you'd send Kayole's kitchen lead before the April review.
+> Title: "Rice portions are down from 78 g to 77 g since the new scoops; KES 11,400 saved in March." Three numbers: cost per meal (latest), grams per plate 77 vs 75 standard, rice price. What changed: new 75 g scoops from March; weigh-in done on 18 of 20 days. Value: each gram is about KES 11,400 a month; at 75 g the full saving is KES 34,200 a month. One question for you: what's stopping us reaching 75 g: training, scoop supply or pupil demand? Options for discussion: refresher training for new servers; weigh-in at lunch as well as morning. Next steps from last time: owner kitchen lead; FP&A to report grams weekly.
+* Answer-first title with a number
+* Three operational numbers, including grams vs standard
+* Value of one gram in KES
+* One open question to the manager
+* Options and the follow-up on last month's decision
+= A pack that starts a conversation.
+
+## case | Ethics and influence | 3
+Use STAR to answer: "Tell me about a time you disagreed with a manager." Use the forecast request from lesson 4.
+> Situation: a programme manager wanted the Q3 meals forecast raised 10% for a donor report. Task: keep the forecast credible while supporting the programme. Action: I asked what had changed in the drivers; there was one signed new school, not three, so I updated meals for that school only (+3%), showed an upside scenario labelled clearly for the two schools still in negotiation, and explained why. Result: the donor report used the evidence-based forecast with the upside noted; actuals came within 2% of it, and the manager now brings me enrolment updates early. Learning: challenge with data and offer a constructive alternative.
+* STAR structure
+* Data-based challenge, not personal
+* Constructive alternative (scenario)
+* Measurable result and learning
+= Firm on facts, helpful to the business.
+
+## mcq | Monthly review | 3
+After two reviews, portions are still 78 g. What next?
++ Discuss it with the kitchen lead's manager after telling her you will :: Escalate carefully, without surprises.
+- Report her to the board :: Disproportionate.
+- Stop the reviews :: That gives up on the saving.
+- Change the standard to 78 g :: Hides the issue.
+= Careful escalation.

@@ -1,0 +1,75 @@
+{
+  "partner-shift": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "score", "label": "Scorekeeper: what happened", "x": 10, "y": 20, "w": 250, "h": 50 },
+      { "id": "explain", "label": "Explainer: why", "x": 280, "y": 20, "w": 250, "h": 50 },
+      { "id": "advise", "label": "Adviser: what to do", "x": 10, "y": 100, "w": 250, "h": 50 },
+      { "id": "partner", "label": "Partner: decides with them", "x": 280, "y": 100, "w": 250, "h": 50 },
+      { "id": "time", "label": "Time: from reporting to conversations", "x": 90, "y": 185, "w": 360, "h": 50 }
+    ],
+    "edges": [ { "from": "score", "to": "explain" }, { "from": "explain", "to": "advise" }, { "from": "advise", "to": "partner" } ],
+    "steps": [
+      { "caption": "Most finance roles start as scorekeepers: closing the month and reporting what happened. Essential, but nobody changes a decision because of a trial balance.", "active": ["score"] },
+      { "caption": "Explainer: 'rice cost KES 93k more because of price and portioning.' Useful, still looking backwards.", "active": ["score", "explain"] },
+      { "caption": "Adviser: 'retrain servers on 75 g scoops; re-tender rice.' Now the analysis points somewhere.", "active": ["explain", "advise"] },
+      { "caption": "Partner: in the room when the kitchen lead decides, with the numbers, the trade-offs and the follow-up. That's the goal of this module.", "active": ["advise", "partner"] },
+      { "caption": "It needs time. If reporting takes 96 of your 160 hours a month (60%), automate it (modules 1.5, 3.3, 3.6) to free hours for conversations.", "active": ["score", "partner", "time"], "values": { "time": "96 of 160 hours = 60%" } }
+    ]
+  },
+  "portion": {
+    "kind": "calc",
+    "formula": "Excess cost a month = (grams served − 75 g standard) × plates ÷ 1,000 × rice price per kg. One gram on 76,000 plates is 76 kg of rice: KES 11,400 a month at KES 150/kg.",
+    "inputs": [
+      { "id": "g", "label": "Grams of rice per standard plate", "min": 73, "max": 82, "step": 0.1, "value": 78 },
+      { "id": "p", "label": "Standard plates a month", "min": 40000, "max": 120000, "step": 1000, "value": 76000 },
+      { "id": "k", "label": "Rice price (KES/kg)", "min": 120, "max": 200, "step": 1, "value": 150 },
+      { "id": "mo", "label": "Operating months a year", "min": 6, "max": 12, "step": 1, "value": 9 }
+    ],
+    "formulas": [
+      { "id": "kg", "expr": "(g - 75) * p / 1000" },
+      { "id": "month", "expr": "kg * k" },
+      { "id": "year", "expr": "month * mo" }
+    ],
+    "outputs": [
+      { "id": "kg", "label": "Extra rice a month (kg)", "format": "num", "good": "neg" },
+      { "id": "month", "label": "Excess cost a month", "format": "kes", "good": "neg" },
+      { "id": "year", "label": "Excess cost a year", "format": "kes", "good": "neg" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "A month", "id": "month" }, { "label": "A year", "id": "year" } ] }
+  },
+  "review": {
+    "kind": "steps", "width": 540, "height": 260,
+    "nodes": [
+      { "id": "prep", "label": "1. Prepare: 3 numbers", "x": 10, "y": 20, "w": 250, "h": 50 },
+      { "id": "listen", "label": "2. Ask, then listen", "x": 280, "y": 20, "w": 250, "h": 50 },
+      { "id": "options", "label": "3. Options with costs", "x": 10, "y": 100, "w": 250, "h": 50 },
+      { "id": "decide", "label": "4. Decision, owner, date", "x": 280, "y": 100, "w": 250, "h": 50 },
+      { "id": "follow", "label": "5. Follow up with the result", "x": 140, "y": 185, "w": 260, "h": 50 }
+    ],
+    "edges": [ { "from": "prep", "to": "listen" }, { "from": "listen", "to": "options" }, { "from": "options", "to": "decide" }, { "from": "decide", "to": "follow" } ],
+    "steps": [
+      { "caption": "Before the Kayole review, pick three numbers that matter: cost per meal 30.80, rice grams per plate 78 vs 75, rice price 160 vs 150.", "active": ["prep"], "values": { "prep": "30.80 · 78 g · 160" } },
+      { "caption": "Ask the kitchen lead what she sees before showing your view. She explains: new servers, bigger scoops, nobody weighing plates.", "active": ["prep", "listen"] },
+      { "caption": "Put options on the table with their value: re-training (about KES 34,200 a month at stake), weighing a sample of plates daily, smaller scoops.", "active": ["listen", "options"], "values": { "options": "KES 34,200 a month" } },
+      { "caption": "She decides: new 75 g scoops and a 10-plate weigh-in each morning, starting in March. Write down the owner and the date.", "active": ["options", "decide"], "values": { "decide": "Kitchen lead · 1 Mar" } },
+      { "caption": "Follow up every month: 77 g in March, 75.5 g in April, 75.2 g in May. KES 71,820 saved so far. Share the result with her first.", "active": ["decide", "follow"], "values": { "follow": "KES 71,820 saved" } }
+    ]
+  },
+  "ethics": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "ask", "label": "The request", "x": 10, "y": 20, "w": 160, "h": 56 },
+      { "id": "risk", "label": "Which principle?", "x": 190, "y": 20, "w": 160, "h": 56 },
+      { "id": "resp", "label": "Your response", "x": 370, "y": 20, "w": 160, "h": 56 },
+      { "id": "esc", "label": "Escalate if pressed", "x": 190, "y": 150, "w": 160, "h": 56 }
+    ],
+    "edges": [ { "from": "ask", "to": "risk" }, { "from": "risk", "to": "resp" }, { "from": "resp", "to": "esc" } ],
+    "steps": [
+      { "caption": "Partnering means being close to the business. Closeness brings pressure. A programme manager asks you to raise the forecast for a donor report.", "active": ["ask"] },
+      { "caption": "Two principles of your professional code are at stake: integrity (being straightforward and honest) and objectivity (not letting pressure override judgement).", "active": ["ask", "risk"] },
+      { "caption": "Respond with the business, not against it: 'Show me what's changed in the drivers. If enrolment is really up, I'll update it; if not, I can't.'", "active": ["risk", "resp"] },
+      { "caption": "If pressed to report numbers you don't believe, document it and raise it with your manager or the financial controller. Your credibility is your value as a partner.", "active": ["resp", "esc"] }
+    ]
+  }
+}

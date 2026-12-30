@@ -1,0 +1,290 @@
+## mcq | Technical answers | 1
+What should you say first when answering "depreciation rises by 10"?
++ Your tax rate assumption :: Every later number depends on it.
+- The answer for the balance sheet :: Start with the income statement.
+- That it depends :: True but unhelpful without assumptions.
+- The company's name :: Irrelevant.
+= State assumptions.
+
+## numeric | Technical answers | 1 | depNi | -7 | 0 | 
+Depreciation rises by 10 at a 30% tax rate. Change in net income?
+= −10 × (1 − 0.3) = −7.
+
+## numeric | Technical answers | 1 | depCash | 3 | 0 | 
+Same case. Change in cash?
+= Net income −7 + depreciation 10 = +3 (the tax saved).
+
+## numeric | Technical answers | 2 | depAssets | -7 | 0 | 
+Same case. Change in total assets?
+= Cash +3, PP&E −10 = −7.
+
+## numeric | Technical answers | 2 | depRe | -7 | 0 | 
+Same case. Change in retained earnings?
+= Equal to the change in net income: −7.
+
+## mcq | Technical answers | 2
+Why does cash rise when depreciation rises?
++ Depreciation isn't cash, but it reduces tax paid :: The tax shield.
+- Depreciation is a cash inflow :: It's a non-cash expense.
+- PP&E is sold :: Nothing is sold.
+- It doesn't; cash falls :: Cash rises by the tax saved.
+= Tax shield.
+
+## numeric | Technical answers | 2 | actGmPct | 42.1 | 0.05 | %
+Budget revenue 100, gross profit 40. Actual revenue 95, gross profit still 40. Actual gross margin? (1 dp)
+= 40 ÷ 95 = 42.1%.
+
+## mcq | Technical answers | 2
+Revenue is 5% under budget but gross profit is on budget. Which is a plausible explanation?
++ Fewer low-margin sales (mix) or lower input prices :: Margin rose.
+- Higher volume of everything :: Revenue would be up.
+- Rent increased :: Rent is below gross profit.
+- More depreciation on head office :: Usually below gross profit.
+= Mix or input prices.
+
+## mcq | Technical answers | 2
+Which links the income statement to the balance sheet?
++ Net income flows into retained earnings :: The key link.
+- Revenue flows into cash directly :: Not without working capital.
+- Depreciation flows into equity :: Through net income only.
+- Dividends flow into revenue :: Dividends reduce retained earnings, not revenue.
+= Net income → retained earnings.
+
+## mcq | Technical answers | 2
+Which is a rolling forecast?
++ A forecast that always looks 12 months ahead, adding a month as one ends :: Fixed horizon.
+- The annual budget :: Fixed period, committed plan.
+- Last year's actuals :: That's history, not a forecast.
+- A one-off forecast for year end :: Not rolling.
+= Fixed look-ahead.
+
+## mcq | Technical answers | 3
+Why is WACC typically higher in Kenya than in the US?
++ Higher shilling risk-free rates, a country risk premium and higher borrowing costs :: Same business, higher required return.
+- Kenyan companies are less profitable :: Profitability isn't WACC.
+- Tax rates are lower :: Not the main reason.
+- WACC is always the same everywhere :: It varies with country and business risk.
+= Rates and risk premiums.
+
+## mcq | Technical answers | 2
+"How do you know a model is wrong?" Best answer?
++ Balance and cash checks, sign checks, ratios vs history, sensitivity sense-checks, and a second reviewer :: Layered checks.
+- If the CFO says so :: Not a method.
+- When it crashes :: Many wrong models don't crash.
+- You can't know :: You can test.
+= Build checks in.
+
+## spot-error | Technical answers | 2
+A candidate answers the depreciation question for four minutes without giving a single number. What's wrong?
++ Too long and no numbers; give a figure at each step and finish in under two minutes :: Plan standard.
+- Too short :: It's too long.
+- They should have used 40% tax :: Any stated rate works.
+- Nothing :: Interviewers want numbers.
+= Numbers, two minutes.
+
+## mcq | Cases | 1
+What's the first step in a case interview?
++ Clarify the question and the decision it serves :: Then structure.
+- Build a detailed model :: Too early.
+- Give the answer immediately without thinking :: Risky without clarifying first.
+- Ask for the interviewer's answer :: Not your role.
+= Clarify, then structure.
+
+## numeric | Cases | 1 | newRate | 149.5 | 0.01 | KES/USD
+The shilling depreciates 15% from KES 130 per USD. New rate?
+= 130 × 1.15 = 149.5.
+
+## numeric | Cases | 2 | extraCost | 39000000 | 0 | KES
+USD 2m of annual costs; the rate moves from 130 to 149.5. Extra cost a year in KES?
+= 2,000,000 × 19.5 = 39,000,000.
+
+## numeric | Cases | 2 | marginAfter | 6.1 | 0.01 | %
+Revenue KES 1bn, costs KES 900m before the shock, plus the KES 39m extra. New operating margin?
+= (1,000 − 900 − 39) ÷ 1,000 = 6.1%.
+
+## numeric | Cases | 2 | marginHitPts | 3.9 | 0.01 | points
+How many margin points did the shock cost?
+= 39m ÷ 1bn = 3.9 points.
+
+## numeric | Cases | 2 | extraCostHedged | 19500000 | 0 | KES
+If half the USD costs are hedged at the old rate, what's the extra cost?
+= 39m × 50% = 19.5m.
+
+## mcq | Cases | 2
+Which is part of a sound plan for the shilling shock?
++ Forward purchases for committed USD costs, local sourcing, price pass-through where possible, weekly cash re-forecast :: Multi-lever.
+- Wait for the shilling to recover :: Hope isn't a plan.
+- Stop all purchasing :: Stops operations.
+- Hide the impact in the next quarter :: Misleading.
+= Levers plus cash watch.
+
+## numeric | Cases | 3 | caseNpvAll | 6603015 | 10 | KES
+Case 3 (ten kitchens): what's the NPV at 14% from module 4.3?
+= KES 6,603,015.
+
+## mcq | Cases | 3
+In a 90-minute case, how should you split the time?
++ About 10 to clarify and structure, 50 to model, 20 to write, 10 to check :: Leave time to check.
+- 90 minutes modelling :: No answer written.
+- 60 minutes writing :: Too little analysis.
+- No checking :: Errors are remembered.
+= Plan the time.
+
+## spot-error | Cases | 2
+A candidate presents a detailed FX analysis but no recommendation. What's missing?
++ A recommendation with a number, a risk and a next step :: Cases end in decisions.
+- More decimals :: Not the issue.
+- A longer introduction :: Not the issue.
+- Charts :: Helpful, but the decision is missing.
+= Recommend.
+
+## mcq | Cases | 2
+You don't know a figure the case needs. What do you do?
++ State a reasonable assumption and invite correction :: Shows structure.
+- Stop and refuse to continue :: Loses the case.
+- Guess silently :: Hidden assumptions.
+- Ask for the full answer :: Not your role.
+= Assume out loud.
+
+## mcq | Cases | 3
+Why do currency shocks need a cash view, not just a profit view?
++ Dollar payments hit cash immediately, often before profit reflects them :: Timing: cash moves first.
+- Cash isn't affected by currency :: Dollar payments cost more shillings at once.
+- Profit is always worse :: Not necessarily.
+- Auditors require it :: Not the reason.
+= Cash first.
+
+## mcq | STAR | 1
+What does STAR stand for?
++ Situation, task, action, result :: Plus a learning.
+- Strategy, timing, analysis, review :: Not what STAR stands for.
+- Start, think, answer, repeat :: Not what STAR stands for.
+- Summary, table, appendix, references :: Not what STAR stands for.
+= STAR.
+
+## mcq | STAR | 1
+Where should most of a STAR answer's time go?
++ Action: what you did :: That's what's being assessed.
+- Situation :: Keep it to a sentence or two.
+- Task :: Keep the task brief.
+- Small talk :: No: it wastes the time.
+= Action.
+
+## mcq | STAR | 2
+Which result line is strongest?
++ "Portions fell to 75.2 g and we saved about KES 72k in three months" :: Measurable.
+- "Things got better" :: Too vague to judge.
+- "The team was happy" :: No number.
+- "It went well" :: Too vague to judge.
+= Numbers.
+
+## mcq | STAR | 2
+Why add a learning at the end?
++ It shows maturity and self-awareness :: Interviewers value reflection.
+- To make the answer longer :: Keep it to one sentence.
+- It's required by law :: No law requires it; it shows maturity.
+- To change the subject :: It completes the story.
+= One-line learning.
+
+## spot-error | STAR | 2
+A candidate says "we" throughout the answer. What's the problem?
++ The interviewer can't tell what the candidate personally did :: Use "I" for your actions.
+- "We" is rude :: Not rude, just unclear.
+- It's too short :: Not the issue.
+- Nothing :: Your role must be clear.
+= Say "I".
+
+## mcq | STAR | 3
+Why must STAR stories be true?
++ Interviewers probe details; invented stories collapse and destroy credibility :: Integrity.
+- They don't need to be :: They must be true.
+- Only the result must be true :: All of it.
+- Because of copyright :: Not the reason.
+= True stories only.
+
+## mcq | STAR | 2
+How many stories should your story bank hold?
++ Four or five, covering decisions changed, process improvement, a mistake, a disagreement and pressure :: Covers most questions.
+- One :: One story can't cover every competency.
+- Twenty :: Hard to keep sharp.
+- None; improvise :: Improvising risks rambling.
+= Prepared bank.
+
+## mcq | STAR | 3
+How should you handle confidential figures in a story?
++ Use percentages or rounded values your employer would accept, never confidential data :: Confidentiality.
+- Quote exact salaries :: That breaches confidentiality.
+- Show internal reports :: That breaches confidentiality.
+- Avoid all numbers :: Use safe numbers instead.
+= Safe numbers.
+
+## mcq | Job search | 1
+How many mock interviews does the sprint include?
++ Ten :: Each scored and logged.
+- One :: Too few to improve.
+- None :: Practice is the point.
+- Fifty :: Not needed.
+= Ten mocks.
+
+## numeric | Job search | 1 | questions | 12 | 0 | questions
+How many interview questions in your plan must you answer in under 2 minutes each?
+= 12.
+
+## mcq | Job search | 2
+Which CV bullet is written as impact?
++ "Automated petty-cash coding across [X] kitchens, cutting processing time by [Y]% and enabling cost-per-meal tracking" :: Verb, what, number, so what.
+- "Responsible for petty cash" :: That's a duty, not an impact.
+- "Hard-working team player" :: Unverifiable.
+- "Used Excel" :: Too vague.
+= Impact bullets.
+
+## mcq | Job search | 2
+When should you start applying?
++ When the plan's readiness signals are all met :: Not before, not long after.
+- Day one of the sprint :: Too early.
+- Never; keep studying :: Perfection delays.
+- Only when someone invites you :: Be proactive.
+= Readiness signals.
+
+## mcq | Job search | 2
+Which is one of the plan's readiness signals?
++ A three-statement model from blank in under 4 hours :: One of six.
+- Owning a Bloomberg terminal :: Not required.
+- Ten years' experience :: Not required.
+- A paid certification :: The plan is free.
+= Six signals.
+
+## mcq | Job search | 3
+A good closing question for an FP&A interview?
++ "What decision would you most like this role to help the business make better in the first six months?" :: Shows partner thinking.
+- "How much leave do I get?" :: Fine later, weak as a close.
+- "No questions" :: Missed opportunity.
+- "Did I get the job?" :: Premature.
+= Partner mindset.
+
+## case | Technical answers | 3
+Answer interview question 7 in under two minutes: which five KPIs would you track for a school-feeding programme, and why?
+> Cost per meal (the core efficiency measure, owned by kitchen leads, monthly); meals served vs plan or uptake rate (reach and volume, weekly); grams per plate vs recipe standard (portion control, the biggest controllable cost driver, daily or weekly); fee collection rate (cash and sustainability, weekly); and a quality measure such as nutrition compliance or pupil satisfaction (so cost cutting doesn't harm children, termly). Each has an owner, a target and a frequency; together they cover cost, reach, cash and quality.
+* Five KPIs covering cost, reach, cash and quality
+* Each with a reason
+* Owners and frequency
+* Under two minutes
+= Balanced KPIs.
+
+## case | Cases | 3
+Give the 60-second opening answer to case 4 (the shilling depreciates 15%; USD 2m of costs; KES 1bn revenue; 10% margin).
+> A 15% depreciation takes the rate from 130 to 149.5, adding about KES 39m a year to our dollar costs and cutting operating margin from 10% to about 6.1%. I'd protect committed costs with forward purchases (hedging half saves about KES 19.5m), move some inputs to local suppliers, pass through prices where contracts allow, delay capex with imported content, and re-forecast cash weekly. I'd report progress against the KES 39m gap monthly.
+* Correct numbers: rate, extra cost, margin
+* Several levers, sized where possible
+* Cash and monitoring
+* Answer first
+= Sized and actionable.
+
+## case | STAR | 3
+Write a STAR answer (your own work, or the module case as a template) to "Tell me about a process you improved."
+> Situation: petty-cash coding for [X] kitchens took about [hours] a month by hand and errors delayed the close. Task: speed it up without losing accuracy. Action: I built a coding workbook with lookups to the chart of accounts and checks for unmapped codes, then automated the import into Sage; I trained a colleague and documented it. Result: processing time fell by [Y]%, the close moved [Z] days earlier, and coding errors dropped to near zero. Learning: build checks in from the start; speed without checks just makes mistakes faster.
+* STAR order with a learning
+* "I" actions
+* Measurable result
+* Credible and specific
+= A process story with numbers.

@@ -1,0 +1,13 @@
+{
+  "title": "Interview drills and your readiness check",
+  "brief": "Download the starter workbook.\n\n1. On **Drills**, answer six numeric drills from the plan's interview questions and cases. **All checks** turns TRUE when the core answers are right.\n2. Record yourself answering all 12 interview questions from your plan. Each must be under 2 minutes and include a number. Redo any that aren't.\n3. Do the four plan case studies, 90 minutes each, timed. Use your modules 2.1, 2.3, 4.3 and this lesson's FX case.\n4. Write four STAR stories from your own work, each with a measurable result.\n5. Do ten mock interviews with peers or mentors; log scores and fix your weakest answer each time.\n6. Fill in **Readiness**. Apply when every signal is Y.\n\n*Proof of mastery for this module (from your plan): Section 8's readiness signals are all met.*",
+  "rubric": [
+    "Drills: net income {{num:depNi}}, cash +{{num:depCash}}, assets {{num:depAssets}}; FX extra cost {{kes:extraCost}}; margin hit {{dec1:marginHitPts}} points",
+    "\"All checks\" TRUE",
+    "12 recorded answers, each under 2 minutes with numbers",
+    "Four timed cases with written answers",
+    "Four STAR stories with measurable results",
+    "Ten mock interviews logged; weakest answer improved each time",
+    "Every readiness signal met"
+  ]
+}

@@ -1,0 +1,15 @@
+Narrative-to-numbers steps? :: Story → test (possible, plausible, probable) → drivers → cash flows → value.
+Contribution per meal here? :: Fee 15 + grant 14 − cost 24 = KES 5.
+Full capacity meals? :: 4,000 × 190 = 760,000 a year per kitchen.
+Cash flows per kitchen? :: Y1 0.48m, Y2 1.43m, Y3–10 2.0m; capex 8m.
+NPV per kitchen at 14%? :: KES 0.66m; ten kitchens KES 6.6m.
+IRR and payback? :: 15.8%; 5.0 years.
+Break-even contribution? :: KES 4.82: only 3.7% headroom.
+Downside? :: Fees −10%, food +3% → KES 2.78 a meal; ten kitchens about −KES 73.5m.
+Phased plan? :: 3 kitchens now (KES 24m at risk), 7 more after a 12-month gate.
+Good gate? :: Contribution ≥ KES 5.00 and uptake on plan after 12 months.
+Best mitigation? :: KES 1 more per meal from the donor → NPV KES 4.3m per kitchen.
+NPV vs payback? :: NPV measures value; payback measures exposure time.
+Memo structure? :: Recommendation; why; risks and downside plan; ask; appendix.
+Board-ready? :: Approvable as written from page 1.
+Why phasing has extra value? :: It lets the board stop after learning: an option.

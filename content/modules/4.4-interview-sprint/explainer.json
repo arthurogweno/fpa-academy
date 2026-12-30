@@ -1,0 +1,14 @@
+{
+  "id": "4.4-explainer",
+  "moduleId": "4.4",
+  "title": "The depreciation question, in 60 seconds",
+  "duration": 70,
+  "illustration": "dep10",
+  "steps": [
+    { "at": 0, "caption": "State the tax rate first.", "narration": "Depreciation goes up by ten. Walk me through the three statements. Start by stating your tax rate: thirty percent.", "state": { "step": 0 } },
+    { "at": 11, "caption": "Income statement: net income −7.", "narration": "Operating profit falls by ten. Tax falls by three. Net income falls by seven.", "state": { "step": 1 } },
+    { "at": 22, "caption": "Cash flow: +3.", "narration": "On the cash flow, start with net income, minus seven. Add back depreciation, plus ten, because it isn't cash. Cash is up three: the tax saved.", "state": { "step": 2 } },
+    { "at": 37, "caption": "Assets −7.", "narration": "On the balance sheet, cash is up three, and fixed assets are down ten. Total assets down seven.", "state": { "step": 3 } },
+    { "at": 49, "caption": "Equity −7. It balances.", "narration": "Retained earnings fall by seven. Assets down seven, equity down seven. It balances. Say so out loud: it shows the interviewer you check your work.", "state": { "step": 4 } }
+  ]
+}

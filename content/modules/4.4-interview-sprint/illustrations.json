@@ -1,0 +1,78 @@
+{
+  "dep10": {
+    "kind": "steps", "width": 540, "height": 240,
+    "nodes": [
+      { "id": "is", "label": "Income statement", "x": 10, "y": 30, "w": 160, "h": 70 },
+      { "id": "cf", "label": "Cash flow statement", "x": 190, "y": 30, "w": 160, "h": 70 },
+      { "id": "bs", "label": "Balance sheet", "x": 370, "y": 30, "w": 160, "h": 70 },
+      { "id": "check", "label": "Assets −7 = equity −7: balances", "x": 110, "y": 160, "w": 320, "h": 56 }
+    ],
+    "edges": [ { "from": "is", "to": "cf" }, { "from": "cf", "to": "bs" }, { "from": "bs", "to": "check" } ],
+    "steps": [
+      { "caption": "'Depreciation rises by 10. Walk me through the three statements.' State your tax rate first: 30%.", "active": ["is"] },
+      { "caption": "Income statement: operating profit −10; tax −3 (30% of 10); net income −7.", "active": ["is"], "values": { "is": "NI −7" } },
+      { "caption": "Cash flow: start from net income −7, add back depreciation +10 (it isn't cash). Cash from operations +3, the tax saved.", "active": ["is", "cf"], "values": { "is": "NI −7", "cf": "Cash +3" } },
+      { "caption": "Balance sheet assets: cash +3, PP&E −10 (more accumulated depreciation). Total assets −7.", "active": ["cf", "bs"], "values": { "cf": "Cash +3", "bs": "Assets −7" } },
+      { "caption": "Equity: retained earnings −7, from net income. Assets −7, liabilities and equity −7. It balances. Say that out loud: it shows you checked.", "active": ["bs", "check"], "values": { "bs": "Equity −7" } }
+    ]
+  },
+  "fx": {
+    "kind": "calc",
+    "formula": "Extra cost = USD costs × (new rate − old rate) × (1 − share hedged). Margin hit = extra cost ÷ revenue. Case: a company with KES 1bn revenue, KES 900m costs, of which USD 2m are paid in dollars.",
+    "inputs": [
+      { "id": "usd", "label": "Costs paid in USD (USD)", "min": 500000, "max": 5000000, "step": 100000, "value": 2000000 },
+      { "id": "s", "label": "Shilling depreciation", "min": 0, "max": 0.3, "step": 0.01, "value": 0.15, "unit": "%" },
+      { "id": "h", "label": "Share hedged or switched to local suppliers", "min": 0, "max": 1, "step": 0.05, "value": 0, "unit": "%" }
+    ],
+    "formulas": [
+      { "id": "rate", "expr": "130 * (1 + s)" },
+      { "id": "extra", "expr": "usd * (rate - 130) * (1 - h)" },
+      { "id": "margin", "expr": "(1000000000 - 900000000 - extra) / 1000000000" },
+      { "id": "hit", "expr": "extra / 1000000000" }
+    ],
+    "outputs": [
+      { "id": "rate", "label": "New KES per USD", "format": "num" },
+      { "id": "extra", "label": "Extra cost a year (KES)", "format": "kes", "good": "neg" },
+      { "id": "margin", "label": "Operating margin after the shock (was 10%)", "format": "pct", "good": "pos" },
+      { "id": "hit", "label": "Margin hit (points)", "format": "pct", "good": "neg" }
+    ],
+    "chart": { "type": "bars", "items": [ { "label": "Extra cost", "id": "extra" } ] }
+  },
+  "star": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "s", "label": "Situation", "x": 10, "y": 30, "w": 120, "h": 60 },
+      { "id": "t", "label": "Task", "x": 145, "y": 30, "w": 120, "h": 60 },
+      { "id": "a", "label": "Action", "x": 280, "y": 30, "w": 120, "h": 60 },
+      { "id": "r", "label": "Result", "x": 415, "y": 30, "w": 120, "h": 60 },
+      { "id": "l", "label": "What you learned", "x": 140, "y": 160, "w": 260, "h": 56 }
+    ],
+    "edges": [ { "from": "s", "to": "t" }, { "from": "t", "to": "a" }, { "from": "a", "to": "r" }, { "from": "r", "to": "l" } ],
+    "steps": [
+      { "caption": "'Tell me about a time your analysis changed a decision.' Use STAR, in about two minutes.", "active": [] },
+      { "caption": "Situation (one or two sentences): 'One kitchen's surplus was KES 104k below budget in February.'", "active": ["s"] },
+      { "caption": "Task: 'I had to find out why and help the kitchen lead fix it.'", "active": ["s", "t"] },
+      { "caption": "Action, most of the time, in 'I' statements: 'I built a price and usage bridge, found 3 extra grams of rice per plate, and took three options with their values to the kitchen lead.'", "active": ["t", "a"] },
+      { "caption": "Result with numbers: 'She changed scoops and added a daily weigh-in. Portions fell to 75.2 g and we saved KES 71,820 in three months.'", "active": ["a", "r"], "values": { "r": "KES 71,820" } },
+      { "caption": "Add what you learned: 'Ask the operations team first; they knew the cause before I did.' That line shows maturity.", "active": ["r", "l"] }
+    ]
+  },
+  "sprint": {
+    "kind": "steps", "width": 540, "height": 250,
+    "nodes": [
+      { "id": "w1", "label": "Weeks 1–2: CV, LinkedIn, portfolio", "x": 10, "y": 20, "w": 250, "h": 50 },
+      { "id": "w2", "label": "Weeks 3–4: technical drills", "x": 280, "y": 20, "w": 250, "h": 50 },
+      { "id": "w3", "label": "Weeks 5–6: 4 timed cases", "x": 10, "y": 100, "w": 250, "h": 50 },
+      { "id": "w4", "label": "Weeks 7–8: 10 mock interviews", "x": 280, "y": 100, "w": 250, "h": 50 },
+      { "id": "apply", "label": "Apply when every readiness signal is met", "x": 90, "y": 185, "w": 360, "h": 50 }
+    ],
+    "edges": [ { "from": "w1", "to": "w2" }, { "from": "w2", "to": "w3" }, { "from": "w3", "to": "w4" }, { "from": "w4", "to": "apply" } ],
+    "steps": [
+      { "caption": "An eight-week sprint. First: CV and LinkedIn rewritten as FP&A impact, with the seven portfolio projects linked.", "active": ["w1"] },
+      { "caption": "Then technical drills: all 12 interview questions answered aloud in under 2 minutes each, with numbers.", "active": ["w1", "w2"], "values": { "w2": "12 × < 2 min" } },
+      { "caption": "Then the four plan cases, 90 minutes each, timed, reviewed against a model answer.", "active": ["w2", "w3"], "values": { "w3": "4 × 90 min" } },
+      { "caption": "Then ten mock interviews with peers or mentors, each scored and logged, the weakest answer redone.", "active": ["w3", "w4"], "values": { "w4": "10 mocks" } },
+      { "caption": "Apply when the plan's readiness signals are all true, not before, and not long after.", "active": ["w4", "apply"] }
+    ]
+  }
+}

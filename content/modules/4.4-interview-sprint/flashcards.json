@@ -1,0 +1,77 @@
+[
+ {
+  "id": "4.4-c-01",
+  "front": "Depreciation +10 at 30% tax?",
+  "back": "NI −7; cash +3; PP&E −10; assets −7; retained earnings −7."
+ },
+ {
+  "id": "4.4-c-02",
+  "front": "Answer pattern for technical questions?",
+  "back": "Assumptions, statements in order, a number at each step, a check."
+ },
+ {
+  "id": "4.4-c-03",
+  "front": "Revenue −5%, GP on budget?",
+  "back": "Margin rose (42.1% vs 40%): mix or lower input prices; check timing."
+ },
+ {
+  "id": "4.4-c-04",
+  "front": "Budget vs forecast vs rolling?",
+  "back": "Committed plan; best current estimate; fixed look-ahead updated monthly."
+ },
+ {
+  "id": "4.4-c-05",
+  "front": "Why Kenyan WACC is higher?",
+  "back": "Higher shilling risk-free rate, country risk premium, dearer debt."
+ },
+ {
+  "id": "4.4-c-06",
+  "front": "Case structure?",
+  "back": "Clarify, structure, size, recommend."
+ },
+ {
+  "id": "4.4-c-07",
+  "front": "90-minute case time split?",
+  "back": "10 structure, 50 model, 20 write, 10 check."
+ },
+ {
+  "id": "4.4-c-08",
+  "front": "Shilling −15% case?",
+  "back": "130 → 149.5; USD 2m costs → +KES 39m; margin 10% → 6.1%."
+ },
+ {
+  "id": "4.4-c-09",
+  "front": "STAR?",
+  "back": "Situation, task, action, result (+ learning)."
+ },
+ {
+  "id": "4.4-c-10",
+  "front": "Where does STAR time go?",
+  "back": "Mostly action, in \"I\" statements."
+ },
+ {
+  "id": "4.4-c-11",
+  "front": "Story bank?",
+  "back": "4–5 true stories: decision changed, process improved, mistake, disagreement, pressure."
+ },
+ {
+  "id": "4.4-c-12",
+  "front": "Impact bullet?",
+  "back": "Verb + what + number + so what."
+ },
+ {
+  "id": "4.4-c-13",
+  "front": "Sprint plan?",
+  "back": "Positioning, technical drills, timed cases, ten mocks, then apply."
+ },
+ {
+  "id": "4.4-c-14",
+  "front": "Readiness signals?",
+  "back": "7 projects; 3-statement model < 4 h; PL-300 ≥ 80%; real deliverable used; answers < 2 min; a mentor would hire you."
+ },
+ {
+  "id": "4.4-c-15",
+  "front": "Closing question?",
+  "back": "What decision would this role help the business make better?"
+ }
+]

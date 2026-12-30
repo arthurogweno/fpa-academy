@@ -1,0 +1,254 @@
+## mcq | Narrative and numbers | 1
+What does Damodaran's narrative-to-numbers method start with?
++ A clear story of how the investment creates value :: Then test it and turn it into drivers.
+- A spreadsheet template :: Numbers come after the story.
+- A discount rate :: One input among many.
+- Comparable companies :: Not the starting point.
+= Story first.
+
+## mcq | Narrative and numbers | 1
+What are the three tests of a story?
++ Possible, plausible, probable :: Could it happen, has something like it happened, is it likely enough?
+- Cheap, fast, good :: A project triangle.
+- Past, present, future :: Not the tests.
+- Revenue, cost, profit :: Not the tests.
+= Possible, plausible, probable.
+
+## numeric | Narrative and numbers | 1 | fullMeals | 760000 | 0 | meals
+A kitchen serves 4,000 meals a day for 190 school days. Meals a year at full capacity?
+= 4,000 × 190 = 760,000.
+
+## numeric | Narrative and numbers | 1 | childrenPerDay | 40000 | 0 | children
+Ten kitchens of 4,000 meals a day reach how many children a day?
+= 40,000.
+
+## numeric | Narrative and numbers | 2 | cf1 | 480000 | 0 | KES
+Year 1 runs at 60% of 760,000 meals with KES 5 contribution a meal and KES 1.8m fixed costs. Net cash flow?
+= 0.6 × 760,000 × 5 − 1,800,000 = 480,000.
+
+## numeric | Narrative and numbers | 2 | cf2 | 1430000 | 0 | KES
+Year 2 runs at 85%. Net cash flow?
+= 0.85 × 760,000 × 5 − 1,800,000 = 1,430,000.
+
+## numeric | Narrative and numbers | 2 | cf3 | 2000000 | 0 | KES
+From year 3, full capacity. Net cash flow?
+= 760,000 × 5 − 1,800,000 = 2,000,000.
+
+## mcq | Narrative and numbers | 2
+Why does a non-profit use NPV for new kitchens?
++ Surplus funds future meals and the money has other uses; NPV at a hurdle rate checks value is preserved, alongside impact :: Value and impact together.
+- To pay shareholders :: An NGO has none.
+- Because donors require IRR only :: Not the reason.
+- It shouldn't; only impact matters :: Wasted money feeds fewer children.
+= Value plus impact.
+
+## spot-error | Narrative and numbers | 3
+Existing kitchens earn KES 4.50 a meal, but the new-kitchen model assumes KES 5.00 with no explanation. What's wrong?
++ An assumption out of line with history needs a reason, or it should be changed :: Check against history.
+- Nothing; new kitchens are always better :: Needs evidence.
+- KES 5.00 is too round :: Roundness isn't the issue.
+- Contribution doesn't matter :: It's the key driver.
+= Plausibility check.
+
+## mcq | Narrative and numbers | 2
+What's the contribution per meal made of here?
++ Parent fee KES 15 + donor grant KES 14 − food, gas and serving KES 24 = KES 5 :: Income per meal minus variable cost.
+- Revenue only :: Ignores costs.
+- Fixed costs per meal :: Fixed costs are separate.
+- Capex per meal :: Capex is separate.
+= Per-meal economics.
+
+## mcq | Investment case | 1
+Which measure is the decision rule for value?
++ NPV at the hurdle rate :: Positive means value created.
+- Payback :: A risk measure.
+- Revenue growth :: Not value.
+- Number of kitchens :: Not value.
+= NPV decides.
+
+## numeric | Investment case | 2 | npvKitchen | 660301 | 5 | KES
+PV of ten years' cash flows per kitchen is KES 8,660,301 and capex KES 8,000,000. NPV per kitchen?
+= 8,660,301 − 8,000,000 = 660,301.
+
+## numeric | Investment case | 2 | npvAll | 6603015 | 10 | KES
+NPV for ten identical kitchens?
+= 10 × 660,301 = 6,603,015.
+
+## numeric | Investment case | 2 | paybackYears | 5.05 | 0.01 | years
+Cumulative cash is 7,910,000 after five years and year 6 adds 2,000,000. Payback on KES 8m? (2 dp)
+= 5 + 90,000 ÷ 2,000,000 = 5.05 years.
+
+## numeric | Investment case | 3 | irrPct | 15.8 | 0.05 | %
+What IRR does the per-kitchen cash flow earn? (1 dp; use the model)
+= About 15.8%, against a 14% hurdle.
+
+## mcq | Investment case | 2
+Why is payback not a measure of value?
++ It ignores cash after payback and the time value of money :: A risk measure.
+- It's always wrong :: It's useful for exposure.
+- It uses the hurdle rate :: Simple payback doesn't.
+- It includes residual value :: It doesn't.
+= Payback ≠ value.
+
+## numeric | Investment case | 2 | npv6 | 4270163 | 10 | KES
+With KES 6 contribution a meal, what's NPV per kitchen? (Use the model or illustration.)
+= KES 4,270,163.
+
+## numeric | Investment case | 2 | npv4 | -2949560 | 10 | KES
+With KES 4 contribution, NPV per kitchen?
+= −KES 2,949,560.
+
+## numeric | Investment case | 3 | npvR16 | -67493 | 10 | KES
+At a 16% hurdle rate (KES 5 contribution), NPV per kitchen?
+= −KES 67,493: just negative.
+
+## mcq | Investment case | 2
+Why include ramp-up (60%, then 85%)?
++ New kitchens take time to fill; full capacity in year 1 would overstate value :: Realism protects the board.
+- It makes the numbers bigger :: It makes them smaller.
+- Boards require exactly 60% :: There's no such rule.
+- To lengthen the model :: Not the reason.
+= Ramp-up matters.
+
+## mcq | Investment case | 3
+The model has no residual value after year 10. How should the memo treat that?
++ State it as a cautious assumption; residual value would raise NPV :: Transparency.
+- Hide it :: Readers deserve to know.
+- Add a large residual to make NPV look better :: That's bias, not analysis.
+- It doesn't matter :: It affects value.
+= State assumptions.
+
+## mcq | Risks and phasing | 1
+What's the break-even contribution?
++ The contribution per meal at which NPV is zero :: Margin of safety.
+- The average fee :: Not the definition.
+- The donor grant :: That's an input, not the break-even.
+- The food cost :: That's an input, not the break-even.
+= NPV = 0.
+
+## numeric | Risks and phasing | 2 | beContrib | 4.82 | 0.005 | KES
+Using Goal Seek, at what contribution per meal is NPV per kitchen zero? (2 dp)
+= KES 4.82.
+
+## numeric | Risks and phasing | 2 | contribHeadroomPct | 3.7 | 0.05 | %
+Base contribution is KES 5.00; break-even KES 4.82. Headroom as a percentage? (1 dp)
+= (5.00 − 4.817) ÷ 5.00 = 3.7%.
+
+## numeric | Risks and phasing | 2 | downContrib | 2.78 | 0.001 | KES
+Downside: fees fall 10% (of KES 15) and food rises 3% (of KES 24). New contribution?
+= 5 − 1.50 − 0.72 = 2.78.
+
+## numeric | Risks and phasing | 3 | npvDownAll | -73535920 | 100 | KES
+NPV for ten kitchens in the downside?
+= About −KES 73.5m.
+
+## numeric | Risks and phasing | 2 | capexAtRiskPhased | 24000000 | 0 | KES
+In a phased plan, three kitchens open first. Capex at risk?
+= 3 × 8,000,000 = 24,000,000.
+
+## mcq | Risks and phasing | 2
+Why does phasing add value beyond its simple NPV?
++ It gives the board the option to stop after learning, so the downside hits 3 kitchens, not 10 :: Option value.
+- It always has a higher NPV :: Here it's slightly lower in the base.
+- It avoids all risk :: Three kitchens are still at risk.
+- It removes the need for a gate :: The gate is essential.
+= Learn before you commit.
+
+## mcq | Risks and phasing | 2
+Which is a good gate for opening the other seven kitchens?
++ After 12 months, contribution at least KES 5.00 a meal and uptake on plan across the pilots :: Measurable.
+- "If things go well" :: Not measurable.
+- When the CEO feels ready :: Subjective.
+- After the next election :: Irrelevant.
+= Numeric gates.
+
+## mcq | Risks and phasing | 2
+Which mitigation most improves the case?
++ Negotiating KES 1 more per meal from the donor (contribution 5 → 6) :: Contribution is the swing driver.
+- Painting the kitchens :: Not a financial driver.
+- Extending the model to 20 years without evidence :: Inflates value artificially.
+- Lowering the hurdle rate to 10% :: Moves the goalposts.
+= Work on the key driver.
+
+## spot-error | Risks and phasing | 3
+A memo shows only the base NPV of KES 6.6m and recommends opening all ten kitchens. What's missing?
++ Break-even, the downside and a phased option; the margin is only 3.7% :: Show fragility.
+- A bigger NPV :: Not the issue.
+- More decimals :: Not the issue.
+- A logo :: Not the issue.
+= Show risk.
+
+## mcq | Risks and phasing | 2
+Which non-financial risk belongs in the memo?
++ Child safeguarding and food safety in new kitchens :: Real risks with owners.
+- The colour of the uniforms :: Too trivial for a board memo.
+- The CEO's holiday :: Irrelevant.
+- The font of the memo :: Too trivial for a board memo.
+= Operational and reputational risks.
+
+## mcq | Board memo | 1
+Where does the recommendation go?
++ The first lines of page 1 :: Answer first.
+- The last page :: Too late: readers stop earlier.
+- The appendix :: Hidden where few will look.
+- Nowhere; let the board decide :: Boards expect a recommendation.
+= Page 1.
+
+## mcq | Board memo | 1
+What's "board-ready"?
++ Approvable as written by a board member reading page 1 :: This module's proof of mastery.
+- Printed in colour :: Format isn't readiness.
+- More than 20 pages :: Length isn't readiness.
+- Signed by finance :: Content matters.
+= Approvable as written.
+
+## mcq | Board memo | 2
+Which ask can a board pass as written?
++ "Approve KES 24m for three pilot kitchens and authorise the CEO to seek KES 1 more per meal by 30 June" :: A clear resolution.
+- "Please consider kitchens" :: Too vague to pass.
+- "We need more money" :: Unspecific.
+- "Discuss" :: Not a decision.
+= Specific resolutions.
+
+## mcq | Board memo | 2
+How should numbers appear in the memo body?
++ Rounded (KES 6.6m), consistent, traceable to the model :: Readable and checkable.
+- To the shilling (KES 6,603,014.68) :: False precision.
+- Mixed units :: Confusing.
+- Without sources :: Untraceable.
+= Rounded and traceable.
+
+## mcq | Board memo | 2
+Why state the case against as well as for?
++ A board trusts a balanced memo; a hidden downside destroys trust when it emerges :: Credibility.
+- To fill space :: Not the reason.
+- Boards like long memos :: They don't.
+- It's optional :: It's essential.
+= Balance.
+
+## mcq | Board memo | 3
+Before sending the memo, what check should you run?
++ Every number against the model, every sign, every claim (the module 3.6 checklist) :: Accuracy before sending.
+- A spell-check only :: Not enough.
+- Ask an AI if it's good :: Not a verification.
+- None :: Risky: errors reach the board.
+= Verify.
+
+## case | Board memo | 3
+Write the page-1 opening of the ten-kitchens memo (under 150 words).
+> Recommendation: approve three pilot kitchens now (KES 24m), with a decision on seven more in 12 months if the pilots earn at least KES 5.00 a meal with uptake on plan. Why: ten kitchens would feed 40,000 more children a day; the base case gives NPV KES 6.6m at our 14% hurdle (IRR 15.8%, payback 5.0 years). But the margin is thin: value disappears at KES 4.82 a meal, 3.7% below plan, and a fee and food downside (fees −10%, food +3%) would lose about KES 73.5m of value. Phasing limits exposure to KES 24m and lets us learn first. Ask: approve KES 24m and mandate the CEO to seek KES 1 more per meal from the main donor by 30 June (at KES 6, NPV rises to KES 4.3m per kitchen).
+* Recommendation and decision first
+* Impact and value numbers correct
+* Break-even and downside stated honestly
+* Phasing and a measurable gate
+* A passable ask with amount and date
+= Approvable from page 1.
+
+## case | Risks and phasing | 3
+Build the risk table for the memo: four risks, effect, mitigation, owner.
+> Fees fall 10%: contribution −KES 1.50 a meal → phase and fee-collection plan (Programmes). Food +3%: −KES 0.72 → fixed-price contracts for year 1 (Procurement). Slow uptake: year-1 cash below KES 480k → pilot sites with signed schools (Operations). Grant not renewed: contribution falls sharply → multi-year grant negotiation (CEO). Plus non-financial: safeguarding and food safety → training and audits (Operations).
+* Effects sized in KES per meal or cash
+* Mitigations that change the numbers
+* An owner for each
+* At least one non-financial risk
+= Risks with owners.

@@ -1,0 +1,12 @@
+{
+  "title": "Run a monthly review that changes one decision",
+  "brief": "Download the starter workbook. **Tracker** holds Kayole's grams of rice per standard plate from February (78 g) to May after the kitchen lead's decision to change scoops.\n\n1. Fill in the excess cost and the saving against February for each month with formulas. **All checks** turns TRUE when they're right.\n2. Write the one-page review pack for the kitchen lead: three numbers, what changed, and one question for her.\n3. At work, agree a monthly 30-minute review with one operations lead. Use the five steps from lesson 3.\n4. Keep the **Decision log**: each insight, the decision taken, owner, value and follow-up.\n\n*Proof of mastery for this module (from your plan): that manager changes one decision because of your analysis.*",
+  "rubric": [
+    "February excess {{kes:excessFeb}}; May saving {{kes:savedMay}}; total saved Mar–May {{kes:savedTotal}}",
+    "\"All checks\" TRUE",
+    "Review pack: three numbers, a question, options with values",
+    "A real monthly review held with one operations lead",
+    "Decision log with at least one decision, owner, value and follow-up",
+    "Result shared with the manager first, then reported"
+  ]
+}

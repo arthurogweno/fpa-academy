@@ -1,5 +1,21 @@
 # Changelog
 
+## Stage 3, Phase 4 — 2026-12-30
+### Added
+- Modules 4.1 to 4.4 written to the same standard: 16 lessons, 163 questions (every option explained), 62 flashcards, four animated explainers (70–88 s), four starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 20 free resources. All 22 modules of the syllabus are now written: 95 lessons, 909 questions, 466 flashcards.
+  - 4.1 Storytelling: one message, answer first (pyramid principle); choosing charts; decluttering a cost-per-meal chart; five-slide executive decks and the 10-second test.
+  - 4.2 Business partnering: from scorekeeper to partner; translating variances into grams and plates; a five-step monthly review that changed Kayole's portioning (78 g → 75.2 g, KES 71,820 saved in three months); influence and professional ethics. Cites FP&A Trends survey figures on partnering as a priority skill.
+  - 4.3 Capstone (portfolio project 7): should a school-feeding NGO open 10 kitchens? Narrative to numbers, NPV KES 6.6m at a 14% hurdle, IRR 15.8%, payback 5.0 years, break-even only 3.7% below plan, a severe downside, and a phased recommendation with a measurable gate, written as a board memo.
+  - 4.4 Interview sprint: the plan's 12 questions answered with numbers, the four timed cases (including a 15% shilling shock: +KES 39m cost, margin 10% → 6.1%), a STAR story bank, an eight-week sprint and the readiness check.
+
+### Changed
+- Shorter labels on four step diagrams so they fit their boxes.
+- The end-to-end test now opens every lesson in all four phases.
+
+### Known gaps
+- Videos and pages are confirmed by search listings; re-verify before release.
+- Stage 4: exams, interview bank, capstone flow, weekly email, SETUP.md, Lighthouse, deploy.
+
 ## Stage 3, Phase 3 — 2026-12-30
 ### Added
 - Modules 3.1 to 3.6 written to the same standard: 26 lessons with all nine layers, 249 questions (every option explained), 103 flashcards, six animated explainers (74–92 s), six starter workbooks whose self-checks turn TRUE (each verified by recalculating a filled-in copy in LibreOffice), and 41 free videos and official pages.

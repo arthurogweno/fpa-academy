@@ -1,0 +1,15 @@
+Depreciation +10 at 30% tax? :: NI −7; cash +3; PP&E −10; assets −7; retained earnings −7.
+Answer pattern for technical questions? :: Assumptions, statements in order, a number at each step, a check.
+Revenue −5%, GP on budget? :: Margin rose (42.1% vs 40%): mix or lower input prices; check timing.
+Budget vs forecast vs rolling? :: Committed plan; best current estimate; fixed look-ahead updated monthly.
+Why Kenyan WACC is higher? :: Higher shilling risk-free rate, country risk premium, dearer debt.
+Case structure? :: Clarify, structure, size, recommend.
+90-minute case time split? :: 10 structure, 50 model, 20 write, 10 check.
+Shilling −15% case? :: 130 → 149.5; USD 2m costs → +KES 39m; margin 10% → 6.1%.
+STAR? :: Situation, task, action, result (+ learning).
+Where does STAR time go? :: Mostly action, in "I" statements.
+Story bank? :: 4–5 true stories: decision changed, process improved, mistake, disagreement, pressure.
+Impact bullet? :: Verb + what + number + so what.
+Sprint plan? :: Positioning, technical drills, timed cases, ten mocks, then apply.
+Readiness signals? :: 7 projects; 3-statement model < 4 h; PL-300 ≥ 80%; real deliverable used; answers < 2 min; a mentor would hire you.
+Closing question? :: What decision would this role help the business make better?

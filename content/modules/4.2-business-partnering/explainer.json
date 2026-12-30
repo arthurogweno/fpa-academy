@@ -1,0 +1,14 @@
+{
+  "id": "4.2-explainer",
+  "moduleId": "4.2",
+  "title": "A review meeting that changed a decision",
+  "duration": 82,
+  "illustration": "review",
+  "steps": [
+    { "at": 0, "caption": "Three numbers, not thirty.", "narration": "Before meeting Kayole's kitchen lead, pick three numbers that matter: cost per meal, grams of rice per plate, and the rice price.", "state": { "step": 0 } },
+    { "at": 14, "caption": "Ask first, then listen.", "narration": "Ask what she's seeing before you show your view. She knows things the ledger doesn't: new servers, bigger scoops, nobody weighing plates.", "state": { "step": 1 } },
+    { "at": 28, "caption": "Options, with their value.", "narration": "Put options on the table, each with its value. Three extra grams a plate is about thirty-four thousand shillings a month.", "state": { "step": 2 } },
+    { "at": 42, "caption": "Her decision, her date.", "narration": "She decides: new scoops and a ten-plate weigh-in every morning, from March. Write down the owner and the date.", "state": { "step": 3 } },
+    { "at": 56, "caption": "Follow up with the result.", "narration": "Then follow up. Seventy-seven grams in March, seventy-five point two by May. Seventy-one thousand shillings saved. Share it with her first. That's how trust, and partnership, is built.", "state": { "step": 4 } }
+  ]
+}

@@ -1,0 +1,1129 @@
+[
+ {
+  "id": "4.4-q-01",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 1,
+  "prompt": "What should you say first when answering \"depreciation rises by 10\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Your tax rate assumption",
+    "correct": true,
+    "why": "Every later number depends on it."
+   },
+   {
+    "id": "b",
+    "text": "The answer for the balance sheet",
+    "correct": false,
+    "why": "Start with the income statement."
+   },
+   {
+    "id": "c",
+    "text": "That it depends",
+    "correct": false,
+    "why": "True but unhelpful without assumptions."
+   },
+   {
+    "id": "d",
+    "text": "The company's name",
+    "correct": false,
+    "why": "Irrelevant."
+   }
+  ],
+  "explanation": "State assumptions."
+ },
+ {
+  "id": "4.4-q-02",
+  "type": "numeric",
+  "objective": "Technical answers",
+  "difficulty": 1,
+  "prompt": "Depreciation rises by 10 at a 30% tax rate. Change in net income?",
+  "answer": {
+   "value": -7,
+   "tolerance": 0,
+   "calc": "depNi"
+  },
+  "explanation": "−10 × (1 − 0.3) = −7."
+ },
+ {
+  "id": "4.4-q-03",
+  "type": "numeric",
+  "objective": "Technical answers",
+  "difficulty": 1,
+  "prompt": "Same case. Change in cash?",
+  "answer": {
+   "value": 3,
+   "tolerance": 0,
+   "calc": "depCash"
+  },
+  "explanation": "Net income −7 + depreciation 10 = +3 (the tax saved)."
+ },
+ {
+  "id": "4.4-q-04",
+  "type": "numeric",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Same case. Change in total assets?",
+  "answer": {
+   "value": -7,
+   "tolerance": 0,
+   "calc": "depAssets"
+  },
+  "explanation": "Cash +3, PP&E −10 = −7."
+ },
+ {
+  "id": "4.4-q-05",
+  "type": "numeric",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Same case. Change in retained earnings?",
+  "answer": {
+   "value": -7,
+   "tolerance": 0,
+   "calc": "depRe"
+  },
+  "explanation": "Equal to the change in net income: −7."
+ },
+ {
+  "id": "4.4-q-06",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Why does cash rise when depreciation rises?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Depreciation isn't cash, but it reduces tax paid",
+    "correct": true,
+    "why": "The tax shield."
+   },
+   {
+    "id": "b",
+    "text": "Depreciation is a cash inflow",
+    "correct": false,
+    "why": "It's a non-cash expense."
+   },
+   {
+    "id": "c",
+    "text": "PP&E is sold",
+    "correct": false,
+    "why": "Nothing is sold."
+   },
+   {
+    "id": "d",
+    "text": "It doesn't; cash falls",
+    "correct": false,
+    "why": "Cash rises by the tax saved."
+   }
+  ],
+  "explanation": "Tax shield."
+ },
+ {
+  "id": "4.4-q-07",
+  "type": "numeric",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Budget revenue 100, gross profit 40. Actual revenue 95, gross profit still 40. Actual gross margin? (1 dp)",
+  "answer": {
+   "value": 42.1,
+   "tolerance": 0.05,
+   "unit": "%",
+   "calc": "actGmPct"
+  },
+  "explanation": "40 ÷ 95 = 42.1%."
+ },
+ {
+  "id": "4.4-q-08",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Revenue is 5% under budget but gross profit is on budget. Which is a plausible explanation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Fewer low-margin sales (mix) or lower input prices",
+    "correct": true,
+    "why": "Margin rose."
+   },
+   {
+    "id": "b",
+    "text": "Higher volume of everything",
+    "correct": false,
+    "why": "Revenue would be up."
+   },
+   {
+    "id": "c",
+    "text": "Rent increased",
+    "correct": false,
+    "why": "Rent is below gross profit."
+   },
+   {
+    "id": "d",
+    "text": "More depreciation on head office",
+    "correct": false,
+    "why": "Usually below gross profit."
+   }
+  ],
+  "explanation": "Mix or input prices."
+ },
+ {
+  "id": "4.4-q-09",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Which links the income statement to the balance sheet?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Net income flows into retained earnings",
+    "correct": true,
+    "why": "The key link."
+   },
+   {
+    "id": "b",
+    "text": "Revenue flows into cash directly",
+    "correct": false,
+    "why": "Not without working capital."
+   },
+   {
+    "id": "c",
+    "text": "Depreciation flows into equity",
+    "correct": false,
+    "why": "Through net income only."
+   },
+   {
+    "id": "d",
+    "text": "Dividends flow into revenue",
+    "correct": false,
+    "why": "Dividends reduce retained earnings, not revenue."
+   }
+  ],
+  "explanation": "Net income → retained earnings."
+ },
+ {
+  "id": "4.4-q-10",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "Which is a rolling forecast?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A forecast that always looks 12 months ahead, adding a month as one ends",
+    "correct": true,
+    "why": "Fixed horizon."
+   },
+   {
+    "id": "b",
+    "text": "The annual budget",
+    "correct": false,
+    "why": "Fixed period, committed plan."
+   },
+   {
+    "id": "c",
+    "text": "Last year's actuals",
+    "correct": false,
+    "why": "That's history, not a forecast."
+   },
+   {
+    "id": "d",
+    "text": "A one-off forecast for year end",
+    "correct": false,
+    "why": "Not rolling."
+   }
+  ],
+  "explanation": "Fixed look-ahead."
+ },
+ {
+  "id": "4.4-q-11",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 3,
+  "prompt": "Why is WACC typically higher in Kenya than in the US?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Higher shilling risk-free rates, a country risk premium and higher borrowing costs",
+    "correct": true,
+    "why": "Same business, higher required return."
+   },
+   {
+    "id": "b",
+    "text": "Kenyan companies are less profitable",
+    "correct": false,
+    "why": "Profitability isn't WACC."
+   },
+   {
+    "id": "c",
+    "text": "Tax rates are lower",
+    "correct": false,
+    "why": "Not the main reason."
+   },
+   {
+    "id": "d",
+    "text": "WACC is always the same everywhere",
+    "correct": false,
+    "why": "It varies with country and business risk."
+   }
+  ],
+  "explanation": "Rates and risk premiums."
+ },
+ {
+  "id": "4.4-q-12",
+  "type": "mcq",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "\"How do you know a model is wrong?\" Best answer?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Balance and cash checks, sign checks, ratios vs history, sensitivity sense-checks, and a second reviewer",
+    "correct": true,
+    "why": "Layered checks."
+   },
+   {
+    "id": "b",
+    "text": "If the CFO says so",
+    "correct": false,
+    "why": "Not a method."
+   },
+   {
+    "id": "c",
+    "text": "When it crashes",
+    "correct": false,
+    "why": "Many wrong models don't crash."
+   },
+   {
+    "id": "d",
+    "text": "You can't know",
+    "correct": false,
+    "why": "You can test."
+   }
+  ],
+  "explanation": "Build checks in."
+ },
+ {
+  "id": "4.4-q-13",
+  "type": "spot-error",
+  "objective": "Technical answers",
+  "difficulty": 2,
+  "prompt": "A candidate answers the depreciation question for four minutes without giving a single number. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Too long and no numbers; give a figure at each step and finish in under two minutes",
+    "correct": true,
+    "why": "Plan standard."
+   },
+   {
+    "id": "b",
+    "text": "Too short",
+    "correct": false,
+    "why": "It's too long."
+   },
+   {
+    "id": "c",
+    "text": "They should have used 40% tax",
+    "correct": false,
+    "why": "Any stated rate works."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "Interviewers want numbers."
+   }
+  ],
+  "explanation": "Numbers, two minutes."
+ },
+ {
+  "id": "4.4-q-14",
+  "type": "mcq",
+  "objective": "Cases",
+  "difficulty": 1,
+  "prompt": "What's the first step in a case interview?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Clarify the question and the decision it serves",
+    "correct": true,
+    "why": "Then structure."
+   },
+   {
+    "id": "b",
+    "text": "Build a detailed model",
+    "correct": false,
+    "why": "Too early."
+   },
+   {
+    "id": "c",
+    "text": "Give the answer immediately without thinking",
+    "correct": false,
+    "why": "Risky without clarifying first."
+   },
+   {
+    "id": "d",
+    "text": "Ask for the interviewer's answer",
+    "correct": false,
+    "why": "Not your role."
+   }
+  ],
+  "explanation": "Clarify, then structure."
+ },
+ {
+  "id": "4.4-q-15",
+  "type": "numeric",
+  "objective": "Cases",
+  "difficulty": 1,
+  "prompt": "The shilling depreciates 15% from KES 130 per USD. New rate?",
+  "answer": {
+   "value": 149.5,
+   "tolerance": 0.01,
+   "unit": "KES/USD",
+   "calc": "newRate"
+  },
+  "explanation": "130 × 1.15 = 149.5."
+ },
+ {
+  "id": "4.4-q-16",
+  "type": "numeric",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "USD 2m of annual costs; the rate moves from 130 to 149.5. Extra cost a year in KES?",
+  "answer": {
+   "value": 39000000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "extraCost"
+  },
+  "explanation": "2,000,000 × 19.5 = 39,000,000."
+ },
+ {
+  "id": "4.4-q-17",
+  "type": "numeric",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "Revenue KES 1bn, costs KES 900m before the shock, plus the KES 39m extra. New operating margin?",
+  "answer": {
+   "value": 6.1,
+   "tolerance": 0.01,
+   "unit": "%",
+   "calc": "marginAfter"
+  },
+  "explanation": "(1,000 − 900 − 39) ÷ 1,000 = 6.1%."
+ },
+ {
+  "id": "4.4-q-18",
+  "type": "numeric",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "How many margin points did the shock cost?",
+  "answer": {
+   "value": 3.9,
+   "tolerance": 0.01,
+   "unit": "points",
+   "calc": "marginHitPts"
+  },
+  "explanation": "39m ÷ 1bn = 3.9 points."
+ },
+ {
+  "id": "4.4-q-19",
+  "type": "numeric",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "If half the USD costs are hedged at the old rate, what's the extra cost?",
+  "answer": {
+   "value": 19500000,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "extraCostHedged"
+  },
+  "explanation": "39m × 50% = 19.5m."
+ },
+ {
+  "id": "4.4-q-20",
+  "type": "mcq",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "Which is part of a sound plan for the shilling shock?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Forward purchases for committed USD costs, local sourcing, price pass-through where possible, weekly cash re-forecast",
+    "correct": true,
+    "why": "Multi-lever."
+   },
+   {
+    "id": "b",
+    "text": "Wait for the shilling to recover",
+    "correct": false,
+    "why": "Hope isn't a plan."
+   },
+   {
+    "id": "c",
+    "text": "Stop all purchasing",
+    "correct": false,
+    "why": "Stops operations."
+   },
+   {
+    "id": "d",
+    "text": "Hide the impact in the next quarter",
+    "correct": false,
+    "why": "Misleading."
+   }
+  ],
+  "explanation": "Levers plus cash watch."
+ },
+ {
+  "id": "4.4-q-21",
+  "type": "numeric",
+  "objective": "Cases",
+  "difficulty": 3,
+  "prompt": "Case 3 (ten kitchens): what's the NPV at 14% from module 4.3?",
+  "answer": {
+   "value": 6603015,
+   "tolerance": 10,
+   "unit": "KES",
+   "calc": "caseNpvAll"
+  },
+  "explanation": "KES 6,603,015."
+ },
+ {
+  "id": "4.4-q-22",
+  "type": "mcq",
+  "objective": "Cases",
+  "difficulty": 3,
+  "prompt": "In a 90-minute case, how should you split the time?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About 10 to clarify and structure, 50 to model, 20 to write, 10 to check",
+    "correct": true,
+    "why": "Leave time to check."
+   },
+   {
+    "id": "b",
+    "text": "90 minutes modelling",
+    "correct": false,
+    "why": "No answer written."
+   },
+   {
+    "id": "c",
+    "text": "60 minutes writing",
+    "correct": false,
+    "why": "Too little analysis."
+   },
+   {
+    "id": "d",
+    "text": "No checking",
+    "correct": false,
+    "why": "Errors are remembered."
+   }
+  ],
+  "explanation": "Plan the time."
+ },
+ {
+  "id": "4.4-q-23",
+  "type": "spot-error",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "A candidate presents a detailed FX analysis but no recommendation. What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A recommendation with a number, a risk and a next step",
+    "correct": true,
+    "why": "Cases end in decisions."
+   },
+   {
+    "id": "b",
+    "text": "More decimals",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "c",
+    "text": "A longer introduction",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "d",
+    "text": "Charts",
+    "correct": false,
+    "why": "Helpful, but the decision is missing."
+   }
+  ],
+  "explanation": "Recommend."
+ },
+ {
+  "id": "4.4-q-24",
+  "type": "mcq",
+  "objective": "Cases",
+  "difficulty": 2,
+  "prompt": "You don't know a figure the case needs. What do you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "State a reasonable assumption and invite correction",
+    "correct": true,
+    "why": "Shows structure."
+   },
+   {
+    "id": "b",
+    "text": "Stop and refuse to continue",
+    "correct": false,
+    "why": "Loses the case."
+   },
+   {
+    "id": "c",
+    "text": "Guess silently",
+    "correct": false,
+    "why": "Hidden assumptions."
+   },
+   {
+    "id": "d",
+    "text": "Ask for the full answer",
+    "correct": false,
+    "why": "Not your role."
+   }
+  ],
+  "explanation": "Assume out loud."
+ },
+ {
+  "id": "4.4-q-25",
+  "type": "mcq",
+  "objective": "Cases",
+  "difficulty": 3,
+  "prompt": "Why do currency shocks need a cash view, not just a profit view?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Dollar payments hit cash immediately, often before profit reflects them",
+    "correct": true,
+    "why": "Timing: cash moves first."
+   },
+   {
+    "id": "b",
+    "text": "Cash isn't affected by currency",
+    "correct": false,
+    "why": "Dollar payments cost more shillings at once."
+   },
+   {
+    "id": "c",
+    "text": "Profit is always worse",
+    "correct": false,
+    "why": "Not necessarily."
+   },
+   {
+    "id": "d",
+    "text": "Auditors require it",
+    "correct": false,
+    "why": "Not the reason."
+   }
+  ],
+  "explanation": "Cash first."
+ },
+ {
+  "id": "4.4-q-26",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 1,
+  "prompt": "What does STAR stand for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Situation, task, action, result",
+    "correct": true,
+    "why": "Plus a learning."
+   },
+   {
+    "id": "b",
+    "text": "Strategy, timing, analysis, review",
+    "correct": false,
+    "why": "Not what STAR stands for."
+   },
+   {
+    "id": "c",
+    "text": "Start, think, answer, repeat",
+    "correct": false,
+    "why": "Not what STAR stands for."
+   },
+   {
+    "id": "d",
+    "text": "Summary, table, appendix, references",
+    "correct": false,
+    "why": "Not what STAR stands for."
+   }
+  ],
+  "explanation": "STAR."
+ },
+ {
+  "id": "4.4-q-27",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 1,
+  "prompt": "Where should most of a STAR answer's time go?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Action: what you did",
+    "correct": true,
+    "why": "That's what's being assessed."
+   },
+   {
+    "id": "b",
+    "text": "Situation",
+    "correct": false,
+    "why": "Keep it to a sentence or two."
+   },
+   {
+    "id": "c",
+    "text": "Task",
+    "correct": false,
+    "why": "Keep the task brief."
+   },
+   {
+    "id": "d",
+    "text": "Small talk",
+    "correct": false,
+    "why": "No: it wastes the time."
+   }
+  ],
+  "explanation": "Action."
+ },
+ {
+  "id": "4.4-q-28",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 2,
+  "prompt": "Which result line is strongest?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Portions fell to 75.2 g and we saved about KES 72k in three months\"",
+    "correct": true,
+    "why": "Measurable."
+   },
+   {
+    "id": "b",
+    "text": "\"Things got better\"",
+    "correct": false,
+    "why": "Too vague to judge."
+   },
+   {
+    "id": "c",
+    "text": "\"The team was happy\"",
+    "correct": false,
+    "why": "No number."
+   },
+   {
+    "id": "d",
+    "text": "\"It went well\"",
+    "correct": false,
+    "why": "Too vague to judge."
+   }
+  ],
+  "explanation": "Numbers."
+ },
+ {
+  "id": "4.4-q-29",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 2,
+  "prompt": "Why add a learning at the end?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It shows maturity and self-awareness",
+    "correct": true,
+    "why": "Interviewers value reflection."
+   },
+   {
+    "id": "b",
+    "text": "To make the answer longer",
+    "correct": false,
+    "why": "Keep it to one sentence."
+   },
+   {
+    "id": "c",
+    "text": "It's required by law",
+    "correct": false,
+    "why": "No law requires it; it shows maturity."
+   },
+   {
+    "id": "d",
+    "text": "To change the subject",
+    "correct": false,
+    "why": "It completes the story."
+   }
+  ],
+  "explanation": "One-line learning."
+ },
+ {
+  "id": "4.4-q-30",
+  "type": "spot-error",
+  "objective": "STAR",
+  "difficulty": 2,
+  "prompt": "A candidate says \"we\" throughout the answer. What's the problem?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The interviewer can't tell what the candidate personally did",
+    "correct": true,
+    "why": "Use \"I\" for your actions."
+   },
+   {
+    "id": "b",
+    "text": "\"We\" is rude",
+    "correct": false,
+    "why": "Not rude, just unclear."
+   },
+   {
+    "id": "c",
+    "text": "It's too short",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "Your role must be clear."
+   }
+  ],
+  "explanation": "Say \"I\"."
+ },
+ {
+  "id": "4.4-q-31",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 3,
+  "prompt": "Why must STAR stories be true?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Interviewers probe details; invented stories collapse and destroy credibility",
+    "correct": true,
+    "why": "Integrity."
+   },
+   {
+    "id": "b",
+    "text": "They don't need to be",
+    "correct": false,
+    "why": "They must be true."
+   },
+   {
+    "id": "c",
+    "text": "Only the result must be true",
+    "correct": false,
+    "why": "All of it."
+   },
+   {
+    "id": "d",
+    "text": "Because of copyright",
+    "correct": false,
+    "why": "Not the reason."
+   }
+  ],
+  "explanation": "True stories only."
+ },
+ {
+  "id": "4.4-q-32",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 2,
+  "prompt": "How many stories should your story bank hold?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Four or five, covering decisions changed, process improvement, a mistake, a disagreement and pressure",
+    "correct": true,
+    "why": "Covers most questions."
+   },
+   {
+    "id": "b",
+    "text": "One",
+    "correct": false,
+    "why": "One story can't cover every competency."
+   },
+   {
+    "id": "c",
+    "text": "Twenty",
+    "correct": false,
+    "why": "Hard to keep sharp."
+   },
+   {
+    "id": "d",
+    "text": "None; improvise",
+    "correct": false,
+    "why": "Improvising risks rambling."
+   }
+  ],
+  "explanation": "Prepared bank."
+ },
+ {
+  "id": "4.4-q-33",
+  "type": "mcq",
+  "objective": "STAR",
+  "difficulty": 3,
+  "prompt": "How should you handle confidential figures in a story?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Use percentages or rounded values your employer would accept, never confidential data",
+    "correct": true,
+    "why": "Confidentiality."
+   },
+   {
+    "id": "b",
+    "text": "Quote exact salaries",
+    "correct": false,
+    "why": "That breaches confidentiality."
+   },
+   {
+    "id": "c",
+    "text": "Show internal reports",
+    "correct": false,
+    "why": "That breaches confidentiality."
+   },
+   {
+    "id": "d",
+    "text": "Avoid all numbers",
+    "correct": false,
+    "why": "Use safe numbers instead."
+   }
+  ],
+  "explanation": "Safe numbers."
+ },
+ {
+  "id": "4.4-q-34",
+  "type": "mcq",
+  "objective": "Job search",
+  "difficulty": 1,
+  "prompt": "How many mock interviews does the sprint include?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ten",
+    "correct": true,
+    "why": "Each scored and logged."
+   },
+   {
+    "id": "b",
+    "text": "One",
+    "correct": false,
+    "why": "Too few to improve."
+   },
+   {
+    "id": "c",
+    "text": "None",
+    "correct": false,
+    "why": "Practice is the point."
+   },
+   {
+    "id": "d",
+    "text": "Fifty",
+    "correct": false,
+    "why": "Not needed."
+   }
+  ],
+  "explanation": "Ten mocks."
+ },
+ {
+  "id": "4.4-q-35",
+  "type": "numeric",
+  "objective": "Job search",
+  "difficulty": 1,
+  "prompt": "How many interview questions in your plan must you answer in under 2 minutes each?",
+  "answer": {
+   "value": 12,
+   "tolerance": 0,
+   "unit": "questions",
+   "calc": "questions"
+  },
+  "explanation": "12."
+ },
+ {
+  "id": "4.4-q-36",
+  "type": "mcq",
+  "objective": "Job search",
+  "difficulty": 2,
+  "prompt": "Which CV bullet is written as impact?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Automated petty-cash coding across [X] kitchens, cutting processing time by [Y]% and enabling cost-per-meal tracking\"",
+    "correct": true,
+    "why": "Verb, what, number, so what."
+   },
+   {
+    "id": "b",
+    "text": "\"Responsible for petty cash\"",
+    "correct": false,
+    "why": "That's a duty, not an impact."
+   },
+   {
+    "id": "c",
+    "text": "\"Hard-working team player\"",
+    "correct": false,
+    "why": "Unverifiable."
+   },
+   {
+    "id": "d",
+    "text": "\"Used Excel\"",
+    "correct": false,
+    "why": "Too vague."
+   }
+  ],
+  "explanation": "Impact bullets."
+ },
+ {
+  "id": "4.4-q-37",
+  "type": "mcq",
+  "objective": "Job search",
+  "difficulty": 2,
+  "prompt": "When should you start applying?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When the plan's readiness signals are all met",
+    "correct": true,
+    "why": "Not before, not long after."
+   },
+   {
+    "id": "b",
+    "text": "Day one of the sprint",
+    "correct": false,
+    "why": "Too early."
+   },
+   {
+    "id": "c",
+    "text": "Never; keep studying",
+    "correct": false,
+    "why": "Perfection delays."
+   },
+   {
+    "id": "d",
+    "text": "Only when someone invites you",
+    "correct": false,
+    "why": "Be proactive."
+   }
+  ],
+  "explanation": "Readiness signals."
+ },
+ {
+  "id": "4.4-q-38",
+  "type": "mcq",
+  "objective": "Job search",
+  "difficulty": 2,
+  "prompt": "Which is one of the plan's readiness signals?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A three-statement model from blank in under 4 hours",
+    "correct": true,
+    "why": "One of six."
+   },
+   {
+    "id": "b",
+    "text": "Owning a Bloomberg terminal",
+    "correct": false,
+    "why": "Not required."
+   },
+   {
+    "id": "c",
+    "text": "Ten years' experience",
+    "correct": false,
+    "why": "Not required."
+   },
+   {
+    "id": "d",
+    "text": "A paid certification",
+    "correct": false,
+    "why": "The plan is free."
+   }
+  ],
+  "explanation": "Six signals."
+ },
+ {
+  "id": "4.4-q-39",
+  "type": "mcq",
+  "objective": "Job search",
+  "difficulty": 3,
+  "prompt": "A good closing question for an FP&A interview?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"What decision would you most like this role to help the business make better in the first six months?\"",
+    "correct": true,
+    "why": "Shows partner thinking."
+   },
+   {
+    "id": "b",
+    "text": "\"How much leave do I get?\"",
+    "correct": false,
+    "why": "Fine later, weak as a close."
+   },
+   {
+    "id": "c",
+    "text": "\"No questions\"",
+    "correct": false,
+    "why": "Missed opportunity."
+   },
+   {
+    "id": "d",
+    "text": "\"Did I get the job?\"",
+    "correct": false,
+    "why": "Premature."
+   }
+  ],
+  "explanation": "Partner mindset."
+ },
+ {
+  "id": "4.4-q-40",
+  "type": "case",
+  "objective": "Technical answers",
+  "difficulty": 3,
+  "prompt": "Answer interview question 7 in under two minutes: which five KPIs would you track for a school-feeding programme, and why?",
+  "modelAnswer": "Cost per meal (the core efficiency measure, owned by kitchen leads, monthly); meals served vs plan or uptake rate (reach and volume, weekly); grams per plate vs recipe standard (portion control, the biggest controllable cost driver, daily or weekly); fee collection rate (cash and sustainability, weekly); and a quality measure such as nutrition compliance or pupil satisfaction (so cost cutting doesn't harm children, termly). Each has an owner, a target and a frequency; together they cover cost, reach, cash and quality.",
+  "rubric": [
+   "Five KPIs covering cost, reach, cash and quality",
+   "Each with a reason",
+   "Owners and frequency",
+   "Under two minutes"
+  ],
+  "explanation": "Balanced KPIs."
+ },
+ {
+  "id": "4.4-q-41",
+  "type": "case",
+  "objective": "Cases",
+  "difficulty": 3,
+  "prompt": "Give the 60-second opening answer to case 4 (the shilling depreciates 15%; USD 2m of costs; KES 1bn revenue; 10% margin).",
+  "modelAnswer": "A 15% depreciation takes the rate from 130 to 149.5, adding about KES 39m a year to our dollar costs and cutting operating margin from 10% to about 6.1%. I'd protect committed costs with forward purchases (hedging half saves about KES 19.5m), move some inputs to local suppliers, pass through prices where contracts allow, delay capex with imported content, and re-forecast cash weekly. I'd report progress against the KES 39m gap monthly.",
+  "rubric": [
+   "Correct numbers: rate, extra cost, margin",
+   "Several levers, sized where possible",
+   "Cash and monitoring",
+   "Answer first"
+  ],
+  "explanation": "Sized and actionable."
+ },
+ {
+  "id": "4.4-q-42",
+  "type": "case",
+  "objective": "STAR",
+  "difficulty": 3,
+  "prompt": "Write a STAR answer (your own work, or the module case as a template) to \"Tell me about a process you improved.\"",
+  "modelAnswer": "Situation: petty-cash coding for [X] kitchens took about [hours] a month by hand and errors delayed the close. Task: speed it up without losing accuracy. Action: I built a coding workbook with lookups to the chart of accounts and checks for unmapped codes, then automated the import into Sage; I trained a colleague and documented it. Result: processing time fell by [Y]%, the close moved [Z] days earlier, and coding errors dropped to near zero. Learning: build checks in from the start; speed without checks just makes mistakes faster.",
+  "rubric": [
+   "STAR order with a learning",
+   "\"I\" actions",
+   "Measurable result",
+   "Credible and specific"
+  ],
+  "explanation": "A process story with numbers."
+ }
+]

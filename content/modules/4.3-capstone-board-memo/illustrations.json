@@ -1,0 +1,417 @@
+{
+ "story": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "story",
+    "label": "1. The story",
+    "x": 10,
+    "y": 20,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "check",
+    "label": "2. Possible? Plausible? Probable?",
+    "x": 190,
+    "y": 20,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "drivers",
+    "label": "3. Story → drivers",
+    "x": 370,
+    "y": 20,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "numbers",
+    "label": "4. Drivers → cash flows",
+    "x": 100,
+    "y": 140,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "value",
+    "label": "5. Value and risks",
+    "x": 280,
+    "y": 140,
+    "w": 160,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "story",
+    "to": "check"
+   },
+   {
+    "from": "check",
+    "to": "drivers"
+   },
+   {
+    "from": "drivers",
+    "to": "numbers"
+   },
+   {
+    "from": "numbers",
+    "to": "value"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Story: 'Ten new kitchens in under-served areas can feed 40,000 more children a day and pay for themselves from fees and a per-meal donor grant.'",
+    "active": [
+     "story"
+    ]
+   },
+   {
+    "caption": "Check it: possible (we run kitchens now), plausible (schools nearby have demand), probable? That depends on uptake and contribution per meal.",
+    "active": [
+     "story",
+     "check"
+    ]
+   },
+   {
+    "caption": "Turn the story into drivers: 4,000 meals a day, 190 school days, KES 5 contribution a meal, KES 1.8m fixed costs, ramp-up 60% then 85%.",
+    "active": [
+     "check",
+     "drivers"
+    ],
+    "values": {
+     "drivers": "4,000 · 190 · KES 5"
+    }
+   },
+   {
+    "caption": "Drivers become cash flows: year 1 KES 480,000, year 2 KES 1.43m, then KES 2.0m a year per kitchen, against KES 8m to build.",
+    "active": [
+     "drivers",
+     "numbers"
+    ],
+    "values": {
+     "numbers": "0.48m · 1.43m · 2.0m"
+    }
+   },
+   {
+    "caption": "Value and risks: NPV KES 0.66m per kitchen at 14%, payback 5 years. Every number traces back to a part of the story, so the board can challenge the story, not the spreadsheet.",
+    "active": [
+     "numbers",
+     "value"
+    ],
+    "values": {
+     "value": "NPV 0.66m · 5.0 yrs"
+    }
+   }
+  ]
+ },
+ "kitchen": {
+  "kind": "calc",
+  "formula": "Per kitchen: cash flow = meals × contribution per meal − fixed costs, with 60% capacity in year 1 and 85% in year 2. NPV = PV of 10 years of cash flows − capex. Full capacity = 4,000 meals × 190 days = 760,000 meals a year.",
+  "inputs": [
+   {
+    "id": "c",
+    "label": "Contribution per meal (KES)",
+    "min": 2,
+    "max": 8,
+    "step": 0.05,
+    "value": 5
+   },
+   {
+    "id": "fx",
+    "label": "Fixed costs a year (KES)",
+    "min": 1000000,
+    "max": 3000000,
+    "step": 50000,
+    "value": 1800000
+   },
+   {
+    "id": "k",
+    "label": "Capex per kitchen (KES)",
+    "min": 5000000,
+    "max": 12000000,
+    "step": 100000,
+    "value": 8000000
+   },
+   {
+    "id": "r",
+    "label": "Hurdle rate",
+    "min": 0.08,
+    "max": 0.2,
+    "step": 0.005,
+    "value": 0.14,
+    "unit": "%"
+   }
+  ],
+  "formulas": [
+   {
+    "id": "f1",
+    "expr": "0.6 * 760000 * c - fx"
+   },
+   {
+    "id": "f2",
+    "expr": "0.85 * 760000 * c - fx"
+   },
+   {
+    "id": "f3",
+    "expr": "760000 * c - fx"
+   },
+   {
+    "id": "pv",
+    "expr": "f1/(1+r) + f2/(1+r)^2 + f3 * ((1 - 1/(1+r)^8) / r) / (1+r)^2"
+   },
+   {
+    "id": "npv",
+    "expr": "pv - k"
+   },
+   {
+    "id": "npv10",
+    "expr": "npv * 10"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "f3",
+    "label": "Cash flow a year at full capacity",
+    "format": "kes"
+   },
+   {
+    "id": "pv",
+    "label": "PV of 10 years' cash flows",
+    "format": "kes"
+   },
+   {
+    "id": "npv",
+    "label": "NPV per kitchen",
+    "format": "kes",
+    "good": "pos"
+   },
+   {
+    "id": "npv10",
+    "label": "NPV, 10 kitchens",
+    "format": "kes",
+    "good": "pos"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "PV of cash flows",
+     "id": "pv"
+    },
+    {
+     "label": "Capex",
+     "id": "k"
+    }
+   ]
+  }
+ },
+ "phasing": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "base",
+    "label": "Base NPV",
+    "x": 4,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "be",
+    "label": "Break-even",
+    "x": 112,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "down",
+    "label": "Downside",
+    "x": 220,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "phase",
+    "label": "Phase 3 + 7",
+    "x": 328,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "gate",
+    "label": "12-month gate",
+    "x": 436,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   }
+  ],
+  "edges": [
+   {
+    "from": "base",
+    "to": "be"
+   },
+   {
+    "from": "be",
+    "to": "down"
+   },
+   {
+    "from": "down",
+    "to": "phase"
+   },
+   {
+    "from": "phase",
+    "to": "gate"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Base case, ten kitchens: NPV KES 6.6m on KES 80m of capex at 14%. IRR 15.8%. Positive, but only just.",
+    "active": [
+     "base"
+    ],
+    "values": {
+     "base": "+6.6m"
+    }
+   },
+   {
+    "caption": "Break-even: NPV is zero at a contribution of KES 4.82 a meal. The base assumes KES 5.00. Only 3.7% of headroom.",
+    "active": [
+     "base",
+     "be"
+    ],
+    "values": {
+     "be": "KES 4.82"
+    }
+   },
+   {
+    "caption": "Downside: fees 10% lower and food 3% dearer cut contribution to KES 2.78. NPV for ten kitchens: −KES 73.5m. Almost all the capex lost.",
+    "active": [
+     "be",
+     "down"
+    ],
+    "values": {
+     "down": "−73.5m"
+    }
+   },
+   {
+    "caption": "So don't bet KES 80m at once. Open 3 kitchens now (KES 24m at risk), and the other 7 a year later only if the first 3 prove the numbers. Expected NPV if they do: KES 6.0m.",
+    "active": [
+     "down",
+     "phase"
+    ],
+    "values": {
+     "phase": "24m at risk"
+    }
+   },
+   {
+    "caption": "The gate: after 12 months, contribution at least KES 5.00 a meal and uptake on plan. Meanwhile, ask the donor for KES 1 more a meal: at KES 6 contribution, NPV is KES 4.3m per kitchen.",
+    "active": [
+     "phase",
+     "gate"
+    ],
+    "values": {
+     "gate": "≥ KES 5.00 · uptake on plan"
+    }
+   }
+  ]
+ },
+ "memo": {
+  "kind": "steps",
+  "width": 540,
+  "height": 270,
+  "nodes": [
+   {
+    "id": "rec",
+    "label": "Recommendation and decision",
+    "x": 10,
+    "y": 10,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "why",
+    "label": "Why: impact and value",
+    "x": 10,
+    "y": 66,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "risk",
+    "label": "Risks and the downside plan",
+    "x": 10,
+    "y": 122,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "ask",
+    "label": "What we need, by when",
+    "x": 10,
+    "y": 178,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "app",
+    "label": "Appendix: model, sources, sensitivities",
+    "x": 10,
+    "y": 230,
+    "w": 520,
+    "h": 34
+   }
+  ],
+  "edges": [],
+  "steps": [
+   {
+    "caption": "Page 1, first line: the recommendation and the decision. 'Approve 3 pilot kitchens now (KES 24m), with a gate for 7 more in 12 months.'",
+    "active": [
+     "rec"
+    ]
+   },
+   {
+    "caption": "Why: 12,000 more children fed a day from the pilot, 40,000 if all ten open; base NPV KES 6.6m, payback 5 years.",
+    "active": [
+     "rec",
+     "why"
+    ]
+   },
+   {
+    "caption": "Risks: only 3.7% headroom on contribution; the downside loses most of the capex. The phasing and the gate are the plan.",
+    "active": [
+     "why",
+     "risk"
+    ]
+   },
+   {
+    "caption": "The ask: board approval of KES 24m, and a mandate to negotiate KES 1 more a meal with the donor by June.",
+    "active": [
+     "risk",
+     "ask"
+    ]
+   },
+   {
+    "caption": "Everything else (the model, the sources, the sensitivity tables) goes in the appendix. A board member can approve from page 1 alone.",
+    "active": [
+     "rec",
+     "why",
+     "risk",
+     "ask",
+     "app"
+    ]
+   }
+  ]
+ }
+}

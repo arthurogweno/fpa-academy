@@ -1,0 +1,12 @@
+{
+  "title": "Three outputs, rebuilt as one-message slides",
+  "brief": "Download the starter workbook. **Data** holds six months of cost per meal for four kitchens against a KES 28.00 target.\n\n1. Find the message. Fill in the **Answers** sheet: Kayole's June gap, its excess cost in June, and how many months it was above target. **All checks** turns TRUE when they're right.\n2. Build one slide: a line chart with Kayole in colour, the other three in grey, a target line, two labelled points, and a title that states the message in one sentence.\n3. Rebuild two of your earlier outputs as one-message slides: the 2.3 variance bridge and the 3.5 stress test (or two real work outputs).\n4. Show each slide to someone outside finance for 10 seconds, then ask them what it says. Record their answer.\n\n*Proof of mastery for this module (from your plan): a non-finance reader states your main point in 10 seconds.*",
+  "rubric": [
+    "Message found: Kayole {{num:kayJun}} vs 28.00, gap {{num:kayGapJun}}, {{kes:kayExcessJun}} in June, above target all {{int:kayMonthsAbove}} months",
+    "\"All checks\" TRUE",
+    "Line chart: one colour for Kayole, grey for the rest, target line, direct labels",
+    "Title is a full-sentence message with a number and a so-what",
+    "Three slides rebuilt from earlier outputs",
+    "Three 10-second tests recorded; each reader stated the main point"
+  ]
+}

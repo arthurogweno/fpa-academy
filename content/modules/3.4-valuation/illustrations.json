@@ -1,123 +1,673 @@
 {
-  "fcff": {
-    "kind": "steps", "width": 540, "height": 250,
-    "nodes": [
-      { "id": "ebit", "label": "EBIT", "x": 4, "y": 20, "w": 100, "h": 56 },
-      { "id": "nopat", "label": "× (1 − tax)", "x": 112, "y": 20, "w": 100, "h": 56 },
-      { "id": "dep", "label": "+ depreciation", "x": 220, "y": 20, "w": 100, "h": 56 },
-      { "id": "capex", "label": "− capex", "x": 328, "y": 20, "w": 100, "h": 56 },
-      { "id": "nwc", "label": "− Δ working cap.", "x": 436, "y": 20, "w": 100, "h": 56 },
-      { "id": "fcff", "label": "FCFF", "x": 110, "y": 150, "w": 150, "h": 60 },
-      { "id": "pv", "label": "÷ (1 + r)^t", "x": 290, "y": 150, "w": 150, "h": 60 }
+ "fcff": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "ebit",
+    "label": "EBIT",
+    "x": 4,
+    "y": 20,
+    "w": 100,
+    "h": 56
+   },
+   {
+    "id": "nopat",
+    "label": "× (1 − tax)",
+    "x": 112,
+    "y": 20,
+    "w": 100,
+    "h": 56
+   },
+   {
+    "id": "dep",
+    "label": "+ dep.",
+    "x": 220,
+    "y": 20,
+    "w": 100,
+    "h": 56
+   },
+   {
+    "id": "capex",
+    "label": "− capex",
+    "x": 328,
+    "y": 20,
+    "w": 100,
+    "h": 56
+   },
+   {
+    "id": "nwc",
+    "label": "− Δ WC",
+    "x": 436,
+    "y": 20,
+    "w": 100,
+    "h": 56
+   },
+   {
+    "id": "fcff",
+    "label": "FCFF",
+    "x": 110,
+    "y": 150,
+    "w": 150,
+    "h": 60
+   },
+   {
+    "id": "pv",
+    "label": "÷ (1 + r)^t",
+    "x": 290,
+    "y": 150,
+    "w": 150,
+    "h": 60
+   }
+  ],
+  "edges": [
+   {
+    "from": "ebit",
+    "to": "nopat"
+   },
+   {
+    "from": "nopat",
+    "to": "dep"
+   },
+   {
+    "from": "dep",
+    "to": "capex"
+   },
+   {
+    "from": "capex",
+    "to": "nwc"
+   },
+   {
+    "from": "nwc",
+    "to": "fcff"
+   },
+   {
+    "from": "fcff",
+    "to": "pv"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Mlo Bora's 2028 forecast (module 2.4): operating profit (EBIT) KES 1,770,000.",
+    "active": [
+     "ebit"
     ],
-    "edges": [ { "from": "ebit", "to": "nopat" }, { "from": "nopat", "to": "dep" }, { "from": "dep", "to": "capex" }, { "from": "capex", "to": "nwc" }, { "from": "nwc", "to": "fcff" }, { "from": "fcff", "to": "pv" } ],
-    "steps": [
-      { "caption": "Mlo Bora's 2028 forecast (module 2.4): operating profit (EBIT) KES 1,770,000.", "active": ["ebit"], "values": { "ebit": "1,770,000" } },
-      { "caption": "Tax it as if the company had no debt: × (1 − 30%) = NOPAT 1,239,000. Financing is handled in the discount rate, not here.", "active": ["ebit", "nopat"], "values": { "ebit": "1,770,000", "nopat": "1,239,000" } },
-      { "caption": "Add back depreciation, a non-cash cost: +900,000.", "active": ["nopat", "dep"], "values": { "nopat": "1,239,000", "dep": "+900,000" } },
-      { "caption": "Subtract the cash actually spent on equipment and kitchens: −1,500,000.", "active": ["dep", "capex"], "values": { "dep": "+900,000", "capex": "−1,500,000" } },
-      { "caption": "Subtract the increase in operating working capital (receivables + stock + prepaid − payables − accruals): −217,055.", "active": ["capex", "nwc"], "values": { "capex": "−1,500,000", "nwc": "−217,055" } },
-      { "caption": "Free cash flow to the firm, 2028: KES 421,945. Cash available to all lenders and owners.", "active": ["fcff"], "values": { "fcff": "421,945" } },
-      { "caption": "Discount it one year at 19%: 421,945 ÷ 1.19 = 354,576. Repeat for each year, add a terminal value, and you have a DCF.", "active": ["fcff", "pv"], "values": { "fcff": "421,945", "pv": "354,576" } }
-    ]
-  },
-  "dcf": {
-    "kind": "calc",
-    "formula": "Enterprise value = PV of FCFF 2028–2032 + PV of terminal value. Terminal value = FCFF 2032 × (1 + g) ÷ (r − g). Equity value = EV − debt + cash (net cash KES 3,060,000 at 1 January 2028).",
-    "inputs": [
-      { "id": "r", "label": "Discount rate", "min": 0.12, "max": 0.28, "step": 0.005, "value": 0.19, "unit": "%" },
-      { "id": "g", "label": "Terminal growth", "min": 0.02, "max": 0.1, "step": 0.005, "value": 0.06, "unit": "%" }
+    "values": {
+     "ebit": "1,770,000"
+    }
+   },
+   {
+    "caption": "Tax it as if the company had no debt: × (1 − 30%) = NOPAT 1,239,000. Financing is handled in the discount rate, not here.",
+    "active": [
+     "ebit",
+     "nopat"
     ],
-    "formulas": [
-      { "id": "pvf", "expr": "421945/(1+r) + 1402789/(1+r)^2 + 1876690/(1+r)^3 + 2276619/(1+r)^4 + 2429002/(1+r)^5" },
-      { "id": "tv", "expr": "2429002*(1+g)/(r-g)" },
-      { "id": "pvtv", "expr": "tv/(1+r)^5" },
-      { "id": "nc", "expr": "3060000" },
-      { "id": "ev", "expr": "pvf + pvtv" },
-      { "id": "eq", "expr": "ev + nc" },
-      { "id": "share", "expr": "pvtv / ev" }
+    "values": {
+     "ebit": "1,770,000",
+     "nopat": "1,239,000"
+    }
+   },
+   {
+    "caption": "Add back depreciation, a non-cash cost: +900,000.",
+    "active": [
+     "nopat",
+     "dep"
     ],
-    "outputs": [
-      { "id": "pvf", "label": "PV of FCFF 2028–2032", "format": "kes" },
-      { "id": "pvtv", "label": "PV of terminal value", "format": "kes" },
-      { "id": "ev", "label": "Enterprise value", "format": "kes", "good": "pos" },
-      { "id": "eq", "label": "Equity value", "format": "kes", "good": "pos" },
-      { "id": "share", "label": "Share of EV from terminal value", "format": "pct" }
+    "values": {
+     "nopat": "1,239,000",
+     "dep": "+900,000"
+    }
+   },
+   {
+    "caption": "Subtract the cash actually spent on equipment and kitchens: −1,500,000.",
+    "active": [
+     "dep",
+     "capex"
     ],
-    "chart": { "type": "waterfall", "items": [ { "label": "PV FCFF", "id": "pvf" }, { "label": "PV TV", "id": "pvtv" }, { "label": "Net cash", "id": "nc" } ], "total": "Equity value" }
-  },
-  "tv-steps": {
-    "kind": "steps", "width": 540, "height": 250,
-    "nodes": [
-      { "id": "last", "label": "FCFF 2032", "x": 10, "y": 20, "w": 160, "h": 56 },
-      { "id": "norm", "label": "Normalise", "x": 190, "y": 20, "w": 160, "h": 56 },
-      { "id": "gordon", "label": "Growth formula", "x": 370, "y": 20, "w": 160, "h": 56 },
-      { "id": "exit", "label": "Exit multiple", "x": 370, "y": 140, "w": 160, "h": 56 },
-      { "id": "pv", "label": "PV and share of EV", "x": 100, "y": 140, "w": 240, "h": 56 }
+    "values": {
+     "dep": "+900,000",
+     "capex": "−1,500,000"
+    }
+   },
+   {
+    "caption": "Subtract the increase in operating working capital (receivables + stock + prepaid − payables − accruals): −217,055.",
+    "active": [
+     "capex",
+     "nwc"
     ],
-    "edges": [ { "from": "last", "to": "norm" }, { "from": "norm", "to": "gordon" }, { "from": "norm", "to": "exit" }, { "from": "gordon", "to": "pv" }, { "from": "exit", "to": "pv" } ],
-    "steps": [
-      { "caption": "A forecast stops after five years; the business doesn't. The terminal value stands for every year after 2032.", "active": ["last"], "values": { "last": "2,429,002" } },
-      { "caption": "First, is 2032 a normal year? Here depreciation (1.1m) is close to capex (1.0m), and working capital grows with sales. Reasonable, but check it.", "active": ["last", "norm"] },
-      { "caption": "Growth (Gordon) formula: FCFF 2032 × 1.06 ÷ (19% − 6%) = KES 19,805,709 at the end of 2032.", "active": ["norm", "gordon"], "values": { "gordon": "19,805,709" } },
-      { "caption": "Cross-check with a multiple: that value is 4.3× 2032 EBITDA. The comparables trade at 4.8–7.0×. The growth formula is on the cautious side.", "active": ["gordon", "exit"], "values": { "exit": "4.3× EBITDA" } },
-      { "caption": "Discount five years: 19,805,709 ÷ 1.19^5 = 8,299,570. That's 64% of enterprise value. Most of a DCF is the terminal value, so its inputs deserve most of your scrutiny.", "active": ["gordon", "pv"], "values": { "pv": "8,299,570 · 64%" } }
-    ]
-  },
-  "rate": {
-    "kind": "steps", "width": 540, "height": 240,
-    "nodes": [
-      { "id": "rf", "label": "Risk-free 12%", "x": 10, "y": 30, "w": 150, "h": 56 },
-      { "id": "beta", "label": "Beta 1.0", "x": 195, "y": 30, "w": 150, "h": 56 },
-      { "id": "erp", "label": "ERP 7%", "x": 380, "y": 30, "w": 150, "h": 56 },
-      { "id": "ke", "label": "Cost of equity 19%", "x": 100, "y": 150, "w": 340, "h": 56 }
+    "values": {
+     "capex": "−1,500,000",
+     "nwc": "−217,055"
+    }
+   },
+   {
+    "caption": "Free cash flow to the firm, 2028: KES 421,945. Cash available to all lenders and owners.",
+    "active": [
+     "fcff"
     ],
-    "edges": [ { "from": "rf", "to": "ke" }, { "from": "beta", "to": "ke" }, { "from": "erp", "to": "ke" } ],
-    "steps": [
-      { "caption": "The discount rate is the return investors need for this risk. Start with what the government pays in shillings over a similar horizon.", "active": ["rf"] },
-      { "caption": "Kenya's 10-year government bond yield moved between about 11% and 12.5% during 2026. We use 12%, rounded, and say so.", "active": ["rf"], "values": { "rf": "≈ 11–12.5% in 2026" } },
-      { "caption": "Equity investors want a premium for owning a business, not a bond: the equity risk premium. We assume 7%, as in module 1.3.", "active": ["erp"] },
-      { "caption": "Beta scales that premium to this business's risk. A food business with comparables near the market average: 1.0.", "active": ["beta", "erp"] },
-      { "caption": "CAPM: 12% + 1.0 × 7% = 19%. Mlo Bora repays its loan during the forecast, so we use the cost of equity as the discount rate for the whole firm.", "active": ["rf", "beta", "erp", "ke"], "values": { "ke": "19%" } },
-      { "caption": "Each percentage point matters: at 17% EV is KES 15.6m; at 21%, KES 11.0m. Show the range, not one number.", "active": ["ke"], "values": { "ke": "17% → 15.6m · 21% → 11.0m" } }
-    ]
-  },
-  "multiples": {
-    "kind": "calc",
-    "formula": "EV = EV/EBITDA multiple × EBITDA. Equity = EV − debt + cash. Compare with the DCF's enterprise value of KES 12,911,554 (implied 4.8× 2028 EBITDA).",
-    "inputs": [
-      { "id": "m", "label": "EV/EBITDA multiple (×)", "min": 3, "max": 9, "step": 0.05, "value": 5.85 },
-      { "id": "e", "label": "2028 EBITDA (KES)", "min": 1500000, "max": 4000000, "step": 10000, "value": 2670000 }
+    "values": {
+     "fcff": "421,945"
+    }
+   },
+   {
+    "caption": "Discount it one year at 19%: 421,945 ÷ 1.19 = 354,576. Repeat for each year, add a terminal value, and you have a DCF.",
+    "active": [
+     "fcff",
+     "pv"
     ],
-    "formulas": [
-      { "id": "ev", "expr": "m * e" },
-      { "id": "eq", "expr": "ev + 3060000" },
-      { "id": "dcf", "expr": "12911554" },
-      { "id": "gap", "expr": "ev / dcf - 1" }
-    ],
-    "outputs": [
-      { "id": "ev", "label": "Enterprise value from the multiple", "format": "kes" },
-      { "id": "eq", "label": "Equity value", "format": "kes" },
-      { "id": "gap", "label": "Above (below) the DCF", "format": "pct" }
-    ],
-    "chart": { "type": "bars", "items": [ { "label": "Multiple EV", "id": "ev" }, { "label": "DCF EV", "id": "dcf" } ] }
-  },
-  "ev-equity": {
-    "kind": "steps", "width": 540, "height": 250,
-    "nodes": [
-      { "id": "ev", "label": "Enterprise value", "x": 10, "y": 30, "w": 160, "h": 56 },
-      { "id": "debt", "label": "− debt", "x": 190, "y": 30, "w": 160, "h": 56 },
-      { "id": "cash", "label": "+ cash", "x": 370, "y": 30, "w": 160, "h": 56 },
-      { "id": "eq", "label": "Equity value", "x": 10, "y": 150, "w": 240, "h": 56 },
-      { "id": "roic", "label": "ROIC vs cost of capital", "x": 290, "y": 150, "w": 240, "h": 56 }
-    ],
-    "edges": [ { "from": "ev", "to": "debt" }, { "from": "debt", "to": "cash" }, { "from": "cash", "to": "eq" }, { "from": "eq", "to": "roic" } ],
-    "steps": [
-      { "caption": "A DCF of FCFF values the whole business, for lenders and owners together: enterprise value KES 12,911,554.", "active": ["ev"], "values": { "ev": "12,911,554" } },
-      { "caption": "Lenders are paid first: subtract the KES 2,000,000 loan.", "active": ["ev", "debt"], "values": { "debt": "−2,000,000" } },
-      { "caption": "Cash belongs to the owners: add KES 5,060,000. Net cash 3,060,000.", "active": ["debt", "cash"], "values": { "cash": "+5,060,000" } },
-      { "caption": "Equity value: KES 15,971,554. That's what the owners' shares are worth on these assumptions.", "active": ["eq"], "values": { "eq": "15,971,554" } },
-      { "caption": "Is growth creating value? 2028 return on invested capital: NOPAT 1,239,000 ÷ (fixed assets 3.0m + working capital 1.42m) = 28%, above the 19% cost of capital. Each shilling reinvested at 28% adds value.", "active": ["eq", "roic"], "values": { "roic": "28% vs 19%" } }
-    ]
+    "values": {
+     "fcff": "421,945",
+     "pv": "354,576"
+    }
+   }
+  ]
+ },
+ "dcf": {
+  "kind": "calc",
+  "formula": "Enterprise value = PV of FCFF 2028–2032 + PV of terminal value. Terminal value = FCFF 2032 × (1 + g) ÷ (r − g). Equity value = EV − debt + cash (net cash KES 3,060,000 at 1 January 2028).",
+  "inputs": [
+   {
+    "id": "r",
+    "label": "Discount rate",
+    "min": 0.12,
+    "max": 0.28,
+    "step": 0.005,
+    "value": 0.19,
+    "unit": "%"
+   },
+   {
+    "id": "g",
+    "label": "Terminal growth",
+    "min": 0.02,
+    "max": 0.1,
+    "step": 0.005,
+    "value": 0.06,
+    "unit": "%"
+   }
+  ],
+  "formulas": [
+   {
+    "id": "pvf",
+    "expr": "421945/(1+r) + 1402789/(1+r)^2 + 1876690/(1+r)^3 + 2276619/(1+r)^4 + 2429002/(1+r)^5"
+   },
+   {
+    "id": "tv",
+    "expr": "2429002*(1+g)/(r-g)"
+   },
+   {
+    "id": "pvtv",
+    "expr": "tv/(1+r)^5"
+   },
+   {
+    "id": "nc",
+    "expr": "3060000"
+   },
+   {
+    "id": "ev",
+    "expr": "pvf + pvtv"
+   },
+   {
+    "id": "eq",
+    "expr": "ev + nc"
+   },
+   {
+    "id": "share",
+    "expr": "pvtv / ev"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "pvf",
+    "label": "PV of FCFF 2028–2032",
+    "format": "kes"
+   },
+   {
+    "id": "pvtv",
+    "label": "PV of terminal value",
+    "format": "kes"
+   },
+   {
+    "id": "ev",
+    "label": "Enterprise value",
+    "format": "kes",
+    "good": "pos"
+   },
+   {
+    "id": "eq",
+    "label": "Equity value",
+    "format": "kes",
+    "good": "pos"
+   },
+   {
+    "id": "share",
+    "label": "Share of EV from terminal value",
+    "format": "pct"
+   }
+  ],
+  "chart": {
+   "type": "waterfall",
+   "items": [
+    {
+     "label": "PV FCFF",
+     "id": "pvf"
+    },
+    {
+     "label": "PV TV",
+     "id": "pvtv"
+    },
+    {
+     "label": "Net cash",
+     "id": "nc"
+    }
+   ],
+   "total": "Equity value"
   }
+ },
+ "tv-steps": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "last",
+    "label": "FCFF 2032",
+    "x": 10,
+    "y": 20,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "norm",
+    "label": "Normalise",
+    "x": 190,
+    "y": 20,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "gordon",
+    "label": "Growth formula",
+    "x": 370,
+    "y": 20,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "exit",
+    "label": "Exit multiple",
+    "x": 370,
+    "y": 140,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "pv",
+    "label": "PV and share of EV",
+    "x": 100,
+    "y": 140,
+    "w": 240,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "last",
+    "to": "norm"
+   },
+   {
+    "from": "norm",
+    "to": "gordon"
+   },
+   {
+    "from": "norm",
+    "to": "exit"
+   },
+   {
+    "from": "gordon",
+    "to": "pv"
+   },
+   {
+    "from": "exit",
+    "to": "pv"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "A forecast stops after five years; the business doesn't. The terminal value stands for every year after 2032.",
+    "active": [
+     "last"
+    ],
+    "values": {
+     "last": "2,429,002"
+    }
+   },
+   {
+    "caption": "First, is 2032 a normal year? Here depreciation (1.1m) is close to capex (1.0m), and working capital grows with sales. Reasonable, but check it.",
+    "active": [
+     "last",
+     "norm"
+    ]
+   },
+   {
+    "caption": "Growth (Gordon) formula: FCFF 2032 × 1.06 ÷ (19% − 6%) = KES 19,805,709 at the end of 2032.",
+    "active": [
+     "norm",
+     "gordon"
+    ],
+    "values": {
+     "gordon": "19,805,709"
+    }
+   },
+   {
+    "caption": "Cross-check with a multiple: that value is 4.3× 2032 EBITDA. The comparables trade at 4.8–7.0×. The growth formula is on the cautious side.",
+    "active": [
+     "gordon",
+     "exit"
+    ],
+    "values": {
+     "exit": "4.3× EBITDA"
+    }
+   },
+   {
+    "caption": "Discount five years: 19,805,709 ÷ 1.19^5 = 8,299,570. That's 64% of enterprise value. Most of a DCF is the terminal value, so its inputs deserve most of your scrutiny.",
+    "active": [
+     "gordon",
+     "pv"
+    ],
+    "values": {
+     "pv": "8,299,570 · 64%"
+    }
+   }
+  ]
+ },
+ "rate": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "rf",
+    "label": "Risk-free 12%",
+    "x": 10,
+    "y": 30,
+    "w": 150,
+    "h": 56
+   },
+   {
+    "id": "beta",
+    "label": "Beta 1.0",
+    "x": 195,
+    "y": 30,
+    "w": 150,
+    "h": 56
+   },
+   {
+    "id": "erp",
+    "label": "ERP 7%",
+    "x": 380,
+    "y": 30,
+    "w": 150,
+    "h": 56
+   },
+   {
+    "id": "ke",
+    "label": "Cost of equity 19%",
+    "x": 100,
+    "y": 150,
+    "w": 340,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "rf",
+    "to": "ke"
+   },
+   {
+    "from": "beta",
+    "to": "ke"
+   },
+   {
+    "from": "erp",
+    "to": "ke"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "The discount rate is the return investors need for this risk. Start with what the government pays in shillings over a similar horizon.",
+    "active": [
+     "rf"
+    ]
+   },
+   {
+    "caption": "Kenya's 10-year government bond yield moved between about 11% and 12.5% during 2026. We use 12%, rounded, and say so.",
+    "active": [
+     "rf"
+    ],
+    "values": {
+     "rf": "≈ 11–12.5% in 2026"
+    }
+   },
+   {
+    "caption": "Equity investors want a premium for owning a business, not a bond: the equity risk premium. We assume 7%, as in module 1.3.",
+    "active": [
+     "erp"
+    ]
+   },
+   {
+    "caption": "Beta scales that premium to this business's risk. A food business with comparables near the market average: 1.0.",
+    "active": [
+     "beta",
+     "erp"
+    ]
+   },
+   {
+    "caption": "CAPM: 12% + 1.0 × 7% = 19%. Mlo Bora repays its loan during the forecast, so we use the cost of equity as the discount rate for the whole firm.",
+    "active": [
+     "rf",
+     "beta",
+     "erp",
+     "ke"
+    ],
+    "values": {
+     "ke": "19%"
+    }
+   },
+   {
+    "caption": "Each percentage point matters: at 17% EV is KES 15.6m; at 21%, KES 11.0m. Show the range, not one number.",
+    "active": [
+     "ke"
+    ],
+    "values": {
+     "ke": "17% → 15.6m · 21% → 11.0m"
+    }
+   }
+  ]
+ },
+ "multiples": {
+  "kind": "calc",
+  "formula": "EV = EV/EBITDA multiple × EBITDA. Equity = EV − debt + cash. Compare with the DCF's enterprise value of KES 12,911,554 (implied 4.8× 2028 EBITDA).",
+  "inputs": [
+   {
+    "id": "m",
+    "label": "EV/EBITDA multiple (×)",
+    "min": 3,
+    "max": 9,
+    "step": 0.05,
+    "value": 5.85
+   },
+   {
+    "id": "e",
+    "label": "2028 EBITDA (KES)",
+    "min": 1500000,
+    "max": 4000000,
+    "step": 10000,
+    "value": 2670000
+   }
+  ],
+  "formulas": [
+   {
+    "id": "ev",
+    "expr": "m * e"
+   },
+   {
+    "id": "eq",
+    "expr": "ev + 3060000"
+   },
+   {
+    "id": "dcf",
+    "expr": "12911554"
+   },
+   {
+    "id": "gap",
+    "expr": "ev / dcf - 1"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "ev",
+    "label": "Enterprise value from the multiple",
+    "format": "kes"
+   },
+   {
+    "id": "eq",
+    "label": "Equity value",
+    "format": "kes"
+   },
+   {
+    "id": "gap",
+    "label": "Above (below) the DCF",
+    "format": "pct"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "Multiple EV",
+     "id": "ev"
+    },
+    {
+     "label": "DCF EV",
+     "id": "dcf"
+    }
+   ]
+  }
+ },
+ "ev-equity": {
+  "kind": "steps",
+  "width": 540,
+  "height": 250,
+  "nodes": [
+   {
+    "id": "ev",
+    "label": "Enterprise value",
+    "x": 10,
+    "y": 30,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "debt",
+    "label": "− debt",
+    "x": 190,
+    "y": 30,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "cash",
+    "label": "+ cash",
+    "x": 370,
+    "y": 30,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "eq",
+    "label": "Equity value",
+    "x": 10,
+    "y": 150,
+    "w": 240,
+    "h": 56
+   },
+   {
+    "id": "roic",
+    "label": "ROIC vs cost of capital",
+    "x": 290,
+    "y": 150,
+    "w": 240,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "ev",
+    "to": "debt"
+   },
+   {
+    "from": "debt",
+    "to": "cash"
+   },
+   {
+    "from": "cash",
+    "to": "eq"
+   },
+   {
+    "from": "eq",
+    "to": "roic"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "A DCF of FCFF values the whole business, for lenders and owners together: enterprise value KES 12,911,554.",
+    "active": [
+     "ev"
+    ],
+    "values": {
+     "ev": "12,911,554"
+    }
+   },
+   {
+    "caption": "Lenders are paid first: subtract the KES 2,000,000 loan.",
+    "active": [
+     "ev",
+     "debt"
+    ],
+    "values": {
+     "debt": "−2,000,000"
+    }
+   },
+   {
+    "caption": "Cash belongs to the owners: add KES 5,060,000. Net cash 3,060,000.",
+    "active": [
+     "debt",
+     "cash"
+    ],
+    "values": {
+     "cash": "+5,060,000"
+    }
+   },
+   {
+    "caption": "Equity value: KES 15,971,554. That's what the owners' shares are worth on these assumptions.",
+    "active": [
+     "eq"
+    ],
+    "values": {
+     "eq": "15,971,554"
+    }
+   },
+   {
+    "caption": "Is growth creating value? 2028 return on invested capital: NOPAT 1,239,000 ÷ (fixed assets 3.0m + working capital 1.42m) = 28%, above the 19% cost of capital. Each shilling reinvested at 28% adds value.",
+    "active": [
+     "eq",
+     "roic"
+    ],
+    "values": {
+     "roic": "28% vs 19%"
+    }
+   }
+  ]
+ }
 }

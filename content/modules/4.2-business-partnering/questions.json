@@ -1,0 +1,1125 @@
+[
+ {
+  "id": "4.2-q-01",
+  "type": "mcq",
+  "objective": "Partner role",
+  "difficulty": 1,
+  "prompt": "What distinguishes a business partner from a scorekeeper?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The partner helps managers make decisions and follows up on the result",
+    "correct": true,
+    "why": "Decisions, not just reports."
+   },
+   {
+    "id": "b",
+    "text": "The partner produces more reports",
+    "correct": false,
+    "why": "More reports isn't partnering."
+   },
+   {
+    "id": "c",
+    "text": "The partner works fewer hours",
+    "correct": false,
+    "why": "Hours aren't the difference."
+   },
+   {
+    "id": "d",
+    "text": "The partner never closes the books",
+    "correct": false,
+    "why": "Partners still rely on accurate numbers."
+   }
+  ],
+  "explanation": "Decision support."
+ },
+ {
+  "id": "4.2-q-02",
+  "type": "mcq",
+  "objective": "Partner role",
+  "difficulty": 1,
+  "prompt": "Which comes first in building trust as a partner?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Reliable, checked numbers",
+    "correct": true,
+    "why": "One wrong number costs months of trust."
+   },
+   {
+    "id": "b",
+    "text": "A nice slide template",
+    "correct": false,
+    "why": "Presentation follows accuracy."
+   },
+   {
+    "id": "c",
+    "text": "Strong opinions",
+    "correct": false,
+    "why": "Opinions without accuracy don't persuade."
+   },
+   {
+    "id": "d",
+    "text": "A big title",
+    "correct": false,
+    "why": "Titles don't earn trust."
+   }
+  ],
+  "explanation": "Accuracy first."
+ },
+ {
+  "id": "4.2-q-03",
+  "type": "numeric",
+  "objective": "Partner role",
+  "difficulty": 1,
+  "prompt": "Reporting takes 96 of your 160 hours a month. What share of your time is that?",
+  "answer": {
+   "value": 60,
+   "tolerance": 0,
+   "unit": "%",
+   "calc": "reportingShare"
+  },
+  "explanation": "96 ÷ 160 = 60%."
+ },
+ {
+  "id": "4.2-q-04",
+  "type": "numeric",
+  "objective": "Partner role",
+  "difficulty": 2,
+  "prompt": "If you aim for 40% of 160 hours on work with the business, how many hours is that?",
+  "answer": {
+   "value": 64,
+   "tolerance": 0,
+   "unit": "hours",
+   "calc": "hoursPartneringTarget"
+  },
+  "explanation": "160 × 0.4 = 64."
+ },
+ {
+  "id": "4.2-q-05",
+  "type": "mcq",
+  "objective": "Partner role",
+  "difficulty": 2,
+  "prompt": "How do analysts usually free time for partnering?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Automating repeatable reporting (Power Query, Python, controlled AI drafting)",
+    "correct": true,
+    "why": "Buy back hours."
+   },
+   {
+    "id": "b",
+    "text": "Working weekends forever",
+    "correct": false,
+    "why": "Not sustainable."
+   },
+   {
+    "id": "c",
+    "text": "Skipping reconciliations",
+    "correct": false,
+    "why": "Accuracy suffers."
+   },
+   {
+    "id": "d",
+    "text": "Stopping the month-end close",
+    "correct": false,
+    "why": "Essential work."
+   }
+  ],
+  "explanation": "Automate to partner."
+ },
+ {
+  "id": "4.2-q-06",
+  "type": "mcq",
+  "objective": "Partner role",
+  "difficulty": 2,
+  "prompt": "Who should make the decision on Kayole's portioning?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The kitchen lead, with finance's numbers and options",
+    "correct": true,
+    "why": "She owns the kitchen."
+   },
+   {
+    "id": "b",
+    "text": "The FP&A analyst",
+    "correct": false,
+    "why": "Finance advises; operations decides."
+   },
+   {
+    "id": "c",
+    "text": "The donor",
+    "correct": false,
+    "why": "Not their operational decision."
+   },
+   {
+    "id": "d",
+    "text": "Nobody; leave it",
+    "correct": false,
+    "why": "Inaction costs money."
+   }
+  ],
+  "explanation": "Managers decide."
+ },
+ {
+  "id": "4.2-q-07",
+  "type": "mcq",
+  "objective": "Partner role",
+  "difficulty": 2,
+  "prompt": "What share of organisations named business partnering a priority skill in the 2024 FP&A Trends Survey?",
+  "options": [
+   {
+    "id": "a",
+    "text": "About half",
+    "correct": true,
+    "why": "50% in 2024, up from 41% in 2023."
+   },
+   {
+    "id": "b",
+    "text": "Almost none",
+    "correct": false,
+    "why": "Far more than that: half."
+   },
+   {
+    "id": "c",
+    "text": "All of them",
+    "correct": false,
+    "why": "Half, not all."
+   },
+   {
+    "id": "d",
+    "text": "About a tenth",
+    "correct": false,
+    "why": "Much higher."
+   }
+  ],
+  "explanation": "Partnering is a priority."
+ },
+ {
+  "id": "4.2-q-08",
+  "type": "spot-error",
+  "objective": "Partner role",
+  "difficulty": 3,
+  "prompt": "An analyst sends a 40-page monthly report to every manager and says, \"I'm partnering with the business.\" What's missing?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Conversations, decisions and follow-up; reports alone don't change decisions",
+    "correct": true,
+    "why": "Partnering is a relationship."
+   },
+   {
+    "id": "b",
+    "text": "More pages",
+    "correct": false,
+    "why": "More pages make the problem worse."
+   },
+   {
+    "id": "c",
+    "text": "Colour",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "d",
+    "text": "A cover letter",
+    "correct": false,
+    "why": "Not the issue."
+   }
+  ],
+  "explanation": "Reports aren't partnering."
+ },
+ {
+  "id": "4.2-q-09",
+  "type": "mcq",
+  "objective": "Partner role",
+  "difficulty": 2,
+  "prompt": "How can your accounting work become partnering?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Turn your closeness to transactions into insight managers can act on",
+    "correct": true,
+    "why": "\"Your gas per meal is 20% higher; here's why.\""
+   },
+   {
+    "id": "b",
+    "text": "By keeping the detail to yourself",
+    "correct": false,
+    "why": "Insight must be shared."
+   },
+   {
+    "id": "c",
+    "text": "By posting faster",
+    "correct": false,
+    "why": "Speed alone isn't insight."
+   },
+   {
+    "id": "d",
+    "text": "It can't",
+    "correct": false,
+    "why": "It's the foundation."
+   }
+  ],
+  "explanation": "From detail to insight."
+ },
+ {
+  "id": "4.2-q-10",
+  "type": "mcq",
+  "objective": "Operation and drivers",
+  "difficulty": 1,
+  "prompt": "Why translate \"KES 34,200 adverse usage variance\" into \"3 extra grams of rice a plate\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Kitchen leads control grams, not account codes",
+    "correct": true,
+    "why": "Speak their units."
+   },
+   {
+    "id": "b",
+    "text": "Grams are more accurate",
+    "correct": false,
+    "why": "Same fact, different unit."
+   },
+   {
+    "id": "c",
+    "text": "Auditors require grams",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "d",
+    "text": "To hide the cost",
+    "correct": false,
+    "why": "Show both."
+   }
+  ],
+  "explanation": "Translate to drivers."
+ },
+ {
+  "id": "4.2-q-11",
+  "type": "numeric",
+  "objective": "Operation and drivers",
+  "difficulty": 1,
+  "prompt": "One extra gram of rice on each of 76,000 plates a month is how many kilograms?",
+  "answer": {
+   "value": 76,
+   "tolerance": 0,
+   "unit": "kg",
+   "calc": "kgPerGram"
+  },
+  "explanation": "76,000 ÷ 1,000 = 76 kg."
+ },
+ {
+  "id": "4.2-q-12",
+  "type": "numeric",
+  "objective": "Operation and drivers",
+  "difficulty": 2,
+  "prompt": "At KES 150/kg, what does one extra gram per plate cost a month on 76,000 plates?",
+  "answer": {
+   "value": 11400,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "costPerGram"
+  },
+  "explanation": "76 × 150 = 11,400."
+ },
+ {
+  "id": "4.2-q-13",
+  "type": "numeric",
+  "objective": "Operation and drivers",
+  "difficulty": 2,
+  "prompt": "Kayole served 78 g against a 75 g standard on 76,000 plates at KES 150/kg. Excess cost a month?",
+  "answer": {
+   "value": 34200,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "excessFeb"
+  },
+  "explanation": "3 × 76 × 150 = 34,200."
+ },
+ {
+  "id": "4.2-q-14",
+  "type": "numeric",
+  "objective": "Operation and drivers",
+  "difficulty": 2,
+  "prompt": "If the 3-gram drift continued for nine operating months, what would it cost?",
+  "answer": {
+   "value": 307800,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "fullYearValue"
+  },
+  "explanation": "34,200 × 9 = 307,800."
+ },
+ {
+  "id": "4.2-q-15",
+  "type": "mcq",
+  "objective": "Operation and drivers",
+  "difficulty": 2,
+  "prompt": "Which is the best way to learn how a kitchen really works?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Spend a morning there watching serving, weighing and deliveries",
+    "correct": true,
+    "why": "Go and see."
+   },
+   {
+    "id": "b",
+    "text": "Read more reports",
+    "correct": false,
+    "why": "Reports describe, they don't explain."
+   },
+   {
+    "id": "c",
+    "text": "Email a survey",
+    "correct": false,
+    "why": "Less rich than seeing it."
+   },
+   {
+    "id": "d",
+    "text": "Wait for the auditor's report",
+    "correct": false,
+    "why": "Too late and too narrow."
+   }
+  ],
+  "explanation": "Go and see."
+ },
+ {
+  "id": "4.2-q-16",
+  "type": "mcq",
+  "objective": "Operation and drivers",
+  "difficulty": 2,
+  "prompt": "Which five KPIs suit a school-feeding kitchen best?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cost per meal, meals vs plan (uptake), grams per plate vs recipe, gas cost per meal, fee collection rate",
+    "correct": true,
+    "why": "Drivers managers can move."
+   },
+   {
+    "id": "b",
+    "text": "Revenue, EBITDA, share price, P/E, market cap",
+    "correct": false,
+    "why": "Wrong organisation."
+   },
+   {
+    "id": "c",
+    "text": "Number of emails, meetings, slides, reports, calls",
+    "correct": false,
+    "why": "Activity, not outcomes."
+   },
+   {
+    "id": "d",
+    "text": "Only cost per meal",
+    "correct": false,
+    "why": "One KPI misses quality and volume."
+   }
+  ],
+  "explanation": "Few, owned, controllable."
+ },
+ {
+  "id": "4.2-q-17",
+  "type": "mcq",
+  "objective": "Operation and drivers",
+  "difficulty": 3,
+  "prompt": "Portions grew because older pupils complained they were hungry. What should the partner do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Explore options with nutrition and operations, such as a recipe or plate-size change, not just smaller scoops",
+    "correct": true,
+    "why": "Understand the constraint."
+   },
+   {
+    "id": "b",
+    "text": "Insist on 75 g regardless",
+    "correct": false,
+    "why": "Ignores a real need."
+   },
+   {
+    "id": "c",
+    "text": "Ignore it",
+    "correct": false,
+    "why": "The cost continues."
+   },
+   {
+    "id": "d",
+    "text": "Report the kitchen lead",
+    "correct": false,
+    "why": "Damages trust."
+   }
+  ],
+  "explanation": "Causes shape solutions."
+ },
+ {
+  "id": "4.2-q-18",
+  "type": "mcq",
+  "objective": "Operation and drivers",
+  "difficulty": 2,
+  "prompt": "Why add a quality KPI (nutrition or satisfaction) alongside cost KPIs?",
+  "options": [
+   {
+    "id": "a",
+    "text": "So cost savings don't quietly harm the children the programme serves",
+    "correct": true,
+    "why": "Balance cost and impact."
+   },
+   {
+    "id": "b",
+    "text": "To make the dashboard longer",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "c",
+    "text": "Because donors dislike cost KPIs",
+    "correct": false,
+    "why": "Donors value both."
+   },
+   {
+    "id": "d",
+    "text": "It's legally required",
+    "correct": false,
+    "why": "Not the reason."
+   }
+  ],
+  "explanation": "Balance."
+ },
+ {
+  "id": "4.2-q-19",
+  "type": "mcq",
+  "objective": "Operation and drivers",
+  "difficulty": 1,
+  "prompt": "What's an operational driver?",
+  "options": [
+   {
+    "id": "a",
+    "text": "A quantity managers control that drives cost or output, like grams per plate",
+    "correct": true,
+    "why": "The levers managers pull."
+   },
+   {
+    "id": "b",
+    "text": "An account code",
+    "correct": false,
+    "why": "That's a ledger label."
+   },
+   {
+    "id": "c",
+    "text": "A delivery truck driver",
+    "correct": false,
+    "why": "Not this sense."
+   },
+   {
+    "id": "d",
+    "text": "The budget total",
+    "correct": false,
+    "why": "An output, not a driver."
+   }
+  ],
+  "explanation": "Levers managers control."
+ },
+ {
+  "id": "4.2-q-20",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 1,
+  "prompt": "What should you prepare for a monthly review?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Three numbers that matter, in a one-page pack sent ahead",
+    "correct": true,
+    "why": "Focus beats volume."
+   },
+   {
+    "id": "b",
+    "text": "Every report you have",
+    "correct": false,
+    "why": "Overload hides what matters."
+   },
+   {
+    "id": "c",
+    "text": "Nothing; improvise",
+    "correct": false,
+    "why": "Unprepared reviews waste time."
+   },
+   {
+    "id": "d",
+    "text": "A 30-slide deck to read aloud",
+    "correct": false,
+    "why": "Not a conversation."
+   }
+  ],
+  "explanation": "Few numbers, sent ahead."
+ },
+ {
+  "id": "4.2-q-21",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 1,
+  "prompt": "What's the first thing to do in the meeting?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ask what the manager is seeing, and listen",
+    "correct": true,
+    "why": "They know what the ledger doesn't."
+   },
+   {
+    "id": "b",
+    "text": "Present your conclusions",
+    "correct": false,
+    "why": "Listen first."
+   },
+   {
+    "id": "c",
+    "text": "Criticise last month's results",
+    "correct": false,
+    "why": "Damages trust."
+   },
+   {
+    "id": "d",
+    "text": "Talk about finance policy",
+    "correct": false,
+    "why": "Off the point."
+   }
+  ],
+  "explanation": "Ask, then listen."
+ },
+ {
+  "id": "4.2-q-22",
+  "type": "numeric",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "March grams fell to 77 from 78. Saving against February's 34,200 excess?",
+  "answer": {
+   "value": 11400,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "savedMar"
+  },
+  "explanation": "Excess at 77 g = 22,800; saved 34,200 − 22,800 = 11,400."
+ },
+ {
+  "id": "4.2-q-23",
+  "type": "numeric",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "April grams were 75.5. Saving against February?",
+  "answer": {
+   "value": 28500,
+   "tolerance": 0,
+   "unit": "KES",
+   "calc": "savedApr"
+  },
+  "explanation": "Excess at 75.5 g = 5,700; saved 28,500."
+ },
+ {
+  "id": "4.2-q-24",
+  "type": "numeric",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "May grams were 75.2. Saving against February?",
+  "answer": {
+   "value": 31920,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "savedMay"
+  },
+  "explanation": "Excess at 75.2 g = 2,280; saved 31,920."
+ },
+ {
+  "id": "4.2-q-25",
+  "type": "numeric",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "Total saved March to May?",
+  "answer": {
+   "value": 71820,
+   "tolerance": 1,
+   "unit": "KES",
+   "calc": "savedTotal"
+  },
+  "explanation": "11,400 + 28,500 + 31,920 = 71,820."
+ },
+ {
+  "id": "4.2-q-26",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "What must be written down before leaving the review?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The decision, its owner and the date",
+    "correct": true,
+    "why": "Otherwise nothing happens."
+   },
+   {
+    "id": "b",
+    "text": "The weather",
+    "correct": false,
+    "why": "Irrelevant."
+   },
+   {
+    "id": "c",
+    "text": "Everyone's opinions in full",
+    "correct": false,
+    "why": "Too much; record the decision."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "Decisions get lost."
+   }
+  ],
+  "explanation": "Decision, owner, date."
+ },
+ {
+  "id": "4.2-q-27",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "Why give options rather than one instruction?",
+  "options": [
+   {
+    "id": "a",
+    "text": "People own and carry out decisions they choose",
+    "correct": true,
+    "why": "Ownership."
+   },
+   {
+    "id": "b",
+    "text": "Options take longer, which looks thorough",
+    "correct": false,
+    "why": "Not the reason."
+   },
+   {
+    "id": "c",
+    "text": "Finance can't decide anything",
+    "correct": false,
+    "why": "Finance advises."
+   },
+   {
+    "id": "d",
+    "text": "To avoid responsibility",
+    "correct": false,
+    "why": "Options come with your view and values."
+   }
+  ],
+  "explanation": "Options with values."
+ },
+ {
+  "id": "4.2-q-28",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "What's a decision log for?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Recording insights, decisions, owners, values and follow-ups as evidence of impact",
+    "correct": true,
+    "why": "Your track record."
+   },
+   {
+    "id": "b",
+    "text": "Logging hours worked",
+    "correct": false,
+    "why": "That's a timesheet."
+   },
+   {
+    "id": "c",
+    "text": "Listing complaints",
+    "correct": false,
+    "why": "Not the purpose."
+   },
+   {
+    "id": "d",
+    "text": "Replacing the budget",
+    "correct": false,
+    "why": "Different tool."
+   }
+  ],
+  "explanation": "Evidence of impact."
+ },
+ {
+  "id": "4.2-q-29",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 3,
+  "prompt": "The savings came through. Who should hear first, and who gets credit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The kitchen lead first; credit her decision in the report",
+    "correct": true,
+    "why": "Builds the partnership."
+   },
+   {
+    "id": "b",
+    "text": "Your boss first, with you taking credit",
+    "correct": false,
+    "why": "Erodes trust."
+   },
+   {
+    "id": "c",
+    "text": "The board, without mentioning her",
+    "correct": false,
+    "why": "Unfair and damaging."
+   },
+   {
+    "id": "d",
+    "text": "Nobody",
+    "correct": false,
+    "why": "Results should be shared."
+   }
+  ],
+  "explanation": "Credit the decision-maker."
+ },
+ {
+  "id": "4.2-q-30",
+  "type": "spot-error",
+  "objective": "Monthly review",
+  "difficulty": 2,
+  "prompt": "Every month the analyst presents new findings but never mentions last month's decisions. What's wrong?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No follow-up, so nobody knows if decisions worked",
+    "correct": true,
+    "why": "Open with last month's results."
+   },
+   {
+    "id": "b",
+    "text": "Too many findings",
+    "correct": false,
+    "why": "Not the main issue."
+   },
+   {
+    "id": "c",
+    "text": "Meetings are too short",
+    "correct": false,
+    "why": "Not the issue."
+   },
+   {
+    "id": "d",
+    "text": "Nothing",
+    "correct": false,
+    "why": "The loop never closes."
+   }
+  ],
+  "explanation": "Close the loop."
+ },
+ {
+  "id": "4.2-q-31",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 1,
+  "prompt": "Which two principles matter most when you're asked to \"be optimistic\" in a forecast?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Integrity and objectivity",
+    "correct": true,
+    "why": "Honesty and unbiased judgement."
+   },
+   {
+    "id": "b",
+    "text": "Confidentiality and speed",
+    "correct": false,
+    "why": "Speed isn't a principle."
+   },
+   {
+    "id": "c",
+    "text": "Creativity and flexibility",
+    "correct": false,
+    "why": "Not code principles."
+   },
+   {
+    "id": "d",
+    "text": "Loyalty and silence",
+    "correct": false,
+    "why": "Not the principles."
+   }
+  ],
+  "explanation": "Integrity, objectivity."
+ },
+ {
+  "id": "4.2-q-32",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 2,
+  "prompt": "Best response to \"raise the forecast 10% for the donor report, we're sure it'll pick up\"?",
+  "options": [
+   {
+    "id": "a",
+    "text": "\"Show me what's changed in the drivers; if the evidence supports it I'll update it, if not I can't\"",
+    "correct": true,
+    "why": "Engage with the business, hold the line on facts."
+   },
+   {
+    "id": "b",
+    "text": "Raise it quietly",
+    "correct": false,
+    "why": "Misleads donors."
+   },
+   {
+    "id": "c",
+    "text": "Refuse to discuss it",
+    "correct": false,
+    "why": "Damages the relationship unnecessarily."
+   },
+   {
+    "id": "d",
+    "text": "Raise it by 5% as a compromise",
+    "correct": false,
+    "why": "Still unsupported."
+   }
+  ],
+  "explanation": "Evidence decides."
+ },
+ {
+  "id": "4.2-q-33",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 2,
+  "prompt": "What does constructive challenge look like?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Questioning assumptions with data: \"What would have to be true for fees to rise 10%?\"",
+    "correct": true,
+    "why": "Challenge ideas, not people."
+   },
+   {
+    "id": "b",
+    "text": "Telling the manager they're wrong in front of their boss",
+    "correct": false,
+    "why": "Surprises damage trust."
+   },
+   {
+    "id": "c",
+    "text": "Agreeing with everything",
+    "correct": false,
+    "why": "Not challenge."
+   },
+   {
+    "id": "d",
+    "text": "Criticising personally",
+    "correct": false,
+    "why": "Never: challenge ideas, not people."
+   }
+  ],
+  "explanation": "Assumptions, with data."
+ },
+ {
+  "id": "4.2-q-34",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 2,
+  "prompt": "A manager decides against your advice. What should you do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Record your view and reasons in writing, then support the decision",
+    "correct": true,
+    "why": "Their call; your record."
+   },
+   {
+    "id": "b",
+    "text": "Refuse to help",
+    "correct": false,
+    "why": "Damages the partnership."
+   },
+   {
+    "id": "c",
+    "text": "Go over their head immediately",
+    "correct": false,
+    "why": "Escalate only for serious issues."
+   },
+   {
+    "id": "d",
+    "text": "Pretend you agreed",
+    "correct": false,
+    "why": "Dishonest."
+   }
+  ],
+  "explanation": "Disagree and commit, with a record."
+ },
+ {
+  "id": "4.2-q-35",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 3,
+  "prompt": "When should you escalate to your manager or the financial controller?",
+  "options": [
+   {
+    "id": "a",
+    "text": "When you're pressed to report something misleading to donors, auditors or the board",
+    "correct": true,
+    "why": "Document and escalate."
+   },
+   {
+    "id": "b",
+    "text": "When a manager disagrees with your option",
+    "correct": false,
+    "why": "That's normal."
+   },
+   {
+    "id": "c",
+    "text": "When a meeting runs late",
+    "correct": false,
+    "why": "Too trivial to escalate."
+   },
+   {
+    "id": "d",
+    "text": "Never",
+    "correct": false,
+    "why": "Sometimes you must."
+   }
+  ],
+  "explanation": "Misleading reporting."
+ },
+ {
+  "id": "4.2-q-36",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 2,
+  "prompt": "How do you influence people you don't manage?",
+  "options": [
+   {
+    "id": "a",
+    "text": "By being right, useful, fair and consistent",
+    "correct": true,
+    "why": "Credibility, not authority."
+   },
+   {
+    "id": "b",
+    "text": "By copying their boss on every email",
+    "correct": false,
+    "why": "Feels like pressure."
+   },
+   {
+    "id": "c",
+    "text": "By withholding numbers",
+    "correct": false,
+    "why": "Damages trust."
+   },
+   {
+    "id": "d",
+    "text": "By being loud",
+    "correct": false,
+    "why": "Not influence."
+   }
+  ],
+  "explanation": "Influence without authority."
+ },
+ {
+  "id": "4.2-q-37",
+  "type": "mcq",
+  "objective": "Ethics and influence",
+  "difficulty": 2,
+  "prompt": "Partnering gives you access to salaries and supplier terms. What applies?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Confidentiality: share only with people entitled to it",
+    "correct": true,
+    "why": "A fundamental principle."
+   },
+   {
+    "id": "b",
+    "text": "Share to build rapport",
+    "correct": false,
+    "why": "That breaches confidentiality."
+   },
+   {
+    "id": "c",
+    "text": "Post them in the team chat",
+    "correct": false,
+    "why": "That breaches confidentiality."
+   },
+   {
+    "id": "d",
+    "text": "Use them in your CV",
+    "correct": false,
+    "why": "That breaches confidentiality."
+   }
+  ],
+  "explanation": "Confidentiality."
+ },
+ {
+  "id": "4.2-q-38",
+  "type": "case",
+  "objective": "Monthly review",
+  "difficulty": 3,
+  "prompt": "Write the one-page review pack you'd send Kayole's kitchen lead before the April review.",
+  "modelAnswer": "Title: \"Rice portions are down from 78 g to 77 g since the new scoops; KES 11,400 saved in March.\" Three numbers: cost per meal (latest), grams per plate 77 vs 75 standard, rice price. What changed: new 75 g scoops from March; weigh-in done on 18 of 20 days. Value: each gram is about KES 11,400 a month; at 75 g the full saving is KES 34,200 a month. One question for you: what's stopping us reaching 75 g: training, scoop supply or pupil demand? Options for discussion: refresher training for new servers; weigh-in at lunch as well as morning. Next steps from last time: owner kitchen lead; FP&A to report grams weekly.",
+  "rubric": [
+   "Answer-first title with a number",
+   "Three operational numbers, including grams vs standard",
+   "Value of one gram in KES",
+   "One open question to the manager",
+   "Options and the follow-up on last month's decision"
+  ],
+  "explanation": "A pack that starts a conversation."
+ },
+ {
+  "id": "4.2-q-39",
+  "type": "case",
+  "objective": "Ethics and influence",
+  "difficulty": 3,
+  "prompt": "Use STAR to answer: \"Tell me about a time you disagreed with a manager.\" Use the forecast request from lesson 4.",
+  "modelAnswer": "Situation: a programme manager wanted the Q3 meals forecast raised 10% for a donor report. Task: keep the forecast credible while supporting the programme. Action: I asked what had changed in the drivers; there was one signed new school, not three, so I updated meals for that school only (+3%), showed an upside scenario labelled clearly for the two schools still in negotiation, and explained why. Result: the donor report used the evidence-based forecast with the upside noted; actuals came within 2% of it, and the manager now brings me enrolment updates early. Learning: challenge with data and offer a constructive alternative.",
+  "rubric": [
+   "STAR structure",
+   "Data-based challenge, not personal",
+   "Constructive alternative (scenario)",
+   "Measurable result and learning"
+  ],
+  "explanation": "Firm on facts, helpful to the business."
+ },
+ {
+  "id": "4.2-q-40",
+  "type": "mcq",
+  "objective": "Monthly review",
+  "difficulty": 3,
+  "prompt": "After two reviews, portions are still 78 g. What next?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Discuss it with the kitchen lead's manager after telling her you will",
+    "correct": true,
+    "why": "Escalate carefully, without surprises."
+   },
+   {
+    "id": "b",
+    "text": "Report her to the board",
+    "correct": false,
+    "why": "Disproportionate."
+   },
+   {
+    "id": "c",
+    "text": "Stop the reviews",
+    "correct": false,
+    "why": "That gives up on the saving."
+   },
+   {
+    "id": "d",
+    "text": "Change the standard to 78 g",
+    "correct": false,
+    "why": "Hides the issue."
+   }
+  ],
+  "explanation": "Careful escalation."
+ }
+]

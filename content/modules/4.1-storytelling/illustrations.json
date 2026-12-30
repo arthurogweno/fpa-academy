@@ -1,0 +1,473 @@
+{
+ "pyramid": {
+  "kind": "steps",
+  "width": 540,
+  "height": 270,
+  "nodes": [
+   {
+    "id": "ans",
+    "label": "The answer (one sentence)",
+    "x": 120,
+    "y": 10,
+    "w": 300,
+    "h": 50
+   },
+   {
+    "id": "s1",
+    "label": "Reason 1",
+    "x": 10,
+    "y": 100,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "s2",
+    "label": "Reason 2",
+    "x": 190,
+    "y": 100,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "s3",
+    "label": "Reason 3",
+    "x": 370,
+    "y": 100,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "d1",
+    "label": "Data",
+    "x": 10,
+    "y": 200,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "d2",
+    "label": "Data",
+    "x": 190,
+    "y": 200,
+    "w": 160,
+    "h": 50
+   },
+   {
+    "id": "d3",
+    "label": "Data",
+    "x": 370,
+    "y": 200,
+    "w": 160,
+    "h": 50
+   }
+  ],
+  "edges": [
+   {
+    "from": "ans",
+    "to": "s1"
+   },
+   {
+    "from": "ans",
+    "to": "s2"
+   },
+   {
+    "from": "ans",
+    "to": "s3"
+   },
+   {
+    "from": "s1",
+    "to": "d1"
+   },
+   {
+    "from": "s2",
+    "to": "d2"
+   },
+   {
+    "from": "s3",
+    "to": "d3"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Analysts tend to present in the order they worked: data, then findings, then the answer. Executives need the reverse.",
+    "active": [
+     "d1",
+     "d2",
+     "d3"
+    ]
+   },
+   {
+    "caption": "Start at the top with the answer: 'Kayole's cost per meal is 10% over target and rising; fix portioning and the rice contract.'",
+    "active": [
+     "ans"
+    ],
+    "values": {
+     "ans": "Kayole +10%, rising"
+    }
+   },
+   {
+    "caption": "Under it, two or three reasons, each a full sentence: rising every month since January; the other kitchens are on target; it cost KES 246,400 in June alone.",
+    "active": [
+     "ans",
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "values": {
+     "s1": "Up 5 months running",
+     "s2": "Others on target",
+     "s3": "KES 246k in June"
+    }
+   },
+   {
+    "caption": "Under each reason, the data that proves it: the trend line, the comparison, the cost calculation. Readers go only as deep as they need.",
+    "active": [
+     "s1",
+     "s2",
+     "s3",
+     "d1",
+     "d2",
+     "d3"
+    ]
+   },
+   {
+    "caption": "That is the pyramid principle: answer first, then grouped support. It works for an email, a slide, a memo or a board paper.",
+    "active": [
+     "ans",
+     "s1",
+     "s2",
+     "s3",
+     "d1",
+     "d2",
+     "d3"
+    ]
+   }
+  ]
+ },
+ "charts": {
+  "kind": "steps",
+  "width": 540,
+  "height": 260,
+  "nodes": [
+   {
+    "id": "q",
+    "label": "What's the comparison?",
+    "x": 140,
+    "y": 10,
+    "w": 260,
+    "h": 44
+   },
+   {
+    "id": "time",
+    "label": "Over time → line",
+    "x": 10,
+    "y": 90,
+    "w": 125,
+    "h": 56
+   },
+   {
+    "id": "rank",
+    "label": "Ranking → bar",
+    "x": 145,
+    "y": 90,
+    "w": 125,
+    "h": 56
+   },
+   {
+    "id": "bridge",
+    "label": "Change → waterfall",
+    "x": 280,
+    "y": 90,
+    "w": 125,
+    "h": 56
+   },
+   {
+    "id": "one",
+    "label": "One number → big text",
+    "x": 415,
+    "y": 90,
+    "w": 120,
+    "h": 56
+   },
+   {
+    "id": "pick",
+    "label": "Kayole's trend vs target",
+    "x": 120,
+    "y": 190,
+    "w": 300,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "q",
+    "to": "time"
+   },
+   {
+    "from": "q",
+    "to": "rank"
+   },
+   {
+    "from": "q",
+    "to": "bridge"
+   },
+   {
+    "from": "q",
+    "to": "one"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Choose the chart from the comparison you want the reader to make, not from what looks impressive.",
+    "active": [
+     "q"
+    ]
+   },
+   {
+    "caption": "Change over time: a line chart. Six months of cost per meal for four kitchens, with the 28.00 target as a reference line.",
+    "active": [
+     "q",
+     "time"
+    ]
+   },
+   {
+    "caption": "Ranking or comparing items: a horizontal bar, sorted. June cost per meal by kitchen.",
+    "active": [
+     "q",
+     "rank"
+    ]
+   },
+   {
+    "caption": "How one total became another: a waterfall (module 2.3's bridge).",
+    "active": [
+     "q",
+     "bridge"
+    ]
+   },
+   {
+    "caption": "One number that matters: show it big, with its comparison: 'KES 30.80 vs 28.00 target'.",
+    "active": [
+     "q",
+     "one"
+    ]
+   },
+   {
+    "caption": "Our message is a trend that's pulling away from the others: a line chart, Kayole in colour, the other three in grey.",
+    "active": [
+     "time",
+     "pick"
+    ],
+    "values": {
+     "pick": "Line chart"
+    }
+   }
+  ]
+ },
+ "declutter": {
+  "kind": "steps",
+  "width": 540,
+  "height": 230,
+  "nodes": [
+   {
+    "id": "raw",
+    "label": "Default chart",
+    "x": 4,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "strip",
+    "label": "Strip clutter",
+    "x": 112,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "grey",
+    "label": "Grey the rest",
+    "x": 220,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "focus",
+    "label": "Highlight",
+    "x": 328,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "title",
+    "label": "Message title",
+    "x": 436,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   }
+  ],
+  "edges": [
+   {
+    "from": "raw",
+    "to": "strip"
+   },
+   {
+    "from": "strip",
+    "to": "grey"
+   },
+   {
+    "from": "grey",
+    "to": "focus"
+   },
+   {
+    "from": "focus",
+    "to": "title"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "The default chart: four coloured lines, gridlines, a legend, data labels on all 24 points, and the title 'Cost per meal by kitchen'.",
+    "active": [
+     "raw"
+    ],
+    "values": {
+     "raw": "24 labels"
+    }
+   },
+   {
+    "caption": "Strip what doesn't help: gridlines, borders, the legend (label lines directly instead), and most data labels.",
+    "active": [
+     "raw",
+     "strip"
+    ]
+   },
+   {
+    "caption": "Make the three kitchens that are on target grey. They're context, not the story.",
+    "active": [
+     "strip",
+     "grey"
+    ]
+   },
+   {
+    "caption": "Colour only Kayole, and label just its first and last points: 28.40 in January, 30.80 in June.",
+    "active": [
+     "grey",
+     "focus"
+    ],
+    "values": {
+     "focus": "28.40 → 30.80"
+    }
+   },
+   {
+    "caption": "Replace the title with the message: 'Kayole's cost per meal has risen five months running to KES 30.80, 10% over target.'",
+    "active": [
+     "focus",
+     "title"
+    ],
+    "values": {
+     "title": "The message"
+    }
+   },
+   {
+    "caption": "Same data, same chart type. Now a reader gets the point in seconds, which is this module's proof of mastery.",
+    "active": [
+     "raw",
+     "strip",
+     "grey",
+     "focus",
+     "title"
+    ]
+   }
+  ]
+ },
+ "gap-cost": {
+  "kind": "calc",
+  "formula": "Excess cost = (actual cost per meal − target) × meals. Turning a per-meal gap into shillings tells executives why a small-looking number matters.",
+  "inputs": [
+   {
+    "id": "c",
+    "label": "Kayole cost per meal (KES)",
+    "min": 27,
+    "max": 33,
+    "step": 0.1,
+    "value": 30.8
+   },
+   {
+    "id": "m",
+    "label": "Meals a month",
+    "min": 40000,
+    "max": 120000,
+    "step": 1000,
+    "value": 88000
+   },
+   {
+    "id": "n",
+    "label": "Months at this level",
+    "min": 1,
+    "max": 12,
+    "step": 1,
+    "value": 6
+   }
+  ],
+  "formulas": [
+   {
+    "id": "gap",
+    "expr": "c - 28"
+   },
+   {
+    "id": "pct",
+    "expr": "(c - 28) / 28"
+   },
+   {
+    "id": "month",
+    "expr": "(c - 28) * m"
+   },
+   {
+    "id": "total",
+    "expr": "(c - 28) * m * n"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "gap",
+    "label": "Gap per meal (KES)",
+    "format": "num",
+    "good": "neg"
+   },
+   {
+    "id": "pct",
+    "label": "Over target by",
+    "format": "pct",
+    "good": "neg"
+   },
+   {
+    "id": "month",
+    "label": "Excess cost a month",
+    "format": "kes",
+    "good": "neg"
+   },
+   {
+    "id": "total",
+    "label": "Excess cost over the period",
+    "format": "kes",
+    "good": "neg"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "A month",
+     "id": "month"
+    },
+    {
+     "label": "Period",
+     "id": "total"
+    }
+   ]
+  }
+ }
+}

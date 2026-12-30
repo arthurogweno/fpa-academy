@@ -1,0 +1,77 @@
+[
+ {
+  "id": "4.3-c-01",
+  "front": "Narrative-to-numbers steps?",
+  "back": "Story → test (possible, plausible, probable) → drivers → cash flows → value."
+ },
+ {
+  "id": "4.3-c-02",
+  "front": "Contribution per meal here?",
+  "back": "Fee 15 + grant 14 − cost 24 = KES 5."
+ },
+ {
+  "id": "4.3-c-03",
+  "front": "Full capacity meals?",
+  "back": "4,000 × 190 = 760,000 a year per kitchen."
+ },
+ {
+  "id": "4.3-c-04",
+  "front": "Cash flows per kitchen?",
+  "back": "Y1 0.48m, Y2 1.43m, Y3–10 2.0m; capex 8m."
+ },
+ {
+  "id": "4.3-c-05",
+  "front": "NPV per kitchen at 14%?",
+  "back": "KES 0.66m; ten kitchens KES 6.6m."
+ },
+ {
+  "id": "4.3-c-06",
+  "front": "IRR and payback?",
+  "back": "15.8%; 5.0 years."
+ },
+ {
+  "id": "4.3-c-07",
+  "front": "Break-even contribution?",
+  "back": "KES 4.82: only 3.7% headroom."
+ },
+ {
+  "id": "4.3-c-08",
+  "front": "Downside?",
+  "back": "Fees −10%, food +3% → KES 2.78 a meal; ten kitchens about −KES 73.5m."
+ },
+ {
+  "id": "4.3-c-09",
+  "front": "Phased plan?",
+  "back": "3 kitchens now (KES 24m at risk), 7 more after a 12-month gate."
+ },
+ {
+  "id": "4.3-c-10",
+  "front": "Good gate?",
+  "back": "Contribution ≥ KES 5.00 and uptake on plan after 12 months."
+ },
+ {
+  "id": "4.3-c-11",
+  "front": "Best mitigation?",
+  "back": "KES 1 more per meal from the donor → NPV KES 4.3m per kitchen."
+ },
+ {
+  "id": "4.3-c-12",
+  "front": "NPV vs payback?",
+  "back": "NPV measures value; payback measures exposure time."
+ },
+ {
+  "id": "4.3-c-13",
+  "front": "Memo structure?",
+  "back": "Recommendation; why; risks and downside plan; ask; appendix."
+ },
+ {
+  "id": "4.3-c-14",
+  "front": "Board-ready?",
+  "back": "Approvable as written from page 1."
+ },
+ {
+  "id": "4.3-c-15",
+  "front": "Why phasing has extra value?",
+  "back": "It lets the board stop after learning: an option."
+ }
+]

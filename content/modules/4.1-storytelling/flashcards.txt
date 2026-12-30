@@ -1,0 +1,16 @@
+Topic vs message? :: Topic names the subject; a message states the point with a number and a so-what.
+Pyramid principle? :: Answer first, then 2–3 grouped reasons, then the data.
+SCQ? :: Situation, complication, question, then the answer.
+Time trend chart? :: Line chart.
+Ranking chart? :: Sorted horizontal bar.
+Change between totals? :: Waterfall.
+One key figure? :: Big number with its comparison.
+Bars and axes? :: Bars start at zero.
+Avoid by default? :: Pies with many slices, 3-D, dual axes, gauges.
+Declutter steps? :: Strip clutter, grey the context, colour the point, label sparingly, title = message.
+Direct labelling? :: Label lines next to the data instead of a legend.
+Pre-attentive attributes? :: Colour, size, position, weight.
+Horizontal read? :: Read only the titles: they should tell the story.
+10-second test? :: A non-finance reader states the point after 10 seconds.
+Five-slide decision deck? :: Answer and ask; why; what it's worth; plan; risks.
+Kayole's message? :: Up five months running to KES 30.80, 10% over target; KES 246,400 in June.

@@ -1,0 +1,14 @@
+{
+  "title": "Portfolio project 7: the ten-kitchens board memo",
+  "brief": "Download the starter workbook. **Inputs** holds the per-kitchen assumptions with sources; **Appraisal** is laid out for ten years.\n\n1. Build the appraisal with formulas: capacity, meals, contribution, net cash flow, discount factors, NPV per kitchen, NPV for ten kitchens and payback. **All checks** turns TRUE when NPV and payback are right.\n2. Add sensitivities: contribution per meal (KES 4–6), hurdle rate (12–16%), and the downside (fees −10%, food +3%). Find the break-even contribution with Goal Seek.\n3. Write the three-page memo: recommendation on page 1, impact and value, risks with the downside plan, the ask.\n4. Build a five-slide appendix (module 4.1 rules).\n5. Ask a finance professional you trust to read it as a board member and rate it.\n\nYou may instead apply the same structure to the plan's alternative: whether Safaricom should keep investing in Ethiopia, using your projects 1 and 4.\n\n*Proof of mastery for this module (from your plan): a finance professional you trust rates it board-ready.*",
+  "rubric": [
+    "Appraisal built from Inputs with formulas; ramp-up applied",
+    "NPV per kitchen {{kes:npvKitchen}}; ten kitchens {{kes:npvAll}}; payback {{dec1:paybackYears}} years; IRR {{dec1:irrPct}}%",
+    "\"All checks\" TRUE",
+    "Break-even contribution KES {{num:beContrib}} and headroom stated",
+    "Downside NPV ({{kes:npvDownAll}} for ten) and a phased plan with a numeric gate",
+    "Recommendation and ask on page 1; risks and downside plan; sources",
+    "Five-slide appendix with message titles",
+    "Rated board-ready by a finance professional"
+  ]
+}

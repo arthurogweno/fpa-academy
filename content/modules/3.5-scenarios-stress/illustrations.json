@@ -1,95 +1,539 @@
 {
-  "scenario": {
-    "kind": "calc",
-    "formula": "Closing reserves = opening reserves + donor income + parent fees − fixed costs − variable costs. Headroom = closing reserves − the board's minimum reserve (KES 6m). Each slider is a driver, not a total.",
-    "inputs": [
-      { "id": "d", "label": "Donor income change", "min": -0.5, "max": 0.2, "step": 0.01, "value": 0, "unit": "%" },
-      { "id": "f", "label": "Parent fees change", "min": -0.3, "max": 0.1, "step": 0.01, "value": 0, "unit": "%" },
-      { "id": "v", "label": "Food and gas cost change", "min": -0.05, "max": 0.25, "step": 0.01, "value": 0, "unit": "%" }
-    ],
-    "formulas": [
-      { "id": "inc", "expr": "36*(1+d) + 24*(1+f)" },
-      { "id": "cost", "expr": "20 + 37*(1+v)" },
-      { "id": "net", "expr": "inc - cost" },
-      { "id": "close", "expr": "10 + net" },
-      { "id": "head", "expr": "close - 6" }
-    ],
-    "outputs": [
-      { "id": "net", "label": "Net surplus (KES m)", "format": "num", "good": "pos" },
-      { "id": "close", "label": "Closing reserves (KES m)", "format": "num", "good": "pos" },
-      { "id": "head", "label": "Headroom over the 6m minimum (KES m)", "format": "num", "good": "pos" }
-    ],
-    "chart": { "type": "bars", "items": [ { "label": "Closing reserves", "id": "close" }, { "label": "Headroom", "id": "head" } ] }
-  },
-  "tornado": {
-    "kind": "steps", "width": 540, "height": 260,
-    "nodes": [
-      { "id": "var", "label": "Food and gas ±10%", "x": 10, "y": 20, "w": 520, "h": 44 },
-      { "id": "donor", "label": "Donor income ±10%", "x": 10, "y": 74, "w": 520, "h": 44 },
-      { "id": "fees", "label": "Parent fees ±10%", "x": 10, "y": 128, "w": 520, "h": 44 },
-      { "id": "fixed", "label": "Fixed costs ±10%", "x": 10, "y": 182, "w": 520, "h": 44 }
-    ],
-    "edges": [],
-    "steps": [
-      { "caption": "A sensitivity moves one driver at a time and holds the rest at base. Base closing reserves: KES 13m.", "active": [] },
-      { "caption": "Food and gas ±10%: ±KES 3.7m. The biggest single exposure.", "active": ["var"], "values": { "var": "±3.7m" } },
-      { "caption": "Donor income ±10%: ±KES 3.6m. Almost as big, and much less in our control.", "active": ["var", "donor"], "values": { "var": "±3.7m", "donor": "±3.6m" } },
-      { "caption": "Parent fees ±10%: ±KES 2.4m. Fixed costs ±10%: ±KES 2.0m.", "active": ["var", "donor", "fees", "fixed"], "values": { "var": "±3.7m", "donor": "±3.6m", "fees": "±2.4m", "fixed": "±2.0m" } },
-      { "caption": "Sorted biggest first, the bars form a tornado. Spend your forecasting and hedging effort at the top: food prices and the donor.", "active": ["var", "donor"], "values": { "var": "±3.7m", "donor": "±3.6m", "fees": "±2.4m", "fixed": "±2.0m" } }
-    ]
-  },
-  "stress": {
-    "kind": "steps", "width": 540, "height": 230,
-    "nodes": [
-      { "id": "base", "label": "Base", "x": 4, "y": 60, "w": 100, "h": 64 },
-      { "id": "bear", "label": "Bear", "x": 112, "y": 60, "w": 100, "h": 64 },
-      { "id": "stress", "label": "Bear + donor −20%", "x": 220, "y": 60, "w": 100, "h": 64 },
-      { "id": "levers", "label": "+ playbook", "x": 328, "y": 60, "w": 100, "h": 64 },
-      { "id": "min", "label": "Minimum 6m", "x": 436, "y": 60, "w": 100, "h": 64 }
-    ],
-    "edges": [ { "from": "base", "to": "bear" }, { "from": "bear", "to": "stress" }, { "from": "stress", "to": "levers" }, { "from": "levers", "to": "min" } ],
-    "steps": [
-      { "caption": "Chakula Bora Trust, 2028 plan. Base: income 60m, costs 57m, reserves close at KES 13m, 7m above the board's 6m minimum.", "active": ["base", "min"], "values": { "base": "13.0m", "min": "6.0m" } },
-      { "caption": "Bear case: fees fall 10% (families struggle) and food inflation adds 8%. Reserves close at 7.64m. Still above the minimum.", "active": ["base", "bear"], "values": { "base": "13.0m", "bear": "7.64m" } },
-      { "caption": "Stress: the bear case, plus the main donor cuts 20%. Reserves close at 0.44m. A breach of the minimum by 5.56m.", "active": ["bear", "stress", "min"], "values": { "bear": "7.64m", "stress": "0.44m", "min": "6.0m" } },
-      { "caption": "Pull the pre-agreed levers: defer 2m of capex, freeze 1.5m of hiring, re-cost the menu (3% of food: 1.11m). Reserves: 5.05m.", "active": ["stress", "levers"], "values": { "stress": "0.44m", "levers": "5.05m" } },
-      { "caption": "Still 0.95m short of the minimum. The stress test has done its job: it shows the board, now, that this combination needs a fourth lever (a bridge facility or a second donor).", "active": ["levers", "min"], "values": { "levers": "5.05m", "min": "6.0m" } }
-    ]
-  },
-  "reverse": {
-    "kind": "steps", "width": 540, "height": 240,
-    "nodes": [
-      { "id": "q", "label": "What breaks us?", "x": 10, "y": 20, "w": 520, "h": 44 },
-      { "id": "head", "label": "Headroom 7m", "x": 10, "y": 90, "w": 160, "h": 56 },
-      { "id": "donor", "label": "Donor cut to breach", "x": 190, "y": 90, "w": 160, "h": 56 },
-      { "id": "food", "label": "Food rise to breach", "x": 370, "y": 90, "w": 160, "h": 56 },
-      { "id": "runway", "label": "Runway with no donor", "x": 100, "y": 170, "w": 340, "h": 56 }
-    ],
-    "edges": [ { "from": "q", "to": "head" }, { "from": "head", "to": "donor" }, { "from": "head", "to": "food" }, { "from": "head", "to": "runway" } ],
-    "steps": [
-      { "caption": "A stress test asks 'what happens if…?'. A reverse stress test asks the opposite: 'what would have to happen to break us?'", "active": ["q"] },
-      { "caption": "Headroom: base closing reserves 13m − minimum 6m = 7m. Anything that costs more than 7m breaks the rule.", "active": ["q", "head"], "values": { "head": "7m" } },
-      { "caption": "Donor alone: 7m ÷ 36m = a 19.4% cut breaches the minimum. Not a remote event: one grant renewal decides it.", "active": ["head", "donor"], "values": { "donor": "−19.4%" } },
-      { "caption": "Food and gas alone: 7m ÷ 37m = an 18.9% rise. Kenya has seen food price spikes of that size.", "active": ["head", "food"], "values": { "food": "+18.9%" } },
-      { "caption": "Worst case: the donor stops entirely. Monthly burn = (costs 57m − fees 24m) ÷ 12 = 2.75m. Reserves of 10m last 3.6 months.", "active": ["head", "runway"], "values": { "runway": "3.6 months" } }
-    ]
-  },
-  "playbook": {
-    "kind": "steps", "width": 540, "height": 260,
-    "nodes": [
-      { "id": "signal", "label": "Signal", "x": 10, "y": 20, "w": 120, "h": 56 },
-      { "id": "trigger", "label": "Trigger level", "x": 145, "y": 20, "w": 120, "h": 56 },
-      { "id": "action", "label": "Action", "x": 280, "y": 20, "w": 120, "h": 56 },
-      { "id": "owner", "label": "Owner, date", "x": 415, "y": 20, "w": 120, "h": 56 },
-      { "id": "board", "label": "Agreed by the board in advance", "x": 70, "y": 160, "w": 400, "h": 56 }
-    ],
-    "edges": [ { "from": "signal", "to": "trigger" }, { "from": "trigger", "to": "action" }, { "from": "action", "to": "owner" }, { "from": "owner", "to": "board" } ],
-    "steps": [
-      { "caption": "Scenarios are only useful if they change what you do. A playbook links each risk to a signal, a trigger, an action and an owner.", "active": ["signal", "trigger", "action", "owner"] },
-      { "caption": "Signal: the donor's renewal letter. Trigger: renewal below 90% of the current grant.", "active": ["signal", "trigger"], "values": { "signal": "Donor letter", "trigger": "< 90%" } },
-      { "caption": "Action: defer the 2m kitchen upgrade and freeze 1.5m of planned hiring. Owner: CFO, within two weeks.", "active": ["trigger", "action", "owner"], "values": { "action": "−3.5m", "owner": "CFO · 2 weeks" } },
-      { "caption": "Signal: the monthly maize and beans price index. Trigger: +8% over budget for two months running. Action: re-cost the menu (about 1.1m). Owner: operations.", "active": ["signal", "trigger", "action", "owner"], "values": { "trigger": "+8% × 2 months", "action": "−1.1m" } },
-      { "caption": "The board agrees the triggers and actions now, while things are calm, so the response in a crisis takes days, not months.", "active": ["board"] }
-    ]
+ "scenario": {
+  "kind": "calc",
+  "formula": "Closing reserves = opening reserves + donor income + parent fees − fixed costs − variable costs. Headroom = closing reserves − the board's minimum reserve (KES 6m). Each slider is a driver, not a total.",
+  "inputs": [
+   {
+    "id": "d",
+    "label": "Donor income change",
+    "min": -0.5,
+    "max": 0.2,
+    "step": 0.01,
+    "value": 0,
+    "unit": "%"
+   },
+   {
+    "id": "f",
+    "label": "Parent fees change",
+    "min": -0.3,
+    "max": 0.1,
+    "step": 0.01,
+    "value": 0,
+    "unit": "%"
+   },
+   {
+    "id": "v",
+    "label": "Food and gas cost change",
+    "min": -0.05,
+    "max": 0.25,
+    "step": 0.01,
+    "value": 0,
+    "unit": "%"
+   }
+  ],
+  "formulas": [
+   {
+    "id": "inc",
+    "expr": "36*(1+d) + 24*(1+f)"
+   },
+   {
+    "id": "cost",
+    "expr": "20 + 37*(1+v)"
+   },
+   {
+    "id": "net",
+    "expr": "inc - cost"
+   },
+   {
+    "id": "close",
+    "expr": "10 + net"
+   },
+   {
+    "id": "head",
+    "expr": "close - 6"
+   }
+  ],
+  "outputs": [
+   {
+    "id": "net",
+    "label": "Net surplus (KES m)",
+    "format": "num",
+    "good": "pos"
+   },
+   {
+    "id": "close",
+    "label": "Closing reserves (KES m)",
+    "format": "num",
+    "good": "pos"
+   },
+   {
+    "id": "head",
+    "label": "Headroom over the 6m minimum (KES m)",
+    "format": "num",
+    "good": "pos"
+   }
+  ],
+  "chart": {
+   "type": "bars",
+   "items": [
+    {
+     "label": "Closing reserves",
+     "id": "close"
+    },
+    {
+     "label": "Headroom",
+     "id": "head"
+    }
+   ]
   }
+ },
+ "tornado": {
+  "kind": "steps",
+  "width": 540,
+  "height": 260,
+  "nodes": [
+   {
+    "id": "var",
+    "label": "Food and gas ±10%",
+    "x": 10,
+    "y": 20,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "donor",
+    "label": "Donor income ±10%",
+    "x": 10,
+    "y": 74,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "fees",
+    "label": "Parent fees ±10%",
+    "x": 10,
+    "y": 128,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "fixed",
+    "label": "Fixed costs ±10%",
+    "x": 10,
+    "y": 182,
+    "w": 520,
+    "h": 44
+   }
+  ],
+  "edges": [],
+  "steps": [
+   {
+    "caption": "A sensitivity moves one driver at a time and holds the rest at base. Base closing reserves: KES 13m.",
+    "active": []
+   },
+   {
+    "caption": "Food and gas ±10%: ±KES 3.7m. The biggest single exposure.",
+    "active": [
+     "var"
+    ],
+    "values": {
+     "var": "±3.7m"
+    }
+   },
+   {
+    "caption": "Donor income ±10%: ±KES 3.6m. Almost as big, and much less in our control.",
+    "active": [
+     "var",
+     "donor"
+    ],
+    "values": {
+     "var": "±3.7m",
+     "donor": "±3.6m"
+    }
+   },
+   {
+    "caption": "Parent fees ±10%: ±KES 2.4m. Fixed costs ±10%: ±KES 2.0m.",
+    "active": [
+     "var",
+     "donor",
+     "fees",
+     "fixed"
+    ],
+    "values": {
+     "var": "±3.7m",
+     "donor": "±3.6m",
+     "fees": "±2.4m",
+     "fixed": "±2.0m"
+    }
+   },
+   {
+    "caption": "Sorted biggest first, the bars form a tornado. Spend your forecasting and hedging effort at the top: food prices and the donor.",
+    "active": [
+     "var",
+     "donor"
+    ],
+    "values": {
+     "var": "±3.7m",
+     "donor": "±3.6m",
+     "fees": "±2.4m",
+     "fixed": "±2.0m"
+    }
+   }
+  ]
+ },
+ "stress": {
+  "kind": "steps",
+  "width": 540,
+  "height": 230,
+  "nodes": [
+   {
+    "id": "base",
+    "label": "Base",
+    "x": 4,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "bear",
+    "label": "Bear",
+    "x": 112,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "stress",
+    "label": "Stress case",
+    "x": 220,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "levers",
+    "label": "+ playbook",
+    "x": 328,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   },
+   {
+    "id": "min",
+    "label": "Minimum 6m",
+    "x": 436,
+    "y": 60,
+    "w": 100,
+    "h": 64
+   }
+  ],
+  "edges": [
+   {
+    "from": "base",
+    "to": "bear"
+   },
+   {
+    "from": "bear",
+    "to": "stress"
+   },
+   {
+    "from": "stress",
+    "to": "levers"
+   },
+   {
+    "from": "levers",
+    "to": "min"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Chakula Bora Trust, 2028 plan. Base: income 60m, costs 57m, reserves close at KES 13m, 7m above the board's 6m minimum.",
+    "active": [
+     "base",
+     "min"
+    ],
+    "values": {
+     "base": "13.0m",
+     "min": "6.0m"
+    }
+   },
+   {
+    "caption": "Bear case: fees fall 10% (families struggle) and food inflation adds 8%. Reserves close at 7.64m. Still above the minimum.",
+    "active": [
+     "base",
+     "bear"
+    ],
+    "values": {
+     "base": "13.0m",
+     "bear": "7.64m"
+    }
+   },
+   {
+    "caption": "Stress: the bear case, plus the main donor cuts 20%. Reserves close at 0.44m. A breach of the minimum by 5.56m.",
+    "active": [
+     "bear",
+     "stress",
+     "min"
+    ],
+    "values": {
+     "bear": "7.64m",
+     "stress": "0.44m",
+     "min": "6.0m"
+    }
+   },
+   {
+    "caption": "Pull the pre-agreed levers: defer 2m of capex, freeze 1.5m of hiring, re-cost the menu (3% of food: 1.11m). Reserves: 5.05m.",
+    "active": [
+     "stress",
+     "levers"
+    ],
+    "values": {
+     "stress": "0.44m",
+     "levers": "5.05m"
+    }
+   },
+   {
+    "caption": "Still 0.95m short of the minimum. The stress test has done its job: it shows the board, now, that this combination needs a fourth lever (a bridge facility or a second donor).",
+    "active": [
+     "levers",
+     "min"
+    ],
+    "values": {
+     "levers": "5.05m",
+     "min": "6.0m"
+    }
+   }
+  ]
+ },
+ "reverse": {
+  "kind": "steps",
+  "width": 540,
+  "height": 240,
+  "nodes": [
+   {
+    "id": "q",
+    "label": "What breaks us?",
+    "x": 10,
+    "y": 20,
+    "w": 520,
+    "h": 44
+   },
+   {
+    "id": "head",
+    "label": "Headroom 7m",
+    "x": 10,
+    "y": 90,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "donor",
+    "label": "Donor cut to breach",
+    "x": 190,
+    "y": 90,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "food",
+    "label": "Food rise to breach",
+    "x": 370,
+    "y": 90,
+    "w": 160,
+    "h": 56
+   },
+   {
+    "id": "runway",
+    "label": "Runway with no donor",
+    "x": 100,
+    "y": 170,
+    "w": 340,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "q",
+    "to": "head"
+   },
+   {
+    "from": "head",
+    "to": "donor"
+   },
+   {
+    "from": "head",
+    "to": "food"
+   },
+   {
+    "from": "head",
+    "to": "runway"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "A stress test asks 'what happens if…?'. A reverse stress test asks the opposite: 'what would have to happen to break us?'",
+    "active": [
+     "q"
+    ]
+   },
+   {
+    "caption": "Headroom: base closing reserves 13m − minimum 6m = 7m. Anything that costs more than 7m breaks the rule.",
+    "active": [
+     "q",
+     "head"
+    ],
+    "values": {
+     "head": "7m"
+    }
+   },
+   {
+    "caption": "Donor alone: 7m ÷ 36m = a 19.4% cut breaches the minimum. Not a remote event: one grant renewal decides it.",
+    "active": [
+     "head",
+     "donor"
+    ],
+    "values": {
+     "donor": "−19.4%"
+    }
+   },
+   {
+    "caption": "Food and gas alone: 7m ÷ 37m = an 18.9% rise. Kenya has seen food price spikes of that size.",
+    "active": [
+     "head",
+     "food"
+    ],
+    "values": {
+     "food": "+18.9%"
+    }
+   },
+   {
+    "caption": "Worst case: the donor stops entirely. Monthly burn = (costs 57m − fees 24m) ÷ 12 = 2.75m. Reserves of 10m last 3.6 months.",
+    "active": [
+     "head",
+     "runway"
+    ],
+    "values": {
+     "runway": "3.6 months"
+    }
+   }
+  ]
+ },
+ "playbook": {
+  "kind": "steps",
+  "width": 540,
+  "height": 260,
+  "nodes": [
+   {
+    "id": "signal",
+    "label": "Signal",
+    "x": 10,
+    "y": 20,
+    "w": 120,
+    "h": 56
+   },
+   {
+    "id": "trigger",
+    "label": "Trigger level",
+    "x": 145,
+    "y": 20,
+    "w": 120,
+    "h": 56
+   },
+   {
+    "id": "action",
+    "label": "Action",
+    "x": 280,
+    "y": 20,
+    "w": 120,
+    "h": 56
+   },
+   {
+    "id": "owner",
+    "label": "Owner, date",
+    "x": 415,
+    "y": 20,
+    "w": 120,
+    "h": 56
+   },
+   {
+    "id": "board",
+    "label": "Agreed by the board in advance",
+    "x": 70,
+    "y": 160,
+    "w": 400,
+    "h": 56
+   }
+  ],
+  "edges": [
+   {
+    "from": "signal",
+    "to": "trigger"
+   },
+   {
+    "from": "trigger",
+    "to": "action"
+   },
+   {
+    "from": "action",
+    "to": "owner"
+   },
+   {
+    "from": "owner",
+    "to": "board"
+   }
+  ],
+  "steps": [
+   {
+    "caption": "Scenarios are only useful if they change what you do. A playbook links each risk to a signal, a trigger, an action and an owner.",
+    "active": [
+     "signal",
+     "trigger",
+     "action",
+     "owner"
+    ]
+   },
+   {
+    "caption": "Signal: the donor's renewal letter. Trigger: renewal below 90% of the current grant.",
+    "active": [
+     "signal",
+     "trigger"
+    ],
+    "values": {
+     "signal": "Donor letter",
+     "trigger": "< 90%"
+    }
+   },
+   {
+    "caption": "Action: defer the 2m kitchen upgrade and freeze 1.5m of planned hiring. Owner: CFO, within two weeks.",
+    "active": [
+     "trigger",
+     "action",
+     "owner"
+    ],
+    "values": {
+     "action": "−3.5m",
+     "owner": "CFO · 2 weeks"
+    }
+   },
+   {
+    "caption": "Signal: the monthly maize and beans price index. Trigger: +8% over budget for two months running. Action: re-cost the menu (about 1.1m). Owner: operations.",
+    "active": [
+     "signal",
+     "trigger",
+     "action",
+     "owner"
+    ],
+    "values": {
+     "trigger": "+8% × 2 months",
+     "action": "−1.1m"
+    }
+   },
+   {
+    "caption": "The board agrees the triggers and actions now, while things are calm, so the response in a crisis takes days, not months.",
+    "active": [
+     "board"
+    ]
+   }
+  ]
+ }
 }
