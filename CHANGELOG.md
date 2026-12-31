@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.2
+
+- One-tap install: on Android Chrome an "Install" bar appears at the top; on iPhone it shows the Share → Add to Home Screen hint. Hidden once installed or dismissed.
+
 ## v1.0.1 — 2026-12-31
 ### Changed
 - Faster in use: after the first screen appears, the app quietly downloads every module's content in the background, starting with your next module, at low priority. Screens that were taking 0.35–2.4 s on a throttled mid-range phone now open in 30–100 ms.

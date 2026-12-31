@@ -3,6 +3,7 @@ import { AppProvider, useApp, useModules, content, prefetchModules } from "./sta
 import { nextModule } from "../lib/gating";
 import { Icon, useRoute, go, Toast } from "./ui";
 import { Today, Onboarding } from "./screens/today";
+import { InstallBar } from "./install";
 import { Path, ModuleView, LessonView, ExplainerView, DoItView } from "./screens/learn";
 import { PractiseHub, Quiz, Flashcards, Interview, Cases, CaseView } from "./screens/practice";
 import { Projects, ProjectDetail, Progress, Settings, Capstone } from "./screens/progress";
@@ -68,7 +69,7 @@ function Shell() {
   const inExam = (r[0] === "quiz" && r[1] === "exam") || r[0] === "phase";
   useEffect(() => { window.scrollTo(0, 0); }, [r.join("/")]);
   if (!ready) return <div className="screen" aria-busy="true" />;
-  if (!data.settings.onboarded) return <><Onboarding /><Toast msg={toastMsg} /></>;
+  if (!data.settings.onboarded) return <><InstallBar /><Onboarding /><Toast msg={toastMsg} /></>;
   const active = TABS.find((t) => t.match.includes(r[0]))?.key ?? "today";
   return (
     <div className="shell">
@@ -90,6 +91,7 @@ function Shell() {
           ))}
         </nav>
       )}
+      <InstallBar />
       <Toast msg={toastMsg} />
     </div>
   );

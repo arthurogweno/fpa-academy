@@ -265,3 +265,9 @@ label.lbl { display: block; font-size: var(--text-footnote); color: var(--label-
 @media (prefers-reduced-motion: reduce) {
   .balance-moment .rule, .balance-moment .check.is-on { animation: none; }
 }
+
+/* ---------- Install bar ---------- */
+.install-bar { background: var(--bg-elevated, var(--bg)); -webkit-backdrop-filter: none; backdrop-filter: none; position: fixed; left: 12px; right: 12px; top: calc(env(safe-area-inset-top) + 10px); z-index: 70; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 18px; box-shadow: 0 8px 24px rgba(0,0,0,0.16); font-size: var(--text-subhead); }
+.install-text { flex: 1; min-width: 0; }
+.install-close { border: 0; background: none; color: var(--label-2); font-size: 24px; line-height: 1; width: 44px; height: 44px; cursor: pointer; }
+@media (min-width: 900px) { .install-bar { left: auto; width: 420px; } }
