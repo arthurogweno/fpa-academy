@@ -23,6 +23,8 @@ function standalone() {
 function isIOS() {
   return /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
 }
+function isMobile() { return /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent); }
+function isMacSafari() { return /macintosh/i.test(navigator.userAgent) && /safari/i.test(navigator.userAgent) && !/chrome|chromium|edg|firefox/i.test(navigator.userAgent) && !("ontouchend" in document); }
 function dismissed() { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } }
 
 export function InstallBar() {
@@ -34,12 +36,20 @@ export function InstallBar() {
   if (deferred) {
     return (
       <div className="install-bar" role="region" aria-label="Install app">
-        <span className="install-text"><strong>Install FP&amp;A Academy</strong> on this phone</span>
+        <span className="install-text"><strong>Install FP&amp;A Academy</strong> on this {isMobile() ? "phone" : "computer"}</span>
         <button className="btn btn--prominent btn--sm" onClick={async () => {
           const e = deferred; if (!e) return;
           await e.prompt(); const r = await e.userChoice; deferred = null;
           if (r.outcome === "accepted") setHidden(true); else tick((n) => n + 1);
         }}>Install</button>
+        <button className="install-close" aria-label="Not now" onClick={close}>×</button>
+      </div>
+    );
+  }
+  if (isMacSafari()) {
+    return (
+      <div className="install-bar" role="region" aria-label="Install app">
+        <span className="install-text">To install: choose <strong>File</strong> → <strong>Add to Dock</strong></span>
         <button className="install-close" aria-label="Not now" onClick={close}>×</button>
       </div>
     );

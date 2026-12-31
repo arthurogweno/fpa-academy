@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.3
+
+- Install bar works on computers too: one-click Install in Chrome and Edge (Windows, Mac, Linux), and a File → Add to Dock hint in Safari on Mac.
+
 ## v1.0.2
 
 - One-tap install: on Android Chrome an "Install" bar appears at the top; on iPhone it shows the Share → Add to Home Screen hint. Hidden once installed or dismissed.

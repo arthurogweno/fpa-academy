@@ -1,6 +1,6 @@
 {
   "name": "fpa-academy",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Free, offline-first FP&A mastery app built from docs/fpa-plan.md",
   "type": "module",
